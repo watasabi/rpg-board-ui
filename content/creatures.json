@@ -1,0 +1,375 @@
+[
+  {
+    "id": "alce",
+    "name": "Alce",
+    "size": "grande",
+    "ctype": "Fera",
+    "ac": 10,
+    "hp_avg": 11,
+    "hp_dice": "2d10",
+    "speed_text": "15 m",
+    "abilities": [
+      16,
+      10,
+      11,
+      2,
+      10,
+      6
+    ],
+    "cr": "1/4",
+    "saves_text": "",
+    "skills_text": "Percepção +2",
+    "senses_text": "Visão no Escuro 18 m, Percepção Passiva 12",
+    "languages_text": "—",
+    "traits": [],
+    "actions": [
+      {
+        "name": "Cabeçada Aríete",
+        "text": "Jogada de Ataque Corpo a Corpo: +5 para acertar, alcance 1,5 m. Dano: 6 (1d6 + 3) Contundente. Se o alce tiver se movido pelo menos 6 metros em linha reta em direção ao alvo imediatamente antes do ataque, o alvo sofre 3 (1d6) pontos de dano Contundente adicionais e, se for Enorme ou menor, tem a condição Caído.",
+        "attack_bonus": 5,
+        "damage": "1d6+3",
+        "dtype": "contundente"
+      }
+    ],
+    "page": 346
+  },
+  {
+    "id": "aranha",
+    "name": "Aranha",
+    "size": "minusculo",
+    "ctype": "Fera",
+    "ac": 12,
+    "hp_avg": 1,
+    "hp_dice": "1d4 - 1",
+    "speed_text": "6 m, Escalada 6 m",
+    "abilities": [
+      2,
+      14,
+      8,
+      1,
+      10,
+      2
+    ],
+    "cr": "0",
+    "saves_text": "",
+    "skills_text": "Furtividade +4",
+    "senses_text": "Visão no Escuro 9 m, Percepção Passiva 10",
+    "languages_text": "—",
+    "traits": [
+      {
+        "name": "Andar na Teia",
+        "text": "A aranha ignora restrições de movimento causadas por teias e sabe a localização de qualquer outra criatura em contato com a mesma teia."
+      },
+      {
+        "name": "Escalada de Aranha",
+        "text": "A aranha pode escalar superfícies difíceis, inclusive ao longo de tetos, sem precisar realizar um teste de atributo."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Mordida",
+        "text": "Jogada de Ataque Corpo a Corpo: +4 para acertar, alcance 1,5 m. Dano: 1 Perfurante mais 2 (1d4) Venenoso.",
+        "attack_bonus": 4,
+        "damage": "1",
+        "dtype": "perfurante"
+      }
+    ],
+    "page": 346
+  },
+  {
+    "id": "aranha-gigante",
+    "name": "Aranha Gigante",
+    "size": "grande",
+    "ctype": "Fera",
+    "ac": 14,
+    "hp_avg": 26,
+    "hp_dice": "4d10 + 4",
+    "speed_text": "9 m, Escalada 9 m",
+    "abilities": [
+      14,
+      16,
+      12,
+      2,
+      11,
+      4
+    ],
+    "cr": "1",
+    "saves_text": "",
+    "skills_text": "Furtividade +7, Percepção +4",
+    "senses_text": "Visão no Escuro 18 m, Percepção Passiva 14",
+    "languages_text": "—",
+    "traits": [
+      {
+        "name": "Andar na Teia",
+        "text": "A aranha ignora restrições de movimento causadas por teias e sabe a localização de qualquer outra criatura em contato com a mesma teia."
+      },
+      {
+        "name": "Escalada de Aranha",
+        "text": "A aranha pode escalar superfícies difíceis, inclusive ao longo de tetos, sem precisar realizar um teste de atributo."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Mordida",
+        "text": "Jogada de Ataque Corpo a Corpo: +5 para acertar, alcance 1,5 m. Dano: 7 (1d8 + 3) Perfurante mais 7 (2d6) Venenoso.",
+        "attack_bonus": 5,
+        "damage": "1d8+3",
+        "dtype": "perfurante"
+      },
+      {
+        "name": "Teia (Recarga 5–6)",
+        "text": "Salvaguarda de Destreza: CD 13, uma criatura à vista da aranha a até 18 metros. Falha: O alvo tem a condição Contido até que a teia seja destruída (CA 10; PV 5; Imunidade a Dano Venenoso, Psíquico)."
+      }
+    ],
+    "page": 347
+  },
+  {
+    "id": "coruja",
+    "name": "Coruja",
+    "size": "minusculo",
+    "ctype": "Fera",
+    "ac": 11,
+    "hp_avg": 1,
+    "hp_dice": "1d4 - 1",
+    "speed_text": "1,5 m, Voo 18 m",
+    "abilities": [
+      3,
+      13,
+      8,
+      2,
+      12,
+      7
+    ],
+    "cr": "0",
+    "saves_text": "",
+    "skills_text": "Furtividade +5, Percepção +5",
+    "senses_text": "Visão no Escuro 36 m, Percepção Passiva 15",
+    "languages_text": "—",
+    "traits": [
+      {
+        "name": "Sobrevoo",
+        "text": "A coruja não provoca Ataques de Oportunidade ao voar para fora do alcance de um inimigo."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Garras",
+        "text": "Jogada de Ataque Corpo a Corpo: +3 para acertar, alcance 1,5 m. Dano: 1 Cortante.",
+        "attack_bonus": 3,
+        "damage": "1",
+        "dtype": "cortante"
+      }
+    ],
+    "page": 349
+  },
+  {
+    "id": "esqueleto",
+    "name": "Esqueleto",
+    "size": "medio",
+    "ctype": "Morto-Vivo",
+    "ac": 14,
+    "hp_avg": 13,
+    "hp_dice": "2d8 + 4",
+    "speed_text": "9 m",
+    "abilities": [
+      10,
+      14,
+      15,
+      6,
+      8,
+      5
+    ],
+    "cr": "1/4",
+    "saves_text": "",
+    "skills_text": "",
+    "senses_text": "Visão no Escuro 18 m, Percepção Passiva 9",
+    "languages_text": "Compreende os idiomas que conhecia em vida, mas não consegue falar",
+    "traits": [
+      {
+        "name": "Vulnerabilidades e Imunidades",
+        "text": "Vulnerabilidades: Contundente. Imunidades: Venenoso; Envenenado, Exaustão. Equipamento: Arco Curto, Espada Curta."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Arco Curto",
+        "text": "Jogada de Ataque à Distância: +5 para acertar, alcance 24/96 m. Dano: 6 (1d6 + 3) Perfurante.",
+        "attack_bonus": 5,
+        "damage": "1d6+3",
+        "dtype": "perfurante"
+      },
+      {
+        "name": "Espada Curta",
+        "text": "Jogada de Ataque Corpo a Corpo: +5 para acertar, alcance 1,5 m. Dano: 6 (1d6 + 3) Perfurante.",
+        "attack_bonus": 5,
+        "damage": "1d6+3",
+        "dtype": "perfurante"
+      }
+    ],
+    "page": 352
+  },
+  {
+    "id": "javali",
+    "name": "Javali",
+    "size": "medio",
+    "ctype": "Fera",
+    "ac": 11,
+    "hp_avg": 13,
+    "hp_dice": "2d8 + 4",
+    "speed_text": "12 m",
+    "abilities": [
+      13,
+      11,
+      14,
+      2,
+      9,
+      5
+    ],
+    "cr": "1/4",
+    "saves_text": "",
+    "skills_text": "",
+    "senses_text": "Percepção Passiva 9",
+    "languages_text": "—",
+    "traits": [
+      {
+        "name": "Fúria Sangrenta",
+        "text": "Enquanto estiver Sangrando, o javali tem Vantagem em jogadas de ataque."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Investida",
+        "text": "Jogada de Ataque Corpo a Corpo: +3 para acertar, alcance 1,5 m. Dano: 4 (1d6 + 1) Perfurante. Se o alvo for uma criatura Grande ou menor e o javali tiver se movido 6 metros ou mais em linha reta em direção ao alvo imediatamente antes do ataque, o alvo sofre 3 (1d6) pontos de dano Perfurante e tem a condição Caído.",
+        "attack_bonus": 3,
+        "damage": "1d6+1",
+        "dtype": "perfurante"
+      }
+    ],
+    "page": 353
+  },
+  {
+    "id": "lobo",
+    "name": "Lobo",
+    "size": "medio",
+    "ctype": "Fera",
+    "ac": 12,
+    "hp_avg": 11,
+    "hp_dice": "2d8 + 2",
+    "speed_text": "12 m",
+    "abilities": [
+      14,
+      15,
+      12,
+      3,
+      12,
+      6
+    ],
+    "cr": "1/4",
+    "saves_text": "",
+    "skills_text": "Furtividade +4, Percepção +5",
+    "senses_text": "Visão no Escuro 18 m, Percepção Passiva 15",
+    "languages_text": "—",
+    "traits": [
+      {
+        "name": "Táticas de Grupo",
+        "text": "O lobo tem Vantagem em jogadas de ataque contra uma criatura se pelo menos um dos aliados do lobo está a até 1,5 metro da criatura e o aliado não tem a condição Incapacitado."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Mordida",
+        "text": "Jogada de Ataque Corpo a Corpo: +4 para acertar, alcance 1,5 m. Dano: 5 (1d6 + 2) Perfurante e o alvo tem a condição Caído se for Médio ou menor.",
+        "attack_bonus": 4,
+        "damage": "1d6+2",
+        "dtype": "perfurante"
+      }
+    ],
+    "page": 354
+  },
+  {
+    "id": "mula",
+    "name": "Mula",
+    "size": "medio",
+    "ctype": "Fera",
+    "ac": 10,
+    "hp_avg": 11,
+    "hp_dice": "2d8 + 2",
+    "speed_text": "12 m",
+    "abilities": [
+      14,
+      10,
+      13,
+      2,
+      10,
+      5
+    ],
+    "cr": "1/8",
+    "saves_text": "",
+    "skills_text": "",
+    "senses_text": "Percepção Passiva 10",
+    "languages_text": "—",
+    "traits": [
+      {
+        "name": "Animal de Carga",
+        "text": "A mula conta como um tamanho maior para determinar sua capacidade de carga."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Cascos",
+        "text": "Jogada de Ataque Corpo a Corpo: +4 para acertar, alcance 1,5 m. Dano: 4 (1d4 + 2) Contundente.",
+        "attack_bonus": 4,
+        "damage": "1d4+2",
+        "dtype": "contundente"
+      }
+    ],
+    "page": 355
+  },
+  {
+    "id": "polvo",
+    "name": "Polvo",
+    "size": "pequeno",
+    "ctype": "Fera",
+    "ac": 12,
+    "hp_avg": 3,
+    "hp_dice": "1d6",
+    "speed_text": "1,5 m, Natação 9 m",
+    "abilities": [
+      4,
+      15,
+      11,
+      3,
+      10,
+      4
+    ],
+    "cr": "0",
+    "saves_text": "",
+    "skills_text": "Furtividade +6, Percepção +2",
+    "senses_text": "Visão no Escuro 9 m, Percepção Passiva 12",
+    "languages_text": "—",
+    "traits": [
+      {
+        "name": "Compressão",
+        "text": "O polvo pode se mover por um espaço tão estreito quanto 2,5 cm sem gastar movimento adicional para fazê-lo."
+      },
+      {
+        "name": "Respirar na Água",
+        "text": "O polvo só pode respirar debaixo d’água."
+      },
+      {
+        "name": "Nuvem de Tinta (1/Dia)",
+        "text": "Gatilho: Uma criatura termina o turno a até 1,5 metro do polvo enquanto estiver debaixo d’água. Resposta: O polvo libera tinta, que preenche um Cubo de 1,5 metro de lado centrado em si, e o polvo se desloca o máximo de seu Deslocamento de Natação. O Cubo fica Totalmente Obscurecido por 1 minuto ou até que uma corrente forte ou efeito semelhante disperse a tinta."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Tentáculos",
+        "text": "Jogada de Ataque Corpo a Corpo: +4 para acertar, alcance 1,5 m. Dano: 1 Contundente.",
+        "attack_bonus": 4,
+        "damage": "1",
+        "dtype": "contundente"
+      }
+    ],
+    "page": 355
+  }
+]

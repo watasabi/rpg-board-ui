@@ -1,0 +1,97 @@
+[
+  {
+    "id": "abissal",
+    "name": "Abissal",
+    "rare": true
+  },
+  {
+    "id": "anao",
+    "name": "Anão",
+    "rare": false
+  },
+  {
+    "id": "celestial",
+    "name": "Celestial",
+    "rare": true
+  },
+  {
+    "id": "comum",
+    "name": "Comum",
+    "rare": false
+  },
+  {
+    "id": "dialeto-obscuro",
+    "name": "Dialeto Obscuro",
+    "rare": true
+  },
+  {
+    "id": "draconico",
+    "name": "Dracônico",
+    "rare": false
+  },
+  {
+    "id": "druidico",
+    "name": "Druídico",
+    "rare": true
+  },
+  {
+    "id": "gigante",
+    "name": "Gigante",
+    "rare": false
+  },
+  {
+    "id": "gnomico",
+    "name": "Gnômico",
+    "rare": false
+  },
+  {
+    "id": "goblin",
+    "name": "Goblin",
+    "rare": false
+  },
+  {
+    "id": "giria-dos-ladroes",
+    "name": "Gíria dos Ladrões",
+    "rare": true
+  },
+  {
+    "id": "infernal",
+    "name": "Infernal",
+    "rare": true
+  },
+  {
+    "id": "lingua-de-sinais-comum",
+    "name": "Língua de Sinais Comum",
+    "rare": false
+  },
+  {
+    "id": "orc",
+    "name": "Orc",
+    "rare": false
+  },
+  {
+    "id": "pequenino",
+    "name": "Pequenino",
+    "rare": false
+  },
+  {
+    "id": "primordial",
+    "name": "Primordial",
+    "rare": true
+  },
+  {
+    "id": "silvestre",
+    "name": "Silvestre",
+    "rare": true
+  },
+  {
+    "id": "subcomum",
+    "name": "Subcomum",
+    "rare": true
+  },
+  {
+    "id": "elfico",
+    "name": "Élfico",
+    "rare": false
+  }
+]

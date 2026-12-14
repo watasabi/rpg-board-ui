@@ -1,0 +1,697 @@
+[
+  {
+    "id": "acolito",
+    "name": "Acólito",
+    "abilities": [
+      "int",
+      "sab",
+      "car"
+    ],
+    "feat": "iniciado-em-magia",
+    "skills": [
+      "intuicao",
+      "religiao"
+    ],
+    "tool": {
+      "kind": "tool_prof",
+      "id": "suprimentos-de-caligrafo"
+    },
+    "equipment_a": [
+      {
+        "item_id": "suprimentos-de-caligrafo",
+        "qty": 1
+      },
+      {
+        "item_id": "livro",
+        "qty": 1
+      },
+      {
+        "item_id": "simbolo-sagrado",
+        "qty": 1
+      },
+      {
+        "item_id": "pergaminho",
+        "qty": 10
+      },
+      {
+        "item_id": "tunica",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 800,
+    "b_gold_pc": 5000
+  },
+  {
+    "id": "andarilho",
+    "name": "Andarilho",
+    "abilities": [
+      "des",
+      "sab",
+      "car"
+    ],
+    "feat": "sortudo",
+    "skills": [
+      "furtividade",
+      "intuicao"
+    ],
+    "tool": {
+      "kind": "tool_prof",
+      "id": "ferramentas-de-ladrao"
+    },
+    "equipment_a": [
+      {
+        "item_id": "adaga",
+        "qty": 2
+      },
+      {
+        "item_id": "ferramentas-de-ladrao",
+        "qty": 1
+      },
+      {
+        "item_id": "kit-de-jogos",
+        "qty": 1
+      },
+      {
+        "item_id": "algibeira",
+        "qty": 2
+      },
+      {
+        "item_id": "roupas-de-viagem",
+        "qty": 1
+      },
+      {
+        "item_id": "saco-de-dormir",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 1600,
+    "b_gold_pc": 5000
+  },
+  {
+    "id": "artesao",
+    "name": "Artesão",
+    "abilities": [
+      "for",
+      "des",
+      "int"
+    ],
+    "feat": "artifista",
+    "skills": [
+      "investigacao",
+      "persuasao"
+    ],
+    "tool": {
+      "id": "ferramenta-de-artesao",
+      "label": "Ferramenta de Artesão",
+      "count": "1",
+      "options": {
+        "kind": "tools",
+        "ids": [
+          "ferramentas-de-carpinteiro",
+          "ferramentas-de-cartografo",
+          "ferramentas-de-coureiro",
+          "ferramentas-de-entalhador",
+          "ferramentas-de-ferreiro",
+          "ferramentas-de-funileiro",
+          "ferramentas-de-joalheiro",
+          "ferramentas-de-oleiro",
+          "ferramentas-de-pedreiro",
+          "ferramentas-de-sapateiro",
+          "ferramentas-de-tecelao",
+          "ferramentas-de-vidreiro",
+          "suprimentos-de-alquimista",
+          "suprimentos-de-caligrafo",
+          "suprimentos-de-cervejeiro",
+          "suprimentos-de-pintor",
+          "utensilios-de-cozinheiro"
+        ]
+      }
+    },
+    "equipment_a": [
+      {
+        "item_id": "algibeira",
+        "qty": 2
+      },
+      {
+        "item_id": "roupas-de-viagem",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 3200,
+    "b_gold_pc": 5000
+  },
+  {
+    "id": "artista",
+    "name": "Artista",
+    "abilities": [
+      "for",
+      "des",
+      "car"
+    ],
+    "feat": "musico",
+    "skills": [
+      "acrobacia",
+      "atuacao"
+    ],
+    "tool": {
+      "kind": "tool_prof",
+      "id": "instrumento-musical"
+    },
+    "equipment_a": [
+      {
+        "item_id": "instrumento-musical",
+        "qty": 1
+      },
+      {
+        "item_id": "espelho",
+        "qty": 1
+      },
+      {
+        "item_id": "roupas-fantasia",
+        "qty": 2
+      },
+      {
+        "item_id": "perfume",
+        "qty": 1
+      },
+      {
+        "item_id": "roupas-de-viagem",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 1100,
+    "b_gold_pc": 5000
+  },
+  {
+    "id": "charlatao",
+    "name": "Charlatão",
+    "abilities": [
+      "des",
+      "con",
+      "car"
+    ],
+    "feat": "habilidoso",
+    "skills": [
+      "enganacao",
+      "prestidigitacao"
+    ],
+    "tool": {
+      "kind": "tool_prof",
+      "id": "kit-de-falsificacao"
+    },
+    "equipment_a": [
+      {
+        "item_id": "kit-de-falsificacao",
+        "qty": 1
+      },
+      {
+        "item_id": "roupas-fantasia",
+        "qty": 1
+      },
+      {
+        "item_id": "roupas-finas",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 1500,
+    "b_gold_pc": 5000
+  },
+  {
+    "id": "criminoso",
+    "name": "Criminoso",
+    "abilities": [
+      "des",
+      "con",
+      "int"
+    ],
+    "feat": "alerta",
+    "skills": [
+      "furtividade",
+      "prestidigitacao"
+    ],
+    "tool": {
+      "kind": "tool_prof",
+      "id": "ferramentas-de-ladrao"
+    },
+    "equipment_a": [
+      {
+        "item_id": "adaga",
+        "qty": 2
+      },
+      {
+        "item_id": "ferramentas-de-ladrao",
+        "qty": 1
+      },
+      {
+        "item_id": "algibeira",
+        "qty": 2
+      },
+      {
+        "item_id": "pe-de-cabra",
+        "qty": 1
+      },
+      {
+        "item_id": "roupas-de-viagem",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 1600,
+    "b_gold_pc": 5000
+  },
+  {
+    "id": "eremita",
+    "name": "Eremita",
+    "abilities": [
+      "con",
+      "sab",
+      "car"
+    ],
+    "feat": "curandeiro",
+    "skills": [
+      "medicina",
+      "religiao"
+    ],
+    "tool": {
+      "kind": "tool_prof",
+      "id": "kit-de-herbalismo"
+    },
+    "equipment_a": [
+      {
+        "item_id": "cajado",
+        "qty": 1
+      },
+      {
+        "item_id": "kit-de-herbalismo",
+        "qty": 1
+      },
+      {
+        "item_id": "lampada",
+        "qty": 1
+      },
+      {
+        "item_id": "livro",
+        "qty": 1
+      },
+      {
+        "item_id": "oleo",
+        "qty": 3
+      },
+      {
+        "item_id": "roupas-de-viagem",
+        "qty": 1
+      },
+      {
+        "item_id": "saco-de-dormir",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 1600,
+    "b_gold_pc": 5000
+  },
+  {
+    "id": "escriba",
+    "name": "Escriba",
+    "abilities": [
+      "des",
+      "int",
+      "sab"
+    ],
+    "feat": "habilidoso",
+    "skills": [
+      "investigacao",
+      "percepcao"
+    ],
+    "tool": {
+      "kind": "tool_prof",
+      "id": "suprimentos-de-caligrafo"
+    },
+    "equipment_a": [
+      {
+        "item_id": "suprimentos-de-caligrafo",
+        "qty": 1
+      },
+      {
+        "item_id": "lampada",
+        "qty": 1
+      },
+      {
+        "item_id": "oleo",
+        "qty": 3
+      },
+      {
+        "item_id": "pergaminho",
+        "qty": 12
+      },
+      {
+        "item_id": "roupas-finas",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 2300,
+    "b_gold_pc": 5000
+  },
+  {
+    "id": "fazendeiro",
+    "name": "Fazendeiro",
+    "abilities": [
+      "for",
+      "con",
+      "sab"
+    ],
+    "feat": "vigoroso",
+    "skills": [
+      "lidar-com-animais",
+      "natureza"
+    ],
+    "tool": {
+      "kind": "tool_prof",
+      "id": "ferramentas-de-carpinteiro"
+    },
+    "equipment_a": [
+      {
+        "item_id": "foice",
+        "qty": 1
+      },
+      {
+        "item_id": "ferramentas-de-carpinteiro",
+        "qty": 1
+      },
+      {
+        "item_id": "kit-de-curandeiro",
+        "qty": 1
+      },
+      {
+        "item_id": "balde",
+        "qty": 1
+      },
+      {
+        "item_id": "pa",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 3000,
+    "b_gold_pc": 5000
+  },
+  {
+    "id": "guarda",
+    "name": "Guarda",
+    "abilities": [
+      "for",
+      "int",
+      "sab"
+    ],
+    "feat": "alerta",
+    "skills": [
+      "atletismo",
+      "percepcao"
+    ],
+    "tool": {
+      "kind": "tool_prof",
+      "id": "kit-de-jogos"
+    },
+    "equipment_a": [
+      {
+        "item_id": "lanca",
+        "qty": 1
+      },
+      {
+        "item_id": "besta-leve",
+        "qty": 1
+      },
+      {
+        "item_id": "virote",
+        "qty": 20
+      },
+      {
+        "item_id": "kit-de-jogos",
+        "qty": 1
+      },
+      {
+        "item_id": "aljava",
+        "qty": 1
+      },
+      {
+        "item_id": "grilhoes",
+        "qty": 1
+      },
+      {
+        "item_id": "lanterna-coberta",
+        "qty": 1
+      },
+      {
+        "item_id": "roupas-de-viagem",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 1200,
+    "b_gold_pc": 5000
+  },
+  {
+    "id": "guia",
+    "name": "Guia",
+    "abilities": [
+      "des",
+      "con",
+      "sab"
+    ],
+    "feat": "iniciado-em-magia",
+    "skills": [
+      "furtividade",
+      "sobrevivencia"
+    ],
+    "tool": {
+      "kind": "tool_prof",
+      "id": "ferramentas-de-cartografo"
+    },
+    "equipment_a": [
+      {
+        "item_id": "arco-curto",
+        "qty": 1
+      },
+      {
+        "item_id": "flecha",
+        "qty": 20
+      },
+      {
+        "item_id": "ferramentas-de-cartografo",
+        "qty": 1
+      },
+      {
+        "item_id": "aljava",
+        "qty": 1
+      },
+      {
+        "item_id": "roupas-de-viagem",
+        "qty": 1
+      },
+      {
+        "item_id": "saco-de-dormir",
+        "qty": 1
+      },
+      {
+        "item_id": "tenda",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 300,
+    "b_gold_pc": 5000
+  },
+  {
+    "id": "marinheiro",
+    "name": "Marinheiro",
+    "abilities": [
+      "for",
+      "des",
+      "sab"
+    ],
+    "feat": "valentao-de-taverna",
+    "skills": [
+      "acrobacia",
+      "percepcao"
+    ],
+    "tool": {
+      "kind": "tool_prof",
+      "id": "ferramentas-de-navegador"
+    },
+    "equipment_a": [
+      {
+        "item_id": "adaga",
+        "qty": 1
+      },
+      {
+        "item_id": "ferramentas-de-navegador",
+        "qty": 1
+      },
+      {
+        "item_id": "corda",
+        "qty": 1
+      },
+      {
+        "item_id": "roupas-de-viagem",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 2000,
+    "b_gold_pc": 5000
+  },
+  {
+    "id": "mercador",
+    "name": "Mercador",
+    "abilities": [
+      "con",
+      "int",
+      "car"
+    ],
+    "feat": "sortudo",
+    "skills": [
+      "lidar-com-animais",
+      "persuasao"
+    ],
+    "tool": {
+      "kind": "tool_prof",
+      "id": "ferramentas-de-navegador"
+    },
+    "equipment_a": [
+      {
+        "item_id": "ferramentas-de-navegador",
+        "qty": 1
+      },
+      {
+        "item_id": "algibeira",
+        "qty": 2
+      },
+      {
+        "item_id": "roupas-de-viagem",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 2200,
+    "b_gold_pc": 5000
+  },
+  {
+    "id": "nobre",
+    "name": "Nobre",
+    "abilities": [
+      "for",
+      "int",
+      "car"
+    ],
+    "feat": "habilidoso",
+    "skills": [
+      "historia",
+      "persuasao"
+    ],
+    "tool": {
+      "kind": "tool_prof",
+      "id": "kit-de-jogos"
+    },
+    "equipment_a": [
+      {
+        "item_id": "kit-de-jogos",
+        "qty": 1
+      },
+      {
+        "item_id": "perfume",
+        "qty": 1
+      },
+      {
+        "item_id": "roupas-finas",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 2900,
+    "b_gold_pc": 5000
+  },
+  {
+    "id": "soldado",
+    "name": "Soldado",
+    "abilities": [
+      "for",
+      "des",
+      "con"
+    ],
+    "feat": "atacante-selvagem",
+    "skills": [
+      "atletismo",
+      "intimidacao"
+    ],
+    "tool": {
+      "kind": "tool_prof",
+      "id": "kit-de-jogos"
+    },
+    "equipment_a": [
+      {
+        "item_id": "lanca",
+        "qty": 1
+      },
+      {
+        "item_id": "arco-curto",
+        "qty": 1
+      },
+      {
+        "item_id": "flecha",
+        "qty": 20
+      },
+      {
+        "item_id": "kit-de-curandeiro",
+        "qty": 1
+      },
+      {
+        "item_id": "kit-de-jogos",
+        "qty": 1
+      },
+      {
+        "item_id": "aljava",
+        "qty": 1
+      },
+      {
+        "item_id": "roupas-de-viagem",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 1400,
+    "b_gold_pc": 5000
+  },
+  {
+    "id": "sabio",
+    "name": "Sábio",
+    "abilities": [
+      "con",
+      "int",
+      "sab"
+    ],
+    "feat": "iniciado-em-magia",
+    "skills": [
+      "arcanismo",
+      "historia"
+    ],
+    "tool": {
+      "kind": "tool_prof",
+      "id": "suprimentos-de-caligrafo"
+    },
+    "equipment_a": [
+      {
+        "item_id": "cajado",
+        "qty": 1
+      },
+      {
+        "item_id": "suprimentos-de-caligrafo",
+        "qty": 1
+      },
+      {
+        "item_id": "livro",
+        "qty": 1
+      },
+      {
+        "item_id": "pergaminho",
+        "qty": 8
+      },
+      {
+        "item_id": "tunica",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 800,
+    "b_gold_pc": 5000
+  }
+]
