@@ -1666,15 +1666,15 @@
     "cantrip_upgrade": null,
     "attack": null,
     "save": "des",
-    "damage": {
-      "dice": "8d6",
-      "dtype": "igneo",
-      "per_slot": null,
-      "cantrip_scaling": false
-    },
-    "heal": null,
-    "effect": null,
-    "page": 248
+  "damage": {
+    "dice": "8d6",
+    "dtype": "igneo",
+    "per_slot": "1d6",
+    "cantrip_scaling": false
+  },
+  "heal": null,
+  "effect": null,
+  "page": 248
   },
   {
     "id": "bola-de-fogo-adiavel",

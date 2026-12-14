@@ -60,7 +60,7 @@
   "starting_equipment": {
     "a": [
       {
-        "item_id": "armadura-de-couro-batido",
+        "item_id": "couro-batido",
         "qty": 1
       },
       {
@@ -84,7 +84,7 @@
         "qty": 1
       },
       {
-        "item_id": "ramo-de-visco",
+        "item_id": "foco-druidico",
         "qty": 1
       },
       {

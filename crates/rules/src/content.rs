@@ -881,6 +881,14 @@ impl Compendium {
                     }
                 }
             }
+            for eq in &class.starting_equipment.a {
+                if !self.items.contains_key(&eq.item_id) {
+                    errors.push(ContentError {
+                        path: format!("classes/{key}.starting_equipment.a"),
+                        message: format!("item inexistente: '{}'", eq.item_id),
+                    });
+                }
+            }
         }
         for (key, bg) in &self.backgrounds {
             check_id(&mut errors, format!("backgrounds/{key}"), &bg.id);
@@ -889,6 +897,14 @@ impl Compendium {
                     path: format!("backgrounds/{key}.feat"),
                     message: format!("talento inexistente: '{}'", bg.feat),
                 });
+            }
+            for eq in &bg.equipment_a {
+                if !self.items.contains_key(&eq.item_id) {
+                    errors.push(ContentError {
+                        path: format!("backgrounds/{key}.equipment_a"),
+                        message: format!("item inexistente: '{}'", eq.item_id),
+                    });
+                }
             }
         }
         for (key, spell) in &self.spells {

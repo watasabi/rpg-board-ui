@@ -46,7 +46,7 @@
   "starting_equipment": {
     "a": [
       {
-        "item_id": "armadura-de-couro",
+        "item_id": "couro",
         "qty": 1
       },
       {
@@ -58,11 +58,11 @@
         "qty": 2
       },
       {
-        "item_id": "orbe",
+        "item_id": "foco-arcano",
         "qty": 1
       },
       {
-        "item_id": "livro-de-conhecimento-oculto",
+        "item_id": "livro",
         "qty": 1
       },
       {

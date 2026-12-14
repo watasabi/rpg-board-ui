@@ -56,7 +56,7 @@
   "starting_equipment": {
     "a": [
       {
-        "item_id": "armadura-de-couro",
+        "item_id": "couro",
         "qty": 1
       },
       {
@@ -68,11 +68,11 @@
         "qty": 1
       },
       {
-        "item_id": "foco-druidico-cajado",
+        "item_id": "foco-druidico",
         "qty": 1
       },
       {
-        "item_id": "kit-de-explorador",
+        "item_id": "kit-de-explorador-de-masmorras",
         "qty": 1
       },
       {
