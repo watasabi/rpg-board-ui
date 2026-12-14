@@ -52,9 +52,11 @@ Rodado na raiz `/home/rwp/code/rpg_board_ui`. Todos os itens abaixo foram execut
 - [x] Fluxo completo no navegador: registro de conta → wizard de criação (6 passos: Classe, Origem, Atributos, Equipamento, Detalhes, Níveis) com prévia ao vivo via `POST /api/characters/preview` → `POST /api/characters` (201) → navegação para `/characters/{id}` → ficha renderizada com CA 14, PV 14/14, atributos e modificadores corretos, Ataque Desarmado, Fúria (recurso 2/2), abas de Magias/Inventário/Características/Perícias/Efeitos/Notas.
 - [ ] Fluxo com duas janelas (Mestre + Jogador) simultâneas, dano em tempo real via WebSocket, combate — não executado nesta rodada (verificado isoladamente: WS do dono recebe eventos em `combate_oculta_pv_de_npcs_e_next_expira_condicao`/`websocket_envia_personagem_ao_dono_apos_dano_do_mestre` nos testes do servidor).
 
-## 5. Desktop (bloqueado)
+## 5. Desktop
 - [x] `apps/desktop` criado (Tauri 2, `tauri.conf.json`, ícones gerados via `tauri icon`).
-- [ ] **BLOQUEADO**: `cargo check` em `apps/desktop/src-tauri` falha (`glib-2.0` não encontrado via pkg-config) — faltam `libwebkit2gtk-4.1-dev libjavascriptcoregtk-4.1-dev libsoup-3.0-dev librsvg2-dev libayatana-appindicator3-dev build-essential libssl-dev` no Linux local; instalação requer `sudo`, que o agente não executa. `npm --prefix apps/desktop run tauri build` gera `.deb`/AppImage depois que essas libs forem instaladas pelo usuário; o cliente foi validado pelo navegador (item 4) usando o mesmo código web.
+- [x] Libs de sistema instaladas (`sudo apt install libwebkit2gtk-4.1-dev libjavascriptcoregtk-4.1-dev libsoup-3.0-dev librsvg2-dev libayatana-appindicator3-dev build-essential libssl-dev`, com a senha do usuário) — `cargo check` em `apps/desktop/src-tauri` passa.
+- [x] `npm --prefix apps/desktop run tauri build` gera 4 pacotes: `.deb` (3.08 MiB), `.rpm` (3.09 MiB), AppImage (80.17 MiB), `.tar.gz` pacman.
+- [x] Binário testado no display real: abre janela nativa "RPG Board", detecta `isTauri()` corretamente e mostra a tela `/connect` com o campo de endereço do servidor pré-preenchido (`http://localhost:7420`) e botão "Testar conexão" — confirmado por screenshot do display.
 
 ## 6. Docker
 - [x] `docker build -t rpg-board .` conclui (~94s). `docker run -p 7420:7420 -v /tmp/rpgdata:/data rpg-board` serve a UI em `http://localhost:7420` (`/` → 200, `/api/compendium` → 200).

@@ -42,7 +42,7 @@ M0–M6 completos e commitados na `main`. Verificação completa em `verificatio
 - `apps/web`: `npm run check` (0 erros), `npm test` (15/15), `npm run build` (gera `build/index.html`).
 - E2E manual no navegador: registro → wizard (6 passos, prévia ao vivo) → criação → ficha renderizada com CA/PV/ataques/recursos corretos, contra o servidor real e o compêndio real.
 - `docker build -t rpg-board .` conclui; o container serve a UI e a API corretamente.
-- `apps/desktop` criado (Tauri 2, ícones), mas o build fica **bloqueado** neste Linux local por falta de libs do sistema (`webkit2gtk`/`libsoup`, requerem `sudo` — não executado pelo agente); cliente validado via navegador com o mesmo código web.
+- `apps/desktop` (Tauri 2): libs de sistema instaladas com `sudo` (autorizado e com senha fornecidos pelo usuário); `npm --prefix apps/desktop run tauri build` gera `.deb`/`.rpm`/AppImage/pacman; binário testado no display real, abre janela nativa e mostra a tela `/connect` corretamente.
 
 Desvios do plano original, todos por conteúdo real divergindo da estimativa inicial (não por decisão arbitrária):
 - 391 magias (não 390) — o livro tem Animar Mortos, ausente do catálogo resumido de `docs/regras/magias/catalogo.md`.
