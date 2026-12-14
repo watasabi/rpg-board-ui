@@ -1,0 +1,1200 @@
+{
+  "id": "mago",
+  "name": "Mago",
+  "hit_die": 6,
+  "hp_fixed": 4,
+  "primary": {
+    "all_of": [
+      "int"
+    ]
+  },
+  "saves": [
+    "int",
+    "sab"
+  ],
+  "skill_choice": {
+    "id": "mago.pericias",
+    "label": "Perícias",
+    "count": "2",
+    "options": {
+      "kind": "skills",
+      "skills": [
+        "arcanismo",
+        "historia",
+        "intuicao",
+        "investigacao",
+        "medicina",
+        "natureza",
+        "religiao"
+      ]
+    }
+  },
+  "weapon_profs": [
+    {
+      "kind": "weapon_prof",
+      "id": "simples"
+    }
+  ],
+  "armor_profs": [],
+  "tool_grants": [],
+  "tool_choices": [],
+  "starting_equipment": {
+    "a": [
+      {
+        "item_id": "adaga",
+        "qty": 2
+      },
+      {
+        "item_id": "cajado",
+        "qty": 1
+      },
+      {
+        "item_id": "kit-de-erudito",
+        "qty": 1
+      },
+      {
+        "item_id": "livro",
+        "qty": 1
+      },
+      {
+        "item_id": "tunica",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 500,
+    "b_gold_pc": 5500
+  },
+  "multiclass_grants": [],
+  "progression": [
+    {
+      "key": "truques",
+      "label": "Truques",
+      "kind": "int",
+      "values": [
+        "3",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5"
+      ]
+    },
+    {
+      "key": "preparadas",
+      "label": "Magias Preparadas",
+      "kind": "int",
+      "values": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "9",
+        "10",
+        "11",
+        "12",
+        "14",
+        "15",
+        "16",
+        "16",
+        "17",
+        "18",
+        "19",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25"
+      ]
+    },
+    {
+      "key": "slot-1",
+      "label": "1º",
+      "kind": "int",
+      "values": [
+        "2",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ]
+    },
+    {
+      "key": "slot-2",
+      "label": "2º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-3",
+      "label": "3º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-4",
+      "label": "4º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-5",
+      "label": "5º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-6",
+      "label": "6º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "key": "slot-7",
+      "label": "7º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "key": "slot-8",
+      "label": "8º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "key": "slot-9",
+      "label": "9º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "mago.adepto-de-ritual",
+      "name": "Adepto de Ritual",
+      "level": 1,
+      "text": "Você pode conjurar uma magia com marcador Ritual do seu livro de magias como Ritual, sem tê-la preparada (precisa ler o livro).",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "mago.conjuracao",
+      "name": "Conjuração",
+      "level": 1,
+      "text": "- **Truques:** 3 truques de Mago (Luz, Mãos Mágicas e Raio de Gelo recomendados). Ao completar um Descanso Longo, pode substituir um truque. +1 truque nos níveis 4 e 10.\n- **Livro de Magias:** começa com 6 magias de 1º círculo (Armadura Arcana, Detectar Magia, Mísseis Mágicos, Onda Trovejante, Queda Suave e Sono recomendadas). Ao subir de nível após o 1º, adiciona 2 magias de Mago de círculo disponível.\n- **Magias Preparadas:** prepara magias de 1º círculo ou superior do livro (número da coluna Magias Preparadas). Troca no Descanso Longo.\n- **Atributo:** Inteligência. **Foco:** Foco Arcano ou livro de magias.\n- **Espaços de Magia:** conforme a Progressão; restaura no Descanso Longo.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "mago.recuperacao-arcana",
+      "name": "Recuperação Arcana",
+      "level": 1,
+      "text": "Ao completar um Descanso Curto, recupera espaços de magia gastos com círculo combinado até metade do nível de Mago (arredondado para cima). Nenhum espaço pode ser de 6º círculo ou superior.\n\nUsos: 1 · Recupera: Descanso Longo",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "mago.recuperacao-arcana",
+            "name": "Recuperação Arcana",
+            "max": "1",
+            "recovery": {
+              "short": null,
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "mago.academico",
+      "name": "Acadêmico",
+      "level": 2,
+      "text": "Escolha uma perícia (Arcanismo, História, Investigação, Medicina, Natureza ou Religião) em que tenha proficiência; ganha Especialização nela.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "mago.academico.escolha",
+          "label": "Acadêmico",
+          "count": "1",
+          "options": {
+            "kind": "expertise_from_proficient"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mago.aumento-de-atributo-4",
+      "name": "Aumento no Valor de Atributo",
+      "level": 4,
+      "text": "Aumente atributos ou escolha um talento para o qual atende aos pré-requisitos (ver `talentos.md`).",
+      "grants": [],
+      "choices": [
+        {
+          "id": "mago.aumento-de-atributo-4.escolha",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "mago.memorizar-magia",
+      "name": "Memorizar Magia",
+      "level": 5,
+      "text": "- Ao completar um Descanso Longo: substitui uma magia do livro por outra elegível do mesmo círculo.\n- Ao completar um Descanso Curto: substitui uma magia de 1º círculo ou superior preparada por outra de 1º círculo ou superior do livro.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "mago.aumento-de-atributo-8",
+      "name": "Aumento no Valor de Atributo",
+      "level": 8,
+      "text": "Aumente atributos ou escolha um talento para o qual atende aos pré-requisitos (ver `talentos.md`).",
+      "grants": [],
+      "choices": [
+        {
+          "id": "mago.aumento-de-atributo-8.escolha",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "mago.aumento-de-atributo-12",
+      "name": "Aumento no Valor de Atributo",
+      "level": 12,
+      "text": "Aumente atributos ou escolha um talento para o qual atende aos pré-requisitos (ver `talentos.md`).",
+      "grants": [],
+      "choices": [
+        {
+          "id": "mago.aumento-de-atributo-12.escolha",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "mago.aumento-de-atributo-16",
+      "name": "Aumento no Valor de Atributo",
+      "level": 16,
+      "text": "Aumente atributos ou escolha um talento para o qual atende aos pré-requisitos (ver `talentos.md`).",
+      "grants": [],
+      "choices": [
+        {
+          "id": "mago.aumento-de-atributo-16.escolha",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "mago.maestria-de-magias",
+      "name": "Maestria de Magias",
+      "level": 18,
+      "text": "Escolha uma magia de 1º e uma de 2º círculo com tempo de conjuração de Ação. Ficam sempre preparadas e podem ser conjuradas no círculo mais baixo sem espaço de magia (em círculo superior, exigem espaço).\n\nUsos: à vontade · Recupera: —",
+      "grants": [],
+      "choices": [
+        {
+          "id": "mago.maestria-de-magias.primeira",
+          "label": "Magia de 1º círculo",
+          "count": "1",
+          "options": {
+            "kind": "spells",
+            "list_class": "mago",
+            "max_level": 1,
+            "cantrips": false
+          }
+        },
+        {
+          "id": "mago.maestria-de-magias.segunda",
+          "label": "Magia de 2º círculo",
+          "count": "1",
+          "options": {
+            "kind": "spells",
+            "list_class": "mago",
+            "max_level": 2,
+            "cantrips": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "mago.dadiva-epica",
+      "name": "Dádiva Épica",
+      "level": 19,
+      "text": "Escolha uma Dádiva Épica (ver `talentos.md`). Dádiva da Recordação de Magia é recomendada.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "mago.dadiva-epica.escolha",
+          "label": "Dádiva Épica",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "epic_boon",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "mago.assinatura-magica",
+      "name": "Assinatura Mágica",
+      "level": 20,
+      "text": "Escolha duas magias de 3º círculo do livro como assinaturas. Ficam sempre preparadas e podem ser conjuradas cada uma uma vez no 3º círculo sem espaço de magia. Em círculo superior, exigem espaço.\n\nUsos: 1 vez cada · Recupera: Descanso Curto ou Longo",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "mago.assinatura-magica",
+            "name": "Assinatura Mágica",
+            "max": "2",
+            "recovery": {
+              "short": "all",
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "mago.assinatura-magica.escolha",
+          "label": "Magias de Assinatura",
+          "count": "2",
+          "options": {
+            "kind": "spells",
+            "list_class": "mago",
+            "max_level": 3,
+            "cantrips": false
+          }
+        }
+      ]
+    }
+  ],
+  "subclass_level": 3,
+  "subclasses": [
+    {
+      "id": "mago.abjurador",
+      "name": "Abjurador",
+      "summary": "Protege aliados e enfraquece magias hostis.",
+      "text": "Protege aliados e enfraquece magias hostis. Características nos níveis 3, 6, 10 e 14.",
+      "features": [
+        {
+          "id": "mago.abjurador.versado-em-abjuracao",
+          "name": "Versado em Abjuração",
+          "level": 3,
+          "text": "Você ganha 2 magias de Abjuração de até 2º círculo, adicionadas gratuitamente ao livro. Ao ganhar acesso a um novo círculo de espaço, ganha +1 magia de Abjuração de círculo já disponível.",
+          "grants": [],
+          "choices": [
+            {
+              "id": "mago.abjurador.versado-em-abjuracao.escolha",
+              "label": "Magias de Abjuração",
+              "count": "2",
+              "options": {
+                "kind": "spells",
+                "list_class": "mago",
+                "max_level": 2,
+                "cantrips": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "mago.abjurador.protecao-arcana",
+          "name": "Proteção Arcana",
+          "level": 3,
+          "text": "Ao conjurar magia de Abjuração com espaço, cria uma proteção que dura até Descanso Longo, com PV máximos = 2 × nível de Mago + mod Int. A proteção absorve o dano (após Resistência/Vulnerabilidade); o dano que exceder vai para você. Ao conjurar Abjuração com espaço, restaura PV = 2 × círculo do espaço. Ação Bônus: gastar espaço para restaurar a proteção (2 × círculo).\n\nUsos: 1 · Recupera: Descanso Longo",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "mago.abjurador.protecao-arcana",
+                "name": "Proteção Arcana",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.abjurador.protecao-projetada",
+          "name": "Proteção Projetada",
+          "level": 6,
+          "text": "Reação: quando criatura à sua vista a até 9 m sofrer dano, sua Proteção Arcana absorve esse dano. Se reduzir a proteção a 0 PV, a criatura sofre o dano restante; Resistência e Vulnerabilidade da criatura são aplicadas antes.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "mago.abjurador.rompe-magia",
+          "name": "Rompe-Magia",
+          "level": 10,
+          "text": "Sempre preparadas: Contramagia e Dissipar Magia. Dissipar Magia como Ação Bônus e com Bônus de Proficiência no teste. Espaço não é gasto se a magia falhar em interromper outra.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "contramagia",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "dissipar-magia",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.abjurador.resistencia-a-magia",
+          "name": "Resistência à Magia",
+          "level": 14,
+          "text": "Vantagem em salvaguardas contra magias e Resistência ao dano de magia.",
+          "grants": [
+            {
+              "kind": "passive",
+              "effect": {
+                "id": "mago.abjurador.resistencia-a-magia.efeito",
+                "name": "Resistência à Magia",
+                "changes": [],
+                "notes": "Vantagem em salvaguardas contra magias e Resistência ao dano de magia."
+              }
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "mago.adivinhador",
+      "name": "Adivinhador",
+      "summary": "Vê vislumbres do futuro e manipula testes de D20.",
+      "text": "Vê vislumbres do futuro e manipula testes de D20. Características nos níveis 3, 6, 10 e 14.",
+      "features": [
+        {
+          "id": "mago.adivinhador.versado-em-adivinhacao",
+          "name": "Versado em Adivinhação",
+          "level": 3,
+          "text": "Você ganha 2 magias de Adivinhação de até 2º círculo, adicionadas gratuitamente ao livro. Ao ganhar acesso a um novo círculo de espaço, ganha +1 magia de Adivinhação de círculo já disponível.",
+          "grants": [],
+          "choices": [
+            {
+              "id": "mago.adivinhador.versado-em-adivinhacao.escolha",
+              "label": "Magias de Adivinhação",
+              "count": "2",
+              "options": {
+                "kind": "spells",
+                "list_class": "mago",
+                "max_level": 2,
+                "cantrips": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "mago.adivinhador.prodigio",
+          "name": "Prodígio",
+          "level": 3,
+          "text": "Ao completar um Descanso Longo, rola 2 d20 (3 no nível 14) e guarda os valores. Substitui um Teste de D20 seu ou de criatura à vista por um valor guardado (escolhido antes da rolagem; no máximo 1 por turno; cada valor usado uma vez; perdido no Descanso Longo).\n\nUsos: 2 · Recupera: Descanso Longo",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "mago.adivinhador.prodigio",
+                "name": "Prodígio",
+                "max": "2",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.adivinhador.perito-em-adivinhacao",
+          "name": "Perito em Adivinhação",
+          "level": 6,
+          "text": "Ao conjurar magia de Adivinhação com espaço de 2º círculo ou superior, recupera um espaço gasto de círculo inferior, até 5º.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "mago.adivinhador.o-terceiro-olho",
+          "name": "O Terceiro Olho",
+          "level": 10,
+          "text": "Ação Bônus: escolha Compreensão Superior (ler qualquer idioma), Ver o Invisível (conjurar sem espaço) ou Visão no Escuro 36 m. Dura até iniciar Descanso Curto ou Longo.\n\nUsos: 1 · Recupera: Descanso Curto ou Longo",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "mago.adivinhador.o-terceiro-olho",
+                "name": "O Terceiro Olho",
+                "max": "1",
+                "recovery": {
+                  "short": "all",
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.adivinhador.prodigio-maior",
+          "name": "Prodígio Maior",
+          "level": 14,
+          "text": "Rola 3 d20 em vez de 2 no Prodígio.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "mago.evocador",
+      "name": "Evocador",
+      "summary": "Cria efeitos elementais explosivos e poupa aliados.",
+      "text": "Cria efeitos elementais explosivos e poupa aliados. Características nos níveis 3, 6, 10 e 14.",
+      "features": [
+        {
+          "id": "mago.evocador.versado-em-evocacao",
+          "name": "Versado em Evocação",
+          "level": 3,
+          "text": "Você ganha 2 magias de Evocação de até 2º círculo, adicionadas gratuitamente ao livro. Ao ganhar acesso a um novo círculo de espaço, ganha +1 magia de Evocação de círculo já disponível.",
+          "grants": [],
+          "choices": [
+            {
+              "id": "mago.evocador.versado-em-evocacao.escolha",
+              "label": "Magias de Evocação",
+              "count": "2",
+              "options": {
+                "kind": "spells",
+                "list_class": "mago",
+                "max_level": 2,
+                "cantrips": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "mago.evocador.truque-potente",
+          "name": "Truque Potente",
+          "level": 3,
+          "text": "Truques de dano causam metade do dano mesmo quando o alvo erra ou passa na salvaguarda (sem efeitos adicionais).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "mago.evocador.esculpir-magias",
+          "name": "Esculpir Magias",
+          "level": 6,
+          "text": "Ao conjurar magia de Evocação que afeta criaturas à vista, escolha criaturas igual a 1 + círculo da magia: elas passam automaticamente na salvaguarda e não sofrem dano de sucesso parcial.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "mago.evocador.evocacao-potencializada",
+          "name": "Evocação Potencializada",
+          "level": 10,
+          "text": "Adiciona mod Int ao dano de magias de Evocação.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "mago.evocador.sobrecarga",
+          "name": "Sobrecarga",
+          "level": 14,
+          "text": "Ao conjurar magia de Mago (1º a 5º círculo) que cause dano, pode causar dano máximo no turno. Na primeira vez, sem efeito adverso; repetir antes do Descanso Longo causa 2d12 Necrótico por círculo do espaço (ignora Resistência e Imunidade), aumentando 1d12 a cada uso adicional.\n\nUsos: 1 vez sem dano · Recupera: Descanso Longo",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "mago.evocador.sobrecarga",
+                "name": "Sobrecarga",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "mago.ilusionista",
+      "name": "Ilusionista",
+      "summary": "Cria e torna reais ilusões.",
+      "text": "Cria e torna reais ilusões. Características nos níveis 3, 6, 10 e 14.",
+      "features": [
+        {
+          "id": "mago.ilusionista.versado-em-ilusao",
+          "name": "Versado em Ilusão",
+          "level": 3,
+          "text": "Você ganha 2 magias de Ilusão de até 2º círculo, adicionadas gratuitamente ao livro. Ao ganhar acesso a um novo círculo de espaço, ganha +1 magia de Ilusão de círculo já disponível.",
+          "grants": [],
+          "choices": [
+            {
+              "id": "mago.ilusionista.versado-em-ilusao.escolha",
+              "label": "Magias de Ilusão",
+              "count": "2",
+              "options": {
+                "kind": "spells",
+                "list_class": "mago",
+                "max_level": 2,
+                "cantrips": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "mago.ilusionista.iluoes-aprimoradas",
+          "name": "Ilusões Aprimoradas",
+          "level": 3,
+          "text": "Magias de Ilusão podem ser conjuradas sem componente Verbal; alcance de 3 m ou mais aumenta em 18 m. Conhece Ilusão Menor (pode criar som e imagem com uma conjuração e conjurá-la como Ação Bônus). Se já conhece, aprende um truque de Mago extra que não conta no limite.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "ilusao-menor",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.ilusionista.criaturas-espectrais",
+          "name": "Criaturas Espectrais",
+          "level": 6,
+          "text": "Sempre tem Convocar Feérico e Invocar Fera preparadas; podem ser conjuradas em versão Ilusão sem espaço (PV da criatura reduzidos à metade). Após conjurar sem espaço, precisa de Descanso Longo antes de repetir.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "convocar-feerico",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "invocar-fera",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.ilusionista.autoimagem-ilusoria",
+          "name": "Autoimagem Ilusória",
+          "level": 10,
+          "text": "Reação: ao ser atingido por ataque, cria duplicata ilusória que faz o ataque errar automaticamente.\n\nUsos: 1 · Recupera: Descanso Curto ou Longo, ou gastar espaço de 2º círculo ou superior",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "mago.ilusionista.autoimagem-ilusoria",
+                "name": "Autoimagem Ilusória",
+                "max": "1",
+                "recovery": {
+                  "short": "all",
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.ilusionista.realidade-ilusoria",
+          "name": "Realidade Ilusória",
+          "level": 14,
+          "text": "Ao conjurar magia de Ilusão com espaço, torna real um objeto inanimado não mágico da ilusão (Ação Bônus, dura 1 minuto).",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    }
+  ],
+  "options": [],
+  "spellcasting": {
+    "ability": "int",
+    "kind": "full",
+    "cantrips_col": "truques",
+    "prepared_col": "preparadas",
+    "slots_cols": [
+      "slot-1",
+      "slot-2",
+      "slot-3",
+      "slot-4",
+      "slot-5",
+      "slot-6",
+      "slot-7",
+      "slot-8",
+      "slot-9"
+    ],
+    "pact_slots_col": null,
+    "pact_level_col": null,
+    "spell_list": [
+      "alarme",
+      "alterar-se",
+      "amigos",
+      "ancora-planar",
+      "animar-mortos",
+      "animar-objetos",
+      "antipatia-simpatia",
+      "aprimorar-atributo",
+      "aprisionamento",
+      "arca-secreta-de-leomund",
+      "arma-magica",
+      "armadura-arcana",
+      "arrombar",
+      "assassino-fantasmagorico",
+      "augurio",
+      "aumentar-reduzir",
+      "aura-magica-de-nystul",
+      "badalar-funebre",
+      "banimento",
+      "boca-encantada",
+      "bola-de-fogo",
+      "bola-de-fogo-adiavel",
+      "bolha-acida",
+      "caldeirao-borbulhante-de-tasha",
+      "campo-antimagia",
+      "cao-fiel-de-mordenkainen",
+      "carcere-de-energia",
+      "cegueira-surdez",
+      "celeridade",
+      "chama-continua",
+      "chuva-de-meteoros",
+      "circulo-da-morte",
+      "circulo-de-poder",
+      "circulo-de-teleporte",
+      "circulo-magico",
+      "clarividencia",
+      "clone",
+      "compreender-idiomas",
+      "cone-de-frio",
+      "confusao",
+      "contato-extraplanar",
+      "contingencia",
+      "contramagia",
+      "controlar-agua",
+      "controlar-o-clima",
+      "convocar-elemental",
+      "convocar-familiar",
+      "convocar-feerico",
+      "corda-extradimensional",
+      "coroa-da-loucura",
+      "corrente-de-relampagos",
+      "criacao",
+      "criar-mortos-vivos",
+      "criar-passagem",
+      "danca-irresistivel-de-otto",
+      "de-carne-para-pedra",
+      "dedo-da-morte",
+      "desejo",
+      "desintegrar",
+      "despedacar",
+      "despistar",
+      "detectar-magia",
+      "detectar-pensamentos",
+      "disco-flutuante-de-tenser",
+      "disfarcar-se",
+      "dissipar-magia",
+      "dominar-monstro",
+      "dominar-pessoa",
+      "elementalismo",
+      "encarnacao-fantasmagorica",
+      "enfeiticar-monstro",
+      "enfeiticar-pessoa",
+      "escalada-de-aranha",
+      "escrita-ilusoria",
+      "escudo-arcano",
+      "escudo-ardente",
+      "escuridao",
+      "esfera-congelante-de-otiluke",
+      "esfera-flamejante",
+      "esfera-resiliente-de-otiluke",
+      "esfera-vitriolica",
+      "espada-de-mordenkainen",
+      "espinho-mental",
+      "estatica-sinaptica",
+      "explosao-solar",
+      "fabricar",
+      "faca-de-gelo",
+      "falar-com-mortos",
+      "flecha-acida-de-melf",
+      "forca-espectral",
+      "forma-eterea",
+      "forma-gasosa",
+      "gargalhada-nefasta-de-tasha",
+      "glifo-de-protecao",
+      "globo-de-invulnerabilidade",
+      "golpe-certeiro",
+      "golpe-de-arco",
+      "graxa",
+      "identificar",
+      "ilusao-menor",
+      "ilusao-programada",
+      "imagem-maior",
+      "imagem-silenciosa",
+      "indetectavel",
+      "inverter-a-gravidade",
+      "invisibilidade",
+      "invisibilidade-maior",
+      "invocacao-instantanea-de-drawmij",
+      "invocar-aberracao",
+      "invocar-constructo",
+      "invocar-dragao",
+      "invocar-elementais-menores",
+      "invocar-elemental",
+      "invocar-infero",
+      "invocar-morto-vivo",
+      "labirinto",
+      "lendas-e-historias",
+      "lentidao",
+      "leque-cromatico",
+      "levitacao",
+      "ligacao-telepatica-de-rary",
+      "limpar-a-mente",
+      "linguas",
+      "localizar-criatura",
+      "localizar-objeto",
+      "lufada-de-vento",
+      "luz",
+      "luzes-dancantes",
+      "malogro",
+      "mansao-magnifica-de-mordenkainen",
+      "mao-de-bigby",
+      "maos-flamejantes",
+      "maos-magicas",
+      "mau-olhado",
+      "medo",
+      "mensagem",
+      "metamorfose",
+      "miragem-arcana",
+      "missao",
+      "misseis-magicos",
+      "modificar-memoria",
+      "moldar-rochas",
+      "montaria-fantasmagorica",
+      "mover-terra",
+      "muralha-de-energia",
+      "muralha-de-fogo",
+      "muralha-de-gelo",
+      "muralha-de-pedra",
+      "muralha-prismatica",
+      "nevasca",
+      "nevoa-mortal",
+      "nevoa-obscurecente",
+      "nuvem-de-adagas",
+      "nuvem-fetida",
+      "nuvem-incendiaria",
+      "olho-arcano",
+      "onda-trovejante",
+      "orbe-cromatico",
+      "padrao-hipnotico",
+      "palavra-de-poder-atordoar",
+      "palavra-de-poder-matar",
+      "paralisar-monstro",
+      "paralisar-pessoa",
+      "parar-o-tempo",
+      "passo-nebuloso",
+      "passos-largos",
+      "pele-rocha",
+      "pequeno-refugio-de-leomund",
+      "piscar",
+      "polimorfia",
+      "polimorfia-total",
+      "porta-dimensional",
+      "portais-arcanos",
+      "portal",
+      "presenca-regia-de-yolande",
+      "pressagio",
+      "prestidigitacao-arcana",
+      "projecao-astral",
+      "projetar-imagem",
+      "protecao-contra-energia",
+      "protecao-contra-laminas",
+      "protecao-contra-o-bem-e-o-mal",
+      "proteger-fortaleza",
+      "queda-suave",
+      "raio-ardente",
+      "raio-de-bruxa",
+      "raio-de-fogo",
+      "raio-de-gelo",
+      "raio-do-enfraquecimento",
+      "raio-nauseante",
+      "raio-solar",
+      "rajada-de-veneno",
+      "rajada-prismatica",
+      "receptaculo-arcano",
+      "reflexos",
+      "refugiar",
+      "relampago",
+      "remeter",
+      "remover-maldicao",
+      "reparar",
+      "repouso-tranquilo",
+      "respirar-na-agua",
+      "retirada-acelerada",
+      "rogar-maldicao",
+      "salto",
+      "santuario-particular-de-mordenkainen",
+      "semiplano",
+      "servo-invisivel",
+      "sexto-sentido",
+      "simbolo",
+      "similaridade",
+      "simulacro",
+      "simular-morte",
+      "sonho",
+      "sono",
+      "sopro-de-dragao",
+      "sugestao",
+      "sugestao-em-massa",
+      "suplicio",
+      "talho-mental",
+      "teia",
+      "telecinese",
+      "telepatia",
+      "teleporte",
+      "tempestade-glacial",
+      "tempestade-radiante-de-jallarzi",
+      "tentaculos-negros-de-evard",
+      "terreno-alucinatorio",
+      "toque-chocante",
+      "toque-necrotico",
+      "toque-vampirico",
+      "tranca-arcana",
+      "transicao-planar",
+      "trovao",
+      "turvar",
+      "ver-o-invisivel",
+      "videncia",
+      "vigor-arcano",
+      "visao-da-verdade",
+      "visao-no-escuro",
+      "vitalidade-vazia",
+      "voo"
+    ]
+  }
+}

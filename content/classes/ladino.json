@@ -1,0 +1,696 @@
+{
+  "id": "ladino",
+  "name": "Ladino",
+  "hit_die": 8,
+  "hp_fixed": 5,
+  "primary": {
+    "all_of": [
+      "des"
+    ]
+  },
+  "saves": [
+    "des",
+    "int"
+  ],
+  "skill_choice": {
+    "id": "ladino.pericias",
+    "label": "Perícias",
+    "count": "4",
+    "options": {
+      "kind": "skills",
+      "skills": [
+        "acrobacia",
+        "atletismo",
+        "enganacao",
+        "furtividade",
+        "intimidacao",
+        "intuicao",
+        "investigacao",
+        "percepcao",
+        "persuasao",
+        "prestidigitacao"
+      ]
+    }
+  },
+  "weapon_profs": [
+    {
+      "kind": "weapon_prof",
+      "id": "simples"
+    },
+    {
+      "kind": "weapon_prof",
+      "id": "marciais"
+    }
+  ],
+  "armor_profs": [
+    {
+      "kind": "armor_prof",
+      "id": "leve"
+    }
+  ],
+  "tool_grants": [
+    {
+      "kind": "tool_prof",
+      "id": "ferramentas-de-ladrao"
+    }
+  ],
+  "tool_choices": [],
+  "starting_equipment": {
+    "a": [
+      { "item_id": "couro", "qty": 1 },
+      {
+        "item_id": "adaga",
+        "qty": 2
+      },
+      {
+        "item_id": "espada-curta",
+        "qty": 1
+      },
+      {
+        "item_id": "arco-curto",
+        "qty": 1
+      },
+      {
+        "item_id": "flecha",
+        "qty": 20
+      },
+      {
+        "item_id": "aljava",
+        "qty": 1
+      },
+      {
+        "item_id": "ferramentas-de-ladrao",
+        "qty": 1
+      },
+      {
+        "item_id": "kit-de-assaltante",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 800,
+    "b_gold_pc": 10000
+  },
+  "multiclass_grants": [
+    {
+      "kind": "tool_prof",
+      "id": "ferramentas-de-ladrao"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "leve"
+    }
+  ],
+  "progression": [
+    {
+      "key": "ataque-furtivo",
+      "label": "Ataque Furtivo",
+      "kind": "dice",
+      "values": [
+        "1d6",
+        "1d6",
+        "2d6",
+        "2d6",
+        "3d6",
+        "3d6",
+        "4d6",
+        "4d6",
+        "5d6",
+        "5d6",
+        "6d6",
+        "6d6",
+        "7d6",
+        "7d6",
+        "8d6",
+        "8d6",
+        "9d6",
+        "9d6",
+        "10d6",
+        "10d6"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "ladino.ataque-furtivo",
+      "name": "Ataque Furtivo",
+      "level": 1,
+      "text": "Uma vez por turno, ao acertar com arma de Acuidade ou de Distância com Vantagem, causa dano extra do tipo da arma (coluna Ataque Furtivo da Progressão). Não precisa de Vantagem se um aliado seu (não Incapacitado) estiver a até 1,5 m do alvo e você não tiver Desvantagem.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "ladino.especializacao",
+      "name": "Especialização",
+      "level": 1,
+      "text": "Escolha 2 perícias em que tem proficiência; seu Bônus de Proficiência é dobrado nelas. Furtividade e Prestidigitação são recomendadas.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "ladino.especializacao.escolha",
+          "label": "Especialização",
+          "count": "2",
+          "options": {
+            "kind": "expertise_from_proficient"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ladino.giria-dos-ladroes",
+      "name": "Gíria dos Ladrões",
+      "level": 1,
+      "text": "Você conhece a Gíria dos Ladrões e mais um idioma à sua escolha.",
+      "grants": [
+        {
+          "kind": "language",
+          "id": "giria-dos-ladroes"
+        }
+      ],
+      "choices": [
+        {
+          "id": "ladino.giria-dos-ladroes.idioma",
+          "label": "Idioma",
+          "count": "1",
+          "options": {
+            "kind": "any_language"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ladino.maestria-em-arma",
+      "name": "Maestria em Arma",
+      "level": 1,
+      "text": "Use a propriedade de maestria de 2 tipos de armas com as quais tem proficiência. Ao completar um Descanso Longo, pode trocar esses tipos.",
+      "grants": [
+        {
+          "kind": "weapon_mastery_count",
+          "formula": "2"
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "ladino.acao-ardilosa",
+      "name": "Ação Ardilosa",
+      "level": 2,
+      "text": "Como Ação Bônus no seu turno: Correr, Desengajar ou Esconder.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "ladino.mira-firme",
+      "name": "Mira Firme",
+      "level": 3,
+      "text": "Como Ação Bônus, concede a si mesmo Vantagem na próxima jogada de ataque no turno. Só pode usar se não tiver se movido no turno; depois, seu Deslocamento fica 0 até o fim do turno.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "ladino.aumento-de-atributo-4",
+      "name": "Aumento no Valor de Atributo",
+      "level": 4,
+      "text": "Aumente atributos ou escolha um talento para o qual atende aos pré-requisitos (ver `talentos.md`).",
+      "grants": [],
+      "choices": [
+        {
+          "id": "ladino.aumento-de-atributo-4.escolha",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "ladino.esquiva-sobrenatural",
+      "name": "Esquiva Sobrenatural",
+      "level": 5,
+      "text": "Reação: quando um atacante à sua vista o atinge, reduz o dano do ataque pela metade (arredondado para baixo).",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "ladino.golpe-astuto",
+      "name": "Golpe Astuto",
+      "level": 5,
+      "text": "Ao causar dano com Ataque Furtivo, pode aplicar um efeito, pagando seu custo em dados (subtraídos do dano de Ataque Furtivo antes de jogar):\n\n- **Envenenar** (custo 1d6): alvo faz salvaguarda de Constituição; se falhar, fica Envenenado por 1 minuto (repete a salvaguarda no fim de cada turno). Requer Kit de Veneno.\n- **Retirada** (custo 1d6): move-se até metade do Deslocamento sem provocar Ataques de Oportunidade.\n- **Tropeço** (custo 1d6): alvo Grande ou menor faz salvaguarda de Destreza ou fica Caído.\n\nCD de salvaguarda = 8 + mod Destreza + BP.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "ladino.especialista",
+      "name": "Especialista",
+      "level": 6,
+      "text": "Repete Especialização (2 perícias adicionais).",
+      "grants": [],
+      "choices": [
+        {
+          "id": "ladino.especialista.escolha",
+          "label": "Especialista",
+          "count": "2",
+          "options": {
+            "kind": "expertise_from_proficient"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ladino.evasao",
+      "name": "Evasão",
+      "level": 7,
+      "text": "Em salvaguarda de Destreza que dá metade do dano: sucesso sem dano; falha com metade do dano. Não funciona se Incapacitado.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "ladino.talento-confiavel",
+      "name": "Talento Confiável",
+      "level": 7,
+      "text": "Em testes de perícia/ferramenta em que soma o BP, um d20 de 9 ou menos conta como 10.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "ladino.aumento-de-atributo-8",
+      "name": "Aumento no Valor de Atributo",
+      "level": 8,
+      "text": "Aumente atributos ou escolha um talento para o qual atende aos pré-requisitos (ver `talentos.md`).",
+      "grants": [],
+      "choices": [
+        {
+          "id": "ladino.aumento-de-atributo-8.escolha",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "ladino.aumento-de-atributo-10",
+      "name": "Aumento no Valor de Atributo",
+      "level": 10,
+      "text": "Aumente atributos ou escolha um talento para o qual atende aos pré-requisitos (ver `talentos.md`).",
+      "grants": [],
+      "choices": [
+        {
+          "id": "ladino.aumento-de-atributo-10.escolha",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "ladino.golpe-astuto-aprimorado",
+      "name": "Golpe Astuto Aprimorado",
+      "level": 11,
+      "text": "Pode aplicar até 2 efeitos de Golpe Astuto no mesmo ataque, pagando o custo de cada um.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "ladino.aumento-de-atributo-12",
+      "name": "Aumento no Valor de Atributo",
+      "level": 12,
+      "text": "Aumente atributos ou escolha um talento para o qual atende aos pré-requisitos (ver `talentos.md`).",
+      "grants": [],
+      "choices": [
+        {
+          "id": "ladino.aumento-de-atributo-12.escolha",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "ladino.golpes-sujos",
+      "name": "Golpes Sujos",
+      "level": 14,
+      "text": "Novos efeitos de Golpe Astuto:\n\n- **Aturdir** (custo 2d6): salvaguarda de Constituição; se falhar, no próximo turno do alvo ele só pode se mover ou fazer uma ação ou Ação Bônus.\n- **Nocaute** (custo 6d6): salvaguarda de Constituição; se falhar, Inconsciente por 1 minuto ou até sofrer dano; repete a salvaguarda a cada turno.\n- **Obscurecer** (custo 3d6): salvaguarda de Destreza; se falhar, Cego até o fim do próximo turno do alvo.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "ladino.mente-escorregadia",
+      "name": "Mente Escorregadia",
+      "level": 15,
+      "text": "Proficiência em salvaguardas de Sabedoria e Carisma.",
+      "grants": [
+        {
+          "kind": "save_prof",
+          "ability": "sab"
+        },
+        {
+          "kind": "save_prof",
+          "ability": "car"
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "ladino.aumento-de-atributo-16",
+      "name": "Aumento no Valor de Atributo",
+      "level": 16,
+      "text": "Aumente atributos ou escolha um talento para o qual atende aos pré-requisitos (ver `talentos.md`).",
+      "grants": [],
+      "choices": [
+        {
+          "id": "ladino.aumento-de-atributo-16.escolha",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "ladino.elusivo",
+      "name": "Elusivo",
+      "level": 18,
+      "text": "Nenhuma jogada de ataque tem Vantagem contra você, salvo se estiver Incapacitado.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "ladino.dadiva-epica",
+      "name": "Dádiva Épica",
+      "level": 19,
+      "text": "Escolha uma Dádiva Épica (ver `talentos.md`).",
+      "grants": [],
+      "choices": [
+        {
+          "id": "ladino.dadiva-epica.escolha",
+          "label": "Dádiva Épica",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "epic_boon",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "ladino.golpe-de-sorte",
+      "name": "Golpe de Sorte",
+      "level": 20,
+      "text": "Se falhar em um Teste de D20, pode transformar o resultado em 20.\n\nUsos: 1 · Recupera: Descanso Curto ou Longo",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "ladino.golpe-de-sorte",
+            "name": "Golpe de Sorte",
+            "max": "1",
+            "recovery": {
+              "short": "all",
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "subclass_level": 3,
+  "subclasses": [
+    {
+      "id": "ladino.adaga-espiritual",
+      "name": "Adaga Espiritual",
+      "summary": "Ladino psiônico que ataca com lâminas psíquicas.",
+      "text": "Ladino psiônico que ataca com lâminas psíquicas. Características nos níveis 3, 9, 13 e 17.",
+      "features": [
+        {
+          "id": "ladino.adaga-espiritual.laminas-psiquicas",
+          "name": "Lâminas Psíquicas",
+          "level": 3,
+          "text": "Ao Atacar ou fazer Ataque de Oportunidade, cria Lâmina Psíquica (Simples Corpo a Corpo; 1d6 Psíquico; Acuidade e Arremesso 18/36 m; Maestria Afligir, sem contar no limite de maestrias). Após atacar com ela, pode atacar com uma segunda lâmina como Ação Bônus (1d4).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.adaga-espiritual.poder-psionico",
+          "name": "Poder Psiônico",
+          "level": 3,
+          "text": "Dados de Energia Psiônica (tipo × quantidade: nível 3 D6×4; 5 D8×6; 9 D8×8; 11 D10×8; 13 D10×10; 17 D12×12).\n\nUsos: dados de energia conforme a tabela · Recupera: 1 no Descanso Curto; todos no Descanso Longo.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.adaga-espiritual.aptidao-reforcada-psiquicamente",
+          "name": "Aptidão Reforçada Psiquicamente",
+          "level": 3,
+          "text": "Em falha de teste de perícia/ferramenta proficiente, gasta 1 dado para somar ao teste (só gasta se o teste passar).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.adaga-espiritual.sussurros-psiquicos",
+          "name": "Sussurros Psíquicos",
+          "level": 3,
+          "text": "Ação de Usar Magia: telepatia com até BP criaturas à vista por horas = resultado do dado (1,5 km). Primeiro uso após Descanso Longo não gasta dado.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.adaga-espiritual.laminas-da-alma",
+          "name": "Lâminas da Alma",
+          "level": 9,
+          "text": "Golpes Teleguiados (gasta dado ao errar para somar ao ataque) e Teleporte Psíquico (Ação Bônus; teleporta até 3 × resultado do dado em metros).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.adaga-espiritual.veu-psiquico",
+          "name": "Véu Psíquico",
+          "level": 13,
+          "text": "Ação de Usar Magia: Invisível por 1 hora (encerra se causar dano ou forçar salvaguarda).\n\nUsos: 1 · Recupera: Descanso Longo ou gasta 1 dado",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "ladino.adaga-espiritual.veu-psiquico",
+                "name": "Véu Psíquico",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "ladino.adaga-espiritual.rasgar-mente",
+          "name": "Rasgar Mente",
+          "level": 17,
+          "text": "Ao causar dano de Ataque Furtivo com Lâmina Psíquica: salvaguarda de Sabedoria (CD = 8 + mod Destreza + BP); falha = Atordoado por 1 minuto.\n\nUsos: 1 · Recupera: Descanso Longo ou gasta 3 dados",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "ladino.adaga-espiritual.rasgar-mente",
+                "name": "Rasgar Mente",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "ladino.assassino",
+      "name": "Assassino",
+      "summary": "Especialista em emboscar e eliminar alvos com veneno e disfarce.",
+      "text": "Especialista em emboscar e eliminar alvos com veneno e disfarce. Características nos níveis 3, 9, 13 e 17.",
+      "features": [
+        {
+          "id": "ladino.assassino.assassinar",
+          "name": "Assassinar",
+          "level": 3,
+          "text": "Vantagem em Iniciativa. Na primeira rodada de cada combate, Vantagem em ataques contra criaturas que ainda não agiram; se Ataque Furtivo acertar, dano extra igual ao nível de Ladino.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.assassino.ferramentas-de-assassino",
+          "name": "Ferramentas de Assassino",
+          "level": 3,
+          "text": "Proficiência com Kit de Disfarce e Kit de Veneno.",
+          "grants": [
+            {
+              "kind": "tool_prof",
+              "id": "kit-de-disfarce"
+            },
+            {
+              "kind": "tool_prof",
+              "id": "kit-de-veneno"
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "ladino.assassino.especialista-em-infiltracao",
+          "name": "Especialista em Infiltração",
+          "level": 9,
+          "text": "Mimetismo Magistral (imita fala/caligrafia após 1 hora de estudo); Mira Móvel (Mira Firme não reduz o Deslocamento a 0).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.assassino.armas-venenosas",
+          "name": "Armas Venenosas",
+          "level": 13,
+          "text": "Envenenar causa 2d6 Venenoso adicional a cada falha na salvaguarda; ignora Resistência a Venenoso.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.assassino.golpe-mortal",
+          "name": "Golpe Mortal",
+          "level": 17,
+          "text": "Na primeira rodada, se o Ataque Furtivo acertar, o alvo faz salvaguarda de Constituição (CD = 8 + mod Destreza + BP); se falhar, o dano é dobrado.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "ladino.ladrao",
+      "name": "Ladrão",
+      "summary": "Explorador e caçador de tesouros, com mobilidade e uso de itens mágicos.",
+      "text": "Explorador e caçador de tesouros, com mobilidade e uso de itens mágicos. Características nos níveis 3, 9, 13 e 17.",
+      "features": [
+        {
+          "id": "ladino.ladrao.andarilho-de-telhados",
+          "name": "Andarilho de Telhados",
+          "level": 3,
+          "text": "Deslocamento de Escalada igual ao Deslocamento; salto usa Destreza em vez de Força.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.ladrao.mao-leve",
+          "name": "Mão Leve",
+          "level": 3,
+          "text": "Ação Bônus para: Prestidigitação (Destreza) para abrir fechadura/desarmar armadilha com Ferramentas de Ladrão ou roubar um bolso; ou Usar Objeto/Usar Magia em item mágico.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.ladrao.furtividade-suprema",
+          "name": "Furtividade Suprema",
+          "level": 9,
+          "text": "Golpe Astuto: Ataque Escondido (custo 1d6): não encerra Invisível de Esconder se terminar o turno atrás de Cobertura de Três Quartos ou Total.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.ladrao.usar-dispositivo-magico",
+          "name": "Usar Dispositivo Mágico",
+          "level": 13,
+          "text": "Sintoniza até 4 itens mágicos. Ao usar propriedade que gaste cargas, rola 1d6: em 6, não gasta. Pode usar Pergaminho Mágico com Inteligência (truque/1º círculo automático; círculo superior exige Inteligência (Arcanismo) CD 10 + círculo).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.ladrao.reflexos-de-ladrao",
+          "name": "Reflexos de Ladrão",
+          "level": 17,
+          "text": "Dois turnos na primeira rodada: o normal e outro na Iniciativa − 10.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "ladino.trapaceiro-arcano",
+      "name": "Trapaceiro Arcano",
+      "summary": "Ladino que conjura magias de Mago, com Inteligência como atributo.",
+      "text": "Ladino que conjura magias de Mago, com Inteligência como atributo. Características nos níveis 3, 9, 13 e 17.\n\nTabela Conjuração de Trapaceiro Arcano:\n\n| Nível | Magias Preparadas | 1º | 2º | 3º | 4º |\n|---|---|---|---|---|---|\n| 3 | 3 | 2 | — | — | — |\n| 4 | 4 | 3 | — | — | — |\n| 5 | 4 | 3 | — | — | — |\n| 6 | 4 | 3 | — | — | — |\n| 7 | 5 | 4 | 2 | — | — |\n| 8 | 6 | 4 | 2 | — | — |\n| 9 | 6 | 4 | 2 | — | — |\n| 10 | 7 | 4 | 3 | — | — |\n| 11 | 8 | 4 | 3 | — | — |\n| 12 | 8 | 4 | 3 | — | — |\n| 13 | 9 | 4 | 3 | 2 | — |\n| 14 | 10 | 4 | 3 | 2 | — |\n| 15 | 10 | 4 | 3 | 2 | — |\n| 16 | 11 | 4 | 3 | 3 | — |\n| 17 | 11 | 4 | 3 | 3 | — |\n| 18 | 11 | 4 | 3 | 3 | — |\n| 19 | 12 | 4 | 3 | 3 | 1 |\n| 20 | 13 | 4 | 3 | 3 | 1 |\n\nLista de magias: Lista de Magias de Mago.",
+      "features": [
+        {
+          "id": "ladino.trapaceiro-arcano.conjuracao",
+          "name": "Conjuração",
+          "level": 3,
+          "text": "3 truques de Mago (Mãos Mágicas + 2; Ilusão Menor e Talho Mental recomendados); +1 truque no nível 10. Magias preparadas de 1º círculo ou superior da lista de Mago (começa com 3: Disfarçar-se, Enfeitiçar Pessoa e Névoa Obscurecente recomendadas). Ao subir de nível, pode trocar uma magia preparada por outra de Mago de círculo disponível; pode trocar um truque (exceto Mãos Mágicas). Usa Foco Arcano. Espaços restauram no Descanso Longo. Ver a tabela de Conjuração na descrição da subclasse.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.trapaceiro-arcano.maos-magicas-ligeiras",
+          "name": "Mãos Mágicas Ligeiras",
+          "level": 3,
+          "text": "Conjura Mãos Mágicas como Ação Bônus; pode torná-la Invisível e controlá-la como Ação Bônus para testes de Destreza (Prestidigitação).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.trapaceiro-arcano.emboscada-magica",
+          "name": "Emboscada Mágica",
+          "level": 9,
+          "text": "Se estiver Invisível ao conjurar magia em uma criatura, ela tem Desvantagem em salvaguardas contra essa magia no mesmo turno.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.trapaceiro-arcano.trapaceiro-versatil",
+          "name": "Trapaceiro Versátil",
+          "level": 13,
+          "text": "Ao usar Golpe Astuto, pode aplicar o efeito também em outra criatura a até 1,5 m da Mão Espectral.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.trapaceiro-arcano.ladrao-de-magias",
+          "name": "Ladrão de Magias",
+          "level": 17,
+          "text": "Reação ao ser alvo de magia (ou ela estar em sua área): alvo faz salvaguarda de Inteligência (CD = CD de magia sua); se falhar, nega o efeito e rouba a magia se for de 1º círculo ou de círculo que você possa conjurar — fica preparada por 8 horas.\n\nUsos: 1 · Recupera: Descanso Longo",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "ladino.trapaceiro-arcano.ladrao-de-magias",
+                "name": "Ladrão de Magias",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        }
+      ]
+    }
+  ],
+  "options": [],
+  "spellcasting": null
+}

@@ -1,0 +1,1293 @@
+{
+  "id": "paladino",
+  "name": "Paladino",
+  "hit_die": 10,
+  "hp_fixed": 6,
+  "primary": {
+    "all_of": [
+      "for",
+      "car"
+    ]
+  },
+  "saves": [
+    "sab",
+    "car"
+  ],
+  "skill_choice": {
+    "id": "paladino.pericias",
+    "label": "Perícias",
+    "count": "2",
+    "options": {
+      "kind": "skills",
+      "skills": [
+        "atletismo",
+        "intimidacao",
+        "intuicao",
+        "medicina",
+        "persuasao",
+        "religiao"
+      ]
+    }
+  },
+  "weapon_profs": [
+    {
+      "kind": "weapon_prof",
+      "id": "simples"
+    },
+    {
+      "kind": "weapon_prof",
+      "id": "marciais"
+    }
+  ],
+  "armor_profs": [
+    {
+      "kind": "armor_prof",
+      "id": "leve"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "media"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "pesada"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "escudo"
+    }
+  ],
+  "tool_grants": [],
+  "tool_choices": [],
+  "starting_equipment": {
+    "a": [
+      {
+        "item_id": "cota-de-malha",
+        "qty": 1
+      },
+      {
+        "item_id": "escudo",
+        "qty": 1
+      },
+      {
+        "item_id": "espada-longa",
+        "qty": 1
+      },
+      {
+        "item_id": "azagaia",
+        "qty": 6
+      },
+      {
+        "item_id": "simbolo-sagrado",
+        "qty": 1
+      },
+      {
+        "item_id": "kit-de-sacerdote",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 900,
+    "b_gold_pc": 15000
+  },
+  "multiclass_grants": [
+    {
+      "kind": "weapon_prof",
+      "id": "marciais"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "leve"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "media"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "escudo"
+    }
+  ],
+  "progression": [
+    {
+      "key": "canalizar-divindade",
+      "label": "Canalizar Divindade",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "preparadas",
+      "label": "Magias Preparadas",
+      "kind": "int",
+      "values": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "6",
+        "7",
+        "7",
+        "9",
+        "9",
+        "10",
+        "10",
+        "11",
+        "11",
+        "12",
+        "12",
+        "14",
+        "14",
+        "15",
+        "15"
+      ]
+    },
+    {
+      "key": "slot-1",
+      "label": "1º Círculo",
+      "kind": "int",
+      "values": [
+        "2",
+        "2",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ]
+    },
+    {
+      "key": "slot-2",
+      "label": "2º Círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-3",
+      "label": "3º Círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-4",
+      "label": "4º Círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-5",
+      "label": "5º Círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "2",
+        "2"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "paladino.conjuracao",
+      "name": "Conjuração",
+      "level": 1,
+      "text": "Carisma é o atributo de conjuração. Símbolo Sagrado pode ser Foco de Conjuração. Começa com 2 magias de Paladino de 1º círculo (Destruição Cauterizante e Heroísmo recomendadas). O número de magias preparadas segue a coluna Magias Preparadas; troca 1 no Descanso Longo. Espaços de Magia conforme a Progressão; restaura no Descanso Longo.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "paladino.maestria-em-arma",
+      "name": "Maestria em Arma",
+      "level": 1,
+      "text": "Usa a propriedade de Maestria de 2 tipos de armas com as quais tem proficiência. Pode trocar as escolhas a cada Descanso Longo.",
+      "grants": [
+        {
+          "kind": "weapon_mastery_count",
+          "formula": "2"
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "paladino.maos-consagradas",
+      "name": "Mãos Consagradas",
+      "level": 1,
+      "text": "Reserva de cura = 5 × nível de Paladino PV. Ação Bônus: toca uma criatura (inclusive você) e restaura PV da reserva. Gastar 5 PV da reserva remove a condição Envenenado (esses PV não restauram a criatura).",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "paladino.maos-consagradas",
+            "name": "Mãos Consagradas",
+            "max": "5*@class.paladino.level",
+            "recovery": {
+              "short": null,
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "paladino.destruicao-do-paladino",
+      "name": "Destruição do Paladino",
+      "level": 2,
+      "text": "Destruição Divina sempre preparada; pode conjurá-la sem espaço, uma vez.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "paladino.destruicao-do-paladino",
+            "name": "Destruição do Paladino",
+            "max": "1",
+            "recovery": {
+              "short": null,
+              "long": "all"
+            }
+          }
+        },
+        {
+          "kind": "spell",
+          "spell_id": "destruicao-divina",
+          "always_prepared": true
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "paladino.estilo-de-luta",
+      "name": "Estilo de Luta",
+      "level": 2,
+      "text": "Escolha um talento de Estilo de Luta ou Combatente Abençoado: aprende 2 truques de Clérigo (Chama Sagrada e Orientação recomendados), que contam como magias de Paladino com atributo Carisma. Pode trocar um desses truques a cada nível de Paladino.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "paladino.estilo-de-luta.escolha",
+          "label": "Estilo de Luta",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "fighting_style",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "paladino.canalizar-divindade",
+      "name": "Canalizar Divindade",
+      "level": 3,
+      "text": "Começa com o efeito Sentido Divino. Cada uso escolhe um efeito desta classe ou de subclasse. Se o efeito exigir salvaguarda, CD = CD das magias de Paladino. Recupera: Descanso Curto (1 uso) ou Descanso Longo (todos).\n\n**Sentido Divino** (Ação Bônus, 10 minutos ou até Incapacitado): detecta Celestiais, Ínferos e Mortos-vivos a até 18 m (localização e tipo) e lugares ou objetos consagrados ou profanados no mesmo raio.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "paladino.canalizar-divindade",
+            "name": "Canalizar Divindade",
+            "max": "@scale.paladino.canalizar-divindade",
+            "recovery": {
+              "short": {
+                "amount": "1"
+              },
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "paladino.aumento-de-atributo-4",
+      "name": "Aumento no Valor de Atributo",
+      "level": 4,
+      "text": "Aumente atributos ou escolha um talento para o qual atende aos pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "paladino.aumento-de-atributo-4.escolha",
+          "label": "Aumento no Valor de Atributo ou talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "paladino.ataque-extra",
+      "name": "Ataque Extra",
+      "level": 5,
+      "text": "Ao executar a ação Atacar, pode atacar duas vezes.",
+      "grants": [
+        {
+          "kind": "attacks_per_action",
+          "count": 2
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "paladino.montaria-fiel",
+      "name": "Montaria Fiel",
+      "level": 5,
+      "text": "Convocar Montaria sempre preparada; pode conjurá-la uma vez sem espaço.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "paladino.montaria-fiel",
+            "name": "Montaria Fiel",
+            "max": "1",
+            "recovery": {
+              "short": null,
+              "long": "all"
+            }
+          }
+        },
+        {
+          "kind": "spell",
+          "spell_id": "convocar-montaria",
+          "always_prepared": true
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "paladino.aura-de-protecao",
+      "name": "Aura de Proteção",
+      "level": 6,
+      "text": "Emanação de 3 m (9 m no nível 18). Você e aliados na aura ganham bônus em salvaguardas = mod Car (mín. +1). Inativa se você estiver Incapacitado. Criatura só se beneficia de uma Aura de Proteção por vez.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "paladino.aumento-de-atributo-8",
+      "name": "Aumento no Valor de Atributo",
+      "level": 8,
+      "text": "Aumente atributos ou escolha um talento para o qual atende aos pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "paladino.aumento-de-atributo-8.escolha",
+          "label": "Aumento no Valor de Atributo ou talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "paladino.repudiar-inimigos",
+      "name": "Repudiar Inimigos",
+      "level": 9,
+      "text": "Ação Utilizar Magia, usa 1 uso de Canalizar Divindade: escolhe até mod Car criaturas (mín. 1) a até 18 m. Salvaguarda de Sabedoria ou Amedrontado por 1 minuto ou até sofrer dano; ao ficar Amedrontado, só pode mover-se, executar uma ação ou uma Ação Bônus por turno.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "paladino.aura-de-coragem",
+      "name": "Aura de Coragem",
+      "level": 10,
+      "text": "Você e aliados na Aura de Proteção são imunes a Amedrontado; aliado Amedrontado que entra na aura deixa de ficar Amedrontado enquanto estiver nela.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "paladino.golpes-radiantes",
+      "name": "Golpes Radiantes",
+      "level": 11,
+      "text": "Ataques corpo a corpo e Ataques Desarmados causam +1d8 de dano Radiante ao acertar.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "paladino.aumento-de-atributo-12",
+      "name": "Aumento no Valor de Atributo",
+      "level": 12,
+      "text": "Aumente atributos ou escolha um talento para o qual atende aos pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "paladino.aumento-de-atributo-12.escolha",
+          "label": "Aumento no Valor de Atributo ou talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "paladino.toque-restaurador",
+      "name": "Toque Restaurador",
+      "level": 14,
+      "text": "Ao usar Mãos Consagradas, pode remover Amedrontado, Atordoado, Cego, Enfeitiçado, Paralisado ou Surdo, gastando 5 PV da reserva por condição.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "paladino.aumento-de-atributo-16",
+      "name": "Aumento no Valor de Atributo",
+      "level": 16,
+      "text": "Aumente atributos ou escolha um talento para o qual atende aos pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "paladino.aumento-de-atributo-16.escolha",
+          "label": "Aumento no Valor de Atributo ou talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "paladino.aura-expandida",
+      "name": "Aura Expandida",
+      "level": 18,
+      "text": "Aura de Proteção passa a ser Emanação de 9 m.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "paladino.dadiva-epica",
+      "name": "Dádiva Épica",
+      "level": 19,
+      "text": "Escolha uma Dádiva Épica. Dádiva da Visão Verdadeira é recomendada.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "paladino.dadiva-epica.escolha",
+          "label": "Dádiva Épica",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "epic_boon",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    }
+  ],
+  "subclass_level": 3,
+  "subclasses": [
+    {
+      "id": "paladino.devocao",
+      "name": "Juramento da Devoção",
+      "summary": "Ideais de justiça e ordem.",
+      "text": "",
+      "features": [
+        {
+          "id": "paladino.devocao.magias-3",
+          "name": "Magias do Juramento",
+          "level": 3,
+          "text": "Escudo da Fé, Proteção Contra o Bem e o Mal. Sempre preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "escudo-da-fe",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "protecao-contra-o-bem-e-o-mal",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.devocao.arma-sagrada",
+          "name": "Arma Sagrada",
+          "level": 3,
+          "text": "Ao executar Atacar, usa 1 Canalizar Divindade: por 10 minutos, Carisma nas jogadas de ataque com a arma (mín. +1), dano Radiante ou normal; arma emite Luz Plena de 6 m e Meia-luz por mais 6 m.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.devocao.magias-5",
+          "name": "Magias do Juramento",
+          "level": 5,
+          "text": "Auxílio, Zona da Verdade. Sempre preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "auxilio",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "zona-da-verdade",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.devocao.magias-9",
+          "name": "Magias do Juramento",
+          "level": 9,
+          "text": "Dissipar Magia, Sinal de Esperança. Sempre preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "dissipar-magia",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "sinal-de-esperanca",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.devocao.aura-de-devocao",
+          "name": "Aura de Devoção",
+          "level": 7,
+          "text": "Você e aliados na Aura de Proteção são imunes a Enfeitiçado.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.devocao.magias-13",
+          "name": "Magias do Juramento",
+          "level": 13,
+          "text": "Defensor da Fé, Movimentação Livre. Sempre preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "defensor-da-fe",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "movimentacao-livre",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.devocao.destruicao-protetora",
+          "name": "Destruição Protetora",
+          "level": 15,
+          "text": "Ao conjurar Destruição Divina, você e aliados na aura têm Cobertura Parcial até o início do seu próximo turno.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.devocao.magias-17",
+          "name": "Magias do Juramento",
+          "level": 17,
+          "text": "Coluna de Chamas, Comunhão. Sempre preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "coluna-de-chamas",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "comunhao",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.devocao.resplendor-sagrado",
+          "name": "Resplendor Sagrado",
+          "level": 20,
+          "text": "Ação Bônus, 10 minutos: criaturas que iniciam o turno na aura sofrem dano Radiante = mod Car + BP; Luz Solar na aura; Vantagem em salvaguardas contra Ínferos e Mortos-vivos. Recupera: Descanso Longo ou gastando espaço de 5º círculo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "paladino.devocao.resplendor-sagrado",
+                "name": "Resplendor Sagrado",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "paladino.gloria",
+      "name": "Juramento da Glória",
+      "summary": "Heroísmo e atos de coragem.",
+      "text": "",
+      "features": [
+        {
+          "id": "paladino.gloria.magias-3",
+          "name": "Magias do Juramento",
+          "level": 3,
+          "text": "Heroísmo, Raio Guia. Sempre preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "heroismo",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "raio-guia",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.gloria.atleta-inigualavel",
+          "name": "Atleta Inigualável",
+          "level": 3,
+          "text": "Ação Bônus, 1 uso de Canalizar Divindade: por 1 hora, Vantagem em testes de Força (Atletismo) e Destreza (Acrobacia); Saltos aumentam em 3 m.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.gloria.destruicao-inspiradora",
+          "name": "Destruição Inspiradora",
+          "level": 3,
+          "text": "Após conjurar Destruição Divina, 1 uso de Canalizar Divindade: distribui PV Temporários = 2d8 + nível de Paladino entre criaturas a até 9 m (inclusive você).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.gloria.magias-5",
+          "name": "Magias do Juramento",
+          "level": 5,
+          "text": "Aprimorar Atributo, Arma Mágica. Sempre preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "aprimorar-atributo",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "arma-magica",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.gloria.aura-de-vivacidade",
+          "name": "Aura de Vivacidade",
+          "level": 7,
+          "text": "Seu Deslocamento aumenta em 3 m; aliado que entra ou começa o turno na aura ganha +3 m de Deslocamento até o fim do próximo turno dele.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.gloria.magias-9",
+          "name": "Magias do Juramento",
+          "level": 9,
+          "text": "Celeridade, Proteção contra Energia. Sempre preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "celeridade",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "protecao-contra-energia",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.gloria.defesa-gloriosa",
+          "name": "Defesa Gloriosa",
+          "level": 15,
+          "text": "Reação: ao atingir você ou criatura a até 3 m (à vista), concede bônus de CA = mod Car (mín. +1) contra o ataque; se errar, pode atacar com arma o atacante em alcance. Recupera: Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "paladino.gloria.defesa-gloriosa",
+                "name": "Defesa Gloriosa",
+                "max": "max(1,@abl.car.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.gloria.magias-13",
+          "name": "Magias do Juramento",
+          "level": 13,
+          "text": "Compulsão, Movimentação Livre. Sempre preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "compulsao",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "movimentacao-livre",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.gloria.magias-17",
+          "name": "Magias do Juramento",
+          "level": 17,
+          "text": "Lendas e Histórias, Presença Régia de Yolande. Sempre preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "lendas-e-historias",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "presenca-regia-de-yolande",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.gloria.lenda-viva",
+          "name": "Lenda Viva",
+          "level": 20,
+          "text": "Ação Bônus, 10 minutos: Vantagem em testes de Carisma; uma vez por turno pode fazer um ataque errado acertar; pode usar Reação para repetir uma salvaguarda falhada. Recupera: Descanso Longo ou gastando espaço de 5º círculo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "paladino.gloria.lenda-viva",
+                "name": "Lenda Viva",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "paladino.vinganca",
+      "name": "Juramento da Vingança",
+      "summary": "Punição a quem comete atos graves.",
+      "text": "",
+      "features": [
+        {
+          "id": "paladino.vinganca.magias-3",
+          "name": "Magias do Juramento",
+          "level": 3,
+          "text": "Marca do Predador, Perdição. Sempre preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "marca-do-predador",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "perdicao",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.vinganca.voto-de-inimizade",
+          "name": "Voto de Inimizade",
+          "level": 3,
+          "text": "Ao executar Atacar, 1 uso de Canalizar Divindade: Vantagem em ataques contra uma criatura à vista a até 9 m por 1 minuto ou até usar de novo. Se ela cair a 0 PV antes, pode transferir o voto a outra criatura a até 9 m.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.vinganca.magias-5",
+          "name": "Magias do Juramento",
+          "level": 5,
+          "text": "Paralisar Pessoa, Passo Nebuloso. Sempre preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "paralisar-pessoa",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "passo-nebuloso",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.vinganca.magias-9",
+          "name": "Magias do Juramento",
+          "level": 9,
+          "text": "Celeridade, Proteção contra Energia. Sempre preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "celeridade",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "protecao-contra-energia",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.vinganca.vingador-implacavel",
+          "name": "Vingador Implacável",
+          "level": 7,
+          "text": "Reação ao acertar Ataque de Oportunidade: reduz o Deslocamento do alvo a 0 até o fim do turno; pode mover-se até metade do Deslocamento sem provocar Ataques de Oportunidade.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.vinganca.magias-13",
+          "name": "Magias do Juramento",
+          "level": 13,
+          "text": "Banimento, Porta Dimensional. Sempre preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "banimento",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "porta-dimensional",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.vinganca.alma-vingativa",
+          "name": "Alma Vingativa",
+          "level": 15,
+          "text": "Reação, após o alvo do Voto de Inimizade atacar: ataque corpo a corpo contra ele, se em alcance.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.vinganca.magias-17",
+          "name": "Magias do Juramento",
+          "level": 17,
+          "text": "Paralisar Monstro, Vidência. Sempre preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "paralisar-monstro",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "videncia",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.vinganca.anjo-vingador",
+          "name": "Anjo Vingador",
+          "level": 20,
+          "text": "Ação Bônus, 10 minutos: inimigos que começam o turno na aura fazem salvaguarda de Sabedoria ou ficam Amedrontados por 1 minuto ou até sofrer dano (ataques contra eles têm Vantagem); Voo de 18 m. Recupera: Descanso Longo ou gastando espaço de 5º círculo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "paladino.vinganca.anjo-vingador",
+                "name": "Anjo Vingador",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "paladino.anciaos",
+      "name": "Juramento dos Anciões",
+      "summary": "Preservação da vida e da luz.",
+      "text": "",
+      "features": [
+        {
+          "id": "paladino.anciaos.magias-3",
+          "name": "Magias do Juramento",
+          "level": 3,
+          "text": "Falar com Animais, Golpe Constritor. Sempre preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "falar-com-animais",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "golpe-constritor",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.anciaos.ira-da-natureza",
+          "name": "A Ira da Natureza",
+          "level": 3,
+          "text": "Ação Utilizar Magia, 1 uso de Canalizar Divindade: videiras espectrais em criaturas a até 4,5 m (que você vê): salvaguarda de Força ou Contido por 1 minuto; repete a salvaguarda no fim de cada turno.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.anciaos.magias-5",
+          "name": "Magias do Juramento",
+          "level": 5,
+          "text": "Passo Nebuloso, Raio Lunar. Sempre preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "passo-nebuloso",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "raio-lunar",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.anciaos.magias-9",
+          "name": "Magias do Juramento",
+          "level": 9,
+          "text": "Crescimento de Plantas, Proteção contra Energia. Sempre preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "crescimento-de-plantas",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "protecao-contra-energia",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.anciaos.aura-de-resistencia",
+          "name": "Aura de Resistência",
+          "level": 7,
+          "text": "Você e aliados na Aura de Proteção têm Resistência a Necrótico, Psíquico e Radiante.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.anciaos.magias-13",
+          "name": "Magias do Juramento",
+          "level": 13,
+          "text": "Pele-Rocha, Tempestade Glacial. Sempre preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "pele-rocha",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "tempestade-glacial",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.anciaos.sentinela-imortal",
+          "name": "Sentinela Imortal",
+          "level": 15,
+          "text": "Ao ser reduzido a 0 PV sem morrer imediatamente, fica com 1 PV e recupera 3 × nível de Paladino PV; não envelhece magicamente. Recupera: Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "paladino.anciaos.sentinela-imortal",
+                "name": "Sentinela Imortal",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.anciaos.magias-17",
+          "name": "Magias do Juramento",
+          "level": 17,
+          "text": "Comunhão com a Natureza, Passo Arbóreo. Sempre preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "comunhao-com-a-natureza",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "passo-arboreo",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.anciaos.campeao-ancestral",
+          "name": "Campeão Ancestral",
+          "level": 20,
+          "text": "Ação Bônus, 1 minuto: inimigos na aura têm Desvantagem em salvaguardas contra suas magias e Canalizar Divindade; magias de 1 ação podem ser conjuradas como Ação Bônus; recupera 10 PV no início de cada turno. Recupera: Descanso Longo ou gastando espaço de 5º círculo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "paladino.anciaos.campeao-ancestral",
+                "name": "Campeão Ancestral",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        }
+      ]
+    }
+  ],
+  "options": [],
+  "spellcasting": {
+    "ability": "car",
+    "kind": "half",
+    "cantrips_col": null,
+    "prepared_col": "preparadas",
+    "slots_cols": [
+      "slot-1",
+      "slot-2",
+      "slot-3",
+      "slot-4",
+      "slot-5"
+    ],
+    "pact_slots_col": null,
+    "pact_level_col": null,
+    "spell_list": [
+      "arma-elemental",
+      "arma-magica",
+      "aura-de-pureza",
+      "aura-de-vida",
+      "aura-de-vitalidade",
+      "auxilio",
+      "banimento",
+      "bencao",
+      "circulo-de-poder",
+      "circulo-magico",
+      "comando",
+      "convocar-celestial",
+      "convocar-montaria",
+      "criar-comida-e-agua",
+      "curar-ferimentos",
+      "destruicao-atordoante",
+      "destruicao-banidora",
+      "destruicao-cauterizante",
+      "destruicao-cegante",
+      "destruicao-colerica",
+      "destruicao-divina",
+      "destruicao-estrondosa",
+      "destruicao-radiante",
+      "detectar-magia",
+      "detectar-o-bem-e-o-mal",
+      "detectar-veneno-e-doenca",
+      "dissipar-magia",
+      "dissipar-o-bem-e-o-mal",
+      "duelo-compelido",
+      "escudo-da-fe",
+      "favor-divino",
+      "heroismo",
+      "localizar-criatura",
+      "localizar-objeto",
+      "luz-do-dia",
+      "manto-do-cruzado",
+      "missao",
+      "onda-destrutiva",
+      "oracao-de-cura",
+      "protecao-contra-a-morte",
+      "protecao-contra-o-bem-e-o-mal",
+      "protecao-contra-veneno",
+      "purificar-alimentos-e-bebidas",
+      "remover-maldicao",
+      "repouso-tranquilo",
+      "restauracao-maior",
+      "restauracao-menor",
+      "reviver-os-mortos",
+      "revivificar",
+      "vinculo-de-protecao",
+      "zona-da-verdade"
+    ]
+  }
+}

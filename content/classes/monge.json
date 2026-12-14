@@ -1,0 +1,776 @@
+{
+  "id": "monge",
+  "name": "Monge",
+  "hit_die": 8,
+  "hp_fixed": 5,
+  "primary": {
+    "all_of": [
+      "des",
+      "sab"
+    ]
+  },
+  "saves": [
+    "for",
+    "des"
+  ],
+  "skill_choice": {
+    "id": "monge.pericias",
+    "label": "Perícias",
+    "count": "2",
+    "options": {
+      "kind": "skills",
+      "skills": [
+        "acrobacia",
+        "atletismo",
+        "furtividade",
+        "historia",
+        "intuicao",
+        "religiao"
+      ]
+    }
+  },
+  "weapon_profs": [
+    {
+      "kind": "weapon_prof",
+      "id": "simples"
+    },
+    {
+      "kind": "weapon_prof",
+      "id": "marciais"
+    }
+  ],
+  "armor_profs": [],
+  "tool_grants": [],
+  "tool_choices": [
+    {
+      "id": "monge.ferramenta",
+      "label": "Ferramenta",
+      "count": "1",
+      "options": {
+        "kind": "tools",
+        "ids": [
+          "ferramentas-de-carpinteiro",
+          "ferramentas-de-cartografo",
+          "ferramentas-de-coureiro",
+          "ferramentas-de-entalhador",
+          "ferramentas-de-ferreiro",
+          "ferramentas-de-funileiro",
+          "ferramentas-de-joalheiro",
+          "ferramentas-de-oleiro",
+          "ferramentas-de-pedreiro",
+          "ferramentas-de-sapateiro",
+          "ferramentas-de-tecelao",
+          "ferramentas-de-vidreiro",
+          "instrumento-musical"
+        ]
+      }
+    }
+  ],
+  "starting_equipment": {
+    "a": [
+      {
+        "item_id": "lanca",
+        "qty": 1
+      },
+      {
+        "item_id": "adaga",
+        "qty": 5
+      },
+      {
+        "item_id": "kit-de-aventureiro",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 1100,
+    "b_gold_pc": 5000
+  },
+  "multiclass_grants": [],
+  "progression": [
+    {
+      "key": "artes-marciais",
+      "label": "Artes Marciais",
+      "kind": "dice",
+      "values": [
+        "1d6", "1d6", "1d6", "1d6",
+        "1d8", "1d8", "1d8", "1d8", "1d8", "1d8",
+        "1d10", "1d10", "1d10", "1d10", "1d10", "1d10",
+        "1d12", "1d12", "1d12", "1d12"
+      ]
+    },
+    {
+      "key": "pontos-de-foco",
+      "label": "Pontos de Foco",
+      "kind": "int",
+      "values": [
+        "—", "2", "3", "4", "5", "6", "7", "8", "9", "10",
+        "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"
+      ]
+    },
+    {
+      "key": "movimento-sem-armadura",
+      "label": "Movimento sem Armadura",
+      "kind": "int",
+      "values": [
+        "—", "30", "30", "30", "30", "45", "45", "45", "45", "60",
+        "60", "60", "60", "75", "75", "75", "75", "90", "90", "90"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "monge.artes-marciais",
+      "name": "Artes Marciais",
+      "level": 1,
+      "text": "Ataques Desarmados e armas de Monge sem propriedade Empunhadura usam Destreza ou Força e causam o dado de Artes Marciais (coluna da Progressão). Após uma Ação Atacar com esses ataques, pode fazer um Ataque Desarmado como Ação Bônus.",
+      "grants": [
+        {
+          "kind": "unarmored_strike_die",
+          "column": "artes-marciais"
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "monge.defesa-sem-armadura",
+      "name": "Defesa sem Armadura",
+      "level": 1,
+      "text": "Sem armadura e sem Escudo: CA = 10 + mod Des + mod Sab.",
+      "grants": [
+        {
+          "kind": "passive",
+          "effect": {
+            "id": "monge.defesa-sem-armadura",
+            "name": "Defesa sem Armadura",
+            "changes": [
+              {
+                "target": "ac.base",
+                "op": "max",
+                "value": "10+@abl.des.mod+@abl.sab.mod",
+                "when": "unarmored_no_shield"
+              }
+            ],
+            "notes": null
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "monge.foco-do-monge",
+      "name": "Foco do Monge",
+      "level": 2,
+      "text": "Pontos de Foco = nível de Monge. Recupera todos ao completar Descanso Curto ou Longo. CD das características com salvaguarda = 8 + mod Sab + Bônus de Proficiência. Aprende 3 opções de Foco do Monge.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "monge.foco-do-monge",
+            "name": "Pontos de Foco",
+            "max": "@class.monge.level",
+            "recovery": {
+              "short": "all",
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "monge.foco-do-monge.opcoes",
+          "label": "Opções de Foco do Monge",
+          "count": "3",
+          "options": {
+            "kind": "ids",
+            "ids_kind": "option",
+            "ids": [
+              "monge.defesa-paciente",
+              "monge.passo-do-vento",
+              "monge.torrente-de-golpes"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "monge.movimento-sem-armadura",
+      "name": "Movimento sem Armadura",
+      "level": 2,
+      "text": "Deslocamento aumenta conforme a coluna da Progressão, sem armadura nem Escudo.",
+      "grants": [
+        {
+          "kind": "passive",
+          "effect": {
+            "id": "monge.movimento-sem-armadura",
+            "name": "Movimento sem Armadura",
+            "changes": [
+              {
+                "target": "speed.walk",
+                "op": "add",
+                "value": "@scale.monge.movimento-sem-armadura",
+                "when": "unarmored_no_shield"
+              }
+            ],
+            "notes": null
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "monge.metabolismo-incomum",
+      "name": "Metabolismo Incomum",
+      "level": 2,
+      "text": "Ao rolar Iniciativa, restaura todos os PF gastos e recupera PV = nível de Monge + resultado do dado de Artes Marciais.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "monge.metabolismo-incomum",
+            "name": "Metabolismo Incomum",
+            "max": "1",
+            "recovery": {
+              "short": null,
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "monge.defletir-ataques",
+      "name": "Defletir Ataques",
+      "level": 3,
+      "text": "Reação ao ser atingido por ataque com dano Contundente, Cortante ou Perfurante: reduz o dano em 1d10 + mod Des + nível de Monge. Se reduzir a 0, pode gastar 1 PF para redirecionar o ataque (dano = 2 × dado de Artes Marciais + mod Des, mesmo tipo) a criatura à vista a até 1,5 m (corpo a corpo) ou 18 m (distância, sem Cobertura Total).",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "monge.aumento-de-atributo-4",
+      "name": "Aumento no Valor de Atributo",
+      "level": 4,
+      "text": "Aumente atributos ou escolha um talento para o qual atende aos pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "monge.aumento-de-atributo-4.escolha",
+          "label": "Aumento no Valor de Atributo ou talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "monge.queda-lenta",
+      "name": "Queda Lenta",
+      "level": 4,
+      "text": "Reação ao cair: reduz o dano de queda em 5 × nível de Monge.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "monge.ataque-extra",
+      "name": "Ataque Extra",
+      "level": 5,
+      "text": "Ao executar a ação Atacar, pode atacar duas vezes.",
+      "grants": [
+        {
+          "kind": "attacks_per_action",
+          "count": 2
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "monge.golpe-atordoante",
+      "name": "Golpe Atordoante",
+      "level": 5,
+      "text": "Uma vez por turno, ao acertar com arma de Monge ou Ataque Desarmado, gasta 1 PF: alvo faz salvaguarda de Constituição. Se falhar, fica Atordoado até o início do seu próximo turno. Se passar, Deslocamento é reduzido à metade até o início do seu próximo turno e o próximo ataque contra ele tem Vantagem.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "monge.ataques-potencializados",
+      "name": "Ataques Potencializados",
+      "level": 6,
+      "text": "Ao causar dano com Ataque Desarmado, pode escolher causar dano Energético ou o tipo normal.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "monge.evasao",
+      "name": "Evasão",
+      "level": 7,
+      "text": "Efeito com salvaguarda de Destreza que reduz dano pela metade: sem dano em sucesso e metade em falha. Não se aplica se estiver Incapacitado.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "monge.aumento-de-atributo-8",
+      "name": "Aumento no Valor de Atributo",
+      "level": 8,
+      "text": "Aumente atributos ou escolha um talento para o qual atende aos pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "monge.aumento-de-atributo-8.escolha",
+          "label": "Aumento no Valor de Atributo ou talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "monge.movimento-acrobatico",
+      "name": "Movimento Acrobático",
+      "level": 9,
+      "text": "Sem armadura e sem Escudo: move-se no turno sobre superfícies verticais e líquidos sem cair.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "monge.restauro-pessoal",
+      "name": "Restauro Pessoal",
+      "level": 10,
+      "text": "Ao fim de cada turno, pode remover Amedrontado, Enfeitiçado ou Envenenado. Não sofre Exaustão por falta de comida ou água.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "monge.foco-aprimorado",
+      "name": "Foco Aprimorado",
+      "level": 10,
+      "text": "Defesa Paciente concede PV Temporários = 2 × dado de Artes Marciais. Passo do Vento permite mover uma criatura voluntária Grande ou menor até 1,5 m com você (sem Ataques de Oportunidade). Torrente de Golpes passa a fazer três Ataques Desarmados.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "monge.aumento-de-atributo-12",
+      "name": "Aumento no Valor de Atributo",
+      "level": 12,
+      "text": "Aumente atributos ou escolha um talento para o qual atende aos pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "monge.aumento-de-atributo-12.escolha",
+          "label": "Aumento no Valor de Atributo ou talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "monge.defletir-energia",
+      "name": "Defletir Energia",
+      "level": 13,
+      "text": "Defletir Ataques passa a valer para ataques de qualquer tipo de dano.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "monge.sobrevivente-disciplinado",
+      "name": "Sobrevivente Disciplinado",
+      "level": 14,
+      "text": "Proficiência em todas as salvaguardas. Ao falhar em salvaguarda, pode gastar 1 PF para rolar de novo e usar o novo resultado.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "monge.foco-perfeito",
+      "name": "Foco Perfeito",
+      "level": 15,
+      "text": "Ao rolar Iniciativa sem usar Metabolismo Incomum, recupera PF até ter 4, se tiver 3 ou menos.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "monge.aumento-de-atributo-16",
+      "name": "Aumento no Valor de Atributo",
+      "level": 16,
+      "text": "Aumente atributos ou escolha um talento para o qual atende aos pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "monge.aumento-de-atributo-16.escolha",
+          "label": "Aumento no Valor de Atributo ou talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "monge.defesa-superior",
+      "name": "Defesa Superior",
+      "level": 18,
+      "text": "Início do turno: gasta 3 PF para ganhar Resistência a todos os danos, exceto Energético, por 1 minuto ou até ficar Incapacitado.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "monge.dadiva-epica",
+      "name": "Dádiva Épica",
+      "level": 19,
+      "text": "Escolha uma Dádiva Épica. Dádiva do Ataque Irresistível é recomendada.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "monge.dadiva-epica.escolha",
+          "label": "Dádiva Épica",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "epic_boon",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "monge.corpo-e-mente",
+      "name": "Corpo e Mente",
+      "level": 20,
+      "text": "Destreza e Sabedoria aumentam em 4, até o máximo de 25.",
+      "grants": [
+        {
+          "kind": "passive",
+          "effect": {
+            "id": "monge.corpo-e-mente",
+            "name": "Corpo e Mente",
+            "changes": [
+              {
+                "target": "abl.des.max",
+                "op": "set",
+                "value": "25",
+                "when": null
+              },
+              {
+                "target": "abl.des.score",
+                "op": "add",
+                "value": "4",
+                "when": null
+              },
+              {
+                "target": "abl.sab.max",
+                "op": "set",
+                "value": "25",
+                "when": null
+              },
+              {
+                "target": "abl.sab.score",
+                "op": "add",
+                "value": "4",
+                "when": null
+              }
+            ],
+            "notes": null
+          }
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "subclass_level": 3,
+  "subclasses": [
+    {
+      "id": "monge.combatente-da-mao-espalmada",
+      "name": "Combatente da Mão Espalmada",
+      "summary": "Mestre do combate desarmado que derruba e empurra adversários.",
+      "text": "",
+      "features": [
+        {
+          "id": "monge.combatente-da-mao-espalmada.tecnica-da-mao-espalmada",
+          "name": "Técnica da Mão Espalmada",
+          "level": 3,
+          "text": "Ao atingir com ataque de Torrente de Golpes, impõe um efeito: Derrubar (salvaguarda de Destreza ou Caído), Desorientar (sem Ataques de Oportunidade até o próximo turno do alvo) ou Empurrar (salvaguarda de Força ou empurrado até 4,5 m).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-da-mao-espalmada.integridade-corporal",
+          "name": "Integridade Corporal",
+          "level": 6,
+          "text": "Ação Bônus: rola o dado de Artes Marciais e recupera PV = resultado + mod Sab (mín. 1).",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "monge.combatente-da-mao-espalmada.integridade-corporal",
+                "name": "Integridade Corporal",
+                "max": "max(1,@abl.sab.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-da-mao-espalmada.passo-veloz",
+          "name": "Passo Veloz",
+          "level": 11,
+          "text": "Ao usar outra Ação Bônus, pode usar Passo do Vento logo em seguida.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-da-mao-espalmada.palma-vibrante",
+          "name": "Palma Vibrante",
+          "level": 17,
+          "text": "Gasta 4 PF ao acertar Ataque Desarmado: vibrações duram nº de dias = nível de Monge. Para encerrar, a criatura faz salvaguarda de Constituição: 10d12 Energético se falhar, metade se passar. Só uma criatura por vez.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "monge.combatente-da-misericordia",
+      "name": "Combatente da Misericórdia",
+      "summary": "Controla a força vital; cura e fere com as mãos.",
+      "text": "",
+      "features": [
+        {
+          "id": "monge.combatente-da-misericordia.implementos-de-misericordia",
+          "name": "Implementos de Misericórdia",
+          "level": 3,
+          "text": "Proficiência em Intuição, Medicina e Kit de Herbalismo.",
+          "grants": [
+            {
+              "kind": "skill_prof",
+              "skill": "intuicao"
+            },
+            {
+              "kind": "skill_prof",
+              "skill": "medicina"
+            },
+            {
+              "kind": "tool_prof",
+              "id": "kit-de-herbalismo"
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-da-misericordia.mao-de-cura",
+          "name": "Mão de Cura",
+          "level": 3,
+          "text": "Ação Utilizar Magia, gasta 1 PF: restaura PV = dado de Artes Marciais + mod Sab. Pode substituir um Ataque Desarmado da Torrente de Golpes sem gastar PF.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-da-misericordia.mao-de-dolo",
+          "name": "Mão de Dolo",
+          "level": 3,
+          "text": "Uma vez por turno, ao causar dano com Ataque Desarmado, gasta 1 PF: dano Necrótico adicional = dado de Artes Marciais + mod Sab.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-da-misericordia.toque-de-medico",
+          "name": "Toque de Médico",
+          "level": 6,
+          "text": "Mão de Cura também remove Atordoado, Cego, Envenenado, Paralisado ou Surdo. Mão de Dolo também impõe Envenenado até o fim do próximo turno do alvo.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-da-misericordia.torrente-de-cura-e-dolo",
+          "name": "Torrente de Cura e Dolo",
+          "level": 11,
+          "text": "Na Torrente, cada Ataque Desarmado pode virar Mão de Cura sem PF; ao acertar com Torrente, pode usar Mão de Dolo sem PF (ainda uma vez por turno).",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "monge.combatente-da-misericordia.torrente-de-cura-e-dolo",
+                "name": "Torrente de Cura e Dolo",
+                "max": "max(1,@abl.sab.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-da-misericordia.mao-da-misericordia-final",
+          "name": "Mão da Misericórdia Final",
+          "level": 17,
+          "text": "Ação Utilizar Magia: toca cadáver de criatura morta nas últimas 24 horas e gasta 5 PF; ela volta com PV = 4d10 + mod Sab, sem Atordoado, Cego, Envenenado, Paralisado ou Surdo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "monge.combatente-da-misericordia.mao-da-misericordia-final",
+                "name": "Mão da Misericórdia Final",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "monge.combatente-das-sombras",
+      "name": "Combatente das Sombras",
+      "summary": "Usa escuridão e sombra para furtividade e teleporte. Conjura com Sabedoria.",
+      "text": "",
+      "features": [
+        {
+          "id": "monge.combatente-das-sombras.artes-das-sombras",
+          "name": "Artes das Sombras",
+          "level": 3,
+          "text": "Gasta 1 PF: conjura Escuridão sem componentes; enquanto persistir, move a área até 18 m a cada início de turno. Conhece Ilusão Menor (atributo Sabedoria). Visão no Escuro 18 m (ou +18 m se já tiver).",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "escuridao",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "ilusao-menor",
+              "always_prepared": true
+            },
+            {
+              "kind": "sense",
+              "id": "visao-no-escuro",
+              "dm": 180
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-das-sombras.passo-da-sombra",
+          "name": "Passo da Sombra",
+          "level": 6,
+          "text": "Em Meia-luz ou Escuridão, Ação Bônus: teleporta até 18 m para espaço desocupado à vista, também sob Meia-luz ou Escuridão. Vantagem no próximo ataque corpo a corpo até o fim do turno.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-das-sombras.passo-da-sombra-aprimorado",
+          "name": "Passo da Sombra Aprimorado",
+          "level": 11,
+          "text": "Gasta 1 PF: dispensa a exigência de iniciar ou terminar turno na sombra para usar Passo da Sombra; pode fazer um Ataque Desarmado logo após o teleporte.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-das-sombras.manto-da-sombra",
+          "name": "Manto da Sombra",
+          "level": 17,
+          "text": "Ação Utilizar Magia, em Meia-luz ou Escuridão, gasta 3 PF: envolve-se em sombras por 1 minuto, até Incapacitado ou até encerrar o turno em Luz Plena. Enquanto dura: Invisível; move-se por espaços ocupados como Terreno Difícil (se encerrar o turno neles, é deslocado ao último espaço livre); Torrente de Golpes sem PF.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "monge.combatente-dos-elementos",
+      "name": "Combatente dos Elementos",
+      "summary": "Canaliza o poder dos Planos Elementais. Conhece Elementalismo; atributo Sabedoria.",
+      "text": "",
+      "features": [
+        {
+          "id": "monge.combatente-dos-elementos.manipular-elementos",
+          "name": "Manipular Elementos",
+          "level": 3,
+          "text": "Conhece Elementalismo (atributo Sabedoria).",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "elementalismo",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-dos-elementos.sintonia-elemental",
+          "name": "Sintonia Elemental",
+          "level": 3,
+          "text": "No início do turno, gasta 1 PF para se imbuir de energia elemental por 10 minutos ou até Incapacitado. Enquanto ativa: Ataques Desarmados podem causar dano Ácido, Elétrico, Gélido, Ígneo ou Trovejante; ao causar um desses tipos, o alvo faz salvaguarda de Força ou é movido até 3 m para perto ou para longe de você. Alcance dos Ataques Desarmados +3 m.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-dos-elementos.explosao-elemental",
+          "name": "Explosão Elemental",
+          "level": 6,
+          "text": "Ação Utilizar Magia, gasta 2 PF: Esfera de 6 m de raio em ponto a até 36 m; escolha Ácido, Elétrico, Gélido, Ígneo ou Trovejante. Salvaguarda de Destreza: falha = 3 × dado de Artes Marciais; sucesso = metade.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-dos-elementos.passo-dos-elementos",
+          "name": "Passo dos Elementos",
+          "level": 11,
+          "text": "Durante a Sintonia Elemental, Deslocamento de Natação e de Voo igual ao Deslocamento.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-dos-elementos.apice-elemental",
+          "name": "Ápice Elemental",
+          "level": 17,
+          "text": "Durante a Sintonia Elemental: uma vez por turno, +1 dado de Artes Marciais de dano ao acertar com Ataque Desarmado (mesmo tipo); Passo do Vento aumenta Deslocamento em 6 m e causa dano a criaturas que cruzar a 1,5 m; Resistência a um tipo elemental à escolha (alterável no início de cada turno).",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "monge.defesa-paciente",
+      "name": "Defesa Paciente",
+      "prereq_text": null,
+      "text": "Custo: 1 PF. Desengajar como Ação Bônus; com 1 PF, Desengajar e Esquivar como Ação Bônus.",
+      "grants": [],
+      "min_level": 2
+    },
+    {
+      "id": "monge.passo-do-vento",
+      "name": "Passo do Vento",
+      "prereq_text": null,
+      "text": "Custo: 1 PF. Correr como Ação Bônus; com 1 PF, Desengajar e Correr como Ação Bônus e salto dobrado no turno.",
+      "grants": [],
+      "min_level": 2
+    },
+    {
+      "id": "monge.torrente-de-golpes",
+      "name": "Torrente de Golpes",
+      "prereq_text": null,
+      "text": "Custo: 1 PF. Dois Ataques Desarmados como Ação Bônus.",
+      "grants": [],
+      "min_level": 2
+    }
+  ],
+  "spellcasting": null
+}
