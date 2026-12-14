@@ -1,0 +1,36 @@
+[
+  {
+    "id": "defesa",
+    "name": "Defesa",
+    "category": "fighting_style",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": null
+    },
+    "repeatable": false,
+    "text": "",
+    "grants": [
+      {
+        "kind": "passive",
+        "effect": {
+          "id": "defesa",
+          "name": "Defesa",
+          "changes": [
+            {
+              "target": "ac.bonus",
+              "op": "add",
+              "value": "1",
+              "when": "armor_worn"
+            }
+          ],
+          "notes": null
+        }
+      }
+    ],
+    "choices": []
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "humano",
+    "name": "Humano",
+    "creature_type": "humanoide",
+    "sizes": [
+      "medio"
+    ],
+    "speed_dm": 90,
+    "features": [],
+    "lineages": []
+  }
+]

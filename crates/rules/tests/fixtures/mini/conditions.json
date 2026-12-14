@@ -1,0 +1,50 @@
+[
+  {
+    "id": "envenenado",
+    "name": "Envenenado",
+    "text": "",
+    "effect": {
+      "id": "envenenado",
+      "name": "Envenenado",
+      "changes": [
+        {
+          "target": "attack.all.dis",
+          "op": "grant",
+          "value": "",
+          "when": null
+        },
+        {
+          "target": "check.all.dis",
+          "op": "grant",
+          "value": "",
+          "when": null
+        }
+      ],
+      "notes": null
+    }
+  },
+  {
+    "id": "exaustao",
+    "name": "Exaustão",
+    "text": "",
+    "effect": {
+      "id": "exaustao",
+      "name": "Exaustão",
+      "changes": [
+        {
+          "target": "d20.bonus",
+          "op": "add",
+          "value": "-2*@exhaustion",
+          "when": null
+        },
+        {
+          "target": "speed.walk",
+          "op": "add",
+          "value": "-15*@exhaustion",
+          "when": null
+        }
+      ],
+      "notes": null
+    }
+  }
+]

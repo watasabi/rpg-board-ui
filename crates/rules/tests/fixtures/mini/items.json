@@ -1,0 +1,50 @@
+[
+  {
+    "id": "cota-de-malha",
+    "name": "Cota de Malha",
+    "kind": "armor",
+    "weight_g": 55000,
+    "cost_pc": 7500,
+    "text": "",
+    "weapon": null,
+    "armor": {
+      "category": "heavy",
+      "base_ac": 16,
+      "dex_cap": 0,
+      "str_req": 15,
+      "stealth_dis": true
+    },
+    "pack_contents": [],
+    "magic": null
+  },
+  {
+    "id": "escudo",
+    "name": "Escudo",
+    "kind": "shield",
+    "weight_g": 3000,
+    "cost_pc": 1000,
+    "text": "",
+    "weapon": null,
+    "armor": {
+      "category": "shield",
+      "base_ac": 2,
+      "dex_cap": null,
+      "str_req": null,
+      "stealth_dis": false
+    },
+    "pack_contents": [],
+    "magic": null
+  },
+  {
+    "id": "corda-de-canhamo",
+    "name": "Corda de Cânhamo (15 m)",
+    "kind": "gear",
+    "weight_g": 5000,
+    "cost_pc": 100,
+    "text": "",
+    "weapon": null,
+    "armor": null,
+    "pack_contents": [],
+    "magic": null
+  }
+]

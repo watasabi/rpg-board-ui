@@ -1,0 +1,71 @@
+{
+  "id": "ladino",
+  "name": "Ladino",
+  "hit_die": 8,
+  "hp_fixed": 5,
+  "primary": {
+    "any_of": [
+      "des"
+    ]
+  },
+  "saves": [
+    "des",
+    "int"
+  ],
+  "skill_choice": {
+    "id": "ladino.pericias",
+    "label": "Perícias",
+    "count": "2",
+    "options": {
+      "kind": "skills",
+      "skills": [
+        "percepcao",
+        "intuicao"
+      ]
+    }
+  },
+  "weapon_profs": [],
+  "armor_profs": [],
+  "tool_grants": [],
+  "tool_choices": [],
+  "starting_equipment": {
+    "a": [],
+    "a_gold_pc": 0,
+    "b_gold_pc": 0
+  },
+  "multiclass_grants": [],
+  "progression": [
+    {
+      "key": "ataque-furtivo",
+      "label": "Ataque Furtivo",
+      "kind": "dice",
+      "values": [
+        "1d6",
+        "1d6",
+        "2d6",
+        "2d6",
+        "3d6",
+        "3d6",
+        "4d6",
+        "4d6",
+        "5d6",
+        "5d6",
+        "6d6",
+        "6d6",
+        "7d6",
+        "7d6",
+        "8d6",
+        "8d6",
+        "9d6",
+        "9d6",
+        "10d6",
+        "10d6"
+      ]
+    }
+  ],
+  "features": [],
+  "subclass_level": 3,
+  "subclasses": [],
+  "options": [],
+  "spellcasting": null
+}

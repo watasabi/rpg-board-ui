@@ -1,0 +1,107 @@
+{
+  "id": "bruxo",
+  "name": "Bruxo",
+  "hit_die": 8,
+  "hp_fixed": 5,
+  "primary": {
+    "all_of": [
+      "car"
+    ]
+  },
+  "saves": [
+    "sab",
+    "car"
+  ],
+  "skill_choice": {
+    "id": "bruxo.pericias",
+    "label": "Perícias",
+    "count": "2",
+    "options": {
+      "kind": "skills",
+      "skills": [
+        "percepcao",
+        "intuicao"
+      ]
+    }
+  },
+  "weapon_profs": [],
+  "armor_profs": [],
+  "tool_grants": [],
+  "tool_choices": [],
+  "starting_equipment": {
+    "a": [],
+    "a_gold_pc": 0,
+    "b_gold_pc": 0
+  },
+  "multiclass_grants": [],
+  "progression": [
+    {
+      "key": "pacto-espacos",
+      "label": "Espaços de Pacto",
+      "kind": "int",
+      "values": [
+        "1",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ]
+    },
+    {
+      "key": "pacto-circulo",
+      "label": "Círculo de Pacto",
+      "kind": "int",
+      "values": [
+        "1",
+        "1",
+        "2",
+        "2",
+        "3",
+        "3",
+        "4",
+        "4",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5"
+      ]
+    }
+  ],
+  "features": [],
+  "subclass_level": 3,
+  "subclasses": [],
+  "options": [],
+  "spellcasting": {
+    "ability": "car",
+    "kind": "pact",
+    "cantrips_col": null,
+    "prepared_col": null,
+    "slots_cols": [],
+    "pact_slots_col": "pacto-espacos",
+    "pact_level_col": "pacto-circulo",
+    "spell_list": []
+  }
+}

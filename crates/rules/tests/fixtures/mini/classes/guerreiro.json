@@ -1,0 +1,58 @@
+{
+  "id": "guerreiro",
+  "name": "Guerreiro",
+  "hit_die": 10,
+  "hp_fixed": 6,
+  "primary": {
+    "any_of": [
+      "for",
+      "des"
+    ]
+  },
+  "saves": [
+    "for",
+    "con"
+  ],
+  "skill_choice": {
+    "id": "guerreiro.pericias",
+    "label": "Perícias",
+    "count": "2",
+    "options": {
+      "kind": "skills",
+      "skills": [
+        "percepcao",
+        "intuicao"
+      ]
+    }
+  },
+  "weapon_profs": [],
+  "armor_profs": [],
+  "tool_grants": [],
+  "tool_choices": [],
+  "starting_equipment": {
+    "a": [],
+    "a_gold_pc": 0,
+    "b_gold_pc": 0
+  },
+  "multiclass_grants": [],
+  "progression": [],
+  "features": [
+    {
+      "id": "guerreiro.ataque-extra",
+      "name": "Ataque Extra",
+      "level": 5,
+      "text": "",
+      "grants": [
+        {
+          "kind": "attacks_per_action",
+          "count": 2
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "subclass_level": 3,
+  "subclasses": [],
+  "options": [],
+  "spellcasting": null
+}

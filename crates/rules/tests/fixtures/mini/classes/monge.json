@@ -1,0 +1,70 @@
+{
+  "id": "monge",
+  "name": "Monge",
+  "hit_die": 8,
+  "hp_fixed": 5,
+  "primary": {
+    "all_of": [
+      "des",
+      "sab"
+    ]
+  },
+  "saves": [
+    "for",
+    "des"
+  ],
+  "skill_choice": {
+    "id": "monge.pericias",
+    "label": "Perícias",
+    "count": "2",
+    "options": {
+      "kind": "skills",
+      "skills": [
+        "percepcao",
+        "intuicao"
+      ]
+    }
+  },
+  "weapon_profs": [],
+  "armor_profs": [],
+  "tool_grants": [],
+  "tool_choices": [],
+  "starting_equipment": {
+    "a": [],
+    "a_gold_pc": 0,
+    "b_gold_pc": 0
+  },
+  "multiclass_grants": [],
+  "progression": [],
+  "features": [
+    {
+      "id": "monge.defesa-sem-armadura",
+      "name": "Defesa sem Armadura",
+      "level": 1,
+      "text": "",
+      "grants": [
+        {
+          "kind": "passive",
+          "effect": {
+            "id": "monge.defesa-sem-armadura",
+            "name": "Defesa sem Armadura",
+            "changes": [
+              {
+                "target": "ac.base",
+                "op": "max",
+                "value": "10+@abl.des.mod+@abl.sab.mod",
+                "when": "unarmored_no_shield"
+              }
+            ],
+            "notes": null
+          }
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "subclass_level": 3,
+  "subclasses": [],
+  "options": [],
+  "spellcasting": null
+}

@@ -1,0 +1,197 @@
+{
+  "id": "barbaro",
+  "name": "Bárbaro",
+  "hit_die": 12,
+  "hp_fixed": 7,
+  "primary": {
+    "any_of": [
+      "for"
+    ]
+  },
+  "saves": [
+    "for",
+    "con"
+  ],
+  "skill_choice": {
+    "id": "barbaro.pericias",
+    "label": "Perícias",
+    "count": "2",
+    "options": {
+      "kind": "skills",
+      "skills": [
+        "percepcao",
+        "intuicao"
+      ]
+    }
+  },
+  "weapon_profs": [],
+  "armor_profs": [],
+  "tool_grants": [],
+  "tool_choices": [],
+  "starting_equipment": {
+    "a": [],
+    "a_gold_pc": 0,
+    "b_gold_pc": 0
+  },
+  "multiclass_grants": [],
+  "progression": [
+    {
+      "key": "furias",
+      "label": "Fúrias",
+      "kind": "int",
+      "values": [
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "6",
+        "6",
+        "6",
+        "6"
+      ]
+    },
+    {
+      "key": "dano-da-furia",
+      "label": "Dano da Fúria",
+      "kind": "int",
+      "values": [
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "barbaro.defesa-sem-armadura",
+      "name": "Defesa sem Armadura",
+      "level": 1,
+      "text": "",
+      "grants": [
+        {
+          "kind": "passive",
+          "effect": {
+            "id": "barbaro.defesa-sem-armadura",
+            "name": "Defesa sem Armadura",
+            "changes": [
+              {
+                "target": "ac.base",
+                "op": "max",
+                "value": "10+@abl.des.mod+@abl.con.mod",
+                "when": "unarmored"
+              }
+            ],
+            "notes": null
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "barbaro.furia",
+      "name": "Fúria",
+      "level": 1,
+      "text": "",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "barbaro.furia",
+            "name": "Fúria",
+            "max": "@scale.barbaro.furias",
+            "recovery": {
+              "short": {
+                "amount": "1"
+              },
+              "long": "all"
+            }
+          }
+        },
+        {
+          "kind": "toggle",
+          "effect": {
+            "id": "barbaro.furia.efeito",
+            "name": "Fúria",
+            "changes": [
+              {
+                "target": "resist.contundente",
+                "op": "grant",
+                "value": "",
+                "when": null
+              },
+              {
+                "target": "resist.cortante",
+                "op": "grant",
+                "value": "",
+                "when": null
+              },
+              {
+                "target": "resist.perfurante",
+                "op": "grant",
+                "value": "",
+                "when": null
+              },
+              {
+                "target": "damage.melee.bonus",
+                "op": "add",
+                "value": "@scale.barbaro.dano-da-furia",
+                "when": "strength_attack"
+              },
+              {
+                "target": "check.for.adv",
+                "op": "grant",
+                "value": "",
+                "when": null
+              },
+              {
+                "target": "save.for.adv",
+                "op": "grant",
+                "value": "",
+                "when": null
+              }
+            ],
+            "notes": null
+          },
+          "cost": [
+            "barbaro.furia",
+            1
+          ]
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "subclass_level": 3,
+  "subclasses": [],
+  "options": [],
+  "spellcasting": null
+}
