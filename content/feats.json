@@ -1,0 +1,2345 @@
+[
+  {
+    "id": "adepto-elemental",
+    "name": "Adepto Elemental",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Característica de Conjuração ou Magia de Pacto"
+    },
+    "repeatable": true,
+    "text": "- Aumento no Valor de Atributo: INT, SAB ou CAR +1 (máximo 20).\n- Domínio Elemental: escolha um tipo (Ácido, Elétrico, Gélido, Ígneo ou Trovejante); suas magias ignoram Resistência a esse tipo; ao rolar 1 em dado de dano desse tipo, pode tratá-lo como 2.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "agressor",
+    "name": "Agressor",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, FOR ou DES 13"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR ou DES +1.\n- Corrida Aprimorada: Deslocamento +3 m (Correr).\n- Ataque em Investida: se mover 3 m em linha reta antes de atacar, +1d8 de dano; ou empurra o alvo até 3 m (se não for maior que você). Uma vez por turno.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "alerta",
+    "name": "Alerta",
+    "category": "origin",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": null
+    },
+    "repeatable": false,
+    "text": "- Proficiência em Iniciativa; adicione o Bônus de Proficiência à jogada de Iniciativa.\n- Troca de Iniciativa: troque sua Iniciativa com a de um aliado disposto (se você ou ele não estiver Incapacitado).",
+    "grants": [
+      {
+        "kind": "passive",
+        "effect": {
+          "id": "alerta",
+          "name": "Alerta",
+          "changes": [
+            {
+              "target": "initiative.bonus",
+              "op": "add",
+              "value": "@prof",
+              "when": null
+            }
+          ],
+          "notes": null
+        }
+      }
+    ],
+    "choices": []
+  },
+  {
+    "id": "analitico",
+    "name": "Analítico",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, INT ou SAB 13"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: INT ou SAB +1.\n- Observador Atento: proficiência ou Especialização em Intuição, Investigação ou Percepção.\n- Pesquisa Rápida: pode executar Procurar como Ação Bônus.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "int",
+            "sab"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "arquearia",
+    "name": "Arquearia",
+    "category": "fighting_style",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Característica de Estilo de Luta"
+    },
+    "repeatable": false,
+    "text": "- +2 nas jogadas de ataque com armas à Distância.",
+    "grants": [
+      {
+        "kind": "passive",
+        "effect": {
+          "id": "arquearia",
+          "name": "Arquearia",
+          "changes": [
+            {
+              "target": "attack.ranged.bonus",
+              "op": "add",
+              "value": "2",
+              "when": null
+            }
+          ],
+          "notes": null
+        }
+      }
+    ],
+    "choices": []
+  },
+  {
+    "id": "artifista",
+    "name": "Artifista",
+    "category": "origin",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": null
+    },
+    "repeatable": false,
+    "text": "- Proficiência com três Ferramentas de Artesão à escolha.\n- Desconto de 20% em itens não mágicos.\n- Fabricação Rápida: ao completar um Descanso Longo, fabrique gratuitamente um item do tipo de artesão (ver tabela abaixo).\n| Artesão | Itens |\n|---|---|\n| Carpinteiro | Escada, Tocha |\n| Coureiro | Algibeira, Estojo |\n| Entalhador | Cajado, Clava, Clava Grande |\n| Ferreiro | Arpéu, Balde, Esferas de Metal, Estrepes, Panela de Ferro |\n| Funileiro | Pederneira, Pá, Sino |\n| Oleiro | Jarro, Lâmpada |\n| Pedreiro | Roldana e Polias |\n| Tecelão | Cesta, Corda, Rede, Tenda |",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "atacante-selvagem",
+    "name": "Atacante Selvagem",
+    "category": "origin",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": null
+    },
+    "repeatable": false,
+    "text": "- Uma vez por turno, ao acertar um ataque com arma, role o dano da arma duas vezes e use um dos resultados.",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "atirador-arcano",
+    "name": "Atirador Arcano",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Característica de Conjuração ou Magia de Pacto"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: INT, SAB ou CAR +1.\n- Ignorar Cobertura: magias de ataque ignoram Cobertura.\n- Conjuração à Queima-Roupa: magias de ataque a 1,5 m não sofrem Desvantagem.\n- Alcance Aumentado: +18 m no alcance de magias de ataque com alcance de pelo menos 3 m.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "atleta",
+    "name": "Atleta",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, FOR ou DES 13"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR ou DES +1.\n- Escalada: Deslocamento de Escalada igual ao Deslocamento.\n- Levantar: ao estar Caído, levante-se gastando 1,5 m de Deslocamento.\n- Saltar: pode saltar 1,5 m após mover-se (salto em altura/distância conforme regras de Atletismo).",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "ator",
+    "name": "Ator",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": [
+          [
+            "car",
+            13
+          ]
+        ]
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, CAR 13"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: CAR +1.\n- Personificação: Vantagem em testes de Atuação e Enganação para se disfarçar como outra pessoa.\n- Mimetismo: pode imitar voz ou sons; CD para Intuição = 8 + mod CAR + BP.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "aumento-no-valor-de-atributo",
+    "name": "Aumento no Valor de Atributo",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": true,
+    "text": "- Aumente um atributo em +2, ou dois atributos em +1 cada. Máximo 20.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "2",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des",
+            "con",
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "chef",
+    "name": "Chef",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: CON ou SAB +1.\n- Proficiência com Utensílios de Cozinheiro.\n- Refeição Satisfatória: no Descanso Curto, prepare comida para 4 + BP criaturas; no fim desse descanso, quem comeu e gastar Dados de Vida recupera +1d8 PV adicionais.\n- Guloseimas Revigorantes: após 1 h ou Descanso Longo, prepare BP guloseimas (válidas 8 h); Ação Bônus: consumir uma e ganhar PV Temporários = BP.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "con",
+            "sab"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "combate-com-armas-de-arremesso",
+    "name": "Combate com Armas de Arremesso",
+    "category": "fighting_style",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Característica de Estilo de Luta"
+    },
+    "repeatable": false,
+    "text": "- +2 na jogada de dano de ataque à distância com arma de propriedade Arremesso.",
+    "grants": [
+      {
+        "kind": "passive",
+        "effect": {
+          "id": "combate-com-armas-de-arremesso",
+          "name": "Combate com Armas de Arremesso",
+          "changes": [
+            {
+              "target": "damage.ranged.bonus",
+              "op": "add",
+              "value": "2",
+              "when": null
+            }
+          ],
+          "notes": null
+        }
+      }
+    ],
+    "choices": []
+  },
+  {
+    "id": "combate-com-armas-grandes",
+    "name": "Combate com Armas Grandes",
+    "category": "fighting_style",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Característica de Estilo de Luta"
+    },
+    "repeatable": false,
+    "text": "- Ao rolar dano de arma Corpo a Corpo empunhada com as duas mãos (propriedade Duas Mãos ou Versátil), trate 1 ou 2 no dado de dano como 3.",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "combate-com-duas-armas",
+    "name": "Combate com Duas Armas",
+    "category": "fighting_style",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Característica de Estilo de Luta"
+    },
+    "repeatable": false,
+    "text": "- Ao realizar ataque adicional com arma Leve, pode adicionar o mod de atributo ao dano, se já não o estiver adicionando.",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "combate-desarmado",
+    "name": "Combate Desarmado",
+    "category": "fighting_style",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Característica de Estilo de Luta"
+    },
+    "repeatable": false,
+    "text": "- Ataque Desarmado com acerto: dano Contundente de 1d6 + mod FOR (em vez do dano normal). Se não estiver segurando arma ou Escudo, o d6 vira d8.\n- Início de cada turno: 1d4 de dano Contundente a uma criatura Imobilizada por você.",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "combatente-montado",
+    "name": "Combatente Montado",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR, DES ou SAB +1.\n- Golpe Montado: Vantagem em ataques contra criatura desmontada a 1,5 m da sua montaria.\n- Pulo Lateral: montaria faz salvaguarda de DES para evitar dano; em sucesso não sofre dano.\n- Redirecionar Ataque: ataque contra a montaria pode ser redirecionado para você.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des",
+            "sab"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "conjurador-belico",
+    "name": "Conjurador Bélico",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Característica de Conjuração ou Magia de Pacto"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: INT, SAB ou CAR +1 (máximo 20).\n- Concentração: Vantagem em salvaguardas de CON para manter Concentração.\n- Magia Reativa: como Reação, conjure magia de tempo de conjuração 1 ação, com alvo só a criatura que provocou, em vez de Ataque de Oportunidade.\n- Componentes Somáticos: pode conjurar com componente Somático mesmo com armas ou Escudo em uma ou ambas as mãos.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "conjurador-ritualista",
+    "name": "Conjurador Ritualista",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, INT, SAB ou CAR 13"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: INT, SAB ou CAR +1.\n- Magias Rituais: escolha magias de 1º círculo com Ritual, em número igual ao BP; ficam sempre preparadas, podem ser conjuradas como ritual e com qualquer espaço de magia; o atributo de conjuração é o aumentado. Ao subir o BP, adicione uma.\n- Ritual Rápido: 1× por Descanso Longo, conjure um ritual sem gastar espaço. Usos: 1 · Recupera: Descanso Longo",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "curandeiro",
+    "name": "Curandeiro",
+    "category": "origin",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": null
+    },
+    "repeatable": false,
+    "text": "- **Médico de Combate:** com Kit de Curandeiro, use Usar Objeto e gaste um uso do kit para que uma criatura a 1,5 m gaste um Dado de Vida e recupere PV = resultado do dado + BP.\n- **Cura Garantida:** ao rolar dado de cura de magia ou talento, pode rejogar 1s no dado (usar a nova jogada).",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "dadiva-da-fortitude",
+    "name": "Dádiva da Fortitude",
+    "category": "epic_boon",
+    "prereq": {
+      "min_level": 19,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 19 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo +1 (máximo 30).\n- Saúde Fortalecida: PV máximo +40. Ao recuperar PV, recupere PV adicionais = mod CON; 1× até o início do seu próximo turno.",
+    "grants": [
+      {
+        "kind": "passive",
+        "effect": {
+          "id": "dadiva-da-fortitude",
+          "name": "Dádiva da Fortitude",
+          "changes": [
+            {
+              "target": "hp.max.bonus",
+              "op": "add",
+              "value": "40",
+              "when": null
+            }
+          ],
+          "notes": null
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des",
+            "con",
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dadiva-da-proeza-em-combate",
+    "name": "Dádiva da Proeza em Combate",
+    "category": "epic_boon",
+    "prereq": {
+      "min_level": 19,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 19 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo +1 (máximo 30).\n- Pontaria Inigualável: ao errar um ataque, pode transformá-lo em acerto; 1× até o início do seu próximo turno. Usos: 1 · Recupera: início do próximo turno",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des",
+            "con",
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dadiva-da-proficiencia-em-pericia",
+    "name": "Dádiva da Proficiência em Perícia",
+    "category": "epic_boon",
+    "prereq": {
+      "min_level": 19,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 19 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo +1 (máximo 30).\n- Assecla Completo: proficiência em todas as perícias.\n- Especialização: uma perícia proficiente à escolha, sem Especialização.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des",
+            "con",
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dadiva-da-recordacao-de-magia",
+    "name": "Dádiva da Recordação de Magia",
+    "category": "epic_boon",
+    "prereq": {
+      "min_level": 19,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 19 ou superior, Característica de Conjuração"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: INT, SAB ou CAR +1 (máximo 30).\n- Conjuração Livre: ao conjurar magia com espaço de 1º a 4º círculo, role 1d4; se o resultado for igual ao círculo do espaço, o espaço não é gasto.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dadiva-da-recuperacao",
+    "name": "Dádiva da Recuperação",
+    "category": "epic_boon",
+    "prereq": {
+      "min_level": 19,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 19 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo +1 (máximo 30).\n- Até a Morte: ao cair a 0 PV, fique com 1 PV e recupere metade do PV máximo; 1× por Descanso Longo. Usos: 1 · Recupera: Descanso Longo\n- Recuperar Vitalidade: reserva de dez d10; Ação Bônus: gaste dados e recupere PV = total; restaura no Descanso Longo. Usos: 10 dados d10 · Recupera: Descanso Longo",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des",
+            "con",
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dadiva-da-resistencia-a-energia",
+    "name": "Dádiva da Resistência à Energia",
+    "category": "epic_boon",
+    "prereq": {
+      "min_level": 19,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 19 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo +1 (máximo 30).\n- Resistência a dois tipos à escolha entre Ácido, Elétrico, Gélido, Ígneo, Necrótico, Psíquico, Radiante, Trovejante e Venenoso; troca a escolha a cada Descanso Longo.\n- Redirecionamento de Energia: Reação, quando sofre dano de um desses tipos, redirecione-o a uma criatura a 18 m sem Cobertura Total: salvaguarda de DES (CD = 8 + mod CON + BP) ou sofre 2d12 + mod CON do mesmo tipo.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des",
+            "con",
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dadiva-da-velocidade",
+    "name": "Dádiva da Velocidade",
+    "category": "epic_boon",
+    "prereq": {
+      "min_level": 19,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 19 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo +1 (máximo 30).\n- Artista de Fuga: Ação Bônus para Desengajar; encerra a condição Imobilizado em você.\n- Agilidade: Deslocamento +9 m.",
+    "grants": [
+      {
+        "kind": "passive",
+        "effect": {
+          "id": "dadiva-da-velocidade",
+          "name": "Dádiva da Velocidade",
+          "changes": [
+            {
+              "target": "speed.walk",
+              "op": "add",
+              "value": "90",
+              "when": null
+            }
+          ],
+          "notes": null
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des",
+            "con",
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dadiva-da-viagem-dimensional",
+    "name": "Dádiva da Viagem Dimensional",
+    "category": "epic_boon",
+    "prereq": {
+      "min_level": 19,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 19 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo +1 (máximo 30).\n- Passos Fugazes: após executar Atacar ou Usar Magia, pode se teleportar até 9 m para espaço desocupado à sua vista.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des",
+            "con",
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dadiva-da-visao-verdadeira",
+    "name": "Dádiva da Visão Verdadeira",
+    "category": "epic_boon",
+    "prereq": {
+      "min_level": 19,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 19 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo +1 (máximo 30).\n- Visão Verdadeira: alcance de 18 m.",
+    "grants": [
+      {
+        "kind": "sense",
+        "id": "visao-verdadeira",
+        "dm": 180
+      }
+    ],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des",
+            "con",
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dadiva-do-ataque-irresistivel",
+    "name": "Dádiva do Ataque Irresistível",
+    "category": "epic_boon",
+    "prereq": {
+      "min_level": 19,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 19 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR ou DES +1 (máximo 30).\n- Superar Defesas: dano Contundente, Cortante e Perfurante ignora Resistência.\n- Golpe Devastador: ao obter 20 natural no d20 de ataque, causa dano extra igual ao valor do atributo aumentado, do mesmo tipo do ataque.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dadiva-do-destino",
+    "name": "Dádiva do Destino",
+    "category": "epic_boon",
+    "prereq": {
+      "min_level": 19,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 19 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo +1 (máximo 30).\n- Aprimorar Destino: 2d4 como bônus ou penalidade em um d20 seu ou de criatura a 18 m; pode usar 1× até jogar Iniciativa ou completar Descanso Curto ou Longo. Usos: 1 · Recupera: Descanso Curto ou Longo",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des",
+            "con",
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dadiva-do-espirito-da-noite",
+    "name": "Dádiva do Espírito da Noite",
+    "category": "epic_boon",
+    "prereq": {
+      "min_level": 19,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 19 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo +1 (máximo 30).\n- Fundir-se com Sombras: Ação Bônus; fica Invisível em Meia-luz ou Escuridão até o fim de sua próxima ação, Ação Bônus ou Reação.\n- Forma Sombria: Resistência a todos os tipos de dano exceto Psíquico e Radiante, em Meia-luz ou Escuridão.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des",
+            "con",
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "defensivo",
+    "name": "Defensivo",
+    "category": "fighting_style",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Característica de Estilo de Luta"
+    },
+    "repeatable": false,
+    "text": "- +1 na CA enquanto usa armadura Leve, Média ou Pesada.",
+    "grants": [
+      {
+        "kind": "passive",
+        "effect": {
+          "id": "defensivo",
+          "name": "Defensivo",
+          "changes": [
+            {
+              "target": "ac.bonus",
+              "op": "add",
+              "value": "1",
+              "when": "armor_worn"
+            }
+          ],
+          "notes": null
+        }
+      }
+    ],
+    "choices": []
+  },
+  {
+    "id": "duelismo",
+    "name": "Duelismo",
+    "category": "fighting_style",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Característica de Estilo de Luta"
+    },
+    "repeatable": false,
+    "text": "- Empunhando uma arma Corpo a Corpo em uma mão e nenhuma outra arma: +2 nas jogadas de dano dessa arma.",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "duelista-defensivo",
+    "name": "Duelista Defensivo",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": [
+          [
+            "des",
+            13
+          ]
+        ]
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, DES 13"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: DES +1.\n- Aparar: com arma de propriedade Acuidade na mão, quando outra criatura acerta você com ataque corpo a corpo, use Reação para somar BP à sua CA; vale contra ataques corpo a corpo até o início do seu próximo turno.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "des"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "envenenador",
+    "name": "Envenenador",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: DES ou INT +1.\n- Veneno Potente: ao causar dano Venenoso, ignora Resistência a dano Venenoso.\n- Preparar Veneno: proficiência com Kit de Veneno; 1 h de trabalho + 50 PO de materiais produzem doses de veneno = BP. Ação Bônus: aplicar uma dose a arma ou munição; dura 1 min ou até causar dano. Ao sofrer dano do item envenenado, o alvo faz salvaguarda de CON (CD = 8 + mod do atributo aumentado + BP) ou sofre 2d8 Venenoso e fica Envenenado até o fim do seu próximo turno.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "des",
+            "int"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "esmagador",
+    "name": "Esmagador",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR ou CON +1.\n- Empurrar: 1× por turno, ao acertar com dano Contundente, empurra o alvo até 1,5 m (se não for maior que você).\n- Crítico Melhorado: ao obter Acerto Crítico com dano Contundente, jogadas de ataque contra o alvo têm Vantagem até o início do seu próximo turno.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "con"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "especialista-ambidestro",
+    "name": "Especialista Ambidestro",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, FOR ou DES 13"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR ou DES +1.\n- Combate com Duas Armas Aprimorado: ataque adicional como Ação Bônus com arma Corpo a Corpo diferente sem a propriedade Duas Mãos; sem mod no dano (exceto negativo).\n- Saque Rápido: pode desembainhar ou embainhar duas armas sem a propriedade Duas Mãos quando normalmente poderia fazer apenas uma.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "especialista-em-armaduras-leves",
+    "name": "Especialista em Armaduras Leves",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR ou DES +1.\n- Treinamento com Armadura Leve e Escudos.",
+    "grants": [
+      {
+        "kind": "armor_prof",
+        "id": "leve"
+      },
+      {
+        "kind": "armor_prof",
+        "id": "escudo"
+      }
+    ],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "especialista-em-armaduras-medias",
+    "name": "Especialista em Armaduras Médias",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Treinamento com Armadura Leve"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR ou DES +1.\n- Treinamento com Armadura Média.",
+    "grants": [
+      {
+        "kind": "armor_prof",
+        "id": "media"
+      }
+    ],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "especialista-em-armaduras-pesadas",
+    "name": "Especialista em Armaduras Pesadas",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Treinamento com Armadura Média"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: CON ou FOR +1.\n- Treinamento com Armadura Pesada.",
+    "grants": [
+      {
+        "kind": "armor_prof",
+        "id": "pesada"
+      }
+    ],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "con",
+            "for"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "especialista-em-besta",
+    "name": "Especialista em Besta",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": [
+          [
+            "des",
+            13
+          ]
+        ]
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, DES 13"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: DES +1.\n- Ignorar Recarga: ignora a propriedade Recarga de Besta de Mão, Leve e Pesada; pode recarregar sem mão livre.\n- Disparo à Queima-Roupa: ataques à distância a 1,5 m não sofrem Desvantagem.\n- Combate com Duas Armas: com Besta Leve, pode adicionar mod de atributo ao dano do ataque adicional.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "des"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "especialista-em-pericia",
+    "name": "Especialista em Perícia",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: +1 em um atributo à escolha.\n- Proficiência em Perícia: uma perícia à escolha.\n- Especialização: uma perícia proficiente à escolha.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des",
+            "con",
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      },
+      {
+        "id": "pericia",
+        "label": "Proficiência em perícia",
+        "count": "1",
+        "options": {
+          "kind": "any_skill"
+        }
+      },
+      {
+        "id": "especializacao",
+        "label": "Especialização",
+        "count": "1",
+        "options": {
+          "kind": "expertise_from_proficient"
+        }
+      }
+    ]
+  },
+  {
+    "id": "exterminador-de-conjuradores",
+    "name": "Exterminador de Conjuradores",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR ou DES +1.\n- Quebrador de Concentração: criatura que sofre dano seu tem Desvantagem na salvaguarda de Concentração.\n- Resguardo Mental: 1× por Descanso Curto ou Longo, transforme uma falha em salvaguarda de INT, SAB ou CAR em sucesso. Usos: 1 · Recupera: Descanso Curto ou Longo",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "habilidoso",
+    "name": "Habilidoso",
+    "category": "origin",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": null
+    },
+    "repeatable": true,
+    "text": "- Proficiência em três perícias ou ferramentas à escolha.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "habilidoso",
+        "label": "Perícias ou ferramentas",
+        "count": "3",
+        "options": {
+          "kind": "any_skill"
+        }
+      }
+    ]
+  },
+  {
+    "id": "imobilizador",
+    "name": "Imobilizador",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, FOR ou DES 13"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR ou DES +1.\n- Socar e Imobilizar: ao acertar com Ataque Desarmado como parte da ação Atacar, pode usar as opções Dano e Imobilizar; 1× por turno.\n- Vantagem em ataques contra criatura Imobilizada por você.\n- Imobilizador Veloz: não gasta movimento extra para mover criatura Imobilizada de tamanho igual ou menor que você.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "iniciado-em-magia",
+    "name": "Iniciado em Magia",
+    "category": "origin",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": null
+    },
+    "repeatable": true,
+    "text": "- Dois truques de Clérigo, Druida ou Mago à escolha (ver atributo abaixo).\n- Atributo de conjuração: INT, SAB ou CAR (escolhido ao adquirir; fixo).\n- Uma magia de 1º círculo da mesma lista, sempre preparada. Usos: 1 · Recupera: Descanso Longo (conjuração sem espaço de magia)\n- Substituição: ao subir de nível, pode trocar uma das magias escolhidas por outra do mesmo círculo da mesma lista.",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "interceptacao",
+    "name": "Interceptação",
+    "category": "fighting_style",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Característica de Estilo de Luta"
+    },
+    "repeatable": false,
+    "text": "- Reação: quando uma criatura à sua vista atinge outra criatura a até 1,5 m, reduz o dano causado ao alvo em 1d10 + BP. Exige Escudo ou arma Simples/Marcial na mão.",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "lider-inspirador",
+    "name": "Líder Inspirador",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, SAB ou CAR 13"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: SAB ou CAR +1.\n- Atuação Encorajadora: ao completar um Descanso Curto ou Longo, até 6 aliados a 9 m recebem PV Temporários = nível + mod do atributo aumentado.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "luta-as-cegas",
+    "name": "Luta às Cegas",
+    "category": "fighting_style",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Característica de Estilo de Luta"
+    },
+    "repeatable": false,
+    "text": "- Visão às Cegas: 3 m.",
+    "grants": [
+      {
+        "kind": "sense",
+        "id": "visao-as-cegas",
+        "dm": 30
+      }
+    ],
+    "choices": []
+  },
+  {
+    "id": "mente-agucada",
+    "name": "Mente Aguçada",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": [
+          [
+            "int",
+            13
+          ]
+        ]
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, INT 13"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: INT +1.\n- Conhecimento Vasto: proficiência ou Especialização em Arcanismo, História, Investigação, Natureza ou Religião.\n- Análise Rápida: pode executar Analisar como Ação Bônus.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "int"
+          ]
+        }
+      },
+      {
+        "id": "conhecimento-vasto",
+        "label": "Conhecimento vasto",
+        "count": "1",
+        "options": {
+          "kind": "skills",
+          "skills": [
+            "arcanismo",
+            "historia",
+            "investigacao",
+            "natureza",
+            "religiao"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "mestre-das-armas",
+    "name": "Mestre das Armas",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR ou DES +1.\n- Propriedade de Maestria: escolha um tipo de arma Simples ou Marcial com proficiência; pode usar sua Maestria. Troca a escolha a cada Descanso Longo.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "mestre-em-armaduras-medias",
+    "name": "Mestre em Armaduras Médias",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Treinamento com Armadura Média"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR ou DES +1.\n- Portador Ágil: com armadura Média, o bônus de CA por DES é +3 em vez de +2 se DES 16 ou superior.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "mestre-em-armaduras-pesadas",
+    "name": "Mestre em Armaduras Pesadas",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Treinamento com Armadura Pesada"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR ou CON +1.\n- Redução de Dano: com armadura Pesada, reduz em BP o dano Contundente, Cortante ou Perfurante de ataques contra você.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "con"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "mestre-em-armas-de-haste",
+    "name": "Mestre em Armas de Haste",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, FOR ou DES 13"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR ou DES +1.\n- Golpe de Haste: como Ação Bônus após atacar com Cajado, Lança ou arma com Extensão e Pesada, ataque com a extremidade oposta (Contundente, 1d4).\n- Golpe Reativo: como Reação, ataque criatura que entra no seu alcance.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "mestre-em-armas-grandes",
+    "name": "Mestre em Armas Grandes",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": [
+          [
+            "for",
+            13
+          ]
+        ]
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, FOR 13"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR +1.\n- Maestria em Armas Pesadas: ao atingir com arma Pesada na ação Atacar, +BP de dano.\n- Cortar: após Acerto Crítico ou reduzir criatura a 0 PV com arma Corpo a Corpo, faça um ataque extra como Ação Bônus com a mesma arma.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "mestre-em-escudos",
+    "name": "Mestre em Escudos",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Treinamento com Escudo"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR +1.\n- Golpe de Escudo: 1× por turno, como parte da ação Atacar, ao acertar criatura a 1,5 m com arma Corpo a Corpo, ataque com o Escudo; alvo faz salvaguarda de FOR (CD = 8 + mod FOR + BP) ou é empurrado 1,5 m ou fica Caído (sua escolha).\n- Interpor Escudo: se for bem-sucedido em salvaguarda de DES para metade do dano, use Reação para não sofrer dano, segurando o Escudo.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "mestre-atirador",
+    "name": "Mestre-Atirador",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": [
+          [
+            "des",
+            13
+          ]
+        ]
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, DES 13"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: DES +1.\n- Ignorar Cobertura: ataques à distância com armas ignoram Cobertura.\n- Disparo à Queima-Roupa: ataques à distância a 1,5 m não sofrem Desvantagem.\n- Tiro Longo: alcance máximo sem Desvantagem.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "des"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "musico",
+    "name": "Músico",
+    "category": "origin",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": null
+    },
+    "repeatable": false,
+    "text": "- Proficiência com três Instrumentos Musicais à escolha.\n- Canção Encorajadora: ao completar um Descanso Curto ou Longo, toque música para conceder Inspiração Heroica a um número de aliados igual ao BP.",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "perfurador",
+    "name": "Perfurador",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR ou DES +1.\n- Punção: 1× por turno, ao acertar com dano Perfurante, rejogue um dos dados de dano.\n- Crítico Melhorado: ao obter Acerto Crítico com dano Perfurante, role um dado de dano adicional.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "protetivo",
+    "name": "Protetivo",
+    "category": "fighting_style",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Característica de Estilo de Luta"
+    },
+    "repeatable": false,
+    "text": "- Reação: quando uma criatura à sua vista ataca outro alvo a até 1,5 m de você, interponha o Escudo (se estiver segurando-o): Desvantagem na jogada de ataque e nas demais jogadas dessa criatura contra o alvo até o início do seu próximo turno, enquanto você estiver a até 1,5 m dele.",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "resiliente",
+    "name": "Resiliente",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: +1 em um atributo sem proficiência em salvaguarda.\n- Proficiência em Salvaguarda com o atributo escolhido.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des",
+            "con",
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      },
+      {
+        "id": "salvaguarda",
+        "label": "Proficiência em salvaguarda",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des",
+            "con",
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "resistente",
+    "name": "Resistente",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: CON +1.\n- Desafie a Morte: Vantagem em Salvaguardas Contra Morte.\n- Recuperação Rápida: Ação Bônus; gaste um Dado de Vida e recupere PV = resultado do dado.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "con"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "sentinela",
+    "name": "Sentinela",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, FOR ou DES 13"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR ou DES +1.\n- Diligente: como Reação, faça Ataque de Oportunidade contra criatura a 1,5 m que execute Desengajar ou ataque outro alvo.\n- Deter: criatura atingida por Ataque de Oportunidade tem Deslocamento 0 até o fim do turno atual.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "sorrateiro",
+    "name": "Sorrateiro",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": [
+          [
+            "des",
+            13
+          ]
+        ]
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, DES 13"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: DES +1.\n- Visão às Cegas: 3 m.\n- Névoa de Guerra: Vantagem em Furtividade ao se Esconder em combate; ao errar um ataque escondido, o ataque não revela sua localização.",
+    "grants": [
+      {
+        "kind": "sense",
+        "id": "visao-as-cegas",
+        "dm": 30
+      }
+    ],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "des"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "sortudo",
+    "name": "Sortudo",
+    "category": "origin",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": null
+    },
+    "repeatable": false,
+    "text": "- **Pontos de Sorte:** Usos: BP · Recupera: Descanso Longo.\n- **Vantagem:** gaste 1 Ponto de Sorte para obter Vantagem em um teste de d20 seu.\n- **Desvantagem:** gaste 1 Ponto de Sorte para impor Desvantagem a uma jogada de ataque contra você.",
+    "grants": [
+      {
+        "kind": "resource",
+        "def": {
+          "id": "sortudo",
+          "name": "Pontos de Sorte",
+          "max": "@prof",
+          "recovery": {
+            "short": null,
+            "long": "all"
+          }
+        }
+      }
+    ],
+    "choices": []
+  },
+  {
+    "id": "talhador",
+    "name": "Talhador",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR ou DES +1.\n- Debilitar: 1× por turno, ao atingir com ataque que causa dano Cortante, reduza o Deslocamento do alvo em 3 m até o início do seu próximo turno.\n- Crítico Melhorado: ao obter Acerto Crítico com dano Cortante, o alvo tem Desvantagem nas jogadas de ataque até o início do seu próximo turno.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "telecinetico",
+    "name": "Telecinético",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: INT, SAB ou CAR +1.\n- Telecinese Menor: truque Mãos Mágicas sem componentes V e S; alcance +9 m; usa o atributo aumentado.\n- Empurrão Telecinético: Ação Bônus; criatura à vista a 9 m faz salvaguarda de FOR (CD = 8 + mod do atributo aumentado + BP); se falhar, é movida 1,5 m na sua direção ou para longe de você.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "telepatico",
+    "name": "Telepático",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: INT, SAB ou CAR +1.\n- Enunciado Telepático: comunicação telepática com criaturas a 18 m.\n- Detectar Pensamentos: magia sempre preparada; 1× por Descanso Longo, conjure sem espaço nem componentes; ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo",
+    "grants": [
+      {
+        "kind": "spell",
+        "spell_id": "detectar-pensamentos",
+        "always_prepared": true
+      }
+    ],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "tocado-pelas-sombras",
+    "name": "Tocado Pelas Sombras",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: INT, SAB ou CAR +1.\n- Magia Sombria: uma magia de 1º círculo das escolas Ilusão ou Necromancia, e Invisibilidade, sempre preparadas; 1× por Descanso Longo, conjure sem espaço. Usos: 1 · Recupera: Descanso Longo",
+    "grants": [
+      {
+        "kind": "spell",
+        "spell_id": "invisibilidade",
+        "always_prepared": true
+      }
+    ],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "tocado-por-fadas",
+    "name": "Tocado Por Fadas",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: INT, SAB ou CAR +1.\n- Magia Feérica: uma magia de 1º círculo das escolas Adivinhação ou Encantamento, e Passo Nebuloso, sempre preparadas; 1× por Descanso Longo, conjure sem espaço. Usos: 1 · Recupera: Descanso Longo",
+    "grants": [
+      {
+        "kind": "spell",
+        "spell_id": "passo-nebuloso",
+        "always_prepared": true
+      }
+    ],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "int",
+            "sab",
+            "car"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "treinamento-com-armas-marciais",
+    "name": "Treinamento com Armas Marciais",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR ou DES +1.\n- Proficiência com armas Marciais.",
+    "grants": [
+      {
+        "kind": "weapon_prof",
+        "id": "marciais"
+      }
+    ],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "for",
+            "des"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "valentao-de-taverna",
+    "name": "Valentão de Taverna",
+    "category": "origin",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": null
+    },
+    "repeatable": false,
+    "text": "- Ataque Desarmado Aprimorado: dano do Ataque Desarmado é 1d4 + FOR, Contundente.\n- Dano Garantido: rejogue 1s no dado de dano do Ataque Desarmado.\n- Armamento Improvisado: proficiência com armas Improvisadas.\n- Empurrar: ao acertar Ataque Desarmado como parte da ação Atacar, causa dano e empurra o alvo 1,5 m; 1× por turno.",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "velocista",
+    "name": "Velocista",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, DES ou CON 13"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: DES ou CON +1.\n- Aumento de Deslocamento: +3 m.\n- Correr em Terreno Difícil: ao executar Correr, Terreno Difícil não custa movimento adicional no restante do turno.\n- Movimentação Ágil: Ataques de Oportunidade contra você têm Desvantagem.",
+    "grants": [
+      {
+        "kind": "passive",
+        "effect": {
+          "id": "velocista",
+          "name": "Velocista",
+          "changes": [
+            {
+              "target": "speed.walk",
+              "op": "add",
+              "value": "30",
+              "when": null
+            }
+          ],
+          "notes": null
+        }
+      }
+    ],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": [
+            "des",
+            "con"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "vigoroso",
+    "name": "Vigoroso",
+    "category": "origin",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": null
+    },
+    "repeatable": false,
+    "text": "- PV máximo +2 por nível ao obter o talento; +2 PV por cada nível ganho depois.",
+    "grants": [
+      {
+        "kind": "passive",
+        "effect": {
+          "id": "vigoroso",
+          "name": "Vigoroso",
+          "changes": [
+            {
+              "target": "hp.max.bonus",
+              "op": "add",
+              "value": "2*@level",
+              "when": null
+            }
+          ],
+          "notes": null
+        }
+      }
+    ],
+    "choices": []
+  }
+]
