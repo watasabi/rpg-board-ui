@@ -200,6 +200,14 @@ pub struct DamageFlags {
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
 #[ts(export)]
 pub struct CharacterSheet {
+    /// Preenchidos pelo servidor após `derive()` (não calculados aqui — são
+    /// metadados de persistência, não derivados de regra).
+    #[serde(default)]
+    pub id: Id,
+    #[serde(default)]
+    pub version: u32,
+    #[serde(default)]
+    pub campaign_id: Option<Id>,
     pub build: CharacterBuild,
     pub state: CharacterState,
     pub abilities: BTreeMap<Ability, AbilityScore>,
@@ -1007,6 +1015,9 @@ pub fn derive(build: &CharacterBuild, state: &CharacterState, comp: &Compendium)
     let total_weight_g_final = total_weight_g;
 
     CharacterSheet {
+        id: String::new(),
+        version: 0,
+        campaign_id: None,
         build: build.clone(),
         state: state.clone(),
         abilities: abilities
