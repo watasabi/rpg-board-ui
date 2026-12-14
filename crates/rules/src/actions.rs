@@ -5,11 +5,13 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 use uuid::Uuid;
 
-use crate::character::{ActiveEffect, AppliedCondition, CharacterState, HpChoice, InventoryItem};
-use crate::content::{Compendium, EffectDef};
-use crate::derive::CharacterSheet;
-use crate::expr::{D20Mode, ExprCtx, Formula, RefValue, RngCore, RollResult};
-use crate::ids::{DamageType, Id, RecoverAmount};
+use crate::character::{
+    ActiveEffect, AppliedCondition, CharacterBuild, CharacterState, Concentration, InventoryItem,
+};
+use crate::content::{Compendium, EffectDef, Grant};
+use crate::derive::{CharacterSheet, ability_from_code, collect_grants};
+use crate::expr::{D20Mode, ExprCtx, ExprError, Formula, RefValue, RngCore, RollResult};
+use crate::ids::{Ability, DamageType, Id, RecoverAmount, Skill};
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
 #[ts(export)]
@@ -76,9 +78,88 @@ pub enum CharacterAction {
         uid: Uuid,
         qty: u32,
     },
+    UpdateItem {
+        uid: Uuid,
+        #[serde(default)]
+        equipped: Option<bool>,
+        #[serde(default)]
+        attuned: Option<bool>,
+        #[serde(default)]
+        charges: Option<u32>,
+        #[serde(default)]
+        notes: Option<String>,
+        #[serde(default)]
+        qty: Option<u32>,
+    },
     SetCurrency {
         currency: crate::character::Currency,
     },
+    ConvertCurrency {
+        from: CurrencyUnit,
+        to: CurrencyUnit,
+        amount: i64,
+    },
+    CastSpell {
+        spell_id: Id,
+        #[serde(default)]
+        slot: Option<u8>,
+        #[serde(default)]
+        pact: bool,
+    },
+    SpendSlot {
+        level: u8,
+        #[serde(default)]
+        pact: bool,
+    },
+    RecoverSlot {
+        level: u8,
+        #[serde(default)]
+        pact: bool,
+    },
+    ToggleFeature {
+        effect_id: Id,
+        active: bool,
+    },
+    UseActionEconomy {
+        kind: ActionEconomyKind,
+        value: bool,
+    },
+    MoveDm {
+        dm: u32,
+    },
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+#[serde(rename_all = "snake_case")]
+pub enum CurrencyUnit {
+    Pc,
+    Pp,
+    Pe,
+    Po,
+    Pl,
+}
+
+impl CurrencyUnit {
+    /// Valor de 1 unidade em PC (PP=10, PE=50, PO=100, PL=1000).
+    fn rate(self) -> i64 {
+        match self {
+            CurrencyUnit::Pc => 1,
+            CurrencyUnit::Pp => 10,
+            CurrencyUnit::Pe => 50,
+            CurrencyUnit::Po => 100,
+            CurrencyUnit::Pl => 1000,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+#[serde(rename_all = "snake_case")]
+pub enum ActionEconomyKind {
+    Action,
+    Bonus,
+    Reaction,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
@@ -459,5 +540,572 @@ pub fn add_item(state: &mut CharacterState, item: crate::character::ItemRef, qty
     uid
 }
 
-#[allow(dead_code)]
-fn unused_hp_choice_marker(_: HpChoice) {}
+fn currency_field(currency: &mut crate::character::Currency, unit: CurrencyUnit) -> &mut i64 {
+    match unit {
+        CurrencyUnit::Pc => &mut currency.pc,
+        CurrencyUnit::Pp => &mut currency.pp,
+        CurrencyUnit::Pe => &mut currency.pe,
+        CurrencyUnit::Po => &mut currency.po,
+        CurrencyUnit::Pl => &mut currency.pl,
+    }
+}
+
+/// Despacha uma `CharacterAction` para a função pura correspondente. Única
+/// porta de entrada usada pelo servidor — nenhuma regra de jogo é duplicada
+/// fora de `rpg_rules`.
+pub fn apply_action(
+    state: &mut CharacterState,
+    sheet: &CharacterSheet,
+    comp: &Compendium,
+    build: &CharacterBuild,
+    action: CharacterAction,
+    rng: &mut dyn RngCore,
+) -> Vec<LogEntry> {
+    match action {
+        CharacterAction::Damage {
+            amount,
+            dtype,
+            critical,
+        } => apply_damage(state, sheet, amount, dtype, critical),
+        CharacterAction::Heal { amount } => apply_heal(state, sheet, amount),
+        CharacterAction::SetTempHp { amount } => {
+            state.hp_temp = state.hp_temp.max(amount.max(0));
+            vec![LogEntry::Note {
+                message: format!("PV temporário definido: {}", state.hp_temp),
+            }]
+        }
+        CharacterAction::SetHp { value } => {
+            state.hp_current = value.clamp(0, sheet.hp_max.max(0));
+            vec![LogEntry::Note {
+                message: format!("PV definido: {}", state.hp_current),
+            }]
+        }
+        CharacterAction::ApplyCondition {
+            condition_id,
+            rounds,
+        } => {
+            state.conditions.push(AppliedCondition {
+                condition_id: condition_id.clone(),
+                source: "ação".to_string(),
+                rounds,
+            });
+            vec![LogEntry::ConditionApplied { condition_id }]
+        }
+        CharacterAction::RemoveCondition { condition_id } => {
+            state.conditions.retain(|c| c.condition_id != condition_id);
+            vec![LogEntry::ConditionRemoved { condition_id }]
+        }
+        CharacterAction::SetExhaustion { level } => {
+            state.exhaustion = level.min(6);
+            vec![LogEntry::Note {
+                message: format!("Exaustão definida: {}", state.exhaustion),
+            }]
+        }
+        CharacterAction::AddEffect {
+            effect,
+            rounds,
+            concentration_of,
+        } => {
+            state.effects.push(ActiveEffect {
+                uid: Uuid::new_v4(),
+                effect,
+                source_label: "efeito adicionado".to_string(),
+                source_character: None,
+                concentration_of,
+                rounds,
+                active: true,
+            });
+            vec![LogEntry::Note {
+                message: "Efeito adicionado".to_string(),
+            }]
+        }
+        CharacterAction::ToggleEffect { uid, active } => {
+            if let Some(e) = state.effects.iter_mut().find(|e| e.uid == uid) {
+                e.active = active;
+            }
+            vec![LogEntry::Note {
+                message: "Efeito alternado".to_string(),
+            }]
+        }
+        CharacterAction::RemoveEffect { uid } => {
+            state.effects.retain(|e| e.uid != uid);
+            vec![LogEntry::Note {
+                message: "Efeito removido".to_string(),
+            }]
+        }
+        CharacterAction::UseResource { id, amount } => {
+            *state.resources_used.entry(id).or_insert(0) += amount;
+            vec![LogEntry::Note {
+                message: "Recurso usado".to_string(),
+            }]
+        }
+        CharacterAction::RestoreResource { id, amount } => {
+            let used = state.resources_used.entry(id).or_insert(0);
+            *used = used.saturating_sub(amount);
+            vec![LogEntry::Note {
+                message: "Recurso restaurado".to_string(),
+            }]
+        }
+        CharacterAction::ShortRest { hit_dice } => {
+            let con_mod = sheet
+                .abilities
+                .get(&Ability::Con)
+                .map(|a| a.modifier)
+                .unwrap_or(0);
+            short_rest(state, comp, build, con_mod, &hit_dice, rng)
+        }
+        CharacterAction::LongRest => long_rest(state, sheet, comp, build),
+        CharacterAction::SetInspiration { value } => {
+            state.inspiration = value;
+            vec![LogEntry::Note {
+                message: "Inspiração Heroica atualizada".to_string(),
+            }]
+        }
+        CharacterAction::ResetTurn => {
+            state.turn = Default::default();
+            vec![LogEntry::Note {
+                message: "Turno reiniciado".to_string(),
+            }]
+        }
+        CharacterAction::EndConcentration => end_concentration(state),
+        CharacterAction::AddItem { item, qty } => {
+            add_item(state, item, qty);
+            vec![LogEntry::Note {
+                message: "Item adicionado".to_string(),
+            }]
+        }
+        CharacterAction::RemoveItem { uid, qty } => {
+            if let Some(inv) = state.inventory.iter_mut().find(|i| i.uid == uid) {
+                if inv.qty <= qty {
+                    state.inventory.retain(|i| i.uid != uid);
+                } else {
+                    inv.qty -= qty;
+                }
+            }
+            vec![LogEntry::Note {
+                message: "Item removido".to_string(),
+            }]
+        }
+        CharacterAction::UpdateItem {
+            uid,
+            equipped,
+            attuned,
+            charges,
+            notes,
+            qty,
+        } => {
+            if let Some(inv) = state.inventory.iter_mut().find(|i| i.uid == uid) {
+                if let Some(v) = equipped {
+                    inv.equipped = v;
+                }
+                if let Some(v) = attuned {
+                    inv.attuned = v;
+                }
+                if charges.is_some() {
+                    inv.charges = charges;
+                }
+                if let Some(v) = notes {
+                    inv.notes = v;
+                }
+                if let Some(v) = qty {
+                    inv.qty = v;
+                }
+            }
+            vec![LogEntry::Note {
+                message: "Item atualizado".to_string(),
+            }]
+        }
+        CharacterAction::SetCurrency { currency } => {
+            state.currency = currency;
+            vec![LogEntry::Note {
+                message: "Moedas atualizadas".to_string(),
+            }]
+        }
+        CharacterAction::ConvertCurrency { from, to, amount } => {
+            let amount = amount.max(0);
+            let from_field = *currency_field(&mut state.currency, from);
+            let amount = amount.min(from_field);
+            *currency_field(&mut state.currency, from) -= amount;
+            let converted = (amount * from.rate()) / to.rate();
+            *currency_field(&mut state.currency, to) += converted;
+            vec![LogEntry::Note {
+                message: "Moedas convertidas".to_string(),
+            }]
+        }
+        CharacterAction::CastSpell {
+            spell_id,
+            slot,
+            pact,
+        } => {
+            let spell = comp.spells.get(&spell_id);
+            let slot_level = slot.unwrap_or_else(|| spell.map(|s| s.level.max(1)).unwrap_or(1));
+            if pact {
+                state.pact_slots_spent += 1;
+            } else if (1..=9).contains(&slot_level) {
+                state.slots_spent[(slot_level - 1) as usize] += 1;
+            }
+            let mut log = vec![LogEntry::Note {
+                message: format!("Magia conjurada: {spell_id}"),
+            }];
+            if let Some(spell) = spell {
+                if spell.duration.concentration {
+                    if state.concentration.is_some() {
+                        log.extend(end_concentration(state));
+                    }
+                    state.concentration = Some(Concentration {
+                        spell_id: spell_id.clone(),
+                        slot: slot_level,
+                    });
+                }
+                if let Some(effect) = &spell.effect {
+                    state.effects.push(ActiveEffect {
+                        uid: Uuid::new_v4(),
+                        effect: effect.clone(),
+                        source_label: spell.name.clone(),
+                        source_character: None,
+                        concentration_of: None,
+                        rounds: None,
+                        active: true,
+                    });
+                }
+            }
+            log
+        }
+        CharacterAction::SpendSlot { level, pact } => {
+            if pact {
+                state.pact_slots_spent += 1;
+            } else if (1..=9).contains(&level) {
+                state.slots_spent[(level - 1) as usize] += 1;
+            }
+            vec![LogEntry::Note {
+                message: "Espaço de magia gasto".to_string(),
+            }]
+        }
+        CharacterAction::RecoverSlot { level, pact } => {
+            if pact {
+                state.pact_slots_spent = state.pact_slots_spent.saturating_sub(1);
+            } else if (1..=9).contains(&level) {
+                let idx = (level - 1) as usize;
+                state.slots_spent[idx] = state.slots_spent[idx].saturating_sub(1);
+            }
+            vec![LogEntry::Note {
+                message: "Espaço de magia recuperado".to_string(),
+            }]
+        }
+        CharacterAction::ToggleFeature { effect_id, active } => {
+            if active {
+                let toggle = collect_grants(build, comp)
+                    .into_iter()
+                    .find_map(|(g, _)| match g {
+                        Grant::Toggle { effect, cost } if effect.id == effect_id => {
+                            Some((effect, cost))
+                        }
+                        _ => None,
+                    });
+                if let Some((effect, cost)) = toggle {
+                    if let Some((res_id, amount)) = cost {
+                        *state.resources_used.entry(res_id).or_insert(0) += amount;
+                    }
+                    state.effects.push(ActiveEffect {
+                        uid: Uuid::new_v4(),
+                        effect,
+                        source_label: "característica ativada".to_string(),
+                        source_character: None,
+                        concentration_of: None,
+                        rounds: None,
+                        active: true,
+                    });
+                }
+            } else {
+                state.effects.retain(|e| e.effect.id != effect_id);
+            }
+            vec![LogEntry::Note {
+                message: "Característica alternada".to_string(),
+            }]
+        }
+        CharacterAction::UseActionEconomy { kind, value } => {
+            match kind {
+                ActionEconomyKind::Action => state.turn.action = value,
+                ActionEconomyKind::Bonus => state.turn.bonus = value,
+                ActionEconomyKind::Reaction => state.turn.reaction = value,
+            }
+            vec![LogEntry::Note {
+                message: "Economia de ação atualizada".to_string(),
+            }]
+        }
+        CharacterAction::MoveDm { dm } => {
+            state.turn.movement_used_dm += dm;
+            vec![LogEntry::Note {
+                message: format!("Deslocamento usado: +{dm} dm"),
+            }]
+        }
+    }
+}
+
+// ---------------------------------------------------------------- Rolagens (requisição)
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[ts(export)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum RollKind {
+    Ability {
+        ability: Ability,
+    },
+    Save {
+        ability: Ability,
+        purpose: DeathSavePurpose,
+    },
+    Skill {
+        skill: Skill,
+    },
+    Initiative,
+    Attack {
+        attack_id: String,
+    },
+    Damage {
+        attack_id: String,
+        critical: bool,
+    },
+    SpellAttack {
+        spell_id: Id,
+    },
+    SpellDamage {
+        spell_id: Id,
+        slot: u8,
+        critical: bool,
+    },
+    Heal {
+        spell_id: Id,
+        slot: u8,
+    },
+    HitDie {
+        die: u8,
+    },
+    Custom {
+        formula: String,
+    },
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+#[serde(rename_all = "snake_case")]
+pub enum RollVisibility {
+    Public,
+    Gm,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct RollRequest {
+    pub kind: RollKind,
+    #[serde(default)]
+    pub mode: Option<D20Mode>,
+    pub visibility: RollVisibility,
+}
+
+struct EmptyCtx2;
+impl ExprCtx for EmptyCtx2 {
+    fn get(&self, path: &str) -> Result<RefValue, ExprError> {
+        Err(ExprError::UnknownRef(path.to_string()))
+    }
+}
+
+/// Contexto de expressão para rolagens livres (`RollKind::Custom`), expõe os
+/// atributos e a proficiência já calculados da ficha.
+struct SheetCtx<'a> {
+    sheet: &'a CharacterSheet,
+}
+impl ExprCtx for SheetCtx<'_> {
+    fn get(&self, path: &str) -> Result<RefValue, ExprError> {
+        let parts: Vec<&str> = path.split('.').collect();
+        match parts.as_slice() {
+            ["prof"] => Ok(RefValue::Int(self.sheet.proficiency_bonus)),
+            ["abl", a, "mod"] => ability_from_code(a)
+                .and_then(|ab| self.sheet.abilities.get(&ab))
+                .map(|s| RefValue::Int(s.modifier))
+                .ok_or_else(|| ExprError::UnknownRef(path.to_string())),
+            ["abl", a, "score"] => ability_from_code(a)
+                .and_then(|ab| self.sheet.abilities.get(&ab))
+                .map(|s| RefValue::Int(s.score))
+                .ok_or_else(|| ExprError::UnknownRef(path.to_string())),
+            ["exhaustion"] => Ok(RefValue::Int(self.sheet.state.exhaustion as i64)),
+            _ => Err(ExprError::UnknownRef(path.to_string())),
+        }
+    }
+}
+
+fn simple_outcome(label: &str, result: RollResult, critical: bool) -> RollOutcome {
+    RollOutcome {
+        label: label.to_string(),
+        result,
+        mode: D20Mode::Normal,
+        breakdown: vec![],
+        nat20: false,
+        nat1: critical,
+    }
+}
+
+/// Resolve um `RollRequest` contra a ficha calculada; `None` se a referência
+/// (ataque/magia) não existir na ficha/compêndio.
+pub fn roll(
+    request: &RollRequest,
+    sheet: &CharacterSheet,
+    comp: &Compendium,
+    rng: &mut dyn RngCore,
+) -> Option<RollOutcome> {
+    let empty = EmptyCtx2;
+    match &request.kind {
+        RollKind::Ability { ability } => {
+            let bonus = sheet.abilities.get(ability)?.modifier;
+            let mode = request.mode.unwrap_or(D20Mode::Normal);
+            Some(roll_d20_check(
+                &format!("Teste de {}", ability.label()),
+                bonus,
+                mode,
+                &[],
+                &empty,
+                rng,
+            ))
+        }
+        RollKind::Save { ability, purpose } => {
+            let bonus = sheet.saves.get(ability)?.bonus;
+            let mode = request.mode.unwrap_or(D20Mode::Normal);
+            let label = match purpose {
+                DeathSavePurpose::Death => "Salvaguarda contra Morte".to_string(),
+                DeathSavePurpose::Concentration => "Salvaguarda de Concentração".to_string(),
+                DeathSavePurpose::None => format!("Salvaguarda de {}", ability.label()),
+            };
+            Some(roll_d20_check(&label, bonus, mode, &[], &empty, rng))
+        }
+        RollKind::Skill { skill } => {
+            let bonus = sheet.skills.get(skill)?.bonus;
+            let mode = request.mode.unwrap_or(D20Mode::Normal);
+            Some(roll_d20_check(
+                &format!("Teste de {}", skill.label()),
+                bonus,
+                mode,
+                &[],
+                &empty,
+                rng,
+            ))
+        }
+        RollKind::Initiative => {
+            let mode = request
+                .mode
+                .or_else(|| sheet.roll_modes.get("initiative").and_then(|m| m.mode))
+                .unwrap_or(D20Mode::Normal);
+            Some(roll_d20_check(
+                "Iniciativa",
+                sheet.initiative,
+                mode,
+                &[],
+                &empty,
+                rng,
+            ))
+        }
+        RollKind::Attack { attack_id } => {
+            let attack = sheet.attacks.iter().find(|a| &a.id == attack_id)?;
+            let mode = request
+                .mode
+                .or_else(|| sheet.roll_modes.get("attack").and_then(|m| m.mode))
+                .unwrap_or(D20Mode::Normal);
+            let extra: Vec<(Formula, String)> = sheet
+                .dice_bonuses
+                .get("attack.all.bonus")
+                .map(|v| {
+                    v.iter()
+                        .map(|d| (Formula::new(d.formula.clone()), d.label.clone()))
+                        .collect()
+                })
+                .unwrap_or_default();
+            Some(roll_d20_check(
+                &format!("Ataque: {}", attack.name),
+                attack.attack_bonus,
+                mode,
+                &extra,
+                &empty,
+                rng,
+            ))
+        }
+        RollKind::Damage {
+            attack_id,
+            critical,
+        } => {
+            let attack = sheet.attacks.iter().find(|a| &a.id == attack_id)?;
+            let r = Formula::new(attack.damage_formula.clone())
+                .eval_roll(&empty, rng, *critical)
+                .ok()?;
+            Some(simple_outcome(
+                &format!("Dano: {}", attack.name),
+                r,
+                *critical,
+            ))
+        }
+        RollKind::SpellAttack { spell_id } => {
+            let _ = comp.spells.get(spell_id)?;
+            let sc = sheet.spellcasting.values().next()?;
+            let mode = request
+                .mode
+                .or_else(|| sheet.roll_modes.get("attack").and_then(|m| m.mode))
+                .unwrap_or(D20Mode::Normal);
+            Some(roll_d20_check(
+                "Ataque de Magia",
+                sc.attack_bonus,
+                mode,
+                &[],
+                &empty,
+                rng,
+            ))
+        }
+        RollKind::SpellDamage {
+            spell_id,
+            slot,
+            critical,
+        } => {
+            let spell = comp.spells.get(spell_id)?;
+            let dmg = spell.damage.as_ref()?;
+            let mut formula = dmg.dice.0.clone();
+            if let Some(per_slot) = &dmg.per_slot {
+                let base = spell.level.max(1);
+                for _ in 0..slot.saturating_sub(base) {
+                    formula = format!("{formula}+{}", per_slot.0);
+                }
+            }
+            let r = Formula::new(formula)
+                .eval_roll(&empty, rng, *critical)
+                .ok()?;
+            Some(simple_outcome(
+                &format!("Dano de {}", spell.name),
+                r,
+                *critical,
+            ))
+        }
+        RollKind::Heal { spell_id, slot } => {
+            let spell = comp.spells.get(spell_id)?;
+            let heal = spell.heal.as_ref()?;
+            let mut formula = heal.dice.0.clone();
+            if let Some(per_slot) = &heal.per_slot {
+                let base = spell.level.max(1);
+                for _ in 0..slot.saturating_sub(base) {
+                    formula = format!("{formula}+{}", per_slot.0);
+                }
+            }
+            let r = Formula::new(formula).eval_roll(&empty, rng, false).ok()?;
+            Some(simple_outcome(&format!("Cura de {}", spell.name), r, false))
+        }
+        RollKind::HitDie { die } => {
+            let con_mod = sheet.abilities.get(&Ability::Con)?.modifier;
+            let r = Formula::new(format!("1d{die}+{con_mod}"))
+                .eval_roll(&empty, rng, false)
+                .ok()?;
+            Some(simple_outcome("Dado de Vida", r, false))
+        }
+        RollKind::Custom { formula } => {
+            let ctx = SheetCtx { sheet };
+            let r = Formula::new(formula.clone())
+                .eval_roll(&ctx, rng, false)
+                .ok()?;
+            Some(simple_outcome("Rolagem livre", r, false))
+        }
+    }
+}

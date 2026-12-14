@@ -40,7 +40,7 @@ pub const FULL_CASTER_SLOTS: [[u8; 9]; 20] = [
     [4, 3, 3, 3, 3, 2, 2, 1, 1],
 ];
 
-fn ability_from_code(s: &str) -> Option<Ability> {
+pub(crate) fn ability_from_code(s: &str) -> Option<Ability> {
     Ability::ALL.into_iter().find(|a| a.code() == s)
 }
 
@@ -152,6 +152,21 @@ pub struct PactEntry {
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
 #[ts(export)]
+pub struct AttackEntry {
+    /// Id estável: uid do item no inventário (armas do compêndio) ou `"desarmado"`.
+    pub id: String,
+    pub name: String,
+    pub attack_bonus: i64,
+    /// Fórmula de dano já resolvida (mod de atributo e bônus somados como constante).
+    pub damage_formula: String,
+    pub dtype: crate::ids::DamageType,
+    pub range: crate::content::AttackRange,
+    pub mastery: Option<Id>,
+    pub proficient: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[ts(export)]
 pub struct DiceBonus {
     pub formula: String,
     pub label: String,
@@ -202,6 +217,8 @@ pub struct CharacterSheet {
     pub spellcasting: BTreeMap<Id, SpellcastingEntry>,
     pub pact: Option<PactEntry>,
     pub resources: BTreeMap<Id, ResourceEntry>,
+    pub attacks: Vec<AttackEntry>,
+    pub attacks_per_action: u8,
     pub roll_modes: BTreeMap<String, RollModeEntry>,
     pub dice_bonuses: BTreeMap<String, Vec<DiceBonus>>,
     pub flags: DamageFlags,
@@ -322,7 +339,7 @@ fn apply_effect(agg: &mut Aggregator, effect: &EffectDef, ctx: &Ctx, gate: &Gate
 
 /// Reúne todos os `Grant`s ativos do personagem: classes/subclasses até o
 /// nível atual, espécie/linhagem, antecedente, talentos e opções escolhidas.
-fn collect_grants(build: &CharacterBuild, comp: &Compendium) -> Vec<(Grant, String)> {
+pub(crate) fn collect_grants(build: &CharacterBuild, comp: &Compendium) -> Vec<(Grant, String)> {
     let mut out = Vec::new();
     for (idx, entry) in build.classes.iter().enumerate() {
         if let Some(class) = comp.classes.get(&entry.class_id) {
@@ -501,6 +518,9 @@ pub fn derive(build: &CharacterBuild, state: &CharacterState, comp: &Compendium)
             }
             Grant::Expertise { skill } => {
                 agg.grants.insert(format!("skill-expert.{}", skill.slug()));
+            }
+            Grant::WeaponProf { id } => {
+                agg.grants.insert(format!("weapon-prof.{id}"));
             }
             Grant::Toggle { .. } => { /* ativado via ação; não entra por padrão */ }
             Grant::Resource { def } => {
@@ -825,6 +845,93 @@ pub fn derive(build: &CharacterBuild, state: &CharacterState, comp: &Compendium)
         }
     }
 
+    // -- 12. Ataques --
+    let for_mod = abilities[&Ability::For].1;
+    let mut attacks: Vec<AttackEntry> = Vec::new();
+    let damage_all_bonus = agg.adds.get("damage.all.bonus").copied().unwrap_or(0);
+    let attack_all_bonus = agg.adds.get("attack.all.bonus").copied().unwrap_or(0);
+    for inv in &state.inventory {
+        if !inv.equipped {
+            continue;
+        }
+        let ItemRef::Compendium { id: item_id } = &inv.item else {
+            continue;
+        };
+        let Some(item) = comp.items.get(item_id) else {
+            continue;
+        };
+        let Some(weapon) = &item.weapon else { continue };
+        let finesse = weapon.properties.iter().any(|p| p.id == "acuidade");
+        let is_ranged = matches!(weapon.range, crate::content::AttackRange::Ranged);
+        let abl_mod = if is_ranged {
+            des_mod
+        } else if finesse {
+            for_mod.max(des_mod)
+        } else {
+            for_mod
+        };
+        let category_slug = match weapon.category {
+            crate::content::WeaponCategory::Simple => "simples",
+            crate::content::WeaponCategory::Martial => "marciais",
+        };
+        let proficient = agg.grants.contains(&format!("weapon-prof.{category_slug}"))
+            || agg.grants.contains(&format!("weapon-prof.{item_id}"));
+        let range_key = if is_ranged { "ranged" } else { "melee" };
+        let range_bonus = agg
+            .adds
+            .get(&format!("attack.{range_key}.bonus"))
+            .copied()
+            .unwrap_or(0);
+        let range_dmg_bonus = agg
+            .adds
+            .get(&format!("damage.{range_key}.bonus"))
+            .copied()
+            .unwrap_or(0);
+        let attack_bonus =
+            abl_mod + if proficient { prof } else { 0 } + attack_all_bonus + range_bonus;
+        let dmg_const = abl_mod + damage_all_bonus + range_dmg_bonus;
+        let damage_formula = if dmg_const == 0 {
+            weapon.damage.0.clone()
+        } else if dmg_const > 0 {
+            format!("{}+{}", weapon.damage.0, dmg_const)
+        } else {
+            format!("{}{}", weapon.damage.0, dmg_const)
+        };
+        let mastery = weapon
+            .mastery
+            .clone()
+            .filter(|m| build.weapon_masteries.contains(m));
+        attacks.push(AttackEntry {
+            id: inv.uid.to_string(),
+            name: item.name.clone(),
+            attack_bonus,
+            damage_formula,
+            dtype: weapon.dtype,
+            range: weapon.range,
+            mastery,
+            proficient,
+        });
+    }
+    // Ataque Desarmado: sempre disponível.
+    attacks.push(AttackEntry {
+        id: "desarmado".to_string(),
+        name: "Ataque Desarmado".to_string(),
+        attack_bonus: for_mod + prof + attack_all_bonus,
+        damage_formula: format!("{}", (1 + for_mod + damage_all_bonus).max(0)),
+        dtype: crate::ids::DamageType::Contundente,
+        range: crate::content::AttackRange::Melee,
+        mastery: None,
+        proficient: true,
+    });
+    let attacks_per_action = collect_grants(build, comp)
+        .into_iter()
+        .filter_map(|(g, _)| match g {
+            Grant::AttacksPerAction { count } => Some(count),
+            _ => None,
+        })
+        .max()
+        .unwrap_or(1);
+
     // -- 12-13. Modos de rolagem e d20 bonus --
     let mut roll_modes: BTreeMap<String, RollModeEntry> = BTreeMap::new();
     for cat in ["attack", "initiative"] {
@@ -928,6 +1035,8 @@ pub fn derive(build: &CharacterBuild, state: &CharacterState, comp: &Compendium)
         spellcasting,
         pact,
         resources,
+        attacks,
+        attacks_per_action,
         roll_modes,
         dice_bonuses: agg.dice_adds,
         flags,
