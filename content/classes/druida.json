@@ -1,0 +1,1608 @@
+{
+  "id": "druida",
+  "name": "Druida",
+  "hit_die": 8,
+  "hp_fixed": 5,
+  "primary": {
+    "all_of": [
+      "sab"
+    ]
+  },
+  "saves": [
+    "int",
+    "sab"
+  ],
+  "skill_choice": {
+    "id": "druida.pericias",
+    "label": "Perícias",
+    "count": "2",
+    "options": {
+      "kind": "skills",
+      "skills": [
+        "arcanismo",
+        "lidar-com-animais",
+        "intuicao",
+        "medicina",
+        "natureza",
+        "percepcao",
+        "religiao",
+        "sobrevivencia"
+      ]
+    }
+  },
+  "weapon_profs": [
+    {
+      "kind": "weapon_prof",
+      "id": "simples"
+    }
+  ],
+  "armor_profs": [
+    {
+      "kind": "armor_prof",
+      "id": "leve"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "escudo"
+    }
+  ],
+  "tool_grants": [
+    {
+      "kind": "tool_prof",
+      "id": "kit-de-herbalismo"
+    }
+  ],
+  "tool_choices": [],
+  "starting_equipment": {
+    "a": [
+      {
+        "item_id": "armadura-de-couro",
+        "qty": 1
+      },
+      {
+        "item_id": "escudo",
+        "qty": 1
+      },
+      {
+        "item_id": "foice",
+        "qty": 1
+      },
+      {
+        "item_id": "foco-druidico-cajado",
+        "qty": 1
+      },
+      {
+        "item_id": "kit-de-explorador",
+        "qty": 1
+      },
+      {
+        "item_id": "kit-de-herbalismo",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 900,
+    "b_gold_pc": 5000
+  },
+  "multiclass_grants": [
+    {
+      "kind": "armor_prof",
+      "id": "leve"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "escudo"
+    }
+  ],
+  "progression": [
+    {
+      "key": "preparadas",
+      "label": "Magias Preparadas",
+      "kind": "int",
+      "values": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "9",
+        "10",
+        "11",
+        "12",
+        "14",
+        "15",
+        "16",
+        "16",
+        "17",
+        "17",
+        "18",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22"
+      ]
+    },
+    {
+      "key": "truques",
+      "label": "Truques",
+      "kind": "int",
+      "values": [
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ]
+    },
+    {
+      "key": "formas-selvagens",
+      "label": "Usos de Forma Selvagem",
+      "kind": "int",
+      "values": [
+        "—",
+        "2",
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4"
+      ]
+    },
+    {
+      "key": "slot-1",
+      "label": "Espaços de 1º círculo",
+      "kind": "int",
+      "values": [
+        "2",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ]
+    },
+    {
+      "key": "slot-2",
+      "label": "Espaços de 2º círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-3",
+      "label": "Espaços de 3º círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-4",
+      "label": "Espaços de 4º círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-5",
+      "label": "Espaços de 5º círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-6",
+      "label": "Espaços de 6º círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "key": "slot-7",
+      "label": "Espaços de 7º círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "key": "slot-8",
+      "label": "Espaços de 8º círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "key": "slot-9",
+      "label": "Espaços de 9º círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "druida.conjuracao",
+      "name": "Conjuração",
+      "level": 1,
+      "text": "Usa Sabedoria como atributo de conjuração; Foco Druídico como foco. Espaços de magia recuperam no Descanso Longo.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "druida.idioma-druidico",
+      "name": "Idioma Druídico",
+      "level": 1,
+      "text": "Conhece o Druídico e pode deixar mensagens ocultas nele. Falar com Animais está sempre preparada.",
+      "grants": [
+        {
+          "kind": "language",
+          "id": "druidico"
+        },
+        {
+          "kind": "spell",
+          "spell_id": "falar-com-animais",
+          "always_prepared": true
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "druida.ordem-primal",
+      "name": "Ordem Primal",
+      "level": 1,
+      "text": "Escolha uma: **Protetor** (proficiência com armas Marciais e Armadura Média) ou **Xamã** (+1 truque de Druida; proficiência em Arcanismo ou Natureza).",
+      "grants": [],
+      "choices": [
+        {
+          "id": "druida.ordem-primal",
+          "label": "Ordem Primal",
+          "count": "1",
+          "options": {
+            "kind": "ids",
+            "ids_kind": "option",
+            "ids": [
+              "druida.protetor",
+              "druida.xama"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "druida.companheiro-selvagem",
+      "name": "Companheiro Selvagem",
+      "level": 2,
+      "text": "Ação Usar Magia: gastar espaço de magia ou uso de Forma Selvagem para conjurar Convocar Familiar sem Materiais. O familiar é Feérico e desaparece ao completar Descanso Longo.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "druida.forma-selvagem",
+      "name": "Forma Selvagem",
+      "level": 2,
+      "text": "Ação Bônus para se transformar em Fera conhecida; duração em horas = metade do nível de Druida (arredondado para baixo). Trocar a forma gasta 1 uso. Formas conhecidas: 4 (nível 2; ND máx 1/4; sem Voo) · 6 (nível 4; ND máx 1/2) · 8 (nível 8; ND máx 1; Voo a partir do nível 8). Ao completar Descanso Longo, troca 1 forma conhecida.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "druida.forma-selvagem",
+            "name": "Forma Selvagem",
+            "max": "@scale.druida.formas-selvagens",
+            "recovery": {
+              "short": {
+                "amount": "1"
+              },
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "druida.aumento-de-atributo-4",
+      "name": "Aumento no Valor de Atributo",
+      "level": 4,
+      "text": "Escolha um talento Geral ou aumente valores de atributo conforme as regras do capítulo de Fundamentos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "druida.aumento-de-atributo-4",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "druida.ressurgimento-selvagem",
+      "name": "Ressurgimento Selvagem",
+      "level": 5,
+      "text": "Uma vez por turno, sem gastar ação, se não tem usos de Forma Selvagem, pode gastar um espaço de magia para recuperar 1 uso. Também pode gastar 1 uso para recuperar um espaço de 1º Círculo. Limite: 1 vez até o Descanso Longo.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "druida.ressurgimento-selvagem",
+            "name": "Ressurgimento Selvagem",
+            "max": "1",
+            "recovery": {
+              "short": null,
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "druida.furia-elemental",
+      "name": "Fúria Elemental",
+      "level": 7,
+      "text": "Escolha uma: **Ataque Primal** (1 vez por turno, ao acertar um ataque com arma, +1d8 de dano Elétrico, Gélido, Ígneo ou Trovejante) ou **Conjuração Poderosa** (+mod Sabedoria ao dano de um truque de ataque ou dano).",
+      "grants": [],
+      "choices": [
+        {
+          "id": "druida.furia-elemental",
+          "label": "Fúria Elemental",
+          "count": "1",
+          "options": {
+            "kind": "ids",
+            "ids_kind": "option",
+            "ids": [
+              "druida.ataque-primal",
+              "druida.conjuracao-poderosa"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "druida.aumento-de-atributo-8",
+      "name": "Aumento no Valor de Atributo",
+      "level": 8,
+      "text": "Escolha um talento Geral ou aumente valores de atributo conforme as regras do capítulo de Fundamentos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "druida.aumento-de-atributo-8",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "druida.aumento-de-atributo-12",
+      "name": "Aumento no Valor de Atributo",
+      "level": 12,
+      "text": "Escolha um talento Geral ou aumente valores de atributo conforme as regras do capítulo de Fundamentos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "druida.aumento-de-atributo-12",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "druida.furia-elemental-aprimorada",
+      "name": "Fúria Elemental Aprimorada",
+      "level": 15,
+      "text": "Ataque Primal: o dado passa a 2d8. Conjuração Poderosa: truques com alcance de pelo menos 3 m passam a alcance de 90 m.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "druida.aumento-de-atributo-16",
+      "name": "Aumento no Valor de Atributo",
+      "level": 16,
+      "text": "Escolha um talento Geral ou aumente valores de atributo conforme as regras do capítulo de Fundamentos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "druida.aumento-de-atributo-16",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "druida.magias-bestiais",
+      "name": "Magias Bestiais",
+      "level": 18,
+      "text": "Pode conjurar magias enquanto estiver em Forma Selvagem; componentes Material só se tiverem custo ou forem consumidos.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "druida.dadiva-epica",
+      "name": "Dádiva Épica",
+      "level": 19,
+      "text": "Escolha uma Dádiva Épica (recomendada: Dádiva da Viagem Dimensional).",
+      "grants": [],
+      "choices": [
+        {
+          "id": "druida.dadiva-epica",
+          "label": "Dádiva Épica",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "epic_boon",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "druida.arquidruida",
+      "name": "Arquidruida",
+      "level": 20,
+      "text": "**Forma Selvagem Eterna**: ao rolar Iniciativa sem usos de Forma Selvagem, recupera 1 uso. **Natureza Xamânica**: converter usos não gastos de Forma Selvagem em um único espaço de magia, cada uso contribuindo com 2º Círculo (2 usos = espaço de 4º). 1 vez até Descanso Longo. **Longevidade**: sem efeito de jogo além do envelhecimento.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "druida.arquidruida",
+            "name": "Natureza Xamânica",
+            "max": "1",
+            "recovery": {
+              "short": null,
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "subclass_level": 3,
+  "subclasses": [
+    {
+      "id": "druida.circulo-da-lua",
+      "name": "Círculo da Lua",
+      "summary": "Assuma Formas Animais para Proteger a Vida Selvagem.",
+      "text": "Assuma Formas Animais para Proteger a Vida Selvagem.",
+      "features": [
+        {
+          "id": "druida.circulo-da-lua.formas-animais",
+          "name": "Formas Animais",
+          "level": 3,
+          "text": "ND máx da Forma Selvagem = nível de Druida ÷ 3 (arredondado para baixo); CA da forma = 13 + mod Sab se maior; PV temporários = 3× nível de Druida ao se transformar.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-da-lua.magias-3",
+          "name": "Magias do Círculo da Lua",
+          "level": 3,
+          "text": "Sempre preparadas: Curar Ferimentos, Fagulha Estelar, Raio Lunar. Conjuráveis na Forma Selvagem.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "curar-ferimentos",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "fagulha-estelar",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "raio-lunar",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-da-lua.magias-5",
+          "name": "Magias do Círculo da Lua",
+          "level": 5,
+          "text": "Sempre preparada: Invocar Animais. Conjurável na Forma Selvagem.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "invocar-animais",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-da-lua.forma-animal-aprimorada",
+          "name": "Forma Animal Aprimorada",
+          "level": 6,
+          "text": "Radiância Lunar (dano Radiante ou normal por acerto). Vigor Aumentado (mod Sab em salvaguardas de Constituição).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-da-lua.magias-7",
+          "name": "Magias do Círculo da Lua",
+          "level": 7,
+          "text": "Sempre preparada: Fonte do Luar. Conjurável na Forma Selvagem.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "fonte-do-luar",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-da-lua.magias-9",
+          "name": "Magias do Círculo da Lua",
+          "level": 9,
+          "text": "Sempre preparada: Curar Ferimentos em Massa. Conjurável na Forma Selvagem.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "curar-ferimentos-em-massa",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-da-lua.passo-lunar",
+          "name": "Passo Lunar",
+          "level": 10,
+          "text": "Ação Bônus para teleportar 9 m; próximo ataque com Vantagem. Pode gastar espaço de 2º Círculo ou maior para usar sem consumir o uso.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "druida.circulo-da-lua.passo-lunar",
+                "name": "Passo Lunar",
+                "max": "max(1,@abl.sab.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-da-lua.forma-lunar",
+          "name": "Forma Lunar",
+          "level": 14,
+          "text": "Radiância Lunar aprimorada (2d10 Radiante, 1 vez por turno). Luar Compartilhado (teleporta criatura voluntária a até 3 m).",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "druida.circulo-da-terra",
+      "name": "Círculo da Terra",
+      "summary": "Celebre a Conexão com o Mundo Natural.",
+      "text": "Celebre a Conexão com o Mundo Natural.",
+      "features": [
+        {
+          "id": "druida.circulo-da-terra.auxilio-da-terra",
+          "name": "Auxílio da Terra",
+          "level": 3,
+          "text": "Usar Magia e gastar um uso de Forma Selvagem: Esfera de 3 m a até 18 m; criaturas que falham em salvaguarda de Constituição (CD da magia) sofrem 2d6 Necrótico (metade se bem-sucedidas); uma criatura recupera 2d6 PV. O dano sobe para 3d6 no nível 10 e 4d6 no nível 14.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-da-terra.magias-do-circulo",
+          "name": "Magias do Círculo da Terra",
+          "level": 3,
+          "text": "Escolha um terreno no Descanso Longo. Magias sempre preparadas do terreno: Árido (Mãos Flamejantes, Raio de Fogo, Turvar, Bola de Fogo, Malogro, Muralha de Pedra); Polar (Névoa Obscurecente, Paralisar Pessoa, Raio de Gelo, Nevasca, Tempestade Glacial, Cone de Frio); Temperado (Passo Nebuloso, Sono, Toque Chocante, Relâmpago, Movimentação Livre, Passo Arbóreo); Tropical (Bolha Ácida, Raio Nauseante, Teia, Nuvem Fétida, Polimorfia, Praga de Insetos). Magias sempre preparadas por Círculo Druídico (3, 5, 7, 9).",
+          "grants": [],
+          "choices": [
+            {
+              "id": "druida.circulo-da-terra.terreno",
+              "label": "Terreno",
+              "count": "1",
+              "options": {
+                "kind": "ids",
+                "ids_kind": "option",
+                "ids": [
+                  "druida.terra-arido",
+                  "druida.terra-polar",
+                  "druida.terra-temperado",
+                  "druida.terra-tropical"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "druida.circulo-da-terra.recuperacao-natural",
+          "name": "Recuperação Natural",
+          "level": 6,
+          "text": "Uma vez por Descanso Longo, conjure uma magia de Círculo Druídico preparada sem gastar espaço. Em Descanso Curto, recupera espaços com soma de Círculos ≤ metade do nível de Druida (arredondado para cima), sem espaço de 6º Círculo ou superior.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "druida.circulo-da-terra.recuperacao-natural",
+                "name": "Recuperação Natural",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-da-terra.protecao-natural",
+          "name": "Proteção Natural",
+          "level": 10,
+          "text": "Imune a Envenenado. Resistência ao tipo do terreno escolhido (Árido: Ígneo · Polar: Gélido · Temperado: Elétrico · Tropical: Venenoso).",
+          "grants": [
+            {
+              "kind": "passive",
+              "effect": {
+                "id": "druida.circulo-da-terra.protecao-natural.efeito",
+                "name": "Proteção Natural",
+                "changes": [
+                  {
+                    "target": "immune.cond.envenenado",
+                    "op": "grant",
+                    "value": "",
+                    "when": null
+                  }
+                ],
+                "notes": "Resistência ao tipo do terreno escolhido (Árido: Ígneo · Polar: Gélido · Temperado: Elétrico · Tropical: Venenoso)."
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-da-terra.santuario-natural",
+          "name": "Santuário Natural",
+          "level": 14,
+          "text": "Usar Magia e gastar um uso de Forma Selvagem: Cubo de 4,5 m a até 36 m por 1 min; aliados no Cubo ganham Cobertura Parcial e Resistência do terreno; Ação Bônus move o Cubo até 18 m.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "druida.circulo-das-estrelas",
+      "name": "Círculo das Estrelas",
+      "summary": "Domine os Segredos Ocultos nas Constelações.",
+      "text": "Domine os Segredos Ocultos nas Constelações.",
+      "features": [
+        {
+          "id": "druida.circulo-das-estrelas.forma-estrelada",
+          "name": "Forma Estrelada",
+          "level": 3,
+          "text": "Ação Bônus, gastando um uso de Forma Selvagem; por 10 min, Luz Plena em 3 m e Meia-luz +3 m. Escolha uma constelação: **Arqueiro** (Ação Bônus para ataque à distância a 18 m, 1d8 Radiante + mod Sab), **Dragão** (d20 de 9 ou menos conta como 10 em testes de Inteligência, Sabedoria e Concentração) ou **Taça** (magias de cura curam +1d8 + mod Sab adicionais).",
+          "grants": [
+            {
+              "kind": "toggle",
+              "effect": {
+                "id": "druida.circulo-das-estrelas.forma-estrelada.efeito",
+                "name": "Forma Estrelada",
+                "changes": [],
+                "notes": "Luz Plena em 3 m e Meia-luz +3 m por 10 min. Constelação escolhida conforme a característica."
+              },
+              "cost": [
+                "druida.forma-selvagem",
+                1
+              ]
+            }
+          ],
+          "choices": [
+            {
+              "id": "druida.circulo-das-estrelas.constelacao",
+              "label": "Constelação",
+              "count": "1",
+              "options": {
+                "kind": "ids",
+                "ids_kind": "option",
+                "ids": [
+                  "druida.constelacao-arqueiro",
+                  "druida.constelacao-dragao",
+                  "druida.constelacao-taca"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "druida.circulo-das-estrelas.mapa-estelar",
+          "name": "Mapa Estelar",
+          "level": 3,
+          "text": "Orientação e Raio Guia sempre preparadas; Raio Guia sem gastar espaço. Usos: mod Sab (mín 1). Recupera: Descanso Longo.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "orientacao",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "raio-guia",
+              "always_prepared": true
+            },
+            {
+              "kind": "resource",
+              "def": {
+                "id": "druida.circulo-das-estrelas.mapa-estelar",
+                "name": "Mapa Estelar",
+                "max": "max(1,@abl.sab.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-das-estrelas.pressagio-cosmico",
+          "name": "Presságio Cósmico",
+          "level": 6,
+          "text": "Reação quando criatura a 9 m faz teste de D20: 1d6 de bônus (Prosperidade, dados pares) ou penalidade (Infortúnio, dados ímpares). Usos: mod Sab (mín 1). Recupera: Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "druida.circulo-das-estrelas.pressagio-cosmico",
+                "name": "Presságio Cósmico",
+                "max": "max(1,@abl.sab.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-das-estrelas.constelacoes-cintilantes",
+          "name": "Constelações Cintilantes",
+          "level": 10,
+          "text": "Os dados de Forma Estrelada passam a 2d8. Dragão ganha Voo 6 m e pairar. Troca de constelação no início do turno.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-das-estrelas.repleto-de-estrelas",
+          "name": "Repleto de Estrelas",
+          "level": 14,
+          "text": "Na forma, resistência a Contundente, Cortante e Perfurante.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "druida.circulo-do-mar",
+      "name": "Círculo do Mar",
+      "summary": "Torne-se Um com as Marés e Tempestades.",
+      "text": "Torne-se Um com as Marés e Tempestades.",
+      "features": [
+        {
+          "id": "druida.circulo-do-mar.ira-do-mar",
+          "name": "Ira do Mar",
+          "level": 3,
+          "text": "Ação Bônus, gastando um uso de Forma Selvagem; Emanação de 1,5 m por 10 min. Na próxima Ação Bônus, criaturas na Emanação fazem salvaguarda de Constituição (CD da magia) ou sofrem Gélido e são empurradas 4,5 m (se Grandes ou menores). Dado de Dano = mod Sab (mín 1).",
+          "grants": [
+            {
+              "kind": "toggle",
+              "effect": {
+                "id": "druida.circulo-do-mar.ira-do-mar.efeito",
+                "name": "Ira do Mar",
+                "changes": [],
+                "notes": "Emanação de 1,5 m por 10 min. Na próxima Ação Bônus, salvaguarda de Constituição ou Gélido e empurrão de 4,5 m."
+              },
+              "cost": [
+                "druida.forma-selvagem",
+                1
+              ]
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-do-mar.magias-3",
+          "name": "Magias do Círculo do Mar",
+          "level": 3,
+          "text": "Sempre preparadas: Despedaçar, Lufada de Vento, Névoa Obscurecente, Onda Trovejante, Raio de Gelo.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "despedacar",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "lufada-de-vento",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "nevoa-obscurecente",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "onda-trovejante",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "raio-de-gelo",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-do-mar.magias-5",
+          "name": "Magias do Círculo do Mar",
+          "level": 5,
+          "text": "Sempre preparadas: Relâmpago, Respirar na Água.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "relampago",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "respirar-na-agua",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-do-mar.afinidade-aquatica",
+          "name": "Afinidade Aquática",
+          "level": 6,
+          "text": "A Emanação da Ira do Mar aumenta para 3 m. Natação = Deslocamento.",
+          "grants": [
+            {
+              "kind": "passive",
+              "effect": {
+                "id": "druida.circulo-do-mar.afinidade-aquatica.efeito",
+                "name": "Afinidade Aquática",
+                "changes": [
+                  {
+                    "target": "speed.swim",
+                    "op": "set",
+                    "value": "@speed.walk.base",
+                    "when": null
+                  }
+                ],
+                "notes": "A Emanação da Ira do Mar aumenta para 3 m."
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-do-mar.magias-7",
+          "name": "Magias do Círculo do Mar",
+          "level": 7,
+          "text": "Sempre preparadas: Controlar Água, Tempestade Glacial.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "controlar-agua",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "tempestade-glacial",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-do-mar.magias-9",
+          "name": "Magias do Círculo do Mar",
+          "level": 9,
+          "text": "Sempre preparadas: Invocar Elemental, Paralisar Monstro.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "invocar-elemental",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "paralisar-monstro",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-do-mar.filho-da-tempestade",
+          "name": "Filho da Tempestade",
+          "level": 10,
+          "text": "Voo = Deslocamento. Resistência a Elétrico, Gélido e Trovejante.",
+          "grants": [
+            {
+              "kind": "passive",
+              "effect": {
+                "id": "druida.circulo-do-mar.filho-da-tempestade.efeito",
+                "name": "Filho da Tempestade",
+                "changes": [
+                  {
+                    "target": "speed.fly",
+                    "op": "set",
+                    "value": "@speed.walk.base",
+                    "when": null
+                  },
+                  {
+                    "target": "resist.eletrico",
+                    "op": "grant",
+                    "value": "",
+                    "when": null
+                  },
+                  {
+                    "target": "resist.gelido",
+                    "op": "grant",
+                    "value": "",
+                    "when": null
+                  },
+                  {
+                    "target": "resist.trovejante",
+                    "op": "grant",
+                    "value": "",
+                    "when": null
+                  }
+                ],
+                "notes": null
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-do-mar.manifestacao-oceanica",
+          "name": "Manifestação Oceânica",
+          "level": 14,
+          "text": "Emanação ao redor de criatura voluntária a até 18 m; gastar 2 usos de Forma Selvagem para incluir a si mesmo.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "druida.protetor",
+      "name": "Protetor",
+      "prereq_text": null,
+      "text": "Proficiência com armas Marciais e Armadura Média.",
+      "grants": [
+        {
+          "kind": "weapon_prof",
+          "id": "marciais"
+        },
+        {
+          "kind": "armor_prof",
+          "id": "media"
+        }
+      ],
+      "min_level": 1
+    },
+    {
+      "id": "druida.xama",
+      "name": "Xamã",
+      "prereq_text": null,
+      "text": "+1 truque de Druida; proficiência em Arcanismo ou Natureza.",
+      "grants": [],
+      "min_level": 1
+    },
+    {
+      "id": "druida.ataque-primal",
+      "name": "Ataque Primal",
+      "prereq_text": null,
+      "text": "1 vez por turno, ao acertar um ataque com arma, +1d8 de dano Elétrico, Gélido, Ígneo ou Trovejante. No nível 15, o dado passa a 2d8.",
+      "grants": [
+        {
+          "kind": "passive",
+          "effect": {
+            "id": "druida.ataque-primal.efeito",
+            "name": "Ataque Primal",
+            "changes": [
+              {
+                "target": "damage.all.bonus",
+                "op": "add",
+                "value": "1d8",
+                "when": null
+              }
+            ],
+            "notes": "1 vez por turno, ao acertar um ataque com arma."
+          }
+        }
+      ],
+      "min_level": 7
+    },
+    {
+      "id": "druida.conjuracao-poderosa",
+      "name": "Conjuração Poderosa",
+      "prereq_text": null,
+      "text": "+mod Sabedoria ao dano de um truque de ataque ou dano. No nível 15, truques com alcance de pelo menos 3 m passam a alcance de 90 m.",
+      "grants": [
+        {
+          "kind": "passive",
+          "effect": {
+            "id": "druida.conjuracao-poderosa.efeito",
+            "name": "Conjuração Poderosa",
+            "changes": [],
+            "notes": "+mod Sabedoria ao dano de um truque de ataque ou dano."
+          }
+        }
+      ],
+      "min_level": 7
+    },
+    {
+      "id": "druida.constelacao-arqueiro",
+      "name": "Arqueiro",
+      "prereq_text": null,
+      "text": "Ação Bônus para ataque à distância a 18 m, 1d8 Radiante + mod Sab.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "druida.constelacao-dragao",
+      "name": "Dragão",
+      "prereq_text": null,
+      "text": "d20 de 9 ou menos conta como 10 em testes de Inteligência, Sabedoria e Concentração.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "druida.constelacao-taca",
+      "name": "Taça",
+      "prereq_text": null,
+      "text": "Magias de cura curam +1d8 + mod Sab adicionais.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "druida.terra-arido",
+      "name": "Árido",
+      "prereq_text": null,
+      "text": "Mãos Flamejantes, Raio de Fogo, Turvar, Bola de Fogo, Malogro, Muralha de Pedra. Resistência a Ígneo após o nível 10 (Proteção Natural).",
+      "grants": [
+        {
+          "kind": "spell",
+          "spell_id": "maos-flamejantes",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "raio-de-fogo",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "turvar",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "bola-de-fogo",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "malogro",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "muralha-de-pedra",
+          "always_prepared": true
+        }
+      ],
+      "min_level": 3
+    },
+    {
+      "id": "druida.terra-polar",
+      "name": "Polar",
+      "prereq_text": null,
+      "text": "Névoa Obscurecente, Paralisar Pessoa, Raio de Gelo, Nevasca, Tempestade Glacial, Cone de Frio. Resistência a Gélido após o nível 10 (Proteção Natural).",
+      "grants": [
+        {
+          "kind": "spell",
+          "spell_id": "nevoa-obscurecente",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "paralisar-pessoa",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "raio-de-gelo",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "nevasca",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "tempestade-glacial",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "cone-de-frio",
+          "always_prepared": true
+        }
+      ],
+      "min_level": 3
+    },
+    {
+      "id": "druida.terra-temperado",
+      "name": "Temperado",
+      "prereq_text": null,
+      "text": "Passo Nebuloso, Sono, Toque Chocante, Relâmpago, Movimentação Livre, Passo Arbóreo. Resistência a Elétrico após o nível 10 (Proteção Natural).",
+      "grants": [
+        {
+          "kind": "spell",
+          "spell_id": "passo-nebuloso",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "sono",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "toque-chocante",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "relampago",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "movimentacao-livre",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "passo-arboreo",
+          "always_prepared": true
+        }
+      ],
+      "min_level": 3
+    },
+    {
+      "id": "druida.terra-tropical",
+      "name": "Tropical",
+      "prereq_text": null,
+      "text": "Bolha Ácida, Raio Nauseante, Teia, Nuvem Fétida, Polimorfia, Praga de Insetos. Resistência a Venenoso após o nível 10 (Proteção Natural).",
+      "grants": [
+        {
+          "kind": "spell",
+          "spell_id": "bolha-acida",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "raio-nauseante",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "teia",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "nuvem-fetida",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "polimorfia",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "praga-de-insetos",
+          "always_prepared": true
+        }
+      ],
+      "min_level": 3
+    }
+  ],
+  "spellcasting": {
+    "ability": "sab",
+    "kind": "full",
+    "cantrips_col": "truques",
+    "prepared_col": "preparadas",
+    "slots_cols": [
+      "slot-1",
+      "slot-2",
+      "slot-3",
+      "slot-4",
+      "slot-5",
+      "slot-6",
+      "slot-7",
+      "slot-8",
+      "slot-9"
+    ],
+    "spell_list": [
+      "acudir-os-moribundos",
+      "arte-druidica",
+      "bordao-mistico",
+      "chicote-de-espinhos",
+      "criar-chamas",
+      "elementalismo",
+      "fagulha-estelar",
+      "mensagem",
+      "orientacao",
+      "rajada-de-veneno",
+      "reparar",
+      "resistencia",
+      "trovao",
+      "amizade-animal",
+      "bom-fruto",
+      "criar-ou-destruir-agua",
+      "curar-ferimentos",
+      "detectar-magia",
+      "detectar-veneno-e-doenca",
+      "emaranhar",
+      "enfeiticar-pessoa",
+      "faca-de-gelo",
+      "falar-com-animais",
+      "fogo-das-fadas",
+      "nevoa-obscurecente",
+      "onda-trovejante",
+      "palavra-curativa",
+      "passos-largos",
+      "protecao-contra-o-bem-e-o-mal",
+      "purificar-alimentos-e-bebidas",
+      "salto",
+      "aprimorar-atributo",
+      "augurio",
+      "aumentar-reduzir",
+      "auxilio",
+      "chama-continua",
+      "crescer-espinhos",
+      "encontrar-armadilhas",
+      "esfera-flamejante",
+      "esquentar-metal",
+      "invocar-fera",
+      "lamina-flamejante",
+      "localizar-animais-ou-plantas",
+      "localizar-objeto",
+      "lufada-de-vento",
+      "mensageiro-animal",
+      "paralisar-pessoa",
+      "passo-sem-rastro",
+      "pele-casca",
+      "protecao-contra-veneno",
+      "raio-lunar",
+      "restauracao-menor",
+      "sentido-feral",
+      "visao-no-escuro",
+      "arma-elemental",
+      "aura-de-vitalidade",
+      "caminhar-sobre-as-aguas",
+      "convocar-feerico",
+      "convocar-relampagos",
+      "crescimento-de-plantas",
+      "dissipar-magia",
+      "falar-com-plantas",
+      "invocar-animais",
+      "luz-do-dia",
+      "mesclar-se-as-rochas",
+      "muralha-de-vento",
+      "nevasca",
+      "protecao-contra-energia",
+      "respirar-na-agua",
+      "revivificar",
+      "simular-morte",
+      "confusao",
+      "controlar-agua",
+      "convocar-elemental",
+      "dominar-fera",
+      "enfeiticar-monstro",
+      "escudo-ardente",
+      "fonte-do-luar",
+      "inseto-gigante",
+      "invocar-elementais-menores",
+      "invocar-seres-da-floresta",
+      "localizar-criatura",
+      "malogro",
+      "moldar-rochas",
+      "movimentacao-livre",
+      "muralha-de-fogo",
+      "pele-rocha",
+      "polimorfia",
+      "pressagio",
+      "tempestade-glacial",
+      "terreno-alucinatorio",
+      "vinha-agarradora",
+      "ancora-planar",
+      "comunhao-com-a-natureza",
+      "cone-de-frio",
+      "contagio",
+      "cupula-antivida",
+      "curar-ferimentos-em-massa",
+      "despertar",
+      "invocar-elemental",
+      "missao",
+      "muralha-de-pedra",
+      "passo-arboreo",
+      "praga-de-insetos",
+      "reencarnar",
+      "restauracao-maior",
+      "videncia",
+      "banquete-de-herois",
+      "caminhar-no-vento",
+      "cura-completa",
+      "de-carne-para-pedra",
+      "encontrar-o-caminho",
+      "invocar-feerico",
+      "mover-terra",
+      "muralha-de-espinhos",
+      "raio-solar",
+      "transporte-via-plantas",
+      "inverter-a-gravidade",
+      "miragem-arcana",
+      "regeneracao",
+      "simbolo",
+      "tempestade-de-fogo",
+      "transicao-planar",
+      "antipatia-simpatia",
+      "controlar-o-clima",
+      "explosao-solar",
+      "formas-animais",
+      "nuvem-incendiaria",
+      "suplicio",
+      "terremoto",
+      "tsunami",
+      "metamorfose",
+      "ressurreicao-verdadeira",
+      "sexto-sentido",
+      "tempestade-da-vinganca"
+    ]
+  }
+}

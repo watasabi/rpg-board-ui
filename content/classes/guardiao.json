@@ -1,0 +1,1188 @@
+{
+  "id": "guardiao",
+  "name": "Guardião",
+  "hit_die": 10,
+  "hp_fixed": 6,
+  "primary": {
+    "all_of": [
+      "des",
+      "sab"
+    ]
+  },
+  "saves": [
+    "for",
+    "des"
+  ],
+  "skill_choice": {
+    "id": "guardiao.pericias",
+    "label": "Perícias",
+    "count": "3",
+    "options": {
+      "kind": "skills",
+      "skills": [
+        "atletismo",
+        "furtividade",
+        "intuicao",
+        "investigacao",
+        "lidar-com-animais",
+        "natureza",
+        "percepcao",
+        "sobrevivencia"
+      ]
+    }
+  },
+  "weapon_profs": [
+    {
+      "kind": "weapon_prof",
+      "id": "simples"
+    },
+    {
+      "kind": "weapon_prof",
+      "id": "marciais"
+    }
+  ],
+  "armor_profs": [
+    {
+      "kind": "armor_prof",
+      "id": "leve"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "media"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "escudo"
+    }
+  ],
+  "tool_grants": [],
+  "tool_choices": [],
+  "starting_equipment": {
+    "a": [
+      {
+        "item_id": "armadura-de-couro-batido",
+        "qty": 1
+      },
+      {
+        "item_id": "cimitarra",
+        "qty": 1
+      },
+      {
+        "item_id": "espada-curta",
+        "qty": 1
+      },
+      {
+        "item_id": "arco-longo",
+        "qty": 1
+      },
+      {
+        "item_id": "flecha",
+        "qty": 20
+      },
+      {
+        "item_id": "aljava",
+        "qty": 1
+      },
+      {
+        "item_id": "ramo-de-visco",
+        "qty": 1
+      },
+      {
+        "item_id": "kit-de-aventureiro",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 700,
+    "b_gold_pc": 15000
+  },
+  "multiclass_grants": [
+    {
+      "kind": "weapon_prof",
+      "id": "marciais"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "leve"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "media"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "escudo"
+    }
+  ],
+  "progression": [
+    {
+      "key": "preparadas",
+      "label": "Magias Preparadas",
+      "kind": "int",
+      "values": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "6",
+        "7",
+        "7",
+        "9",
+        "9",
+        "10",
+        "10",
+        "11",
+        "11",
+        "12",
+        "12",
+        "14",
+        "14",
+        "15",
+        "15"
+      ]
+    },
+    {
+      "key": "marca-do-predador",
+      "label": "Usos de Marca",
+      "kind": "int",
+      "values": [
+        "2",
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "5",
+        "5",
+        "5",
+        "5",
+        "6",
+        "6",
+        "6",
+        "6"
+      ]
+    },
+    {
+      "key": "slot-1",
+      "label": "Espaços de 1º círculo",
+      "kind": "int",
+      "values": [
+        "2",
+        "2",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ]
+    },
+    {
+      "key": "slot-2",
+      "label": "Espaços de 2º círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-3",
+      "label": "Espaços de 3º círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-4",
+      "label": "Espaços de 4º círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-5",
+      "label": "Espaços de 5º círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "2",
+        "2"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "guardiao.conjuracao",
+      "name": "Conjuração",
+      "level": 1,
+      "text": "Usa Sabedoria como atributo de conjuração; Foco Druídico como foco. Magias recomendadas no nível 1: Curar Ferimentos e Golpe Constritor. Espaços de magia conforme a Progressão; recuperam no Descanso Longo.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "guardiao.inimigo-favorito",
+      "name": "Inimigo Favorito",
+      "level": 1,
+      "text": "Marca do Predador está sempre preparada. Pode conjurá-la sem gastar espaço um número de vezes igual aos usos da coluna Usos de Marca do Predador. Recupera no Descanso Longo.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "guardiao.inimigo-favorito",
+            "name": "Inimigo Favorito",
+            "max": "@scale.guardiao.marca-do-predador",
+            "recovery": {
+              "short": null,
+              "long": "all"
+            }
+          }
+        },
+        {
+          "kind": "spell",
+          "spell_id": "marca-do-predador",
+          "always_prepared": true
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "guardiao.maestria-em-arma",
+      "name": "Maestria em Arma",
+      "level": 1,
+      "text": "Escolha propriedades de maestria de 2 tipos de armas que domina. Pode trocar 1 escolha ao completar Descanso Longo.",
+      "grants": [
+        {
+          "kind": "weapon_mastery_count",
+          "formula": "2"
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "guardiao.estilo-de-luta",
+      "name": "Estilo de Luta",
+      "level": 2,
+      "text": "Escolha um talento de Estilo de Luta ou Combatente Druídico (2 truques de Druida; Fagulha Estelar e Orientação recomendadas; atributo Sabedoria).",
+      "grants": [],
+      "choices": [
+        {
+          "id": "guardiao.estilo-de-luta",
+          "label": "Estilo de Luta",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "fighting_style",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "guardiao.explorador-habil",
+      "name": "Explorador Hábil",
+      "level": 2,
+      "text": "Escolha uma perícia com proficiência (sem Especialização) para ganhar Especialização; 2 idiomas à escolha.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "guardiao.explorador-habil.especialidade",
+          "label": "Especialização",
+          "count": "1",
+          "options": {
+            "kind": "expertise_from_proficient"
+          }
+        },
+        {
+          "id": "guardiao.explorador-habil.idiomas",
+          "label": "Idiomas",
+          "count": "2",
+          "options": {
+            "kind": "any_language"
+          }
+        }
+      ]
+    },
+    {
+      "id": "guardiao.aumento-de-atributo-4",
+      "name": "Aumento no Valor de Atributo",
+      "level": 4,
+      "text": "Aumente atributos em +2 ou dois atributos em +1, ou escolha um talento.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "guardiao.aumento-de-atributo-4",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "guardiao.ataque-extra",
+      "name": "Ataque Extra",
+      "level": 5,
+      "text": "Ao usar a ação Atacar, faz 2 ataques.",
+      "grants": [
+        {
+          "kind": "attacks_per_action",
+          "count": 2
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "guardiao.errante",
+      "name": "Errante",
+      "level": 6,
+      "text": "Deslocamento +3 m sem Armadura Pesada. Deslocamento de Escalada e Natação = Deslocamento.",
+      "grants": [
+        {
+          "kind": "passive",
+          "effect": {
+            "id": "guardiao.errante.efeito",
+            "name": "Errante",
+            "changes": [
+              {
+                "target": "speed.walk",
+                "op": "add",
+                "value": "30",
+                "when": null
+              },
+              {
+                "target": "speed.climb",
+                "op": "set",
+                "value": "@speed.walk.base",
+                "when": null
+              },
+              {
+                "target": "speed.swim",
+                "op": "set",
+                "value": "@speed.walk.base",
+                "when": null
+              }
+            ],
+            "notes": "O bônus de +3 m não se aplica quando você usa Armadura Pesada; o motor não tem condição para isso (ver relatório)."
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "guardiao.especialista",
+      "name": "Especialista",
+      "level": 9,
+      "text": "Escolha 2 perícias com proficiência para ganhar Especialização.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "guardiao.especialista",
+          "label": "Especialização",
+          "count": "2",
+          "options": {
+            "kind": "expertise_from_proficient"
+          }
+        }
+      ]
+    },
+    {
+      "id": "guardiao.incansavel",
+      "name": "Incansável",
+      "level": 10,
+      "text": "Usar Magia: ganha PV Temporários = 1d8 + mod Sab (mín 1) para si. Usos: mod Sab (mín 1) · Recupera: Descanso Longo. Redução de Exaustão: ao completar Descanso Curto, reduz 1 nível de Exaustão (não automatizado).",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "guardiao.incansavel",
+            "name": "Incansável",
+            "max": "max(1,@abl.sab.mod)",
+            "recovery": {
+              "short": null,
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "guardiao.aumento-de-atributo-8",
+      "name": "Aumento no Valor de Atributo",
+      "level": 8,
+      "text": "Aumente atributos em +2 ou dois atributos em +1, ou escolha um talento.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "guardiao.aumento-de-atributo-8",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "guardiao.aumento-de-atributo-12",
+      "name": "Aumento no Valor de Atributo",
+      "level": 12,
+      "text": "Aumente atributos em +2 ou dois atributos em +1, ou escolha um talento.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "guardiao.aumento-de-atributo-12",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "guardiao.predador-implacavel",
+      "name": "Predador Implacável",
+      "level": 13,
+      "text": "Concentração da Marca do Predador não é quebrada por dano.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "guardiao.veu-da-natureza",
+      "name": "Véu da Natureza",
+      "level": 14,
+      "text": "Ação Bônus: fica Invisível até o início do seu próximo turno. Usos: mod Sab (mín 1) · Recupera: Descanso Longo.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "guardiao.veu-da-natureza",
+            "name": "Véu da Natureza",
+            "max": "max(1,@abl.sab.mod)",
+            "recovery": {
+              "short": null,
+              "long": "all"
+            }
+          }
+        },
+        {
+          "kind": "toggle",
+          "effect": {
+            "id": "guardiao.veu-da-natureza.ativo",
+            "name": "Véu da Natureza (ativo)",
+            "changes": [
+              {
+                "target": "cond.invisivel",
+                "op": "grant",
+                "value": "",
+                "when": null
+              }
+            ],
+            "notes": null
+          },
+          "cost": [
+            "guardiao.veu-da-natureza",
+            1
+          ]
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "guardiao.aumento-de-atributo-16",
+      "name": "Aumento no Valor de Atributo",
+      "level": 16,
+      "text": "Aumente atributos em +2 ou dois atributos em +1, ou escolha um talento.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "guardiao.aumento-de-atributo-16",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "guardiao.cacador-preciso",
+      "name": "Caçador Preciso",
+      "level": 17,
+      "text": "Vantagem em jogadas de ataque contra criatura marcada pela Marca do Predador (não automatizado: o motor não rastreia a marca).",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "guardiao.sentidos-selvagens",
+      "name": "Sentidos Selvagens",
+      "level": 18,
+      "text": "Visão às Cegas 9 m.",
+      "grants": [
+        {
+          "kind": "sense",
+          "id": "visao-as-cegas",
+          "dm": 90
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "guardiao.dadiva-epica",
+      "name": "Dádiva Épica",
+      "level": 19,
+      "text": "Escolha uma Dádiva Épica (recomendada: Dádiva da Viagem Dimensional).",
+      "grants": [],
+      "choices": [
+        {
+          "id": "guardiao.dadiva-epica",
+          "label": "Dádiva Épica",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "epic_boon",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "guardiao.matador-de-inimigos-favoritos",
+      "name": "Matador de Inimigos Favoritos",
+      "level": 20,
+      "text": "O dado de dano da Marca do Predador passa a ser d10.",
+      "grants": [],
+      "choices": []
+    }
+  ],
+  "subclass_level": 3,
+  "subclasses": [
+    {
+      "id": "guardiao.andarilho-feerico",
+      "name": "Andarilho Feérico",
+      "summary": "Empunhe o Deleite e a Fúria Feérica.",
+      "text": "Empunhe o Deleite e a Fúria Feérica.",
+      "features": [
+        {
+          "id": "guardiao.andarilho-feerico.glamour-transcendental",
+          "name": "Glamour Transcendental",
+          "level": 3,
+          "text": "Testes de Carisma recebem +mod Sab (mín +1). Ganha proficiência em Atuação, Enganação ou Persuasão.",
+          "grants": [
+            {
+              "kind": "passive",
+              "effect": {
+                "id": "guardiao.andarilho-feerico.glamour-transcendental.efeito",
+                "name": "Glamour Transcendental",
+                "changes": [
+                  {
+                    "target": "check.car.bonus",
+                    "op": "add",
+                    "value": "max(1,@abl.sab.mod)",
+                    "when": null
+                  }
+                ],
+                "notes": null
+              }
+            }
+          ],
+          "choices": [
+            {
+              "id": "guardiao.andarilho-feerico.glamour-transcendental.pericia",
+              "label": "Proficiência",
+              "count": "1",
+              "options": {
+                "kind": "skills",
+                "skills": [
+                  "atuacao",
+                  "enganacao",
+                  "persuasao"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "guardiao.andarilho-feerico.golpes-terriveis",
+          "name": "Golpes Terríveis",
+          "level": 3,
+          "text": "1 vez por turno ao acertar com arma, +1d4 de dano Psíquico (+1d6 no nível 11). Não automatizado: o motor não tem bônus de dano por turno nem dtype na mudança.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.andarilho-feerico.magias",
+          "name": "Magias do Andarilho Feérico",
+          "level": 3,
+          "text": "Sempre preparadas: 3 Enfeitiçar Pessoa · 5 Passo Nebuloso · 9 Convocar Feérico · 13 Porta Dimensional · 17 Despistar.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "enfeiticar-pessoa",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "passo-nebuloso",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "convocar-feerico",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "porta-dimensional",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "despistar",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guardiao.andarilho-feerico.davidas-de-faeria",
+          "name": "Dádivas de Faéria",
+          "level": 3,
+          "text": "Efeitos cosméticos (1d6).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.andarilho-feerico.detalhe-sedutor",
+          "name": "Detalhe Sedutor",
+          "level": 7,
+          "text": "Vantagem em salvaguardas contra Amedrontado e Enfeitiçado. Reação quando uma criatura à vista a 36 m tem sucesso nessas salvaguardas: a criatura faz salvaguarda de Sabedoria (CD da magia); se falhar, fica Amedrontada ou Enfeitiçada por 1 min, repetindo a salvaguarda no fim de cada turno.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.andarilho-feerico.reforcos-feericos",
+          "name": "Reforços Feéricos",
+          "level": 11,
+          "text": "Convocar Feérico sem Material; 1 vez sem espaço (recupera no Descanso Longo); pode remover Concentração e usar duração de 1 min.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.andarilho-feerico.andarilho-nebuloso",
+          "name": "Andarilho Nebuloso",
+          "level": 15,
+          "text": "Passo Nebuloso sem espaço, mod Sab (mín 1) vezes; leva criatura voluntária a até 1,5 m. Usos: mod Sab (mín 1) · Recupera: Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "guardiao.andarilho-feerico.andarilho-nebuloso",
+                "name": "Andarilho Nebuloso",
+                "max": "max(1,@abl.sab.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "guardiao.cacador",
+      "name": "Caçador",
+      "summary": "Proteja a Natureza e as Pessoas da Destruição.",
+      "text": "Proteja a Natureza e as Pessoas da Destruição.",
+      "features": [
+        {
+          "id": "guardiao.cacador.conhecimento-do-cacador",
+          "name": "Conhecimento do Caçador",
+          "level": 3,
+          "text": "Sabe as imunidades, resistências e vulnerabilidades de criatura marcada pela Marca do Predador (não automatizado).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.cacador.presa-do-cacador",
+          "name": "Presa do Caçador",
+          "level": 3,
+          "text": "Escolha uma (troca no Descanso Curto ou Longo). Assassino de Colossos: +1d8 de dano 1 vez por turno contra criatura com PV abaixo do máximo. Destruidor de Hordas: ataque extra contra criatura a 1,5 m do alvo.",
+          "grants": [],
+          "choices": [
+            {
+              "id": "guardiao.cacador.presa-do-cacador",
+              "label": "Presa do Caçador",
+              "count": "1",
+              "options": {
+                "kind": "ids",
+                "ids_kind": "option",
+                "ids": [
+                  "guardiao.assassino-de-colossos",
+                  "guardiao.destruidor-de-hordas"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "guardiao.cacador.tatica-defensiva",
+          "name": "Táticas Defensivas",
+          "level": 7,
+          "text": "Escolha uma (troca no Descanso Curto ou Longo): Defesa Contra Ataques Múltiplos ou Escapar de Hordas.",
+          "grants": [],
+          "choices": [
+            {
+              "id": "guardiao.cacador.tatica-defensiva",
+              "label": "Táticas Defensivas",
+              "count": "1",
+              "options": {
+                "kind": "ids",
+                "ids_kind": "option",
+                "ids": [
+                  "guardiao.defesa-contra-ataques-multiplos",
+                  "guardiao.escapar-de-hordas"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "guardiao.cacador.presa-superior",
+          "name": "Presa do Caçador Superior",
+          "level": 11,
+          "text": "1 vez por turno, o dano da Marca do Predador também atinge criatura a 9 m da primeira (não automatizado).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.cacador.defesa-superior",
+          "name": "Defesa do Caçador Superior",
+          "level": 15,
+          "text": "Reação: Resistência ao dano sofrido e ao mesmo tipo até o fim do turno (não automatizado).",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "guardiao.senhor-das-feras",
+      "name": "Senhor das Feras",
+      "summary": "Vincule-se a uma Fera Primal.",
+      "text": "Vincule-se a uma Fera Primal.",
+      "features": [
+        {
+          "id": "guardiao.senhor-das-feras.companheiro-primal",
+          "name": "Companheiro Primal",
+          "level": 3,
+          "text": "Invoca uma fera (Amigável, obedece). Ação Bônus para comandá-la. Escolha o tipo ao criar; troca a cada Descanso Longo. Se morreu na última hora, uma magia com espaço restaura 1 min. Fera do Céu (Pequena), Fera da Terra (Média) e Fera do Mar (Média): CA 13 + mod Sab; Golpe da Fera 1d4 + 3 (Fera do Céu) ou 1d6 + 2 (Terra e Mar) + mod Sab; alvo fica Imobilizado na Fera da Terra e na Fera do Mar.",
+          "grants": [],
+          "choices": [
+            {
+              "id": "guardiao.senhor-das-feras.companheiro-primal",
+              "label": "Tipo de fera",
+              "count": "1",
+              "options": {
+                "kind": "ids",
+                "ids_kind": "option",
+                "ids": [
+                  "guardiao.fera-do-ceu",
+                  "guardiao.fera-da-terra",
+                  "guardiao.fera-do-mar"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "guardiao.senhor-das-feras.treinamento-excepcional",
+          "name": "Treinamento Excepcional",
+          "level": 7,
+          "text": "Golpe da Fera passa a 1d8 + 2 + mod Sab; +1d6 e alvo Caído se a fera se moveu 6 m antes do ataque; Ação Bônus para ordenar Ajudar, Correr, Desengajar ou Esquivar. Dano Energético opcional (não automatizado).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.senhor-das-feras.furia-bestial",
+          "name": "Fúria Bestial",
+          "level": 11,
+          "text": "Ao usar Atacar, a fera pode usar Golpe da Fera 2 vezes; ao atingir criatura marcada, dano Energético extra igual ao dano bônus da Marca do Predador (não automatizado).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.senhor-das-feras.compartilhar-magias",
+          "name": "Compartilhar Magias",
+          "level": 15,
+          "text": "Magias conjuradas em si também afetam a fera a 9 m (não automatizado).",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "guardiao.vigilante-das-sombras",
+      "name": "Vigilante das Sombras",
+      "summary": "Aproveite a Magia das Sombras para Lutar contra Seus Inimigos.",
+      "text": "Aproveite a Magia das Sombras para Lutar contra Seus Inimigos.",
+      "features": [
+        {
+          "id": "guardiao.vigilante-das-sombras.emboscador-das-sombras",
+          "name": "Emboscador das Sombras",
+          "level": 3,
+          "text": "Iniciativa += mod Sab. Golpe Terrível: 2d6 de dano Psíquico, 1 vez por turno, até mod Sab (mín 1) vezes; recupera no Descanso Longo. Impulso do Emboscador: Deslocamento +3 m no primeiro turno de combate (não automatizado). Usos: mod Sab (mín 1) · Recupera: Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "guardiao.vigilante-das-sombras.emboscador-das-sombras",
+                "name": "Golpe Terrível",
+                "max": "max(1,@abl.sab.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            },
+            {
+              "kind": "passive",
+              "effect": {
+                "id": "guardiao.vigilante-das-sombras.emboscador-das-sombras.efeito",
+                "name": "Emboscador das Sombras",
+                "changes": [
+                  {
+                    "target": "initiative.bonus",
+                    "op": "add",
+                    "value": "@abl.sab.mod",
+                    "when": null
+                  }
+                ],
+                "notes": null
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guardiao.vigilante-das-sombras.magias",
+          "name": "Magias do Vigilante das Sombras",
+          "level": 3,
+          "text": "Sempre preparadas: 3 Disfarçar-se · 5 Corda Extradimensional · 9 Medo · 13 Invisibilidade Maior · 17 Similaridade.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "disfarcar-se",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "corda-extradimensional",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "medo",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "invisibilidade-maior",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "similaridade",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guardiao.vigilante-das-sombras.visao-umbrosa",
+          "name": "Visão Umbrosa",
+          "level": 3,
+          "text": "Visão no Escuro 18 m (ou +18 m se já tiver); criaturas que dependem de Visão no Escuro não te enxergam na Escuridão.",
+          "grants": [
+            {
+              "kind": "sense",
+              "id": "visao-no-escuro",
+              "dm": 180
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guardiao.vigilante-das-sombras.mente-de-ferro",
+          "name": "Mente de Ferro",
+          "level": 7,
+          "text": "Proficiência em salvaguardas de Sabedoria.",
+          "grants": [
+            {
+              "kind": "save_prof",
+              "ability": "sab"
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guardiao.vigilante-das-sombras.torrente",
+          "name": "Torrente do Vigilante",
+          "level": 11,
+          "text": "Golpe Terrível passa a 2d8; efeitos adicionais: Golpe Repentino (ataque extra contra criatura a 1,5 m) e Medo em Massa (salvaguarda de Sabedoria contra a CD; falha = Amedrontado até o início do próximo turno) (não automatizado).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.vigilante-das-sombras.esquiva-sombria",
+          "name": "Esquiva Sombria",
+          "level": 15,
+          "text": "Reação ao sofrer ataque: impõe Desvantagem nessa jogada; se o ataque acertar ou errar, teleporta até 9 m para espaço desocupado à vista (não automatizado).",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "guardiao.assassino-de-colossos",
+      "name": "Assassino de Colossos",
+      "prereq_text": null,
+      "text": "+1d8 de dano 1 vez por turno contra criatura com PV abaixo do máximo.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guardiao.destruidor-de-hordas",
+      "name": "Destruidor de Hordas",
+      "prereq_text": null,
+      "text": "Ataque extra contra criatura a 1,5 m do alvo.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guardiao.defesa-contra-ataques-multiplos",
+      "name": "Defesa Contra Ataques Múltiplos",
+      "prereq_text": null,
+      "text": "Táticas Defensivas do Caçador: reduz o dano de ataques múltiplos (troca no Descanso Curto ou Longo).",
+      "grants": [],
+      "min_level": 7
+    },
+    {
+      "id": "guardiao.escapar-de-hordas",
+      "name": "Escapar de Hordas",
+      "prereq_text": null,
+      "text": "Táticas Defensivas do Caçador: Ataques de Oportunidade contra você têm Desvantagem.",
+      "grants": [],
+      "min_level": 7
+    },
+    {
+      "id": "guardiao.fera-do-ceu",
+      "name": "Fera do Céu",
+      "prereq_text": null,
+      "text": "Pequena. CA 13 + mod Sab; Deslocamento 3 m, Voo 18 m; Golpe da Fera 1d4 + 3 + mod Sab Cortante.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guardiao.fera-da-terra",
+      "name": "Fera da Terra",
+      "prereq_text": null,
+      "text": "Média. CA 13 + mod Sab; Deslocamento 12 m, Escalada 12 m; Golpe da Fera 1d6 + 2 + mod Sab Contundente ou Perfurante; alvo fica Imobilizado.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guardiao.fera-do-mar",
+      "name": "Fera do Mar",
+      "prereq_text": null,
+      "text": "Média. CA 13 + mod Sab; Deslocamento 1,5 m, Natação 18 m, Visão no Escuro 18 m; Golpe da Fera 1d6 + 2 + mod Sab Contundente ou Perfurante; alvo fica Imobilizado (CD = CD da magia).",
+      "grants": [],
+      "min_level": 3
+    }
+  ],
+  "spellcasting": {
+    "ability": "sab",
+    "kind": "half",
+    "cantrips_col": null,
+    "prepared_col": "preparadas",
+    "slots_cols": [
+      "slot-1",
+      "slot-2",
+      "slot-3",
+      "slot-4",
+      "slot-5"
+    ],
+    "pact_slots_col": null,
+    "pact_level_col": null,
+    "spell_list": [
+      "alarme",
+      "amizade-animal",
+      "bom-fruto",
+      "curar-ferimentos",
+      "detectar-magia",
+      "detectar-veneno-e-doenca",
+      "emaranhar",
+      "falar-com-animais",
+      "golpe-constritor",
+      "marca-do-predador",
+      "nevoa-obscurecente",
+      "passos-largos",
+      "salto",
+      "saraivada-de-espinhos",
+      "aprimorar-atributo",
+      "arma-magica",
+      "auxilio",
+      "cordao-de-flechas",
+      "crescer-espinhos",
+      "encontrar-armadilhas",
+      "invocar-fera",
+      "localizar-animais-ou-plantas",
+      "localizar-objeto",
+      "lufada-de-vento",
+      "mensageiro-animal",
+      "passo-sem-rastro",
+      "pele-casca",
+      "protecao-contra-veneno",
+      "restauracao-menor",
+      "sentido-feral",
+      "silencio",
+      "visao-no-escuro",
+      "arma-elemental",
+      "caminhar-sobre-as-aguas",
+      "convocar-feerico",
+      "crescimento-de-plantas",
+      "dissipar-magia",
+      "falar-com-plantas",
+      "flecha-relampago",
+      "indetectavel",
+      "invocar-animais",
+      "invocar-barragem",
+      "luz-do-dia",
+      "mesclar-se-as-rochas",
+      "muralha-de-vento",
+      "protecao-contra-energia",
+      "respirar-na-agua",
+      "revivificar",
+      "convocar-elemental",
+      "dominar-fera",
+      "invocar-seres-da-floresta",
+      "localizar-criatura",
+      "movimentacao-livre",
+      "pele-rocha",
+      "vinha-agarradora",
+      "aljava-veloz",
+      "comunhao-com-a-natureza",
+      "golpe-de-arco",
+      "invocar-saraivada",
+      "passo-arboreo",
+      "restauracao-maior"
+    ]
+  }
+}

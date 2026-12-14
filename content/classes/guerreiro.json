@@ -1,0 +1,1302 @@
+{
+  "id": "guerreiro",
+  "name": "Guerreiro",
+  "hit_die": 10,
+  "hp_fixed": 6,
+  "primary": {
+    "any_of": [
+      "for",
+      "des"
+    ]
+  },
+  "saves": [
+    "for",
+    "con"
+  ],
+  "skill_choice": {
+    "id": "guerreiro.pericias",
+    "label": "Perícias",
+    "count": "2",
+    "options": {
+      "kind": "skills",
+      "skills": [
+        "acrobacia",
+        "atletismo",
+        "historia",
+        "intimidacao",
+        "intuicao",
+        "lidar-com-animais",
+        "percepcao",
+        "persuasao",
+        "sobrevivencia"
+      ]
+    }
+  },
+  "weapon_profs": [
+    {
+      "kind": "weapon_prof",
+      "id": "simples"
+    },
+    {
+      "kind": "weapon_prof",
+      "id": "marciais"
+    }
+  ],
+  "armor_profs": [
+    {
+      "kind": "armor_prof",
+      "id": "leve"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "media"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "pesada"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "escudo"
+    }
+  ],
+  "tool_grants": [],
+  "tool_choices": [],
+  "starting_equipment": {
+    "a": [
+      {
+        "item_id": "cota-de-malha",
+        "qty": 1
+      },
+      {
+        "item_id": "espada-grande",
+        "qty": 1
+      },
+      {
+        "item_id": "mangual",
+        "qty": 1
+      },
+      {
+        "item_id": "azagaia",
+        "qty": 8
+      },
+      {
+        "item_id": "kit-de-explorador-de-masmorras",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 400,
+    "b_gold_pc": 15500
+  },
+  "multiclass_grants": [
+    {
+      "kind": "weapon_prof",
+      "id": "marciais"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "leve"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "media"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "escudo"
+    }
+  ],
+  "progression": [
+    {
+      "key": "recuperar-folego",
+      "kind": "int",
+      "label": "Usos de Recuperar Fôlego",
+      "values": [
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ]
+    },
+    {
+      "key": "maestrias",
+      "kind": "int",
+      "label": "Tipos de Arma com Maestria",
+      "values": [
+        "3",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "6",
+        "6",
+        "6",
+        "6",
+        "6"
+      ]
+    },
+    {
+      "key": "surto-de-acao",
+      "kind": "int",
+      "label": "Usos de Surto de Ação",
+      "values": [
+        "—",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "2",
+        "2",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "key": "indomavel",
+      "kind": "int",
+      "label": "Usos de Indomável",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1",
+        "2",
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "energia-psionica",
+      "kind": "int",
+      "label": "Dados de Energia Psiônica",
+      "values": [
+        "—",
+        "—",
+        "4",
+        "4",
+        "6",
+        "6",
+        "6",
+        "6",
+        "8",
+        "8",
+        "8",
+        "8",
+        "10",
+        "10",
+        "10",
+        "10",
+        "12",
+        "12",
+        "12",
+        "12"
+      ]
+    },
+    {
+      "key": "dados-de-superioridade",
+      "kind": "int",
+      "label": "Dados de Superioridade",
+      "values": [
+        "—",
+        "—",
+        "4",
+        "4",
+        "4",
+        "4",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "6",
+        "6",
+        "6",
+        "6",
+        "6",
+        "6"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "guerreiro.estilo-de-luta",
+      "name": "Estilo de Luta",
+      "level": 1,
+      "text": "Escolha um talento de Estilo de Luta. Pode trocar a escolha ao subir de nível.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "guerreiro.estilo-de-luta",
+          "label": "Estilo de Luta",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "fighting_style",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "guerreiro.maestria-em-arma",
+      "name": "Maestria em Arma",
+      "level": 1,
+      "text": "Escolha propriedades de maestria de 3 tipos de armas Simples ou Marciais. Pode trocar 1 escolha ao completar Descanso Longo.",
+      "grants": [
+        {
+          "kind": "weapon_mastery_count",
+          "formula": "@scale.guerreiro.maestrias"
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "guerreiro.recuperar-folego",
+      "name": "Recuperar Fôlego",
+      "level": 1,
+      "text": "Ação Bônus: recupera 1d10 + nível de Guerreiro PV.\n\nUsos: 2 (níveis 1–3) · 3 (níveis 4–9) · 4 (níveis 10–20). Recupera: 1 uso no Descanso Curto; todos no Descanso Longo.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "guerreiro.recuperar-folego",
+            "name": "Recuperar Fôlego",
+            "max": "@scale.guerreiro.recuperar-folego",
+            "recovery": {
+              "short": {
+                "amount": "1"
+              },
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "guerreiro.mente-tatica",
+      "name": "Mente Tática",
+      "level": 2,
+      "text": "Ao falhar em teste de atributo, gasta 1 uso de Recuperar Fôlego para somar 1d10 ao teste. Se ainda falhar, o uso não é gasto.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "guerreiro.surto-de-acao",
+      "name": "Surto de Ação",
+      "level": 2,
+      "text": "Ganha uma ação adicional no turno (não pode ser usada para Usar Magia).\n\nUsos: 1 (níveis 2–16) · 2 (nível 17+, mas só 1 por turno). Recupera: Descanso Curto ou Longo.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "guerreiro.surto-de-acao",
+            "name": "Surto de Ação",
+            "max": "@scale.guerreiro.surto-de-acao",
+            "recovery": {
+              "short": "all",
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "guerreiro.aumento-de-atributo-4",
+      "name": "Aumento no Valor de Atributo",
+      "level": 4,
+      "text": "Aumente atributos em +2 ou dois atributos em +1, ou escolha um talento.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "guerreiro.aumento-de-atributo-4",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "guerreiro.ajuste-tatico",
+      "name": "Ajuste Tático",
+      "level": 5,
+      "text": "Ação Bônus de Recuperar Fôlego: move até metade do Deslocamento sem provocar Ataques de Oportunidade.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "guerreiro.ataque-extra",
+      "name": "Ataque Extra",
+      "level": 5,
+      "text": "Ao usar a ação Atacar, faz 2 ataques.",
+      "grants": [
+        {
+          "kind": "attacks_per_action",
+          "count": 2
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "guerreiro.aumento-de-atributo-6",
+      "name": "Aumento no Valor de Atributo",
+      "level": 6,
+      "text": "Aumente atributos em +2 ou dois atributos em +1, ou escolha um talento.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "guerreiro.aumento-de-atributo-6",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "guerreiro.aumento-de-atributo-8",
+      "name": "Aumento no Valor de Atributo",
+      "level": 8,
+      "text": "Aumente atributos em +2 ou dois atributos em +1, ou escolha um talento.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "guerreiro.aumento-de-atributo-8",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "guerreiro.indomavel",
+      "name": "Indomável",
+      "level": 9,
+      "text": "Ao falhar em salvaguarda, pode repeti-la com bônus igual ao nível de Guerreiro.\n\nUsos: 1 (níveis 9–12) · 2 (níveis 13–16) · 3 (nível 17+). Recupera: Descanso Longo.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "guerreiro.indomavel",
+            "name": "Indomável",
+            "max": "@scale.guerreiro.indomavel",
+            "recovery": {
+              "short": null,
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "guerreiro.mestre-tatico",
+      "name": "Mestre Tático",
+      "level": 9,
+      "text": "Ao usar a propriedade de maestria de uma arma, pode substituí-la por Empurrar, Drenar ou Lentidão.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "guerreiro.dois-ataques-extras",
+      "name": "Dois Ataques Extras",
+      "level": 11,
+      "text": "Ao usar a ação Atacar, faz 3 ataques.",
+      "grants": [
+        {
+          "kind": "attacks_per_action",
+          "count": 3
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "guerreiro.aumento-de-atributo-12",
+      "name": "Aumento no Valor de Atributo",
+      "level": 12,
+      "text": "Aumente atributos em +2 ou dois atributos em +1, ou escolha um talento.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "guerreiro.aumento-de-atributo-12",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "guerreiro.ataques-estudados",
+      "name": "Ataques Estudados",
+      "level": 13,
+      "text": "Ao errar um ataque, ganha Vantagem no próximo ataque contra a mesma criatura até o fim do seu próximo turno.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "guerreiro.aumento-de-atributo-14",
+      "name": "Aumento no Valor de Atributo",
+      "level": 14,
+      "text": "Aumente atributos em +2 ou dois atributos em +1, ou escolha um talento.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "guerreiro.aumento-de-atributo-14",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "guerreiro.aumento-de-atributo-16",
+      "name": "Aumento no Valor de Atributo",
+      "level": 16,
+      "text": "Aumente atributos em +2 ou dois atributos em +1, ou escolha um talento.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "guerreiro.aumento-de-atributo-16",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "guerreiro.dadiva-epica",
+      "name": "Dádiva Épica",
+      "level": 19,
+      "text": "Escolha uma Dádiva Épica (recomendada: Dádiva da Proeza em Combate).",
+      "grants": [],
+      "choices": [
+        {
+          "id": "guerreiro.dadiva-epica",
+          "label": "Dádiva Épica",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "epic_boon",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "guerreiro.tres-ataques-extras",
+      "name": "Três Ataques Extras",
+      "level": 20,
+      "text": "Ao usar a ação Atacar, faz 4 ataques.",
+      "grants": [
+        {
+          "kind": "attacks_per_action",
+          "count": 4
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "subclass_level": 3,
+  "subclasses": [
+    {
+      "id": "guerreiro.campeao",
+      "name": "Campeão",
+      "summary": "Busque a Excelência Física em Combate.",
+      "text": "Busque a Excelência Física em Combate.",
+      "features": [
+        {
+          "id": "guerreiro.campeao.atleta-extraordinario",
+          "name": "Atleta Extraordinário",
+          "level": 3,
+          "text": "Vantagem em Iniciativa e em testes de Força (Atletismo). Após Acerto Crítico, move até metade do Deslocamento sem provocar Ataques de Oportunidade.",
+          "grants": [
+            {
+              "kind": "passive",
+              "effect": {
+                "id": "guerreiro.campeao.atleta-extraordinario.efeito",
+                "name": "Atleta Extraordinário",
+                "changes": [
+                  {
+                    "target": "initiative.adv",
+                    "op": "grant",
+                    "value": "",
+                    "when": null
+                  },
+                  {
+                    "target": "check.for.adv",
+                    "op": "grant",
+                    "value": "",
+                    "when": null
+                  }
+                ],
+                "notes": null
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.campeao.critico-aprimorado",
+          "name": "Crítico Aprimorado",
+          "level": 3,
+          "text": "Acerto Crítico com 19 ou 20 em armas e Ataques Desarmados.",
+          "grants": [
+            {
+              "kind": "passive",
+              "effect": {
+                "id": "guerreiro.campeao.critico-aprimorado.efeito",
+                "name": "Crítico Aprimorado",
+                "changes": [
+                  {
+                    "target": "crit.range",
+                    "op": "set",
+                    "value": "19",
+                    "when": null
+                  }
+                ],
+                "notes": null
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.campeao.estilo-de-luta-adicional",
+          "name": "Estilo de Luta Adicional",
+          "level": 7,
+          "text": "Escolha outro talento de Estilo de Luta.",
+          "grants": [],
+          "choices": [
+            {
+              "id": "guerreiro.campeao.estilo-de-luta-adicional",
+              "label": "Estilo de Luta",
+              "count": "1",
+              "options": {
+                "kind": "feats",
+                "category": "fighting_style",
+                "max_level_prereq": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "guerreiro.campeao.combatente-heroico",
+          "name": "Combatente Heroico",
+          "level": 10,
+          "text": "Ao iniciar o turno sem Inspiração Heroica, ganha uma.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.campeao.critico-superior",
+          "name": "Crítico Superior",
+          "level": 15,
+          "text": "Acerto Crítico com 18, 19 ou 20.",
+          "grants": [
+            {
+              "kind": "passive",
+              "effect": {
+                "id": "guerreiro.campeao.critico-superior.efeito",
+                "name": "Crítico Superior",
+                "changes": [
+                  {
+                    "target": "crit.range",
+                    "op": "set",
+                    "value": "18",
+                    "when": null
+                  }
+                ],
+                "notes": null
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.campeao.sobrevivente",
+          "name": "Sobrevivente",
+          "level": 18,
+          "text": "Vantagem em Salvaguardas Contra Morte; resultados 18–20 nessas salvaguardas contam como 20. Regeneração Heroica: no início do turno, se Sangrando e com ≥ 1 PV, recupera 5 + mod Con PV.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "guerreiro.cavaleiro-mistico",
+      "name": "Cavaleiro Místico",
+      "summary": "Fortaleça suas Habilidades de Combate com Magia Arcana.",
+      "text": "Fortaleça suas Habilidades de Combate com Magia Arcana.\n\nConjurador de 1/3 (usa a Lista de Magias de Mago); atributo de conjuração Inteligência; Foco Arcano.",
+      "features": [
+        {
+          "id": "guerreiro.cavaleiro-mistico.conjuracao",
+          "name": "Conjuração",
+          "level": 3,
+          "text": "Conjure magias de Mago com Inteligência como atributo de conjuração. Ganha 2 truques de Mago (+1 no nível 10). Recomendados: Raio de Gelo e Toque Chocante.\n\n**Espaços de magia do Cavaleiro Místico** (conforme o nível de Guerreiro):\n\n| Nível de Guerreiro | Magias Preparadas | 1º | 2º | 3º | 4º |\n|---|---|---|---|---|---|\n| 3 | 3 | 2 | — | — | — |\n| 4 | 4 | 3 | — | — | — |\n| 5 | 4 | 3 | — | — | — |\n| 6 | 4 | 3 | — | — | — |\n| 7 | 5 | 4 | 2 | — | — |\n| 8 | 6 | 4 | 2 | — | — |\n| 9 | 6 | 4 | 2 | — | — |\n| 10 | 7 | 4 | 3 | — | — |\n| 11 | 8 | 4 | 3 | — | — |\n| 12 | 8 | 4 | 3 | — | — |\n| 13 | 9 | 4 | 3 | 2 | — |\n| 14 | 10 | 4 | 3 | 2 | — |\n| 15 | 10 | 4 | 3 | 2 | — |\n| 16 | 11 | 4 | 3 | 3 | — |\n| 17 | 11 | 4 | 3 | 3 | — |\n| 18 | 11 | 4 | 3 | 3 | — |\n| 19 | 12 | 4 | 3 | 3 | 1 |\n| 20 | 13 | 4 | 3 | 3 | 1 |\n\nMagias de 1º Círculo ou superior são da Lista de Magias de Mago. Recomendadas: Escudo Arcano, Mãos Flamejantes, Salto.",
+          "grants": [],
+          "choices": [
+            {
+              "id": "guerreiro.cavaleiro-mistico.conjuracao.truques",
+              "label": "Truques de Mago",
+              "count": "2",
+              "options": {
+                "kind": "spells",
+                "list_class": "mago",
+                "max_level": 0,
+                "cantrips": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "guerreiro.cavaleiro-mistico.vinculo-com-arma",
+          "name": "Vínculo com Arma",
+          "level": 3,
+          "text": "Ritual de 1 h (pode ser concluído durante Descanso Curto); até 2 vínculos. Invoca 1 arma vinculada com Ação Bônus.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.cavaleiro-mistico.magia-de-guerra",
+          "name": "Magia de Guerra",
+          "level": 7,
+          "text": "Ao usar Atacar, substitui 1 ataque por um truque de Mago com tempo de conjuração de 1 ação.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.cavaleiro-mistico.golpe-mistico",
+          "name": "Golpe Místico",
+          "level": 10,
+          "text": "Ao acertar com arma, o alvo tem Desvantagem na próxima salvaguarda contra sua magia até o fim do seu próximo turno.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.cavaleiro-mistico.investida-mistica",
+          "name": "Investida Mística",
+          "level": 15,
+          "text": "Ao usar Surto de Ação, teleporta até 9 m.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.cavaleiro-mistico.magia-de-guerra-aprimorada",
+          "name": "Magia de Guerra Aprimorada",
+          "level": 18,
+          "text": "Ao usar Atacar, substitui 2 ataques por uma magia de Mago de 1º ou 2º Círculo com tempo de conjuração de 1 ação.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "guerreiro.combatente-psiquico",
+      "name": "Combatente Psíquico",
+      "summary": "Aprimore o Poder Físico com Poder Psiônico.",
+      "text": "Aprimore o Poder Físico com Poder Psiônico.",
+      "features": [
+        {
+          "id": "guerreiro.combatente-psiquico.poder-psionico",
+          "name": "Poder Psiônico",
+          "level": 3,
+          "text": "Dados de Energia Psiônica (quantidade por nível: 3 = 4 d6 · 5 = 6 d8 · 9 = 8 d8 · 11 = 8 d10 · 13 = 10 d10 · 17 = 12 d12). Recuperam 1 dado no Descanso Curto e todos no Descanso Longo.\n\n- **Golpe Psiônico**: 1 vez por turno, ao acertar com arma, gasta 1 dado para somar o dado + mod Int de dano Energético.\n- **Movimento Telecinético**: Usar Magia; move objeto ou criatura a até 9 m; 1 uso até o descanso (o dado é recuperado).\n- **Vínculo Protetivo**: Reação, gasta 1 dado para reduzir o dano em resultado do dado + mod Int (mín. 1).",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "guerreiro.combatente-psiquico.poder-psionico",
+                "name": "Dados de Energia Psiônica",
+                "max": "@scale.guerreiro.energia-psionica",
+                "recovery": {
+                  "short": {
+                    "amount": "1"
+                  },
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.combatente-psiquico.adepto-telecinetico",
+          "name": "Adepto Telecinético",
+          "level": 7,
+          "text": "**Estocada Telecinética**: salvaguarda de Força CD 8 + mod Int + BP; falha = Caído ou arrastado 3 m; gasta 1 dado. **Salto com Impulsão Psíquica**: Ação Bônus, Voo = 2× Deslocamento até o fim do turno.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.combatente-psiquico.resguardo-mental",
+          "name": "Resguardo Mental",
+          "level": 10,
+          "text": "Resistência a dano Psíquico. Ao iniciar o turno Amedrontado ou Enfeitiçado, pode gastar 1 dado para encerrar a condição.",
+          "grants": [
+            {
+              "kind": "passive",
+              "effect": {
+                "id": "guerreiro.combatente-psiquico.resguardo-mental.efeito",
+                "name": "Resguardo Mental",
+                "changes": [
+                  {
+                    "target": "resist.psiquico",
+                    "op": "grant",
+                    "value": "",
+                    "when": null
+                  }
+                ],
+                "notes": null
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.combatente-psiquico.baluarte-de-energia",
+          "name": "Baluarte de Energia",
+          "level": 15,
+          "text": "Ação Bônus: criaturas a até 9 m (até mod Int, mín. 1) ganham Cobertura Parcial por 1 min ou até ficarem Incapacitadas.\n\nUsos: 1. Recupera: Descanso Longo ou gastar 1 Dado de Energia Psiônica.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "guerreiro.combatente-psiquico.baluarte-de-energia",
+                "name": "Baluarte de Energia",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.combatente-psiquico.mestre-telecinetico",
+          "name": "Mestre Telecinético",
+          "level": 18,
+          "text": "Telecinese sempre preparada; conjurá-la sem espaço nem componentes; atributo de conjuração Inteligência.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "telecinese",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "guerreiro.mestre-da-batalha",
+      "name": "Mestre da Batalha",
+      "summary": "Domine Manobras de Batalha Sofisticadas.",
+      "text": "Domine Manobras de Batalha Sofisticadas.",
+      "features": [
+        {
+          "id": "guerreiro.mestre-da-batalha.estudioso-da-guerra",
+          "name": "Estudioso da Guerra",
+          "level": 3,
+          "text": "Proficiência com 1 ferramenta de Artesão e 1 perícia da lista de Guerreiro.",
+          "grants": [],
+          "choices": [
+            {
+              "id": "guerreiro.mestre-da-batalha.estudioso-da-guerra.ferramenta",
+              "label": "Ferramenta de Artesão",
+              "count": "1",
+              "options": {
+                "kind": "tools",
+                "ids": [
+                  "ferramentas-de-carpinteiro",
+                  "ferramentas-de-cartografo",
+                  "ferramentas-de-coureiro",
+                  "ferramentas-de-entalhador",
+                  "ferramentas-de-ferreiro",
+                  "ferramentas-de-funileiro",
+                  "ferramentas-de-joalheiro",
+                  "ferramentas-de-oleiro",
+                  "ferramentas-de-pedreiro",
+                  "ferramentas-de-sapateiro",
+                  "ferramentas-de-tecelao",
+                  "ferramentas-de-vidreiro",
+                  "suprimentos-de-alquimista",
+                  "suprimentos-de-caligrafo",
+                  "suprimentos-de-cervejeiro",
+                  "suprimentos-de-pintor",
+                  "utensilios-de-cozinheiro"
+                ]
+              }
+            },
+            {
+              "id": "guerreiro.mestre-da-batalha.estudioso-da-guerra.pericia",
+              "label": "Perícia de Guerreiro",
+              "count": "1",
+              "options": {
+                "kind": "skills",
+                "skills": [
+                  "acrobacia",
+                  "atletismo",
+                  "historia",
+                  "intimidacao",
+                  "intuicao",
+                  "lidar-com-animais",
+                  "percepcao",
+                  "persuasao",
+                  "sobrevivencia"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "guerreiro.mestre-da-batalha.superioridade-em-combate",
+          "name": "Superioridade em Combate",
+          "level": 3,
+          "text": "Aprende 3 manobras (9 no total, +2 nos níveis 7, 10 e 15). Dados de Superioridade d8. CD = 8 + mod de Força ou Destreza + BP.\n\nUsos: 4 (nível 3) · 5 (nível 7) · 6 (nível 15). Recupera: Descanso Curto ou Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "guerreiro.mestre-da-batalha.superioridade-em-combate",
+                "name": "Dados de Superioridade",
+                "max": "@scale.guerreiro.dados-de-superioridade",
+                "recovery": {
+                  "short": "all",
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": [
+            {
+              "id": "guerreiro.mestre-da-batalha.superioridade-em-combate.manobras",
+              "label": "Manobras",
+              "count": "3",
+              "options": {
+                "kind": "ids",
+                "ids_kind": "option",
+                "ids": [
+                  "guerreiro.aparar",
+                  "guerreiro.ataque-ameacador",
+                  "guerreiro.ataque-de-varredura",
+                  "guerreiro.ataque-estendido",
+                  "guerreiro.ataque-para-distrair",
+                  "guerreiro.ataque-preciso",
+                  "guerreiro.ataque-provocante",
+                  "guerreiro.avaliacao-tatica",
+                  "guerreiro.contra-ataque",
+                  "guerreiro.desarme",
+                  "guerreiro.emboscada",
+                  "guerreiro.encontrao",
+                  "guerreiro.finta",
+                  "guerreiro.gato-por-lebre",
+                  "guerreiro.golpe-do-comandante",
+                  "guerreiro.manobrar",
+                  "guerreiro.movimentacao-evasiva",
+                  "guerreiro.presenca-de-autoridade",
+                  "guerreiro.prostrar",
+                  "guerreiro.recuperar-energia",
+                  "guerreiro.jogue-o-dado-de-superioridade"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "guerreiro.mestre-da-batalha.conheca-seu-inimigo",
+          "name": "Conheça Seu Inimigo",
+          "level": 7,
+          "text": "Ação Bônus para examinar criatura a 9 m (suas imunidades, resistências, vulnerabilidades e estado de PV).\n\nUsos: 1. Recupera: Descanso Longo ou gastar 1 Dado de Superioridade.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "guerreiro.mestre-da-batalha.conheca-seu-inimigo",
+                "name": "Conheça Seu Inimigo",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": [
+            {
+              "id": "guerreiro.mestre-da-batalha.conheca-seu-inimigo.manobras",
+              "label": "Manobras (nível 7)",
+              "count": "2",
+              "options": {
+                "kind": "ids",
+                "ids_kind": "option",
+                "ids": [
+                  "guerreiro.aparar",
+                  "guerreiro.ataque-ameacador",
+                  "guerreiro.ataque-de-varredura",
+                  "guerreiro.ataque-estendido",
+                  "guerreiro.ataque-para-distrair",
+                  "guerreiro.ataque-preciso",
+                  "guerreiro.ataque-provocante",
+                  "guerreiro.avaliacao-tatica",
+                  "guerreiro.contra-ataque",
+                  "guerreiro.desarme",
+                  "guerreiro.emboscada",
+                  "guerreiro.encontrao",
+                  "guerreiro.finta",
+                  "guerreiro.gato-por-lebre",
+                  "guerreiro.golpe-do-comandante",
+                  "guerreiro.manobrar",
+                  "guerreiro.movimentacao-evasiva",
+                  "guerreiro.presenca-de-autoridade",
+                  "guerreiro.prostrar",
+                  "guerreiro.recuperar-energia",
+                  "guerreiro.jogue-o-dado-de-superioridade"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "guerreiro.mestre-da-batalha.superioridade-em-combate-aprimorada",
+          "name": "Superioridade em Combate Aprimorada",
+          "level": 10,
+          "text": "Dados de Superioridade passam a d10.",
+          "grants": [],
+          "choices": [
+            {
+              "id": "guerreiro.mestre-da-batalha.superioridade-em-combate-aprimorada.manobras",
+              "label": "Manobras (nível 10)",
+              "count": "2",
+              "options": {
+                "kind": "ids",
+                "ids_kind": "option",
+                "ids": [
+                  "guerreiro.aparar",
+                  "guerreiro.ataque-ameacador",
+                  "guerreiro.ataque-de-varredura",
+                  "guerreiro.ataque-estendido",
+                  "guerreiro.ataque-para-distrair",
+                  "guerreiro.ataque-preciso",
+                  "guerreiro.ataque-provocante",
+                  "guerreiro.avaliacao-tatica",
+                  "guerreiro.contra-ataque",
+                  "guerreiro.desarme",
+                  "guerreiro.emboscada",
+                  "guerreiro.encontrao",
+                  "guerreiro.finta",
+                  "guerreiro.gato-por-lebre",
+                  "guerreiro.golpe-do-comandante",
+                  "guerreiro.manobrar",
+                  "guerreiro.movimentacao-evasiva",
+                  "guerreiro.presenca-de-autoridade",
+                  "guerreiro.prostrar",
+                  "guerreiro.recuperar-energia",
+                  "guerreiro.jogue-o-dado-de-superioridade"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "guerreiro.mestre-da-batalha.implacavel",
+          "name": "Implacável",
+          "level": 15,
+          "text": "Uma vez por turno, ao usar uma manobra, pode jogar 1d8 e usar o resultado em vez de gastar um Dado de Superioridade.",
+          "grants": [],
+          "choices": [
+            {
+              "id": "guerreiro.mestre-da-batalha.implacavel.manobras",
+              "label": "Manobras (nível 15)",
+              "count": "2",
+              "options": {
+                "kind": "ids",
+                "ids_kind": "option",
+                "ids": [
+                  "guerreiro.aparar",
+                  "guerreiro.ataque-ameacador",
+                  "guerreiro.ataque-de-varredura",
+                  "guerreiro.ataque-estendido",
+                  "guerreiro.ataque-para-distrair",
+                  "guerreiro.ataque-preciso",
+                  "guerreiro.ataque-provocante",
+                  "guerreiro.avaliacao-tatica",
+                  "guerreiro.contra-ataque",
+                  "guerreiro.desarme",
+                  "guerreiro.emboscada",
+                  "guerreiro.encontrao",
+                  "guerreiro.finta",
+                  "guerreiro.gato-por-lebre",
+                  "guerreiro.golpe-do-comandante",
+                  "guerreiro.manobrar",
+                  "guerreiro.movimentacao-evasiva",
+                  "guerreiro.presenca-de-autoridade",
+                  "guerreiro.prostrar",
+                  "guerreiro.recuperar-energia",
+                  "guerreiro.jogue-o-dado-de-superioridade"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "guerreiro.mestre-da-batalha.superioridade-em-combate-suprema",
+          "name": "Superioridade em Combate Suprema",
+          "level": 18,
+          "text": "Dados de Superioridade passam a d12.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "guerreiro.aparar",
+      "name": "Aparar",
+      "prereq_text": null,
+      "text": "Ao receber dano de outra criatura em uma jogada de ataque corpo a corpo, você pode executar uma Reação e gastar um Dado de Superioridade para reduzir o dano pelo número obtido no Dado de Superioridade mais seu modificador de Força ou Destreza (à sua escolha).",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guerreiro.ataque-ameacador",
+      "name": "Ataque Ameaçador",
+      "prereq_text": null,
+      "text": "Ao atingir uma criatura com uma jogada de ataque, você pode gastar um Dado de Superioridade para tentar amedrontar o alvo. Adicione o resultado do Dado de Superioridade à jogada de dano do ataque. O alvo deve ser bem-sucedido em uma salvaguarda de Sabedoria ou tem a condição Amedrontado até o final do seu próximo turno.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guerreiro.ataque-de-varredura",
+      "name": "Ataque de Varredura",
+      "prereq_text": null,
+      "text": "Ao atingir uma criatura com uma jogada de ataque corpo a corpo usando uma arma ou um Ataque Desarmado, você pode gastar um Dado de Superioridade para tentar causar dano a outra criatura. Escolha outra criatura a até 1,5 metro do alvo original e ao seu alcance. Se a jogada de ataque original atingir a segunda criatura, ela sofre dano igual ao resultado do Dado de Superioridade. O dano é do mesmo tipo causado pelo ataque original.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guerreiro.ataque-estendido",
+      "name": "Ataque Estendido",
+      "prereq_text": null,
+      "text": "Como uma Ação Bônus, você pode gastar um Dado de Superioridade e executar a ação Correr. Se você se mover pelo menos 1,5 metro em linha reta imediatamente antes de realizar um ataque corpo a corpo como parte da ação Atacar neste turno, pode adicionar o resultado do Dado de Superioridade à jogada de dano do ataque.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guerreiro.ataque-para-distrair",
+      "name": "Ataque para Distrair",
+      "prereq_text": null,
+      "text": "Ao atingir uma criatura com uma jogada de ataque, você pode gastar um Dado de Superioridade para distrair o alvo. Adicione o resultado do Dado de Superioridade à jogada de dano do ataque. A próxima jogada de ataque contra o alvo por um atacante diferente de você tem Vantagem se o ataque for realizado antes do início do seu próximo turno.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guerreiro.ataque-preciso",
+      "name": "Ataque Preciso",
+      "prereq_text": null,
+      "text": "Ao errar uma jogada de ataque, você pode gastar um Dado de Superioridade e adicionar o resultado à jogada de ataque, fazendo potencialmente o ataque acertar.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guerreiro.ataque-provocante",
+      "name": "Ataque Provocante",
+      "prereq_text": null,
+      "text": "Ao atingir uma criatura com uma jogada de ataque, você pode gastar um Dado de Superioridade para provocar o alvo a atacá-lo. Adicione o resultado do Dado de Superioridade à jogada de dano do ataque. O alvo deve ser bem-sucedido em uma salvaguarda de Sabedoria ou tem Desvantagem em jogadas de ataque contra alvos diferentes de você até o final do seu próximo turno.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guerreiro.avaliacao-tatica",
+      "name": "Avaliação Tática",
+      "prereq_text": null,
+      "text": "Ao realizar um teste de Inteligência (História ou Investigação) ou um teste de Sabedoria (Intuição), você pode gastar um Dado de Superioridade e adicionar o resultado ao teste de atributo.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guerreiro.contra-ataque",
+      "name": "Contra-ataque",
+      "prereq_text": null,
+      "text": "Quando uma criatura erra uma jogada de ataque corpo a corpo contra você, você pode executar uma Reação e gastar um Dado de Superioridade para realizar uma jogada de ataque corpo a corpo com uma arma ou um Ataque Desarmado contra a criatura. Se você acertar, adicione o resultado do Dado de Superioridade ao dano do ataque.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guerreiro.desarme",
+      "name": "Desarme",
+      "prereq_text": null,
+      "text": "Ao atingir uma criatura com uma jogada de ataque, você pode gastar um Dado de Superioridade para tentar desarmar o alvo. Adicione o resultado do Dado de Superioridade à jogada de dano do ataque. O alvo deve ser bem-sucedido em uma salvaguarda de Força ou soltar um objeto à sua escolha que esteja segurando, com o objeto caindo no espaço dele.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guerreiro.emboscada",
+      "name": "Emboscada",
+      "prereq_text": null,
+      "text": "Ao realizar um teste de Destreza (Furtividade) ou jogar Iniciativa, você pode gastar um Dado de Superioridade e adicionar o resultado ao teste, a menos que tenha a condição Incapacitado.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guerreiro.encontrao",
+      "name": "Encontrão",
+      "prereq_text": null,
+      "text": "Ao atingir uma criatura com uma jogada de ataque usando uma arma ou um Ataque Desarmado, você pode gastar um Dado de Superioridade para tentar fazer o alvo recuar. Adicione o resultado do Dado de Superioridade à jogada de dano do ataque. Se o alvo for Grande ou menor, ele deve ser bem-sucedido em uma salvaguarda de Força ou é empurrado até 4,5 metros para longe de você.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guerreiro.finta",
+      "name": "Finta",
+      "prereq_text": null,
+      "text": "Como uma Ação Bônus, você pode gastar um Dado de Superioridade para fintar, escolhendo uma criatura a até 1,5 metro de você como seu alvo. Você tem Vantagem em sua próxima jogada de ataque contra esse alvo neste turno. Se o ataque acertar, adicione o resultado do Dado de Superioridade à jogada de dano do ataque.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guerreiro.gato-por-lebre",
+      "name": "Gato Por Lebre",
+      "prereq_text": null,
+      "text": "Ao estar a até 1,5 metro de uma criatura no seu turno, você pode gastar um Dado de Superioridade e trocar de lugar com essa criatura, desde que você gaste pelo menos 1,5 metro de movimento e a criatura seja voluntária e não tenha a condição Incapacitado. Este movimento não provoca Ataques de Oportunidade.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guerreiro.golpe-do-comandante",
+      "name": "Golpe do Comandante",
+      "prereq_text": null,
+      "text": "Ao executar a ação Atacar no seu turno, você pode substituir um de seus ataques para instruir um de seus companheiros a atacar. Ao fazer isso, escolha uma criatura voluntária que possa vê-lo ou ouvi-lo e gaste um Dado de Superioridade. Essa criatura pode usar imediatamente a Reação dela para realizar um ataque com uma arma ou um Ataque Desarmado, adicionando o resultado do Dado de Superioridade à jogada de dano do ataque em caso de acerto.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guerreiro.jogue-o-dado-de-superioridade",
+      "name": "Jogue o Dado de Superioridade",
+      "prereq_text": null,
+      "text": "Até o início do seu próximo turno, você ou a outra criatura (à sua escolha) adquire um bônus de CA igual ao número do resultado.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guerreiro.manobrar",
+      "name": "Manobrar",
+      "prereq_text": null,
+      "text": "Ao atingir uma criatura com uma jogada de ataque, você pode gastar um Dado de Superioridade para manobrar um de seus companheiros para outra posição. Adicione o resultado do Dado de Superioridade à jogada de dano do ataque e escolha uma criatura voluntária que possa vê-lo ou ouvi-lo. Essa criatura pode usar a Reação dela para se mover até metade do Deslocamento sem provocar Ataques de Oportunidade do alvo de seu ataque.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guerreiro.movimentacao-evasiva",
+      "name": "Movimentação Evasiva",
+      "prereq_text": null,
+      "text": "Como uma Ação Bônus, você pode gastar um Dado de Superioridade e executar a ação Desengajar. Você também joga o dado e adiciona o número obtido à sua CA até o início do seu próximo turno.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guerreiro.presenca-de-autoridade",
+      "name": "Presença de Autoridade",
+      "prereq_text": null,
+      "text": "Ao realizar um teste de Carisma (Atuação, Intimidação ou Persuasão), você pode gastar um Dado de Superioridade e adicionar o resultado ao teste.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guerreiro.prostrar",
+      "name": "Prostrar",
+      "prereq_text": null,
+      "text": "Ao atingir uma criatura com uma jogada de ataque usando uma arma ou um Ataque Desarmado, você pode gastar um Dado de Superioridade e adicionar o resultado à jogada de dano do ataque. Se o alvo for Grande ou menor, ele deve ser bem-sucedido em uma salvaguarda de Força ou tem a condição Caído.",
+      "grants": [],
+      "min_level": 3
+    },
+    {
+      "id": "guerreiro.recuperar-energia",
+      "name": "Recuperar Energia",
+      "prereq_text": null,
+      "text": "Como uma Ação Bônus, você pode gastar um Dado de Superioridade para encorajar a determinação de um companheiro. Escolha um aliado seu a até 9 metros de você que possa vê-lo ou ouvi-lo. Essa criatura adquire Pontos de Vida Temporários igual ao resultado do Dado de Superioridade mais metade do seu nível de Guerreiro (arredondado para baixo).",
+      "grants": [],
+      "min_level": 3
+    }
+  ],
+  "spellcasting": null
+}

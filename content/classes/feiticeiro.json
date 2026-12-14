@@ -1,0 +1,1543 @@
+{
+  "id": "feiticeiro",
+  "name": "Feiticeiro",
+  "hit_die": 6,
+  "hp_fixed": 4,
+  "primary": {
+    "all_of": [
+      "car"
+    ]
+  },
+  "saves": [
+    "con",
+    "car"
+  ],
+  "skill_choice": {
+    "id": "feiticeiro.pericias",
+    "label": "Perícias",
+    "count": "2",
+    "options": {
+      "kind": "skills",
+      "skills": [
+        "arcanismo",
+        "enganacao",
+        "intimidacao",
+        "intuicao",
+        "persuasao",
+        "religiao"
+      ]
+    }
+  },
+  "weapon_profs": [
+    {
+      "kind": "weapon_prof",
+      "id": "simples"
+    }
+  ],
+  "armor_profs": [],
+  "tool_grants": [],
+  "tool_choices": [],
+  "starting_equipment": {
+    "a": [
+      {
+        "item_id": "lanca",
+        "qty": 1
+      },
+      {
+        "item_id": "adaga",
+        "qty": 2
+      },
+      {
+        "item_id": "foco-arcano",
+        "qty": 1
+      },
+      {
+        "item_id": "kit-de-explorador-de-masmorras",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 2800,
+    "b_gold_pc": 5000
+  },
+  "multiclass_grants": [],
+  "progression": [
+    {
+      "key": "preparadas",
+      "label": "Magias Preparadas",
+      "kind": "int",
+      "values": [
+        "2",
+        "4",
+        "6",
+        "7",
+        "9",
+        "10",
+        "11",
+        "12",
+        "14",
+        "15",
+        "16",
+        "16",
+        "17",
+        "17",
+        "18",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22"
+      ]
+    },
+    {
+      "key": "pontos-de-feiticaria",
+      "label": "Pontos de Feitiçaria",
+      "kind": "int",
+      "values": [
+        "—",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20"
+      ]
+    },
+    {
+      "key": "truques",
+      "label": "Truques",
+      "kind": "int",
+      "values": [
+        "4",
+        "4",
+        "4",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "6",
+        "6",
+        "6",
+        "6",
+        "6",
+        "6",
+        "6",
+        "6",
+        "6",
+        "6",
+        "6"
+      ]
+    },
+    {
+      "key": "slot-1",
+      "label": "Espaços de 1º círculo",
+      "kind": "int",
+      "values": [
+        "2",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ]
+    },
+    {
+      "key": "slot-2",
+      "label": "Espaços de 2º círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-3",
+      "label": "Espaços de 3º círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-4",
+      "label": "Espaços de 4º círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-5",
+      "label": "Espaços de 5º círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-6",
+      "label": "Espaços de 6º círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "key": "slot-7",
+      "label": "Espaços de 7º círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "key": "slot-8",
+      "label": "Espaços de 8º círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "key": "slot-9",
+      "label": "Espaços de 9º círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "feiticeiro.conjuracao",
+      "name": "Conjuração",
+      "level": 1,
+      "text": "Usa Carisma como atributo de conjuração; Foco Arcano como foco. Espaços de magia recuperam no Descanso Longo.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "feiticeiro.feiticaria-inata",
+      "name": "Feitiçaria Inata",
+      "level": 1,
+      "text": "Ação Bônus, por 1 min: CD das magias de Feiticeiro +1 e Vantagem em jogadas de ataque de magia.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "feiticeiro.feiticaria-inata",
+            "name": "Feitiçaria Inata",
+            "max": "2",
+            "recovery": {
+              "short": null,
+              "long": "all"
+            }
+          }
+        },
+        {
+          "kind": "toggle",
+          "effect": {
+            "id": "feiticeiro.feiticaria-inata.ativa",
+            "name": "Feitiçaria Inata (ativa)",
+            "changes": [
+              {
+                "target": "spell.dc.bonus",
+                "op": "add",
+                "value": "1",
+                "when": null
+              },
+              {
+                "target": "attack.spell.adv",
+                "op": "grant",
+                "value": "",
+                "when": null
+              }
+            ],
+            "notes": null
+          },
+          "cost": [
+            "feiticeiro.feiticaria-inata",
+            1
+          ]
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "feiticeiro.fonte-de-magia",
+      "name": "Fonte de Magia",
+      "level": 2,
+      "text": "Possui Pontos de Feitiçaria (coluna PF). Recuperam no Descanso Longo. Converter espaço de magia em PF: ganha PF igual ao Círculo do espaço. Criar espaço com Ação Bônus: 1º = 2 PF · 2º = 3 PF · 3º = 5 PF · 4º = 6 PF · 5º = 7 PF. O espaço criado some ao completar Descanso Longo.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "feiticeiro.fonte-de-magia",
+            "name": "Pontos de Feitiçaria",
+            "max": "@scale.feiticeiro.pontos-de-feiticaria",
+            "recovery": {
+              "short": null,
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "feiticeiro.metamagia",
+      "name": "Metamagia",
+      "level": 2,
+      "text": "Escolha 2 opções de Metamagia. Ganha mais opções nos níveis 10 e 17. Ao subir de nível, pode trocar 1 opção. Normalmente, aplica 1 opção por magia.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "feiticeiro.metamagia",
+          "label": "Opções de Metamagia",
+          "count": "2",
+          "options": {
+            "kind": "ids",
+            "ids_kind": "option",
+            "ids": [
+              "feiticeiro.magia-acelerada",
+              "feiticeiro.magia-agravada",
+              "feiticeiro.magia-buscadora",
+              "feiticeiro.magia-cautelosa",
+              "feiticeiro.magia-distante",
+              "feiticeiro.magia-duplicada",
+              "feiticeiro.magia-persistente",
+              "feiticeiro.magia-potencializada",
+              "feiticeiro.magia-sutil",
+              "feiticeiro.magia-transmutada"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "feiticeiro.aumento-de-atributo-4",
+      "name": "Aumento no Valor de Atributo",
+      "level": 4,
+      "text": "Escolha um talento Geral ou aumente valores de atributo conforme as regras do capítulo de Fundamentos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "feiticeiro.aumento-de-atributo-4",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "feiticeiro.restauracao-feiticeira",
+      "name": "Restauração Feiticeira",
+      "level": 5,
+      "text": "Em Descanso Curto, recupera PF gastos até metade do nível de Feiticeiro.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "feiticeiro.restauracao-feiticeira",
+            "name": "Restauração Feiticeira",
+            "max": "1",
+            "recovery": {
+              "short": null,
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "feiticeiro.feiticaria-encarnada",
+      "name": "Feitiçaria Encarnada",
+      "level": 7,
+      "text": "Sem usos de Feitiçaria Inata, pode usá-la gastando 2 PF (Ação Bônus). Enquanto ativa, até 2 opções de Metamagia por magia.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "feiticeiro.aumento-de-atributo-8",
+      "name": "Aumento no Valor de Atributo",
+      "level": 8,
+      "text": "Escolha um talento Geral ou aumente valores de atributo conforme as regras do capítulo de Fundamentos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "feiticeiro.aumento-de-atributo-8",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "feiticeiro.metamagia-adicional-10",
+      "name": "Metamagia Adicional",
+      "level": 10,
+      "text": "Escolha 1 opção adicional de Metamagia.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "feiticeiro.metamagia-adicional-10",
+          "label": "Opção de Metamagia",
+          "count": "1",
+          "options": {
+            "kind": "ids",
+            "ids_kind": "option",
+            "ids": [
+              "feiticeiro.magia-acelerada",
+              "feiticeiro.magia-agravada",
+              "feiticeiro.magia-buscadora",
+              "feiticeiro.magia-cautelosa",
+              "feiticeiro.magia-distante",
+              "feiticeiro.magia-duplicada",
+              "feiticeiro.magia-persistente",
+              "feiticeiro.magia-potencializada",
+              "feiticeiro.magia-sutil",
+              "feiticeiro.magia-transmutada"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "feiticeiro.aumento-de-atributo-12",
+      "name": "Aumento no Valor de Atributo",
+      "level": 12,
+      "text": "Escolha um talento Geral ou aumente valores de atributo conforme as regras do capítulo de Fundamentos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "feiticeiro.aumento-de-atributo-12",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "feiticeiro.aumento-de-atributo-16",
+      "name": "Aumento no Valor de Atributo",
+      "level": 16,
+      "text": "Escolha um talento Geral ou aumente valores de atributo conforme as regras do capítulo de Fundamentos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "feiticeiro.aumento-de-atributo-16",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "feiticeiro.metamagia-adicional-17",
+      "name": "Metamagia Adicional",
+      "level": 17,
+      "text": "Escolha 1 opção adicional de Metamagia.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "feiticeiro.metamagia-adicional-17",
+          "label": "Opção de Metamagia",
+          "count": "1",
+          "options": {
+            "kind": "ids",
+            "ids_kind": "option",
+            "ids": [
+              "feiticeiro.magia-acelerada",
+              "feiticeiro.magia-agravada",
+              "feiticeiro.magia-buscadora",
+              "feiticeiro.magia-cautelosa",
+              "feiticeiro.magia-distante",
+              "feiticeiro.magia-duplicada",
+              "feiticeiro.magia-persistente",
+              "feiticeiro.magia-potencializada",
+              "feiticeiro.magia-sutil",
+              "feiticeiro.magia-transmutada"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "feiticeiro.dadiva-epica",
+      "name": "Dádiva Épica",
+      "level": 19,
+      "text": "Escolha uma Dádiva Épica (recomendada: Dádiva da Viagem Dimensional).",
+      "grants": [],
+      "choices": [
+        {
+          "id": "feiticeiro.dadiva-epica",
+          "label": "Dádiva Épica",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "epic_boon",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "feiticeiro.apoteose-arcana",
+      "name": "Apoteose Arcana",
+      "level": 20,
+      "text": "Enquanto Feitiçaria Inata está ativa, pode aplicar 1 opção de Metamagia por turno sem gastar PF.",
+      "grants": [],
+      "choices": []
+    }
+  ],
+  "subclass_level": 3,
+  "subclasses": [
+    {
+      "id": "feiticeiro.aberrante",
+      "name": "Feitiçaria Aberrante",
+      "summary": "Exerça o Sobrenatural Poder Psiônico.",
+      "text": "Exerça o Sobrenatural Poder Psiônico.",
+      "features": [
+        {
+          "id": "feiticeiro.aberrante.fala-telepatica",
+          "name": "Fala Telepática",
+          "level": 3,
+          "text": "Ação Bônus para se comunicar telepaticamente com criatura à vista a 9 m. Alcance de telepatia = 1,5 × mod Car em km (mín 1,5 km); duração em minutos = nível de Feiticeiro.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.aberrante.magias-psionicas-3",
+          "name": "Magias Psiônicas (3º Círculo)",
+          "level": 3,
+          "text": "Sempre preparadas: Acalmar Emoções, Braços de Hadar, Detectar Pensamentos, Sussurros Dissonantes e Talho Mental.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "acalmar-emocoes",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "bracos-de-hadar",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "detectar-pensamentos",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "sussurros-dissonantes",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "talho-mental",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.aberrante.magias-psionicas-5",
+          "name": "Magias Psiônicas (5º Círculo)",
+          "level": 5,
+          "text": "Sempre preparadas: Fome de Hadar e Remeter.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "fome-de-hadar",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "remeter",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.aberrante.defesas-psiquicas",
+          "name": "Defesas Psíquicas",
+          "level": 6,
+          "text": "Resistência a Psíquico; Vantagem em salvaguardas contra Amedrontado e Enfeitiçado.",
+          "grants": [
+            {
+              "kind": "passive",
+              "effect": {
+                "id": "feiticeiro.aberrante.defesas-psiquicas.efeito",
+                "name": "Defesas Psíquicas",
+                "changes": [
+                  {
+                    "target": "resist.psiquico",
+                    "op": "grant",
+                    "value": "",
+                    "when": null
+                  }
+                ],
+                "notes": null
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.aberrante.feiticaria-psionica",
+          "name": "Feitiçaria Psiônica",
+          "level": 6,
+          "text": "Conjurar magias de 1º Círculo ou superior de Magias Psiônicas gastando espaço de magia ou PF (igual ao Círculo); sem componentes V, S ou M quando usar PF.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.aberrante.magias-psionicas-7",
+          "name": "Magias Psiônicas (7º Círculo)",
+          "level": 7,
+          "text": "Sempre preparadas: Invocar Aberração e Tentáculos Negros de Evard.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "invocar-aberracao",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "tentaculos-negros-de-evard",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.aberrante.magias-psionicas-9",
+          "name": "Magias Psiônicas (9º Círculo)",
+          "level": 9,
+          "text": "Sempre preparadas: Ligação Telepática de Rary e Telecinese.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "ligacao-telepatica-de-rary",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "telecinese",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.aberrante.revelacao-em-carne",
+          "name": "Revelação em Carne",
+          "level": 14,
+          "text": "Ação Bônus, gastando ≥ 1 PF, por 10 min. Por PF gasto escolha: Adaptação Aquática, Movimento Vermiforme, Ver o Invisível ou Voo Reluzente.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.aberrante.implosao-de-distorcao",
+          "name": "Implosão de Distorção",
+          "level": 18,
+          "text": "Usar Magia; teleporta até 36 m; criaturas a até 9 m do espaço deixado fazem salvaguarda de Força (CD da magia) ou sofrem 3d10 Energético e são puxadas; bem-sucedidas recebem metade.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "feiticeiro.aberrante.implosao-de-distorcao",
+                "name": "Implosão de Distorção",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "feiticeiro.draconica",
+      "name": "Feitiçaria Dracônica",
+      "summary": "Respire a Magia dos Dragões.",
+      "text": "Respire a Magia dos Dragões.",
+      "features": [
+        {
+          "id": "feiticeiro.draconica.magias-draconicas-3",
+          "name": "Magias Dracônicas (3º Círculo)",
+          "level": 3,
+          "text": "Sempre preparadas: Alterar-se, Comando, Orbe Cromático e Sopro de Dragão.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "alterar-se",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "comando",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "orbe-cromatico",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "sopro-de-dragao",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.draconica.resiliencia-draconica",
+          "name": "Resiliência Dracônica",
+          "level": 3,
+          "text": "PV máximo +3 e +1 por nível de Feiticeiro; CA sem armadura = 10 + mod Des + mod Car.",
+          "grants": [
+            {
+              "kind": "passive",
+              "effect": {
+                "id": "feiticeiro.draconica.resiliencia-draconica.efeito",
+                "name": "Resiliência Dracônica",
+                "changes": [
+                  {
+                    "target": "hp.max.bonus",
+                    "op": "add",
+                    "value": "3+@class.feiticeiro.level",
+                    "when": null
+                  },
+                  {
+                    "target": "ac.base",
+                    "op": "max",
+                    "value": "10+@abl.des.mod+@abl.car.mod",
+                    "when": "unarmored"
+                  }
+                ],
+                "notes": null
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.draconica.magias-draconicas-5",
+          "name": "Magias Dracônicas (5º Círculo)",
+          "level": 5,
+          "text": "Sempre preparadas: Medo e Voo.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "medo",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "voo",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.draconica.afinidade-elemental",
+          "name": "Afinidade Elemental",
+          "level": 6,
+          "text": "Resistência ao tipo de dano escolhido entre Ácido, Elétrico, Gélido, Ígneo ou Venenoso; +mod Car ao dano de magia desse tipo.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.draconica.magias-draconicas-7",
+          "name": "Magias Dracônicas (7º Círculo)",
+          "level": 7,
+          "text": "Sempre preparadas: Enfeitiçar Monstro e Olho Arcano.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "enfeiticar-monstro",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "olho-arcano",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.draconica.magias-draconicas-9",
+          "name": "Magias Dracônicas (9º Círculo)",
+          "level": 9,
+          "text": "Sempre preparadas: Invocar Dragão e Lendas e Histórias.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "invocar-dragao",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "lendas-e-historias",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.draconica.asas-de-dragao",
+          "name": "Asas de Dragão",
+          "level": 14,
+          "text": "Ação Bônus, Voo de 18 m por 1 h. Usos: 1 · Recupera: Descanso Longo ou gastar 3 PF.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "feiticeiro.draconica.asas-de-dragao",
+                "name": "Asas de Dragão",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            },
+            {
+              "kind": "toggle",
+              "effect": {
+                "id": "feiticeiro.draconica.asas-de-dragao.ativa",
+                "name": "Asas de Dragão (ativas)",
+                "changes": [
+                  {
+                    "target": "speed.fly",
+                    "op": "set",
+                    "value": "180",
+                    "when": null
+                  }
+                ],
+                "notes": null
+              },
+              "cost": [
+                "feiticeiro.draconica.asas-de-dragao",
+                1
+              ]
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.draconica.companheiro-draconico",
+          "name": "Companheiro Dracônico",
+          "level": 18,
+          "text": "Invocar Dragão sem Material; 1 vez sem espaço (recupera no Descanso Longo); pode remover Concentração e usar duração de 1 min.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "feiticeiro.mecanica",
+      "name": "Feitiçaria Mecânica",
+      "summary": "Canalize as Forças Cósmicas da Ordem.",
+      "text": "Canalize as Forças Cósmicas da Ordem.",
+      "features": [
+        {
+          "id": "feiticeiro.mecanica.magias-mecanicas-3",
+          "name": "Magias Mecânicas (3º Círculo)",
+          "level": 3,
+          "text": "Sempre preparadas: Alarme, Auxílio, Proteção Contra o Bem e o Mal e Restauração Menor.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "alarme",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "auxilio",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "protecao-contra-o-bem-e-o-mal",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "restauracao-menor",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.mecanica.manifestacoes-da-ordem",
+          "name": "Manifestações da Ordem",
+          "level": 3,
+          "text": "Efeitos cosméticos (1d6).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.mecanica.restaurar-equilibrio",
+          "name": "Restaurar Equilíbrio",
+          "level": 3,
+          "text": "Reação; evita Vantagem ou Desvantagem de criatura à vista a 18 m. Usos: mod Car (mín 1) · Recupera: Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "feiticeiro.mecanica.restaurar-equilibrio",
+                "name": "Restaurar Equilíbrio",
+                "max": "max(1,@abl.car.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.mecanica.magias-mecanicas-5",
+          "name": "Magias Mecânicas (5º Círculo)",
+          "level": 5,
+          "text": "Sempre preparadas: Dissipar Magia e Proteção contra Energia.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "dissipar-magia",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "protecao-contra-energia",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.mecanica.bastiao-da-lei",
+          "name": "Bastião da Lei",
+          "level": 6,
+          "text": "Usar Magia, gastar 1 a 5 PF; cada PF gasto dá 1d8 de redução de dano. Usos: 1 · Recupera: Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "feiticeiro.mecanica.bastiao-da-lei",
+                "name": "Bastião da Lei",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.mecanica.magias-mecanicas-7",
+          "name": "Magias Mecânicas (7º Círculo)",
+          "level": 7,
+          "text": "Sempre preparadas: Invocar Constructo e Movimentação Livre.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "invocar-constructo",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "movimentacao-livre",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.mecanica.magias-mecanicas-9",
+          "name": "Magias Mecânicas (9º Círculo)",
+          "level": 9,
+          "text": "Sempre preparadas: Muralha de Energia e Restauração Maior.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "muralha-de-energia",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "restauracao-maior",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.mecanica.transe-da-ordem",
+          "name": "Transe da Ordem",
+          "level": 14,
+          "text": "Ação Bônus, por 1 min: ataques contra você não têm Vantagem; d20 de 9 ou menos conta como 10. Usos: 1 · Recupera: Descanso Longo ou gastar 5 PF.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "feiticeiro.mecanica.transe-da-ordem",
+                "name": "Transe da Ordem",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.mecanica.cavalgada-mecanica",
+          "name": "Cavalgada Mecânica",
+          "level": 18,
+          "text": "Usar Magia, Cubo de 9 m; cura até 100 PV; Dissipar magias de até 6º Círculo; repara objetos. Usos: 1 · Recupera: Descanso Longo ou gastar 7 PF.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "feiticeiro.mecanica.cavalgada-mecanica",
+                "name": "Cavalgada Mecânica",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "feiticeiro.selvagem",
+      "name": "Feitiçaria Selvagem",
+      "summary": "Liberte a Magia Caótica.",
+      "text": "Liberte a Magia Caótica.",
+      "features": [
+        {
+          "id": "feiticeiro.selvagem.mares-do-caos",
+          "name": "Marés do Caos",
+          "level": 3,
+          "text": "Antes de rolar um d20, pode obter Vantagem em um teste. Recarrega ao conjurar com espaço ou no Descanso Longo; conjurar com espaço sem Marés disponível dispara Surto automático.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.selvagem.surto-de-magia-selvagem",
+          "name": "Surto de Magia Selvagem",
+          "level": 3,
+          "text": "1 vez por turno, após conjurar com espaço, rola 1d20; no 20, rola na tabela Surto de Magia Selvagem (1d100, livro p.114–115).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.selvagem.distorcer-a-sorte",
+          "name": "Distorcer a Sorte",
+          "level": 6,
+          "text": "Reação, gastar 1 PF; 1d4 de bônus ou penalidade no d20 de criatura à vista.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.selvagem.caos-controlado",
+          "name": "Caos Controlado",
+          "level": 14,
+          "text": "Rola o Surto 2 vezes e escolhe o resultado.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.selvagem.surto-controlado",
+          "name": "Surto Controlado",
+          "level": 18,
+          "text": "Após conjurar com espaço, escolhe um efeito da tabela Surto (exceto a última linha). Usos: 1 · Recupera: Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "feiticeiro.selvagem.surto-controlado",
+                "name": "Surto Controlado",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "feiticeiro.magia-acelerada",
+      "name": "Magia Acelerada",
+      "prereq_text": null,
+      "text": "Custo: 2 PF. Conjuração de Ação passa a Ação Bônus; restrição de magias de 1º Círculo ou superior no turno.",
+      "grants": [],
+      "min_level": 2
+    },
+    {
+      "id": "feiticeiro.magia-agravada",
+      "name": "Magia Agravada",
+      "prereq_text": null,
+      "text": "Custo: 2 PF. Alvo tem Desvantagem na salvaguarda contra a magia.",
+      "grants": [],
+      "min_level": 2
+    },
+    {
+      "id": "feiticeiro.magia-buscadora",
+      "name": "Magia Buscadora",
+      "prereq_text": null,
+      "text": "Custo: 1 PF. Rejoga d20 de ataque de magia que errou.",
+      "grants": [],
+      "min_level": 2
+    },
+    {
+      "id": "feiticeiro.magia-cautelosa",
+      "name": "Magia Cautelosa",
+      "prereq_text": null,
+      "text": "Custo: 1 PF. Criaturas escolhidas (até mod Car, mín 1) são bem-sucedidas automaticamente; sem dano se a salvaguarda normalmente reduziria à metade.",
+      "grants": [],
+      "min_level": 2
+    },
+    {
+      "id": "feiticeiro.magia-distante",
+      "name": "Magia Distante",
+      "prereq_text": null,
+      "text": "Custo: 1 PF. Alcance ≥ 1,5 m dobra; Toque passa a 9 m.",
+      "grants": [],
+      "min_level": 2
+    },
+    {
+      "id": "feiticeiro.magia-duplicada",
+      "name": "Magia Duplicada",
+      "prereq_text": null,
+      "text": "Custo: 1 PF. Magia de alvo único pode ser estendida a outro alvo (Círculo efetivo +1 para o alvo adicional).",
+      "grants": [],
+      "min_level": 2
+    },
+    {
+      "id": "feiticeiro.magia-persistente",
+      "name": "Magia Persistente",
+      "prereq_text": null,
+      "text": "Custo: 1 PF. Duração ≥ 1 min dobra até 24 h; Vantagem em salvaguardas de Concentração.",
+      "grants": [],
+      "min_level": 2
+    },
+    {
+      "id": "feiticeiro.magia-potencializada",
+      "name": "Magia Potencializada",
+      "prereq_text": null,
+      "text": "Custo: 1 PF. Rejoga até mod Car (mín 1) dados de dano.",
+      "grants": [],
+      "min_level": 2
+    },
+    {
+      "id": "feiticeiro.magia-sutil",
+      "name": "Magia Sutil",
+      "prereq_text": null,
+      "text": "Custo: 1 PF. Conjurar sem componentes V, S ou M (exceto consumidos ou com custo).",
+      "grants": [],
+      "min_level": 2
+    },
+    {
+      "id": "feiticeiro.magia-transmutada",
+      "name": "Magia Transmutada",
+      "prereq_text": null,
+      "text": "Custo: 1 PF. Troca o tipo de dano entre Ácido, Elétrico, Gélido, Ígneo, Trovejante e Venenoso.",
+      "grants": [],
+      "min_level": 2
+    }
+  ],
+  "spellcasting": {
+    "ability": "car",
+    "kind": "full",
+    "cantrips_col": "truques",
+    "prepared_col": "preparadas",
+    "slots_cols": [
+      "slot-1",
+      "slot-2",
+      "slot-3",
+      "slot-4",
+      "slot-5",
+      "slot-6",
+      "slot-7",
+      "slot-8",
+      "slot-9"
+    ],
+    "pact_slots_col": null,
+    "pact_level_col": null,
+    "spell_list": [
+      "amigos",
+      "bolha-acida",
+      "elementalismo",
+      "explosao-elemental",
+      "golpe-certeiro",
+      "ilusao-menor",
+      "luz",
+      "luzes-dancantes",
+      "maos-magicas",
+      "mensagem",
+      "prestidigitacao-arcana",
+      "protecao-contra-laminas",
+      "raio-de-fogo",
+      "raio-de-gelo",
+      "rajada-de-veneno",
+      "reparar",
+      "talho-mental",
+      "toque-chocante",
+      "toque-necrotico",
+      "trovao",
+      "vitalidade-vazia",
+      "armadura-arcana",
+      "compreender-idiomas",
+      "detectar-magia",
+      "disfarcar-se",
+      "enfeiticar-pessoa",
+      "escudo-arcano",
+      "faca-de-gelo",
+      "graxa",
+      "imagem-silenciosa",
+      "leque-cromatico",
+      "maos-flamejantes",
+      "misseis-magicos",
+      "nevoa-obscurecente",
+      "onda-trovejante",
+      "orbe-cromatico",
+      "queda-suave",
+      "raio-de-bruxa",
+      "raio-nauseante",
+      "retirada-acelerada",
+      "salto",
+      "sono",
+      "alterar-se",
+      "aprimorar-atributo",
+      "arma-magica",
+      "arrombar",
+      "aumentar-reduzir",
+      "cegueira-surdez",
+      "coroa-da-loucura",
+      "despedacar",
+      "detectar-pensamentos",
+      "escalada-de-aranha",
+      "escuridao",
+      "esfera-flamejante",
+      "espinho-mental",
+      "forca-espectral",
+      "invisibilidade",
+      "lamina-flamejante",
+      "levitacao",
+      "lufada-de-vento",
+      "nuvem-de-adagas",
+      "paralisar-pessoa",
+      "passo-nebuloso",
+      "raio-ardente",
+      "reflexos",
+      "sopro-de-dragao",
+      "sugestao",
+      "teia",
+      "turvar",
+      "ver-o-invisivel",
+      "vigor-arcano",
+      "visao-no-escuro",
+      "bola-de-fogo",
+      "caminhar-sobre-as-aguas",
+      "celeridade",
+      "clarividencia",
+      "contramagia",
+      "dissipar-magia",
+      "forma-gasosa",
+      "imagem-maior",
+      "lentidao",
+      "linguas",
+      "luz-do-dia",
+      "medo",
+      "nevasca",
+      "nuvem-fetida",
+      "padrao-hipnotico",
+      "piscar",
+      "protecao-contra-energia",
+      "relampago",
+      "respirar-na-agua",
+      "toque-vampirico",
+      "voo",
+      "banimento",
+      "confusao",
+      "dominar-fera",
+      "enfeiticar-monstro",
+      "escudo-ardente",
+      "esfera-vitriolica",
+      "invisibilidade-maior",
+      "malogro",
+      "muralha-de-fogo",
+      "pele-rocha",
+      "polimorfia",
+      "porta-dimensional",
+      "tempestade-glacial",
+      "animar-objetos",
+      "circulo-de-teleporte",
+      "cone-de-frio",
+      "criacao",
+      "dominar-pessoa",
+      "estatica-sinaptica",
+      "mao-de-bigby",
+      "muralha-de-pedra",
+      "nevoa-mortal",
+      "paralisar-monstro",
+      "praga-de-insetos",
+      "similaridade",
+      "telecinese",
+      "circulo-da-morte",
+      "corrente-de-relampagos",
+      "de-carne-para-pedra",
+      "desintegrar",
+      "esfera-congelante-de-otiluke",
+      "globo-de-invulnerabilidade",
+      "mau-olhado",
+      "mover-terra",
+      "portais-arcanos",
+      "raio-solar",
+      "sugestao-em-massa",
+      "visao-da-verdade",
+      "bola-de-fogo-adiavel",
+      "dedo-da-morte",
+      "forma-eterea",
+      "inverter-a-gravidade",
+      "rajada-prismatica",
+      "teleporte",
+      "tempestade-de-fogo",
+      "transicao-planar",
+      "dominar-monstro",
+      "explosao-solar",
+      "nuvem-incendiaria",
+      "palavra-de-poder-atordoar",
+      "semiplano",
+      "terremoto",
+      "chuva-de-meteoros",
+      "desejo",
+      "palavra-de-poder-matar",
+      "parar-o-tempo",
+      "portal"
+    ]
+  }
+}
