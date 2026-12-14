@@ -7,4 +7,13 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 ## [Unreleased]
 
 ### Added
-- Setup inicial do projeto via template ds-template-v2.
+- App de fichas D&D 2024 (pt-BR) v1 — servidor Rust (axum + SQLite + WebSocket), cliente SvelteKit (web e desktop via Tauri 2):
+  - `rpg_rules`: motor de regras puro (atributos, CA, PV, perícias, conjuração, recursos, ataques, dano, descansos, rolagens, validação de build).
+  - Compêndio PHB 2024 pt-BR estruturado em JSON: 12 classes (48 subclasses), 391 magias, 75 talentos, 15 condições, 10 espécies, 16 antecedentes, 176 itens, 9 criaturas, glossário e idiomas.
+  - Servidor: autenticação usuário/senha, personagens (criação assistida com prévia ao vivo, edição, inventário), campanhas/mesas com convite por código, chat com rolagens, rastreador de combate, WebSocket para atualização em tempo real entre Mestre e Jogadores.
+  - Cliente web: wizard de criação de personagem, ficha completa (ações, magias, inventário, características, perícias, efeitos), mesa do Mestre e do Jogador, compêndio navegável, tooltips aninhados estilo BG3.
+  - App desktop (Tauri 2): mesma UI web, conecta a um servidor remoto configurável.
+  - `Dockerfile` multi-stage para implantação do servidor.
+
+### Removed
+- Template Python/Databricks (UV workspace, Ruff, estrutura de notebooks/queries/models) — substituído pelo workspace Rust + SvelteKit acima.

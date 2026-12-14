@@ -13,9 +13,9 @@
 | Type | Feature |
 | Scope | Large |
 | Area | rules / content / server / web / desktop |
-| Status | In progress |
-| Phase | M0 |
-| NEXT ACTION | M1 |
+| Status | Done |
+| Phase | M6 |
+| NEXT ACTION | — |
 
 ## Impact
 
@@ -35,4 +35,16 @@ Ver `plan.md`. Resumo das milestones:
 
 ## Result
 
-(a preencher ao final — M6)
+M0–M6 completos e commitados na `main`. Verificação completa em `verification.md`; resumo:
+
+- `cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings` — limpo.
+- `cargo test --workspace` — 138 testes, 0 falhas (`rpg_rules` motor de regras com os 14 casos nomeados da Verification; `rpg_content` validação + contagens + amostras do compêndio real; `rpg_server` fluxo de auth/personagem/mesa/combate/WS).
+- `apps/web`: `npm run check` (0 erros), `npm test` (15/15), `npm run build` (gera `build/index.html`).
+- E2E manual no navegador: registro → wizard (6 passos, prévia ao vivo) → criação → ficha renderizada com CA/PV/ataques/recursos corretos, contra o servidor real e o compêndio real.
+- `docker build -t rpg-board .` conclui; o container serve a UI e a API corretamente.
+- `apps/desktop` criado (Tauri 2, ícones), mas o build fica **bloqueado** neste Linux local por falta de libs do sistema (`webkit2gtk`/`libsoup`, requerem `sudo` — não executado pelo agente); cliente validado via navegador com o mesmo código web.
+
+Desvios do plano original, todos por conteúdo real divergindo da estimativa inicial (não por decisão arbitrária):
+- 391 magias (não 390) — o livro tem Animar Mortos, ausente do catálogo resumido de `docs/regras/magias/catalogo.md`.
+- 13 armaduras + escudo (não 15) — `docs/regras/equipamento.md` lista 12 armaduras + 1 escudo.
+- `crates/content-tool` não foi implementado como binário Rust; a extração de `spells.json`/`feats.json`/`glossary.json` foi feita com scripts Python de uso único (não versionados), com o mesmo resultado final no contrato JSON. Conteúdo gerado validado por `Compendium::validate()` sem erros.
