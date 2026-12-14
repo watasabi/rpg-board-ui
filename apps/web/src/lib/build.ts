@@ -1,0 +1,127 @@
+import type { CharacterBuild, ChoiceDef, ClassDef, Compendium, Feature } from './api/generated';
+import { ABILITY_LABEL } from './labels';
+
+export const POINT_BUY_TOTAL = 27;
+export const POINT_BUY_COST: Record<number, number> = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 };
+
+export function emptyBuild(): CharacterBuild {
+	return {
+		schema_version: 1,
+		name: '',
+		alignment: null,
+		appearance: '',
+		notes: '',
+		species: { id: '', lineage: null, size: 'medio' },
+		background: { id: '', bonuses: {} },
+		ability_method: 'standard',
+		base_scores: [15, 14, 13, 12, 10, 8],
+		classes: [{ class_id: '', level: 1, subclass_id: null, hp: [] }],
+		choices: {},
+		feats: [],
+		spells: [],
+		starting_equipment: { class: 'a', background: 'a' },
+		weapon_masteries: []
+	};
+}
+
+export function pointBuySpent(scores: number[]): number {
+	return scores.reduce((sum, s) => sum + (POINT_BUY_COST[s] ?? 0), 0);
+}
+
+/** Mantém `hp` com um item por nível acima do 1º de cada entrada de classe. */
+export function syncHp(build: CharacterBuild): void {
+	build.classes.forEach((c, i) => {
+		const need = i === 0 ? Math.max(0, c.level - 1) : c.level;
+		while (c.hp.length < need) c.hp.push({ kind: 'fixed' });
+		c.hp.length = need;
+	});
+}
+
+export function totalLevel(build: CharacterBuild): number {
+	return build.classes.reduce((sum, c) => sum + c.level, 0);
+}
+
+/** Valor textual de uma coluna de progressão no nível indicado ('—' se ausente). */
+export function columnValue(cls: ClassDef, key: string | null, level: number): string {
+	if (!key) return '—';
+	return cls.progression.find((c) => c.key === key)?.values[level - 1] ?? '—';
+}
+
+/** Valor numérico de uma coluna de progressão (`+2` → 2, `—` → 0). */
+export function columnNumber(cls: ClassDef, key: string | null, level: number): number {
+	const n = parseInt(columnValue(cls, key, level).replace('+', ''), 10);
+	return Number.isNaN(n) ? 0 : n;
+}
+
+/** Maior círculo de magia disponível para a classe no nível indicado. */
+export function maxCircle(cls: ClassDef, level: number): number {
+	const sc = cls.spellcasting;
+	if (!sc) return 0;
+	let max = 0;
+	sc.slots_cols.forEach((key, i) => {
+		if (columnNumber(cls, key, level) > 0) max = i + 1;
+	});
+	return max;
+}
+
+/** Características que entram no nível `classLevel` da classe, inclusive as da subclasse escolhida. */
+export function featuresAtLevel(cls: ClassDef, classLevel: number, subclassId: string | null): Feature[] {
+	const own = cls.features.filter((f) => f.level === classLevel);
+	const sub = cls.subclasses.find((s) => s.id === subclassId);
+	return sub ? [...own, ...sub.features.filter((f) => f.level === classLevel)] : own;
+}
+
+export function choiceSelection(build: CharacterBuild, id: string): string[] {
+	return build.choices[id] ?? [];
+}
+
+/**
+ * Grava a escolha. Escolhas cujo `options` são talentos também geram `FeatPick`
+ * com `source` = id da escolha, que é o que o servidor lê para aplicar o talento.
+ */
+export function setChoice(build: CharacterBuild, choice: ChoiceDef, ids: string[]): void {
+	build.choices[choice.id] = ids;
+	if (choice.options.kind === 'feats') {
+		build.feats = build.feats
+			.filter((f) => f.source !== choice.id)
+			.concat(ids.map((feat_id) => ({ feat_id, source: choice.id, choices: {} })));
+	}
+}
+
+/** Talento de origem do antecedente: um `FeatPick` com `source` = 'background'. */
+export function setBackgroundFeat(build: CharacterBuild, featId: string): void {
+	build.feats = build.feats.filter((f) => f.source !== 'background').concat([{ feat_id: featId, source: 'background', choices: {} }]);
+}
+
+/** Escolhas internas de um talento, guardadas no `FeatPick` correspondente. */
+export function setFeatChoice(build: CharacterBuild, source: string, featId: string, choiceId: string, ids: string[]): void {
+	const pick = build.feats.find((f) => f.source === source && f.feat_id === featId);
+	if (pick) pick.choices = { ...pick.choices, [choiceId]: ids };
+}
+
+export function featChoiceSelection(build: CharacterBuild, source: string, featId: string, choiceId: string): string[] {
+	return build.feats.find((f) => f.source === source && f.feat_id === featId)?.choices[choiceId] ?? [];
+}
+
+/** Número de maestrias em arma liberadas pelo nível da classe (grant `WeaponMasteryCount`). */
+export function masteryCount(cls: ClassDef, classLevel: number): number {
+	for (const f of cls.features) {
+		if (f.level > classLevel) continue;
+		for (const g of f.grants) {
+			if (g.kind === 'weapon_mastery_count') {
+				const n = parseInt(g.formula, 10);
+				if (!Number.isNaN(n)) return n;
+			}
+		}
+	}
+	return 0;
+}
+
+export function classOf(comp: Compendium, build: CharacterBuild, index: number): ClassDef | undefined {
+	const id = build.classes[index]?.class_id;
+	return id ? comp.classes[id] : undefined;
+}
+
+export function abilityReqLabel(req: ClassDef['primary']): string {
+	return 'all_of' in req ? req.all_of.map((a) => ABILITY_LABEL[a]).join(' e ') : req.any_of.map((a) => ABILITY_LABEL[a]).join(' ou ');
+}

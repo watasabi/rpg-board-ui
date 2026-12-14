@@ -1,0 +1,110 @@
+<script lang="ts">
+	import type { CharacterAction, DamageType, DeathSaves } from '$lib/api/generated';
+	import { DAMAGE_LABEL, DAMAGE_TYPES } from '$lib/labels';
+
+	type Props = {
+		current: number;
+		max: number;
+		temp: number;
+		dead: boolean;
+		stable: boolean;
+		deathSaves: DeathSaves | null;
+		onAction: (action: CharacterAction) => void;
+		onDeathRoll?: () => void;
+	};
+	let { current, max, temp, dead, stable, deathSaves, onAction, onDeathRoll }: Props = $props();
+
+	let amount = $state(0);
+	let dtype = $state<DamageType | ''>('');
+	let critical = $state(false);
+
+	const frac = (v: number) => (max > 0 ? Math.min(100, Math.max(0, (v / max) * 100)) : 0);
+	const hpPct = $derived(frac(current));
+	const tempPct = $derived(frac(temp));
+	const atZero = $derived(current === 0 && !dead);
+
+	function amountValue(): number {
+		return Math.max(0, Math.floor(amount || 0));
+	}
+
+	function damage(): void {
+		const n = amountValue();
+		if (n === 0) return;
+		onAction({ type: 'damage', amount: BigInt(n), dtype: dtype || null, critical });
+		amount = 0;
+	}
+
+	function heal(): void {
+		const n = amountValue();
+		if (n === 0) return;
+		onAction({ type: 'heal', amount: BigInt(n) });
+		amount = 0;
+	}
+
+	function setTemp(): void {
+		onAction({ type: 'set_temp_hp', amount: BigInt(amountValue()) });
+		amount = 0;
+	}
+</script>
+
+<div class="hp">
+	<div class="hp-bar" role="meter" aria-valuemin="0" aria-valuemax={max} aria-valuenow={current}>
+		<div class="fill" style:width="{hpPct}%"></div>
+		<div class="temp" style:width="{tempPct}%"></div>
+		<span class="label">{current} / {max}{temp > 0 ? ` (+${temp} temp.)` : ''}</span>
+	</div>
+
+	<div class="row hp-controls">
+		<input type="number" min="0" bind:value={amount} aria-label="Quantidade" />
+		<select bind:value={dtype} aria-label="Tipo de dano">
+			<option value="">Tipo…</option>
+			{#each DAMAGE_TYPES as t (t)}
+				<option value={t}>{DAMAGE_LABEL[t]}</option>
+			{/each}
+		</select>
+		<label class="small"><input type="checkbox" bind:checked={critical} /> Crítico</label>
+		<button class="danger" onclick={damage}>Dano</button>
+		<button onclick={heal}>Cura</button>
+		<button class="ghost" onclick={setTemp}>PV temp.</button>
+	</div>
+
+	{#if dead}
+		<span class="badge hp-state">Morto</span>
+	{:else if atZero && deathSaves}
+		<div class="row death">
+			<span class="badge hp-state">{stable ? 'Estável' : 'Inconsciente'}</span>
+			<span class="small">Sucessos</span>
+			{#each [0, 1, 2] as i (i)}
+				<span class="pip" class:on={i < deathSaves.successes}></span>
+			{/each}
+			<span class="small">Falhas</span>
+			{#each [0, 1, 2] as i (i)}
+				<span class="pip bad" class:on={i < deathSaves.failures}></span>
+			{/each}
+			{#if onDeathRoll && !stable}
+				<button onclick={onDeathRoll}>Salvaguarda contra morte</button>
+			{/if}
+		</div>
+	{/if}
+</div>
+
+<style>
+	.hp-controls {
+		margin-top: 0.4rem;
+		flex-wrap: wrap;
+	}
+	.hp-controls input[type='number'] {
+		width: 5rem;
+	}
+	.hp-state {
+		margin-top: 0.4rem;
+	}
+	.death {
+		margin-top: 0.4rem;
+		flex-wrap: wrap;
+	}
+	.pip.bad.on {
+		background: var(--hp);
+		border-color: var(--hp);
+	}
+</style>

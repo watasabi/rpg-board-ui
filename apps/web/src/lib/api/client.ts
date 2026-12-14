@@ -40,7 +40,7 @@ export async function api<T>(path: string, opts: RequestOptions = {}): Promise<T
   const res = await fetch(`${serverUrl()}/api${path}`, {
     method: opts.method ?? 'GET',
     headers,
-    body: opts.body === undefined ? undefined : JSON.stringify(opts.body)
+    body: opts.body === undefined ? undefined : JSON.stringify(opts.body, (_k, v: unknown) => (typeof v === 'bigint' ? Number(v) : v))
   });
 
   if (res.status === 204) return undefined as T;

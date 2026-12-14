@@ -4,9 +4,8 @@
   import { tooltips, type TipKey } from '$lib/stores/tooltips.svelte';
   import RuleText from './RuleText.svelte';
 
-  function open(key: TipKey) {
-    const info = describeKeyword(key.kind, key.id);
-    return info;
+  function infoOf(key: TipKey) {
+    return describeKeyword(key.kind, key.id);
   }
 
   function onKey(ev: KeyboardEvent) {
@@ -18,8 +17,8 @@
 
 <svelte:window onkeydown={onKey} />
 
-{#each tooltips.hover as tip, depth (depth)}
-  {@const info = open(tip)}
+{#each tooltips.hover as tip, i (i)}
+  {@const info = infoOf(tip)}
   {#if info}
     <div
       class="tip hover"
@@ -32,15 +31,15 @@
         <strong>{info.title}</strong>
         {#if info.tag}<span class="tag">{info.tag}</span>{/if}
       </header>
-      {#if info.text}<div class="body"><RuleText text={info.text} /></div>{/if}
-      <button type="button" class="link" onclick={() => { tooltips.pin(tip); }}>Fixar</button>
+      {#if info.text}<div class="body"><RuleText text={info.text} depth={i + 1} /></div>{/if}
+      <button type="button" class="link" onclick={() => tooltips.pin(tip)}>Fixar</button>
     </div>
   {/if}
 {/each}
 
 <div class="pinned">
   {#each tooltips.pinned as tip, i (tip.kind + tip.id)}
-    {@const info = open(tip)}
+    {@const info = infoOf(tip)}
     {#if info}
       <div class="tip pinned-card">
         <header>

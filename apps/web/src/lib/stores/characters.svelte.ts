@@ -3,7 +3,7 @@ import { api, ApiError } from '$lib/api/client';
 import type { CharacterSheet, CharacterSummary } from '$lib/api/generated';
 import type { CharacterList, CharacterView, WsMessage } from '$lib/api/wire';
 
-export type CharacterEntry = { full?: CharacterSheet; summary?: CharacterSummary; campaignId?: string | null };
+export type CharacterEntry = { full?: CharacterSheet; summary?: CharacterSummary; campaignId?: string | null; version?: number };
 
 class Characters {
   map = new SvelteMap<string, CharacterEntry>();
@@ -15,8 +15,14 @@ class Characters {
   }
 
   setView(id: string, view: CharacterView): void {
-    if ('full' in view) this.map.set(id, { full: view.full, campaignId: view.campaign_id });
+    if ('full' in view) this.map.set(id, { full: view.full, campaignId: view.campaign_id, version: view.version });
     else this.map.set(id, { summary: view.summary });
+  }
+
+  /** Troca só a ficha completa (ações de jogo), mantendo versão e campanha. */
+  setSheet(id: string, sheet: CharacterSheet): void {
+    const entry = this.map.get(id);
+    if (entry) this.map.set(id, { ...entry, full: sheet });
   }
 
   async loadList(): Promise<void> {
@@ -42,7 +48,7 @@ class Characters {
   /** Aplica uma mensagem do WS já filtrada pelo servidor para este usuário. */
   apply(msg: WsMessage): void {
     if (msg.type === 'character') {
-      if ('full' in msg) this.map.set(msg.id, { full: msg.full, campaignId: msg.campaign_id ?? this.map.get(msg.id)?.campaignId ?? null });
+      if ('full' in msg) this.map.set(msg.id, { full: msg.full, campaignId: msg.campaign_id, version: msg.version });
       else this.map.set(msg.id, { summary: msg.summary });
     } else if (msg.type === 'character_deleted') {
       this.map.delete(msg.id);

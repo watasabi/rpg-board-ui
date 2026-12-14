@@ -2,13 +2,13 @@
   import { parseRichText, type Inline } from '$lib/richtext';
   import KeywordChip from './KeywordChip.svelte';
 
-  let { text }: { text: string } = $props();
+  let { text, depth = 0 }: { text: string; depth?: number } = $props();
   const blocks = $derived(parseRichText(text));
 </script>
 
 {#snippet inline(nodes: Inline[])}
   {#each nodes as node, i (i)}
-    {#if node.t === 'text'}{node.v}{:else if node.t === 'strong'}<strong>{@render inline(node.c)}</strong>{:else if node.t === 'em'}<em>{@render inline(node.c)}</em>{:else}<KeywordChip kind={node.kind} id={node.id} label={node.label} />{/if}
+    {#if node.t === 'text'}{node.v}{:else if node.t === 'strong'}<strong>{@render inline(node.c)}</strong>{:else if node.t === 'em'}<em>{@render inline(node.c)}</em>{:else}<KeywordChip kind={node.kind} id={node.id} label={node.label} {depth} />{/if}
   {/each}
 {/snippet}
 
