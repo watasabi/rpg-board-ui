@@ -72,7 +72,12 @@ export function resolveOptions(source: OptionSource, comp: Compendium, ctx: Choi
 		case 'feats':
 			for (const feat of Object.values(comp.feats)) {
 				if (!feat || feat.category !== source.category) continue;
-				if (source.max_level_prereq != null && feat.prereq.min_level > source.max_level_prereq) continue;
+				if (
+					source.max_level_prereq != null &&
+					feat.prereq.min_level != null &&
+					feat.prereq.min_level > source.max_level_prereq
+				)
+					continue;
 				out.push({ value: feat.id, label: feat.name, hint: '' });
 			}
 			break;

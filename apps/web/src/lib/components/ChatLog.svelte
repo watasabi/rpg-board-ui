@@ -73,13 +73,12 @@
 						{#each m.payload.entries as e, i (i)}<li>{logLine(e)}</li>{/each}
 					</ul>
 				{:else if m.payload.type === 'concentration'}
+					{@const payload = m.payload}
 					<div class="row">
-						<span>Teste de concentração (CD {m.payload.dc})</span>
+						<span>Teste de concentração (CD {payload.dc})</span>
 						{#if onConcentrationRoll}
-							<button
-								onclick={() => onConcentrationRoll(m.payload.character_id, m.payload.dc)}
-							>
-								Rolar salvaguarda de Concentração (CD {m.payload.dc})
+							<button onclick={() => onConcentrationRoll(payload.character_id, payload.dc)}>
+								Rolar salvaguarda de Concentração (CD {payload.dc})
 							</button>
 						{/if}
 					</div>

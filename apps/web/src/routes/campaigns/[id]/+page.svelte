@@ -15,8 +15,8 @@
   import { compendium } from '$lib/stores/compendium.svelte';
 
   const id = $derived(page.params.id ?? '');
-  const state = $derived(campaigns.get(id));
-  const detail = $derived(state.detail);
+  const campaignState = $derived(campaigns.get(id));
+  const detail = $derived(campaignState.detail);
   const isGm = $derived(detail?.role === 'gm');
   const comp = $derived(compendium.data);
 
@@ -66,7 +66,7 @@
     (detail?.characters ?? []).filter((v): v is CharacterView & { full: CharacterSheet } => 'full' in v)
   );
 
-  const combat = $derived(state.combat);
+  const combat = $derived(campaignState.combat);
   const combatOrder = $derived(
     combat ? [...combat.combatants].sort((a, b) => (b.initiative ?? -999) - (a.initiative ?? -999)) : []
   );
@@ -151,7 +151,8 @@
   /** GM edita iniciativa de todos; jogador só a do próprio personagem. */
   function canSetInit(c: Combatant): boolean {
     if (isGm) return true;
-    return c.kind.kind === 'character' && myCharacters.some((v) => v.full.id === c.kind.id);
+    const kind = c.kind;
+    return kind.kind === 'character' && myCharacters.some((v) => v.full.id === kind.id);
   }
 
   function setInit(c: Combatant, value: number): void {
@@ -405,7 +406,7 @@
       <section class="panel chat">
         <h2>Chat</h2>
         <ChatLog
-          messages={state.chat}
+          messages={campaignState.chat}
           isGm={!!isGm}
           onSend={sendChat}
           onConcentrationRoll={(cid) => concentrationRoll(cid)}

@@ -153,7 +153,7 @@
 		if (!q) return [];
 		const needle = q.toLowerCase();
 		return Object.values(comp.items)
-			.filter((it) => it !== undefined && it.name.toLowerCase().includes(needle))
+			.filter((it): it is NonNullable<typeof it> => it !== undefined && it.name.toLowerCase().includes(needle))
 			.slice(0, 12);
 	});
 
