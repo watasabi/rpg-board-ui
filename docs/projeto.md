@@ -20,26 +20,19 @@ Livro do Jogador D&D 5e 2024, tradução pt-BR "Heróis Anônimos" (6ª ed., 13/
 - **Offset de página: página do livro = página do PDF − 6.** Toda referência `(PHB24 p.X)` nos docs de `docs/regras/` usa a página do **livro**.
 - Resumos de regras em `docs/regras/`, indexados em `docs/README.md`.
 
-## Estado atual do repositório
+## Stack decidida
 
-Template Python genérico, ainda sem código do produto:
+- **Servidor:** Rust (axum + SQLite via sqlx + WebSocket), workspace em `crates/` (`rpg_rules`, `rpg_content`, `content-tool`, `rpg_server`). O servidor é a única autoridade de regras; calcula todos os derivados e faz todas as rolagens.
+- **Cliente:** SvelteKit 2 + Svelte 5 + TypeScript (`apps/web`), SPA com `adapter-static`. Tipos de API gerados do Rust via `ts-rs`, commitados em `apps/web/src/lib/api/generated/`.
+- **Desktop:** Tauri 2 (`apps/desktop`) empacota a mesma UI web como app instalável, conectando a um servidor remoto.
+- **Hospedagem:** servidor roda numa máquina sempre ligada, acessado via VPN/LAN (estilo servidor de Minecraft).
+- **Login:** contas usuário/senha (argon2id); o Mestre cria e controla a mesa (campanha).
+- **Conteúdo:** o Livro do Jogador 2024 pt-BR inteiro, versionado em JSON (`content/`), carregado embutido no binário do servidor.
+- Detalhes de arquitetura, unidades internas e contratos de tipo: ver `AGENT.md` e `.specs/changes/app-fichas-v1/`.
 
-- `pyproject.toml`: nome `rpg-board-ui`, `requires-python = ">=3.12"`, `dependencies = []`, dev-only `ruff`. Nenhuma stack de UI foi escolhida.
-- `src/__init__.py` existe mas está vazio. **`src/rpg_board_ui/` e `tests/` ainda não existem**, apesar de `AGENT.md`/`.cursorrules` os referenciarem como se já existissem.
-- `AGENT.md`/`.cursorrules` exigem "registry pattern" e "extend base classes" — nenhum dos dois está implementado; é uma convenção para quando o código começar a existir, não um padrão já em uso.
-- Único commit: `983c8c5 chore: initial commit from template`.
-- `README.md` e `config/.env.example` carregam resíduos de um template de projeto de dados Databricks (placeholders de Confluence/Jira/stakeholders, seção de workspace Databricks, `queries/example_query.txt`). Não é a stack deste projeto; não documentar como se fosse.
-- `.gitignore` ignora `data/external/*`, `data/interim/*`, `data/processed/*`, `models/*`; **`docs/` é versionado**.
+## Convenções já estabelecidas
 
-## Convenções já estabelecidas (de `AGENT.md`/`pyproject.toml`)
-
-- Gerenciador de pacotes: `uv` (`uv run ruff check`, `uv run ruff format`, `uv run pytest tests/`).
-- Lint/format: `ruff`, `line-length = 79`, regras `['I', 'F', 'E', 'W', 'PL', 'PT']` (preview), ignora `E402`/`F811`.
-- Python 3.12+: type hints obrigatórios em toda função pública, docstrings estilo Google.
+- Rust edition 2024, `rustfmt` padrão, `clippy -D warnings`; `thiserror` em libs, `anyhow` só em bins.
+- TypeScript strict, Svelte 5 runes, sem `any`.
+- IDs de conteúdo são slugs ASCII; `Compendium` é o registro único de conteúdo.
 - Commits: Conventional Commits (`feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `infra`, `imp`, `breaking`), regex de validação em `AGENT.md`.
-- Importar sempre de `rpg_board_ui` (pacote absoluto), nunca caminhos relativos.
-
-## Decisões em aberto
-
-- Stack de UI (web, desktop, TUI) — não decidida neste trabalho.
-- Modelagem de dados/persistência do personagem — ver `docs/modelo-de-dominio-ui.md` para os campos que o domínio precisa cobrir, sem prescrever schema ou banco.

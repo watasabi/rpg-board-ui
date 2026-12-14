@@ -4,7 +4,7 @@ This document provides guidelines for AI agents working on this codebase. **Alwa
 
 ## Project Overview
 
-rpg-board-ui — a user interface to get a better vision of rpgs sessions
+rpg-board-ui — app de fichas de D&D 2024 (pt-BR) para Mestre e Jogadores: criação assistida de personagem, gestão de kit/inventário e gestão dinâmica da ficha durante a sessão (PV, condições, efeitos, recursos, combate), visível em tempo real para quem participa da mesa.
 
 ## Domain Rules
 
@@ -14,41 +14,47 @@ Regras do jogo seguem o Livro do Jogador D&D 5e 2024 (pt-BR). Consulte `docs/REA
 
 | Component | Technology |
 |-----------|------------|
-| Environment | UV + Python 3.12 venv |
-| Testing | pytest |
-| Linting | Ruff |
+| Servidor | Rust (edition 2024), axum 0.8, sqlx 0.8 (sqlite), WebSocket |
+| Auth | argon2id + tokens por hash em SQLite |
+| Conteúdo | JSON versionado em `content/`, embutido via `include_dir` |
+| Tipos API | `ts-rs` 10 — gerados do Rust para `apps/web/src/lib/api/generated/` |
+| Cliente web | SvelteKit 2 + Svelte 5 + TypeScript, `adapter-static` (SPA) |
+| Cliente desktop | Tauri 2 (`apps/desktop`), mesma UI web |
+| Banco | SQLite (usuários, campanhas, personagens, chat, combate) |
 
 ## Project Structure
 
-Note: The main package is located in `src/rpg_board_ui/`.
+```
+Cargo.toml                    workspace (members = crates/*; exclude = apps/desktop/src-tauri)
+.cargo/config.toml            env TS_RS_EXPORT_DIR
+crates/rules/                 rpg_rules  — domínio puro (tipos, ficha, motor de derivados, efeitos, dados, ações), sem IO
+crates/content/               rpg_content — carrega content/ embutido, valida referências, expõe Compendium
+crates/content-tool/          content_tool (bin content-tool) — normalização de texto + extratores
+crates/server/                rpg_server (bin rpg-board-server) — axum, sqlx, auth, REST, WS, estáticos
+content/                      JSON versionado (fonte de verdade das regras no app)
+apps/web/                     SvelteKit 2 + Svelte 5 + TS, adapter-static (SPA)
+apps/desktop/src-tauri/       Tauri 2: casca que carrega apps/web/build e fala com um servidor remoto
+.specs/changes/               mudanças rastreadas (skill proj-specs-changes)
+```
+
+O servidor é a única autoridade: calcula todos os derivados e faz todas as rolagens; o cliente só renderiza e envia comandos. As regras não são duplicadas em TS — os tipos vêm de `ts-rs`.
 
 ## Code Conventions
 
-- Python 3.12+ features (type hints, `|` union, etc.)
-- Line length: 79 characters
-- Use `ruff` for linting and formatting
-
-```toml
-[tool.ruff]
-line-length = 79
-
-[tool.ruff.lint]
-preview = true
-select = ['I', 'F', 'E', 'W', 'PL', 'PT']
-ignore = ['E402', 'F811']
-```
-
-- Docstrings for public APIs (Google style)
-- **Always use type hints.**
+- Rust: edition 2024, `rustfmt` padrão, `cargo clippy --workspace --all-targets -- -D warnings`. `thiserror` em libs, `anyhow` só em bins. Doc comments `///` em todo item `pub`.
+- TypeScript: strict, Svelte 5 runes, nunca `any`.
+- IDs de conteúdo são slugs ASCII (minúsculas, sem acento, `/` e espaço viram `-`).
+- `Compendium` (`crates/content`) é o registro único de conteúdo — não reimplementar "registry pattern" em outro lugar.
+- Unidades internas: distância em decímetros, peso em gramas, dinheiro em PC.
 
 ## Commands
 
-Use `uv` for all operations to ensure environment isolation:
-
 ```bash
-uv run ruff check src/ tests/           # Lint code
-uv run ruff format src/ tests/          # Format code
-uv run pytest tests/                    # Run tests
+cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+cd apps/web && npm ci && npm run check && npm test && npm run build
+npm --prefix apps/desktop run tauri build   # desktop (requer libs webkit2gtk/libsoup no Linux)
+docker build -t rpg-board .
 ```
 
 ## Commit Message Convention
@@ -64,14 +70,13 @@ Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chor
 Format: `<type>(<optional scope>): <description>`
 
 Examples:
-- `feat: adiciona modelo de classificação`
-- `fix(pipeline): corrige leitura de dados raw`
-- `refactor(src): simplifica feature engineering`
+- `feat(rules): motor de regras e tipos da ficha`
+- `fix(server): corrige expiração de token`
+- `docs: fecha change app-fichas-v1`
 
 ## Important Rules
 
-1. **Always use the registry pattern** for new components.
-2. **Always extend base classes** for consistency.
-3. **Always add type hints** to function signatures.
-4. **Always import from `rpg_board_ui`**, not relative paths.
-5. **Always follow commit message convention** described above.
+1. **Nunca duplique regras de D&D no cliente.** Todo cálculo derivado e toda rolagem vêm do servidor; o tipo TS vem de `ts-rs`.
+2. **`crates/rules` não faz IO.** Entrada/saída fica em `crates/server`/`crates/content-tool`.
+3. **IDs de conteúdo são slugs**, nunca UUID nem texto livre com acento/espaço.
+4. **Sempre siga a convenção de commit** descrita acima.

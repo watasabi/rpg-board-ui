@@ -2,27 +2,15 @@ Cursor Rules - rpg-board-ui
 
 ## CRITICAL: Always Follow These Rules
 
-1. **READ AGENT.md FIRST** - Before making any changes, read `AGENT.md` for project conventions.
-2. **PACKAGE NAME** - The package is `rpg_board_ui`.
-3. **FOLLOW THE PATTERNS** - This project uses Registry and Base Classes. Always follow them.
+1. **READ AGENT.md FIRST** - Before making any changes, read `AGENT.md` for project conventions and architecture.
+2. **Server is the authority** - All derived stats and rolls live in `crates/rules`/`crates/server`. Never duplicate D&D rules in TypeScript; API types come from `ts-rs` in `apps/web/src/lib/api/generated/`.
+3. **Content is data** - Rulebook content lives as JSON in `content/`, loaded via the `Compendium` in `crates/content`. IDs are ASCII slugs.
 
 ## Code Style
 
-- Python 3.12+ syntax
-- Type hints on ALL functions
-- Docstrings for public APIs (Google style)
-- Line length: 79 chars
-- Use `ruff` for linting/formatting
-
-## Ruff Configuration (pyproject.toml)
-
-[tool.ruff]
-line-length = 79
-
-[tool.ruff.lint]
-preview = true
-select = ['I', 'F', 'E', 'W', 'PL', 'PT']
-ignore = ['E402', 'F811']
+- Rust edition 2024, `rustfmt` default, `clippy -D warnings`. `thiserror` in libraries, `anyhow` only in bins. `///` doc comments on public items.
+- TypeScript strict, Svelte 5 runes, never `any`.
+- `crates/rules` has no IO.
 
 ## Commit Messages
 
@@ -33,11 +21,11 @@ Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chor
 ## Don'ts
 
 - DON'T hallucinate directories not in the project tree.
-- DON'T create files outside the project structure.
-- DON'T ignore type hints.
+- DON'T duplicate rule logic in the web client.
+- DON'T use UUIDs or free text for content IDs — slugs only.
 
 ## Commands Reference
 
-- Format: `uv run ruff format .`
-- Lint: `uv run ruff check .`
-- Test: `uv run pytest tests/`
+- Check: `cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings`
+- Test: `cargo test --workspace`
+- Web: `cd apps/web && npm ci && npm run check && npm test && npm run build`

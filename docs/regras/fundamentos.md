@@ -272,7 +272,7 @@ Cobertura (aplica-se só se o efeito vier do lado oposto; vale o grau mais prote
 | Amedrontado | Desvantagem em testes de atributo e jogadas de ataque enquanto a fonte do medo estiver na linha de visão; não pode se aproximar voluntariamente da fonte. |
 | Atordoado | Incapacitado; falha automaticamente em salvaguardas de For e Des; ataques contra você têm Vantagem. |
 | Caído | Movimento Restrito (rastejar, ou gastar metade do Deslocamento para se levantar; Deslocamento 0 = não se levanta); Desvantagem em jogadas de ataque; ataques contra você têm Vantagem se o atacante estiver a até 1,5 m, senão Desvantagem. |
-| Cego | Não pode ver; falha automaticamente em testes de atributo que dependam da visão. |
+| Cego | Não pode ver; falha automaticamente em testes de atributo que dependam da visão; jogadas de ataque contra você têm Vantagem e as suas têm Desvantagem. |
 | Contido | Deslocamento 0 e não pode aumentar; ataques contra você têm Vantagem e suas jogadas de ataque têm Desvantagem; Desvantagem em salvaguardas de Des. |
 | Enfeitiçado | Não pode atacar quem o enfeitiçou nem o ter como alvo de ataques ou efeitos mágicos; quem o enfeitiçou tem Vantagem em testes sociais contra você. |
 | Envenenado | Desvantagem em jogadas de ataque e testes de atributo. |

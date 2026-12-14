@@ -29,13 +29,13 @@ Derivado das regras em `docs/regras/`; cada item cita o arquivo de origem. Docum
 | Ataque de magia | `mod atributo de conjuração + BP` | `magias/conjuracao.md` |
 | Espaços de magia | tabela de progressão da classe; multiclasse usa tabela combinada separada; Bruxo usa Magia de Pacto à parte | `classes/*.md`, `criacao-de-personagem.md` |
 | Magias preparadas máx. | fórmula por classe (ex. `nível + mod atributo`, varia por classe) | `classes/*.md` |
-| Capacidade de carga | fórmula de Força × constante | `equipamento.md` |
+| Capacidade de carga | `For × fator por tamanho` (Médio/Pequeno 7 kg) | `fundamentos.md` (tabela Capacidade de Carga) |
 | Bônus de ataque (arma) | `mod atributo (For ou Des) + BP (se proficiente) + bônus mágico`; maestria disponível se arma proficiente | `equipamento.md` |
 
 ## Estado dinâmico de sessão (muda rodada a rodada; é o que a "gestão dinâmica" do produto rastreia)
 
 - PV atual / máximo / temporários.
-- Dados de Vida: total vs. gastos (recupera metade no Descanso Longo).
+- Dados de Vida: total vs. gastos (recupera todos no Descanso Longo).
 - Salvaguardas contra Morte: sucessos, falhas (zeram ao estabilizar ou recuperar PV).
 - Condições ativas: lista com fonte e duração — `fundamentos.md#condições`.
 - Nível de Exaustão (0–6) — `fundamentos.md#condições`.
