@@ -1,0 +1,863 @@
+{
+  "id": "bardo",
+  "name": "Bardo",
+  "hit_die": 8,
+  "hp_fixed": 5,
+  "primary": {
+    "any_of": [
+      "car"
+    ]
+  },
+  "saves": [
+    "des",
+    "car"
+  ],
+  "skill_choice": {
+    "id": "bardo.pericias",
+    "label": "Perícias",
+    "count": "3",
+    "options": {
+      "kind": "any_skill"
+    }
+  },
+  "weapon_profs": [
+    {
+      "kind": "weapon_prof",
+      "id": "simples"
+    }
+  ],
+  "armor_profs": [
+    {
+      "kind": "armor_prof",
+      "id": "leve"
+    }
+  ],
+  "tool_grants": [],
+  "tool_choices": [
+    {
+      "id": "bardo.instrumentos",
+      "label": "Instrumentos Musicais",
+      "count": "3",
+      "options": {
+        "kind": "tools",
+        "ids": [
+          "alaude",
+          "flauta",
+          "flauta-de-pa",
+          "gaita-de-foles",
+          "lira",
+          "oboe",
+          "tambor",
+          "trombeta",
+          "violino",
+          "xilofone"
+        ]
+      }
+    }
+  ],
+  "starting_equipment": {
+    "a": [
+      {
+        "item_id": "armadura-de-couro",
+        "qty": 1
+      },
+      {
+        "item_id": "adaga",
+        "qty": 2
+      },
+      {
+        "item_id": "instrumento-musical",
+        "qty": 1
+      },
+      {
+        "item_id": "kit-de-artista",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 1900,
+    "b_gold_pc": 9000
+  },
+  "multiclass_grants": [
+    {
+      "kind": "weapon_prof",
+      "id": "simples"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "leve"
+    }
+  ],
+  "progression": [
+    {
+      "key": "dado-de-inspiracao",
+      "label": "Dado de Inspiração",
+      "kind": "dice",
+      "values": [
+        "1d6",
+        "1d6",
+        "1d6",
+        "1d6",
+        "1d8",
+        "1d8",
+        "1d8",
+        "1d8",
+        "1d8",
+        "1d10",
+        "1d10",
+        "1d10",
+        "1d10",
+        "1d10",
+        "1d12",
+        "1d12",
+        "1d12",
+        "1d12",
+        "1d12",
+        "1d12"
+      ]
+    },
+    {
+      "key": "truques",
+      "label": "Truques",
+      "kind": "int",
+      "values": [
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ]
+    },
+    {
+      "key": "magias-preparadas",
+      "label": "Magias Preparadas",
+      "kind": "int",
+      "values": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "9",
+        "10",
+        "11",
+        "12",
+        "14",
+        "15",
+        "16",
+        "16",
+        "17",
+        "17",
+        "18",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22"
+      ]
+    },
+    {
+      "key": "espacos-1",
+      "label": "1º",
+      "kind": "int",
+      "values": [
+        "2",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ]
+    },
+    {
+      "key": "espacos-2",
+      "label": "2º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "espacos-3",
+      "label": "3º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "espacos-4",
+      "label": "4º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "espacos-5",
+      "label": "5º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "espacos-6",
+      "label": "6º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "key": "espacos-7",
+      "label": "7º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "key": "espacos-8",
+      "label": "8º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "key": "espacos-9",
+      "label": "9º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "bardo.inspiracao",
+      "name": "Inspiração de Bardo",
+      "level": 1,
+      "text": "Você pode inspirar outras pessoas por meio de palavras ou música. Como uma **Ação Bônus**, escolha uma criatura a até 18 metros que possa ouvi-lo. Ela ganha um Dado de Inspiração de Bardo, que pode somar a um teste de atributo, jogada de ataque ou salvaguarda que ela faça nos próximos 10 minutos. Você pode usar essa característica um número de vezes igual ao seu modificador de Carisma (mínimo de uma vez), recuperando todos os usos em um Descanso Longo.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "bardo.inspiracao",
+            "name": "Inspiração de Bardo",
+            "max": "max(1,@abl.car.mod)",
+            "recovery": {
+              "short": null,
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "bardo.conjuracao",
+      "name": "Conjuração",
+      "level": 1,
+      "text": "Você aprendeu a conjurar magias arcanas usando Carisma como atributo de conjuração. Consulte o capítulo 7 para as regras gerais de conjuração. Truques e magias preparadas estão indicados na tabela de progressão do Bardo.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "bardo.especialista",
+      "name": "Especialista",
+      "level": 2,
+      "text": "Escolha duas perícias nas quais você tenha proficiência. Seu bônus de proficiência é dobrado para os testes de atributo que fizer com elas.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "bardo.especialista.escolha",
+          "label": "Especialista",
+          "count": "2",
+          "options": {
+            "kind": "expertise_from_proficient"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bardo.pau-pra-toda-obra",
+      "name": "Pau pra Toda Obra",
+      "level": 2,
+      "text": "Você pode somar metade do seu bônus de proficiência, arredondado para baixo, a qualquer teste de atributo que fizer e que não inclua seu bônus de proficiência. Essa característica não se aplica a testes de perícia em que você já tenha proficiência.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "bardo.fonte-de-inspiracao",
+      "name": "Fonte de Inspiração",
+      "level": 5,
+      "text": "Você recupera todos os usos de Inspiração de Bardo quando termina um Descanso Curto ou um Descanso Longo. Além disso, pode gastar um espaço de magia para recuperar um uso de Inspiração de Bardo, como uma ação bônus.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "bardo.contra-encantamento",
+      "name": "Contra-Encantamento",
+      "level": 7,
+      "text": "Você pode usar uma **Reação** quando você ou uma criatura a até 9 metros que possa vê-lo for alvo de um efeito de Amedrontado ou Enfeitiçado. Faça um teste de Carisma com CD igual à CD da salvaguarda da magia ou efeito. Em caso de sucesso, a criatura faz a salvaguarda com Vantagem.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "bardo.especialista-9",
+      "name": "Especialista (9)",
+      "level": 9,
+      "text": "Escolha outras duas perícias nas quais você tenha proficiência. Seu bônus de proficiência é dobrado para os testes de atributo que fizer com elas.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "bardo.especialista-9.escolha",
+          "label": "Especialista",
+          "count": "2",
+          "options": {
+            "kind": "expertise_from_proficient"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bardo.segredos-magicos",
+      "name": "Segredos Mágicos",
+      "level": 10,
+      "text": "Sempre que ganha Magias Preparadas, você pode escolher as novas magias entre as listas de Clérigo, Druida e Mago, além da lista de Bardo. Essas magias contam como magias de Bardo para você e devem ser de um círculo que você consiga conjurar.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "bardo.inspiracao-superior",
+      "name": "Inspiração Superior",
+      "level": 18,
+      "text": "Quando você rola iniciativa e não tem nenhum uso de Inspiração de Bardo restante, você recupera um uso de Inspiração de Bardo.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "bardo.aumento-de-atributo.4",
+      "name": "Aumento no Valor de Atributo (4)",
+      "level": 4,
+      "text": "Você pode aumentar um valor de atributo em 2 ou dois valores em 1, até um máximo de 20. Alternativamente, escolha um talento geral.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "bardo.aumento-de-atributo.4.talento",
+          "label": "Talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "bardo.aumento-de-atributo.8",
+      "name": "Aumento no Valor de Atributo (8)",
+      "level": 8,
+      "text": "Você pode aumentar um valor de atributo em 2 ou dois valores em 1, até um máximo de 20. Alternativamente, escolha um talento geral.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "bardo.aumento-de-atributo.8.talento",
+          "label": "Talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "bardo.aumento-de-atributo.12",
+      "name": "Aumento no Valor de Atributo (12)",
+      "level": 12,
+      "text": "Você pode aumentar um valor de atributo em 2 ou dois valores em 1, até um máximo de 20. Alternativamente, escolha um talento geral.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "bardo.aumento-de-atributo.12.talento",
+          "label": "Talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "bardo.aumento-de-atributo.16",
+      "name": "Aumento no Valor de Atributo (16)",
+      "level": 16,
+      "text": "Você pode aumentar um valor de atributo em 2 ou dois valores em 1, até um máximo de 20. Alternativamente, escolha um talento geral.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "bardo.aumento-de-atributo.16.talento",
+          "label": "Talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "bardo.dadiva-epica",
+      "name": "Dádiva Épica",
+      "level": 19,
+      "text": "Você ganha uma Dádiva Épica à sua escolha. Ela deve ser de um nível igual ou superior a 19, e você precisa cumprir seus pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "bardo.dadiva-epica.talento",
+          "label": "Dádiva Épica",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "epic_boon",
+            "max_level_prereq": 19
+          }
+        }
+      ]
+    },
+    {
+      "id": "bardo.palavras-de-criacao",
+      "name": "Palavras de Criação",
+      "level": 20,
+      "text": "Você sempre tem as magias **Palavra de Poder: Matar** e **Palavra de Poder: Salvar** preparadas. Você pode conjurar cada uma delas uma vez sem gastar espaço de magia, e recupera esse uso em um Descanso Longo.",
+      "grants": [
+        {
+          "kind": "spell",
+          "spell_id": "palavra-de-poder-matar",
+          "always_prepared": true
+        },
+        {
+          "kind": "spell",
+          "spell_id": "palavra-de-poder-salvar",
+          "always_prepared": true
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "subclass_level": 3,
+  "subclasses": [
+    {
+      "id": "bardo.bravura",
+      "name": "Colégio da Bravura",
+      "summary": "Bardos que cantam os feitos de guerra e inspiram aliados no campo de batalha.",
+      "text": "Bardos do Colégio da Bravura usam canções de batalha para inspirar aliados e cobrir suas feridas com glória.",
+      "features": [
+        {
+          "id": "bardo.bravura.inspiracao-em-combate",
+          "name": "Inspiração em Combate",
+          "level": 3,
+          "text": "Você pode usar um Dado de Inspiração de Bardo para reduzir o dano sofrido por uma criatura inspirada, ou para somar ao bônus de sua jogada de ataque ou dano. Quando a criatura usa o dado, ele é gasto.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "bardo.bravura.treinamento-marcial",
+          "name": "Treinamento Marcial",
+          "level": 3,
+          "text": "Você ganha proficiência com armaduras Médias e escudos, e com armas Marciais.",
+          "grants": [
+            {
+              "kind": "armor_prof",
+              "id": "media"
+            },
+            {
+              "kind": "armor_prof",
+              "id": "escudo"
+            },
+            {
+              "kind": "weapon_prof",
+              "id": "marciais"
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bardo.bravura.ataque-extra",
+          "name": "Ataque Extra",
+          "level": 6,
+          "text": "Você pode atacar duas vezes, em vez de uma, sempre que realizar a ação Atacar no seu turno.",
+          "grants": [
+            {
+              "kind": "attacks_per_action",
+              "count": 2
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bardo.bravura.magia-de-batalha",
+          "name": "Magia de Batalha",
+          "level": 14,
+          "text": "Você ganha grande habilidade em combinar magia e armas. Quando você usa a ação Atacar, pode substituir um dos seus ataques por uma magia de Bardo que conjure em 1 ação.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "bardo.danca",
+      "name": "Colégio da Dança",
+      "summary": "Bardos que combinam graça, movimento e magia para dominar o campo de batalha.",
+      "text": "Bardos do Colégio da Dança movimentam-se com graça e fascínio, transformando cada passo em espetáculo.",
+      "features": [
+        {
+          "id": "bardo.danca.ginga-fascinante",
+          "name": "Ginga Fascinante",
+          "level": 3,
+          "text": "Você aprende a usar a Destreza para o cálculo da Classe de Armadura quando não estiver usando armadura, e ganha uma reação para somar seu modificador de Carisma à sua CA contra um ataque.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "bardo.danca.gingado-coordenado",
+          "name": "Gingado Coordenado",
+          "level": 6,
+          "text": "Quando você ou uma criatura a até 9 metros que possa vê-lo rola iniciativa, pode gastar um Dado de Inspiração de Bardo e somar o resultado à iniciativa.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "bardo.danca.movimento-inspirador",
+          "name": "Movimento Inspirador",
+          "level": 6,
+          "text": "Quando um aliado a até 9 metros que possa vê-lo se move, você pode usar a sua reação para permitir que ele se mova sem provocar ataques de oportunidade e ganhe deslocamento extra.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "bardo.danca.evasao-liderada",
+          "name": "Evasão Liderada",
+          "level": 14,
+          "text": "Quando você ou uma criatura a até 9 metros que possa vê-lo faz uma salvaguarda de Destreza e passa, ela não sofre dano algum. Se falha, sofre apenas metade do dano.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "bardo.conhecimento",
+      "name": "Colégio do Conhecimento",
+      "summary": "Bardos eruditos que acumulam saber e usam perícias como ferramentas.",
+      "text": "Bardos do Colégio do Conhecimento estudam livros, histórias e segredos de todas as eras.",
+      "features": [
+        {
+          "id": "bardo.conhecimento.palavras-de-interrupcao",
+          "name": "Palavras de Interrupção",
+          "level": 3,
+          "text": "Você pode usar uma reação para reduzir o dano sofrido por uma criatura a até 18 metros que possa ouvi-lo, subtraindo o resultado de um Dado de Inspiração de Bardo.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "bardo.conhecimento.proficiencias-bonus",
+          "name": "Proficiências Bônus",
+          "level": 3,
+          "text": "Escolha três perícias à sua escolha. Você ganha proficiência nelas.",
+          "grants": [],
+          "choices": [
+            {
+              "id": "bardo.conhecimento.pericias",
+              "label": "Perícias",
+              "count": "3",
+              "options": {
+                "kind": "any_skill"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bardo.conhecimento.descobertas-magicas",
+          "name": "Descobertas Mágicas",
+          "level": 6,
+          "text": "Você aprende duas magias de sua escolha das listas de Clérigo, Druida ou Mago. Elas podem ser de qualquer uma dessas listas e precisam ser de um círculo que você consiga conjurar. Essas magias contam como magias de Bardo para você e são sempre preparadas.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "bardo.conhecimento.pericia-inigualavel",
+          "name": "Perícia Inigualável",
+          "level": 14,
+          "text": "Quando você faz um teste de atributo ou de perícia e não usa um Dado de Inspiração de Bardo, pode gastar um uso de Inspiração de Bardo para somar o dado ao teste. Se ele ainda falhar, você não gasta o dado.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "bardo.glamour",
+      "name": "Colégio do Glamour",
+      "summary": "Bardos que usam fascínio e encanto para conduzir as pessoas.",
+      "text": "Bardos do Colégio do Glamour são sedutores e enigmáticos, com uma presença que faz as criaturas sentirem-se atraídas.",
+      "features": [
+        {
+          "id": "bardo.glamour.magia-fascinante",
+          "name": "Magia Fascinante",
+          "level": 3,
+          "text": "Você sempre tem as magias **Enfeitiçar Pessoa** e **Reflexos** preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "enfeiticar-pessoa",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "reflexos",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bardo.glamour.manto-de-inspiracao",
+          "name": "Manto de Inspiração",
+          "level": 3,
+          "text": "Como uma Ação Bônus, você pode gastar um Dado de Inspiração de Bardo para dar a até duas criaturas a até 9 metros um número de Pontos de Vida temporários igual ao resultado do dado somado ao seu modificador de Carisma. Elas podem então usar uma reação para se mover sem provocar ataques de oportunidade.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "bardo.glamour.manto-de-majestade",
+          "name": "Manto de Majestade",
+          "level": 6,
+          "text": "Você sempre tem a magia **Comando** preparada. Como uma Ação, pode conjurar Comando sem gastar espaço de magia, desde que o alvo seja uma criatura que possa vê-lo a até 18 metros. Você recupera esse uso em um Descanso Longo.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "comando",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bardo.glamour.majestade-inquebravel",
+          "name": "Majestade Inquebrável",
+          "level": 14,
+          "text": "Como uma Ação Bônus, você pode assumir uma aparência majestosa por 1 minuto. Durante esse tempo, criaturas que falhem em uma salvaguarda de Sabedoria contra o seu Fascínio ficam Amedrontadas por você ou Enfeitiçadas, à sua escolha.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    }
+  ],
+  "options": [],
+  "spellcasting": {
+    "ability": "car",
+    "kind": "full",
+    "cantrips_col": "truques",
+    "prepared_col": "magias-preparadas",
+    "slots_cols": [
+      "espacos-1",
+      "espacos-2",
+      "espacos-3",
+      "espacos-4",
+      "espacos-5",
+      "espacos-6",
+      "espacos-7",
+      "espacos-8",
+      "espacos-9"
+    ],
+    "pact_slots_col": null,
+    "pact_level_col": null,
+    "spell_list": ["amigos","fagulha-estelar","golpe-certeiro","ilusao-menor","luz","luzes-dancantes","maos-magicas","mensagem","prestidigitacao-arcana","protecao-contra-laminas","reparar","trovao","zombaria-perversa","amizade-animal","comando","compreender-idiomas","curar-ferimentos","detectar-magia","disfarcar-se","enfeiticar-pessoa","escrita-ilusoria","falar-com-animais","fogo-das-fadas","gargalhada-nefasta-de-tasha","heroismo","identificar","imagem-silenciosa","leque-cromatico","onda-trovejante","palavra-curativa","passos-largos","perdicao","queda-suave","servo-invisivel","sono","sussurros-dissonantes","acalmar-emocoes","aprimorar-atributo","arrombar","aumentar-reduzir","auxilio","boca-encantada","cativar","cegueira-surdez","coroa-da-loucura","despedacar","detectar-pensamentos","esquentar-metal","forca-espectral","invisibilidade","localizar-animais-ou-plantas","localizar-objeto","mensageiro-animal","nuvem-de-adagas","paralisar-pessoa","reflexos","restauracao-menor","silencio","sugestao","ver-o-invisivel","zona-da-verdade","clarividencia","crescimento-de-plantas","dissipar-magia","falar-com-mortos","falar-com-plantas","glifo-de-protecao","imagem-maior","indetectavel","lentidao","linguas","medo","nuvem-fetida","padrao-hipnotico","palavra-curativa-em-massa","pequeno-refugio-de-leomund","remeter","rogar-maldicao","simular-morte","assassino-fantasmagorico","compulsao","confusao","enfeiticar-monstro","fonte-do-luar","invisibilidade-maior","localizar-criatura","movimentacao-livre","polimorfia","porta-dimensional","terreno-alucinatorio","ancora-planar","animar-objetos","circulo-de-teleporte","curar-ferimentos-em-massa","despertar","despistar","dominar-pessoa","estatica-sinaptica","lendas-e-historias","ligacao-telepatica-de-rary","missao","modificar-memoria","paralisar-monstro","presenca-regia-de-yolande","restauracao-maior","reviver-os-mortos","similaridade","sonho","videncia","banquete-de-herois","danca-irresistivel-de-otto","encontrar-o-caminho","ilusao-programada","mau-olhado","proteger-fortaleza","sugestao-em-massa","visao-da-verdade","carcere-de-energia","espada-de-mordenkainen","forma-eterea","mansao-magnifica-de-mordenkainen","miragem-arcana","palavra-de-poder-fortificar","projetar-imagem","rajada-prismatica","regeneracao","ressurreicao","simbolo","teleporte","antipatia-simpatia","dominar-monstro","limpar-a-mente","loquacidade","palavra-de-poder-atordoar","suplicio","muralha-prismatica","palavra-de-poder-matar","palavra-de-poder-salvar","polimorfia-total","sexto-sentido"]
+  }
+}

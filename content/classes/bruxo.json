@@ -1,0 +1,1600 @@
+{
+  "id": "bruxo",
+  "name": "Bruxo",
+  "hit_die": 8,
+  "hp_fixed": 5,
+  "primary": {
+    "any_of": [
+      "car"
+    ]
+  },
+  "saves": [
+    "sab",
+    "car"
+  ],
+  "skill_choice": {
+    "id": "bruxo.pericias",
+    "label": "Perícias",
+    "count": "2",
+    "options": {
+      "kind": "skills",
+      "skills": [
+        "arcanismo",
+        "enganacao",
+        "historia",
+        "intimidacao",
+        "investigacao",
+        "natureza",
+        "religiao"
+      ]
+    }
+  },
+  "weapon_profs": [
+    {
+      "kind": "weapon_prof",
+      "id": "simples"
+    }
+  ],
+  "armor_profs": [
+    {
+      "kind": "armor_prof",
+      "id": "leve"
+    }
+  ],
+  "tool_grants": [],
+  "tool_choices": [],
+  "starting_equipment": {
+    "a": [
+      {
+        "item_id": "armadura-de-couro",
+        "qty": 1
+      },
+      {
+        "item_id": "foice",
+        "qty": 1
+      },
+      {
+        "item_id": "adaga",
+        "qty": 2
+      },
+      {
+        "item_id": "orbe",
+        "qty": 1
+      },
+      {
+        "item_id": "livro-de-conhecimento-oculto",
+        "qty": 1
+      },
+      {
+        "item_id": "kit-de-erudito",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 1500,
+    "b_gold_pc": 10000
+  },
+  "multiclass_grants": [
+    {
+      "kind": "armor_prof",
+      "id": "leve"
+    }
+  ],
+  "progression": [
+    {
+      "key": "invocacoes",
+      "label": "Invocações",
+      "kind": "int",
+      "values": [
+        "1",
+        "3",
+        "3",
+        "3",
+        "5",
+        "5",
+        "6",
+        "6",
+        "7",
+        "7",
+        "7",
+        "8",
+        "8",
+        "8",
+        "9",
+        "9",
+        "9",
+        "10",
+        "10",
+        "10"
+      ]
+    },
+    {
+      "key": "truques",
+      "label": "Truques",
+      "kind": "int",
+      "values": [
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ]
+    },
+    {
+      "key": "magias-preparadas",
+      "label": "Magias Preparadas",
+      "kind": "int",
+      "values": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "10",
+        "11",
+        "11",
+        "12",
+        "12",
+        "13",
+        "13",
+        "14",
+        "14",
+        "15",
+        "15"
+      ]
+    },
+    {
+      "key": "espacos-pacto",
+      "label": "Espaços de Magia",
+      "kind": "int",
+      "values": [
+        "1",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4"
+      ]
+    },
+    {
+      "key": "circulo-pacto",
+      "label": "Círculo dos Espaços",
+      "kind": "int",
+      "values": [
+        "1",
+        "1",
+        "2",
+        "2",
+        "3",
+        "3",
+        "4",
+        "4",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "bruxo.invocacoes",
+      "name": "Invocações Místicas",
+      "level": 1,
+      "text": "Você recebe invocações místicas conforme a coluna Invocações da tabela de progressão. Pode substituir uma invocação ao subir de nível, desde que não seja pré-requisito de outra que você tenha. Você não pode escolher a mesma invocação duas vezes, salvo se for Repetível.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "bruxo.invocacoes.escolha",
+          "label": "Invocações Místicas",
+          "count": "@scale.bruxo.invocacoes",
+          "options": {
+            "kind": "ids",
+            "ids_kind": "option",
+            "ids": [
+              "bruxo.armadura-de-sombras",
+              "bruxo.explosao-agonizante",
+              "bruxo.explosao-repulsiva",
+              "bruxo.investimento-do-mestre-da-corrente",
+              "bruxo.lamento-das-sepulturas",
+              "bruxo.lamina-devoradora",
+              "bruxo.lamina-sedenta",
+              "bruxo.lanca-mistica",
+              "bruxo.licoes-dos-grandes-antigos",
+              "bruxo.mascara-das-muitas-faces",
+              "bruxo.mente-mistica",
+              "bruxo.mestre-das-infindaveis-formas",
+              "bruxo.olhar-de-duas-mentes",
+              "bruxo.pacto-da-corrente",
+              "bruxo.pacto-da-lamina",
+              "bruxo.pacto-do-tomo",
+              "bruxo.passo-ascendente",
+              "bruxo.presente-das-profundezas",
+              "bruxo.presente-dos-protetores",
+              "bruxo.punicao-mistica",
+              "bruxo.salto-sobrenatural",
+              "bruxo.sorvedouro-de-vida",
+              "bruxo.uno-com-as-sombras",
+              "bruxo.vigor-infero",
+              "bruxo.visao-da-bruxa",
+              "bruxo.visao-diabolica",
+              "bruxo.visoes-de-reinos-distantes",
+              "bruxo.visoes-nebulosas"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bruxo.magia-de-pacto",
+      "name": "Magia de Pacto",
+      "level": 1,
+      "text": "Você conjura magias de Bruxo usando Carisma como atributo de conjuração. Seus espaços de Magia de Pacto são recuperados em Descanso Curto ou Longo, e todos têm o mesmo círculo, indicado na tabela de progressão. Uma magia pode ser conjurada em espaço de círculo igual ou superior ao da coluna. Ao subir de nível de Bruxo, você pode substituir uma magia preparada por outra de Bruxo de círculo elegível.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "bruxo.astucia-magica",
+      "name": "Astúcia Mágica",
+      "level": 2,
+      "text": "Ao final de um rito de 1 minuto, você recupera espaços de Magia de Pacto gastos, em número igual à metade da quantidade máxima (arredondado para cima).",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "bruxo.astucia-magica",
+            "name": "Astúcia Mágica",
+            "max": "1",
+            "recovery": {
+              "short": null,
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "bruxo.subclasse",
+      "name": "Patrono Sobrenatural",
+      "level": 3,
+      "text": "Você escolhe um patrono sobrenatural (Arquifada, Celestial, Grande Antigo ou Ínfero), que concede magias e características especiais.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "bruxo.aumento-de-atributo.4",
+      "name": "Aumento no Valor de Atributo (4)",
+      "level": 4,
+      "text": "Você pode aumentar um valor de atributo em 2 ou dois valores em 1, até um máximo de 20. Alternativamente, escolha um talento para o qual atenda os pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "bruxo.aumento-de-atributo.4.talento",
+          "label": "Talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "bruxo.aumento-de-atributo.8",
+      "name": "Aumento no Valor de Atributo (8)",
+      "level": 8,
+      "text": "Você pode aumentar um valor de atributo em 2 ou dois valores em 1, até um máximo de 20. Alternativamente, escolha um talento para o qual atenda os pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "bruxo.aumento-de-atributo.8.talento",
+          "label": "Talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "bruxo.aumento-de-atributo.12",
+      "name": "Aumento no Valor de Atributo (12)",
+      "level": 12,
+      "text": "Você pode aumentar um valor de atributo em 2 ou dois valores em 1, até um máximo de 20. Alternativamente, escolha um talento para o qual atenda os pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "bruxo.aumento-de-atributo.12.talento",
+          "label": "Talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "bruxo.aumento-de-atributo.16",
+      "name": "Aumento no Valor de Atributo (16)",
+      "level": 16,
+      "text": "Você pode aumentar um valor de atributo em 2 ou dois valores em 1, até um máximo de 20. Alternativamente, escolha um talento para o qual atenda os pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "bruxo.aumento-de-atributo.16.talento",
+          "label": "Talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "bruxo.contatar-patrono",
+      "name": "Contatar Patrono",
+      "level": 9,
+      "text": "Você sempre tem a magia Contato Extraplanar preparada. Pode conjurá-la sem gastar espaço para contatar o patrono; a salvaguarda da magia é bem-sucedida automaticamente.",
+      "grants": [
+        {
+          "kind": "spell",
+          "spell_id": "contato-extraplanar",
+          "always_prepared": true
+        },
+        {
+          "kind": "resource",
+          "def": {
+            "id": "bruxo.contatar-patrono",
+            "name": "Contatar Patrono",
+            "max": "1",
+            "recovery": {
+              "short": null,
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "bruxo.arcana.11",
+      "name": "Arcana Mística (6º Círculo)",
+      "level": 11,
+      "text": "Seu patrono concede um arcanum de 6º círculo: uma magia de Bruxo que pode ser conjurada sem gastar espaço, uma vez por Descanso Longo.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "bruxo.arcana.11.magia",
+          "label": "Arcanum (6º Círculo)",
+          "count": "1",
+          "options": {
+            "kind": "spells",
+            "list_class": "bruxo",
+            "max_level": 6,
+            "cantrips": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "bruxo.arcana.13",
+      "name": "Arcana Mística (7º Círculo)",
+      "level": 13,
+      "text": "Seu patrono concede um arcanum de 7º círculo: uma magia de Bruxo que pode ser conjurada sem gastar espaço, uma vez por Descanso Longo.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "bruxo.arcana.13.magia",
+          "label": "Arcanum (7º Círculo)",
+          "count": "1",
+          "options": {
+            "kind": "spells",
+            "list_class": "bruxo",
+            "max_level": 7,
+            "cantrips": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "bruxo.arcana.15",
+      "name": "Arcana Mística (8º Círculo)",
+      "level": 15,
+      "text": "Seu patrono concede um arcanum de 8º círculo: uma magia de Bruxo que pode ser conjurada sem gastar espaço, uma vez por Descanso Longo.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "bruxo.arcana.15.magia",
+          "label": "Arcanum (8º Círculo)",
+          "count": "1",
+          "options": {
+            "kind": "spells",
+            "list_class": "bruxo",
+            "max_level": 8,
+            "cantrips": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "bruxo.arcana.17",
+      "name": "Arcana Mística (9º Círculo)",
+      "level": 17,
+      "text": "Seu patrono concede um arcanum de 9º círculo: uma magia de Bruxo que pode ser conjurada sem gastar espaço, uma vez por Descanso Longo.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "bruxo.arcana.17.magia",
+          "label": "Arcanum (9º Círculo)",
+          "count": "1",
+          "options": {
+            "kind": "spells",
+            "list_class": "bruxo",
+            "max_level": 9,
+            "cantrips": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "bruxo.dadiva-epica",
+      "name": "Dádiva Épica",
+      "level": 19,
+      "text": "Você ganha uma Dádiva Épica à sua escolha. Recomendamos a Dádiva do Destino ou outro talento para o qual atenda os pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "bruxo.dadiva-epica.escolha",
+          "label": "Dádiva Épica",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "epic_boon",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "bruxo.mestre-mistico",
+      "name": "Mestre Místico",
+      "level": 20,
+      "text": "Ao usar Astúcia Mágica, você restaura todos os espaços de Magia de Pacto gastos (em vez de metade). Com a invocação Lâmina Sedenta (e Lâmina Devoradora), o Ataque Extra concede dois ataques extras em vez de um.",
+      "grants": [],
+      "choices": []
+    }
+  ],
+  "subclass_level": 3,
+  "subclasses": [
+    {
+      "id": "bruxo.arquifada",
+      "name": "Patrono Arquifada",
+      "summary": "Pacto com uma entidade de Faéria, mestre de ilusões e passos feéricos.",
+      "text": "Você fez um pacto com uma entidade de Faéria, como o Príncipe do Gelo, a Rainha do Ar e das Trevas ou Titânia.",
+      "features": [
+        {
+          "id": "bruxo.arquifada.magias-3",
+          "name": "Magias de Pacto da Arquifada (3)",
+          "level": 3,
+          "text": "Você sempre tem estas magias preparadas: Acalmar Emoções, Fogo das Fadas, Força Espectral, Passo Nebuloso e Sono.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "acalmar-emocoes",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "fogo-das-fadas",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "forca-espectral",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "passo-nebuloso",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "sono",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.arquifada.passos-feericos",
+          "name": "Passos Feéricos",
+          "level": 3,
+          "text": "Você conjura Passo Nebuloso sem gastar espaço. Ao conjurá-la, escolha Passo Provocante (criatura a 1,5 m faz salvaguarda de Sabedoria ou tem Desvantagem em ataques contra outros) ou Passo Revigorante (você ou criatura a 3 m recebe 1d10 PV temporários). Você pode usar esta característica um número de vezes igual ao seu modificador de Carisma (mínimo de uma vez), recuperando todos os usos em um Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "bruxo.arquifada.passos-feericos",
+                "name": "Passos Feéricos",
+                "max": "max(1,@abl.car.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.arquifada.magias-5",
+          "name": "Magias de Pacto da Arquifada (5)",
+          "level": 5,
+          "text": "Você sempre tem estas magias preparadas: Crescimento de Plantas e Piscar.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "crescimento-de-plantas",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "piscar",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.arquifada.fuga-em-nevoa",
+          "name": "Fuga em Névoa",
+          "level": 6,
+          "text": "Você conjura Passo Nebuloso como Reação quando sofre dano. Novas opções ao conjurá-la: Passo Desvanecedor (fica Invisível até o próximo turno) e Passo Terrível (criatura faz salvaguarda de Sabedoria ou sofre 2d10 de dano Psíquico). Pode usar esta característica uma vez por Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "bruxo.arquifada.fuga-em-nevoa",
+                "name": "Fuga em Névoa",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.arquifada.magias-7",
+          "name": "Magias de Pacto da Arquifada (7)",
+          "level": 7,
+          "text": "Você sempre tem estas magias preparadas: Dominar Fera e Invisibilidade Maior.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "dominar-fera",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "invisibilidade-maior",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.arquifada.magias-9",
+          "name": "Magias de Pacto da Arquifada (9)",
+          "level": 9,
+          "text": "Você sempre tem estas magias preparadas: Dominar Pessoa e Similaridade.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "dominar-pessoa",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "similaridade",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.arquifada.defesas-sedutoras",
+          "name": "Defesas Sedutoras",
+          "level": 10,
+          "text": "Você é imune à condição Enfeitiçado. Quando uma criatura o atinge com um ataque, você pode usar sua Reação para reduzir o dano à metade e forçar a criatura a fazer uma salvaguarda de Sabedoria; em uma falha, ela sofre dano Psíquico igual ao dano que você sofreu. Pode usar esta característica uma vez por Descanso Longo (ou gastando um espaço de Magia de Pacto).",
+          "grants": [
+            {
+              "kind": "passive",
+              "effect": {
+                "id": "bruxo.arquifada.defesas-sedutoras",
+                "name": "Defesas Sedutoras",
+                "changes": [
+                  {
+                    "target": "immune.cond.enfeiticado",
+                    "op": "grant",
+                    "value": "",
+                    "when": null
+                  }
+                ],
+                "notes": null
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.arquifada.magia-sedutora",
+          "name": "Magia Sedutora",
+          "level": 14,
+          "text": "Quando você conjura uma magia de Encantamento ou Ilusão com Ação e espaço, pode conjurar Passo Nebuloso como parte da mesma ação, sem gastar espaço.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "bruxo.celestial",
+      "name": "Patrono Celestial",
+      "summary": "Pacto com seres dos Planos Superiores, portador de luz e cura.",
+      "text": "Você fez um pacto com um ser dos Planos Superiores, como um empiriano, um couatl, uma esfinge ou um unicórnio.",
+      "features": [
+        {
+          "id": "bruxo.celestial.magias-3",
+          "name": "Magias de Pacto do Celestial (3)",
+          "level": 3,
+          "text": "Você sempre tem estas magias preparadas: Auxílio, Chama Sagrada, Curar Ferimentos, Luz, Raio Guia e Restauração Menor.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "auxilio",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "chama-sagrada",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "curar-ferimentos",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "luz",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "raio-guia",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "restauracao-menor",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.celestial.luz-medicinal",
+          "name": "Luz Medicinal",
+          "level": 3,
+          "text": "Você tem uma reserva de dados d6 igual a 1 + seu nível de Bruxo. Como uma Ação Bônus, você cura a si mesmo ou uma criatura a 18 metros gastando dados da reserva (máximo de usos por dado igual ao seu modificador de Carisma, mínimo de um). Os dados são restaurados em um Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "bruxo.celestial.luz-medicinal",
+                "name": "Luz Medicinal",
+                "max": "1+@class.bruxo.level",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.celestial.magias-5",
+          "name": "Magias de Pacto do Celestial (5)",
+          "level": 5,
+          "text": "Você sempre tem estas magias preparadas: Luz do Dia e Revivificar.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "luz-do-dia",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "revivificar",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.celestial.alma-radiante",
+          "name": "Alma Radiante",
+          "level": 6,
+          "text": "Você tem Resistência a dano Radiante. Uma vez por turno, ao conjurar uma magia de dano Ígneo ou Radiante, você adiciona seu modificador de Carisma ao dano contra um alvo.",
+          "grants": [
+            {
+              "kind": "passive",
+              "effect": {
+                "id": "bruxo.celestial.alma-radiante",
+                "name": "Alma Radiante",
+                "changes": [
+                  {
+                    "target": "resist.radiante",
+                    "op": "grant",
+                    "value": "",
+                    "when": null
+                  }
+                ],
+                "notes": null
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.celestial.magias-7",
+          "name": "Magias de Pacto do Celestial (7)",
+          "level": 7,
+          "text": "Você sempre tem estas magias preparadas: Defensor da Fé e Muralha de Fogo.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "defensor-da-fe",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "muralha-de-fogo",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.celestial.magias-9",
+          "name": "Magias de Pacto do Celestial (9)",
+          "level": 9,
+          "text": "Você sempre tem estas magias preparadas: Convocar Celestial e Restauração Maior.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "convocar-celestial",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "restauracao-maior",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.celestial.resiliencia-celestial",
+          "name": "Resiliência Celestial",
+          "level": 10,
+          "text": "Ao usar Astúcia Mágica ou completar um Descanso Curto ou Longo, você recebe PV temporários iguais ao seu nível de Bruxo + seu modificador de Carisma. Além disso, até 5 criaturas à vista recebem PV temporários iguais à metade do seu nível de Bruxo + seu modificador de Carisma.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "bruxo.celestial.vinganca-calcinante",
+          "name": "Vingança Calcinante",
+          "level": 14,
+          "text": "Quando você ou um aliado a 18 metros está prestes a fazer uma salvaguarda contra morte, você restaura PV iguais à metade do máximo e encerra a condição Caído. Criaturas a 9 metros sofrem 2d8 + seu modificador de Carisma de dano Radiante e ficam Cegas até o fim do seu próximo turno. Pode usar esta característica uma vez por Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "bruxo.celestial.vinganca-calcinante",
+                "name": "Vingança Calcinante",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "bruxo.grande-antigo",
+      "name": "Patrono O Grande Antigo",
+      "summary": "Pacto com uma entidade indescritível do Reino Distante, de mentes e segredos.",
+      "text": "Você fez um pacto com uma entidade indescritível do Reino Distante, como Hadar ou o Grande Cthulhu.",
+      "features": [
+        {
+          "id": "bruxo.grande-antigo.magias-3",
+          "name": "Magias de Pacto do Grande Antigo (3)",
+          "level": 3,
+          "text": "Você sempre tem estas magias preparadas: Detectar Pensamentos, Força Espectral, Gargalhada Nefasta de Tasha e Sussurros Dissonantes.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "detectar-pensamentos",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "forca-espectral",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "gargalhada-nefasta-de-tasha",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "sussurros-dissonantes",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.grande-antigo.magias-psiquicas",
+          "name": "Magias Psíquicas",
+          "level": 3,
+          "text": "Você pode mudar o tipo de dano de magias de Bruxo para Psíquico. Além disso, pode conjurar magias de Bruxo de Encantamento ou Ilusão sem componentes Verbais ou Somáticos.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "bruxo.grande-antigo.mente-desperta",
+          "name": "Mente Desperta",
+          "level": 3,
+          "text": "Como uma Ação Bônus, você estabelece uma conexão telepática com uma criatura a 9 metros. O alcance é de 1,5 km × seu modificador de Carisma (mínimo de 1,5 km) e a duração é igual ao seu nível de Bruxo em minutos. Pode usar esta característica uma vez por Descanso Curto ou Longo, ou gastando um espaço de Magia de Pacto (sem usar Ação).",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "bruxo.grande-antigo.mente-desperta",
+                "name": "Mente Desperta",
+                "max": "1",
+                "recovery": {
+                  "short": "all",
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.grande-antigo.magias-5",
+          "name": "Magias de Pacto do Grande Antigo (5)",
+          "level": 5,
+          "text": "Você sempre tem estas magias preparadas: Clarividência e Fome de Hadar.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "clarividencia",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "fome-de-hadar",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.grande-antigo.combatente-clarividente",
+          "name": "Combatente Clarividente",
+          "level": 6,
+          "text": "Usando o vínculo de Mente Desperta, você pode forçar uma criatura a fazer uma salvaguarda de Sabedoria contra sua magia. Em uma falha, ela tem Desvantagem em ataques contra você e você tem Vantagem em ataques contra ela.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "bruxo.grande-antigo.magias-7",
+          "name": "Magias de Pacto do Grande Antigo (7)",
+          "level": 7,
+          "text": "Você sempre tem estas magias preparadas: Confusão e Invocar Aberração.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "confusao",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "invocar-aberracao",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.grande-antigo.magias-9",
+          "name": "Magias de Pacto do Grande Antigo (9)",
+          "level": 9,
+          "text": "Você sempre tem estas magias preparadas: Modificar Memória e Telecinese.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "modificar-memoria",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "telecinese",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.grande-antigo.danacao-mistica",
+          "name": "Danação Mística",
+          "level": 10,
+          "text": "Você sempre tem a magia Danação preparada. Ao conjurá-la e escolher um atributo, o alvo tem Desvantagem em salvaguardas desse atributo.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "danacao",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.grande-antigo.escudo-mental",
+          "name": "Escudo Mental",
+          "level": 10,
+          "text": "Seus pensamentos são protegidos contra leitura e você tem Resistência a dano Psíquico. Uma criatura que causa dano Psíquico a você sofre o mesmo dano.",
+          "grants": [
+            {
+              "kind": "passive",
+              "effect": {
+                "id": "bruxo.grande-antigo.escudo-mental",
+                "name": "Escudo Mental",
+                "changes": [
+                  {
+                    "target": "resist.psiquico",
+                    "op": "grant",
+                    "value": "",
+                    "when": null
+                  }
+                ],
+                "notes": null
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.grande-antigo.criar-servo",
+          "name": "Criar Servo",
+          "level": 14,
+          "text": "Você pode invocar uma Aberração sem Concentração (duração de 1 minuto). A Aberração recebe PV temporários iguais ao seu nível de Bruxo + seu modificador de Carisma. Ela causa dano Psíquico adicional a um alvo sob a magia Danação.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "bruxo.infero",
+      "name": "Patrono Ínfero",
+      "summary": "Pacto com os Planos Inferiores, de poder ardente e sorte maligna.",
+      "text": "Você fez um pacto com um ser dos Planos Inferiores, como um lorde demônio, um arquidiabo ou um balor.",
+      "features": [
+        {
+          "id": "bruxo.infero.bencao-do-tenebroso",
+          "name": "Bênção do Tenebroso",
+          "level": 3,
+          "text": "Quando você reduz uma criatura hostil a 0 PV (ou quando um aliado a 3 metros faz isso), você recebe PV temporários iguais ao seu modificador de Carisma + seu nível de Bruxo (mínimo de 1).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "bruxo.infero.magias-3",
+          "name": "Magias de Pacto do Ínfero (3)",
+          "level": 3,
+          "text": "Você sempre tem estas magias preparadas: Comando, Mãos Flamejantes, Raio Ardente e Sugestão.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "comando",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "maos-flamejantes",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "raio-ardente",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "sugestao",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.infero.magias-5",
+          "name": "Magias de Pacto do Ínfero (5)",
+          "level": 5,
+          "text": "Você sempre tem estas magias preparadas: Bola de Fogo e Nuvem Fétida.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "bola-de-fogo",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "nuvem-fetida",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.infero.sorte-do-proprio-tenebroso",
+          "name": "A Sorte do Próprio Tenebroso",
+          "level": 6,
+          "text": "Você pode adicionar 1d10 a um teste de atributo ou salvaguarda seu, depois de ver a jogada e antes de saber se ela tem sucesso. Pode usar esta característica um número de vezes igual ao seu modificador de Carisma (mínimo de uma vez), no máximo uma vez por jogada, recuperando todos os usos em um Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "bruxo.infero.sorte-do-proprio-tenebroso",
+                "name": "A Sorte do Próprio Tenebroso",
+                "max": "max(1,@abl.car.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.infero.magias-7",
+          "name": "Magias de Pacto do Ínfero (7)",
+          "level": 7,
+          "text": "Você sempre tem estas magias preparadas: Escudo Ardente e Muralha de Fogo.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "escudo-ardente",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "muralha-de-fogo",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.infero.magias-9",
+          "name": "Magias de Pacto do Ínfero (9)",
+          "level": 9,
+          "text": "Você sempre tem estas magias preparadas: Missão e Praga de Insetos.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "missao",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "praga-de-insetos",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.infero.resistencia-infera",
+          "name": "Resistência Ínfera",
+          "level": 10,
+          "text": "Ao completar um Descanso Curto ou Longo, escolha um tipo de dano (exceto Energético). Você tem Resistência a esse tipo até escolher outro.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "bruxo.infero.lancar-no-inferno",
+          "name": "Lançar no Inferno",
+          "level": 14,
+          "text": "Uma vez por turno, quando você acerta um ataque, o alvo faz uma salvaguarda de Carisma (CD da magia). Em uma falha, ele é transportado para os Planos Inferiores, sofre 8d10 de dano Psíquico (se não for Ínfero) e fica Incapacitado até o fim do seu próximo turno. Pode usar esta característica uma vez por Descanso Longo ou gastando um espaço de Magia de Pacto.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "bruxo.infero.lancar-no-inferno",
+                "name": "Lançar no Inferno",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "bruxo.armadura-de-sombras",
+      "name": "Armadura de Sombras",
+      "prereq_text": "",
+      "text": "Você pode conjurar Armadura Arcana em si mesmo sem gastar espaço.",
+      "grants": [
+        {
+          "kind": "spell",
+          "spell_id": "armadura-arcana",
+          "always_prepared": true
+        }
+      ],
+      "min_level": 1
+    },
+    {
+      "id": "bruxo.explosao-agonizante",
+      "name": "Explosão Agonizante",
+      "prereq_text": "Bruxo 2; truque de dano",
+      "text": "Você pode adicionar seu modificador de Carisma ao dano de um truque de dano escolhido. Repetível.",
+      "grants": [],
+      "min_level": 2
+    },
+    {
+      "id": "bruxo.explosao-repulsiva",
+      "name": "Explosão Repulsiva",
+      "prereq_text": "Bruxo 2; truque com jogada de ataque",
+      "text": "Ao acertar uma criatura Grande ou menor com um truque que exige jogada de ataque, você pode empurrá-la até 3 metros para longe de você. Repetível.",
+      "grants": [],
+      "min_level": 2
+    },
+    {
+      "id": "bruxo.investimento-do-mestre-da-corrente",
+      "name": "Investimento do Mestre da Corrente",
+      "prereq_text": "Bruxo 5; Pacto da Corrente",
+      "text": "Seu familiar ganha Voo ou Natação de 12 metros, pode usar Ataque Rápido como Ação Bônus, usa a sua CD de magia para as salvaguardas dele e causa dano Necrótico ou Radiante. Ele também pode usar sua Reação para conceder Resistência a dano que sofra.",
+      "grants": [],
+      "min_level": 5
+    },
+    {
+      "id": "bruxo.lamento-das-sepulturas",
+      "name": "Lamento das Sepulturas",
+      "prereq_text": "Bruxo 7",
+      "text": "Você ganha um talento de Dádiva Épica à sua escolha e pode conjurar Falar com Mortos sem gastar espaço.",
+      "grants": [
+        {
+          "kind": "spell",
+          "spell_id": "falar-com-mortos",
+          "always_prepared": true
+        }
+      ],
+      "min_level": 7
+    },
+    {
+      "id": "bruxo.lamina-devoradora",
+      "name": "Lâmina Devoradora",
+      "prereq_text": "Bruxo 12; Lâmina Sedenta",
+      "text": "O Ataque Extra da Lâmina Sedenta passa a conceder dois ataques extras em vez de um.",
+      "grants": [],
+      "min_level": 12
+    },
+    {
+      "id": "bruxo.lamina-sedenta",
+      "name": "Lâmina Sedenta",
+      "prereq_text": "Bruxo 5; Pacto da Lâmina",
+      "text": "Você ganha Ataque Extra apenas para a sua arma de pacto: pode atacar duas vezes na ação Atacar.",
+      "grants": [
+        {
+          "kind": "attacks_per_action",
+          "count": 2
+        }
+      ],
+      "min_level": 5
+    },
+    {
+      "id": "bruxo.lanca-mistica",
+      "name": "Lança Mística",
+      "prereq_text": "Bruxo 2; truque de dano com alcance de pelo menos 3 metros",
+      "text": "O alcance do truque escolhido aumenta em 9 metros × seu nível de Bruxo. Repetível.",
+      "grants": [],
+      "min_level": 2
+    },
+    {
+      "id": "bruxo.licoes-dos-grandes-antigos",
+      "name": "Lições dos Grandes Antigos",
+      "prereq_text": "Bruxo 2",
+      "text": "Você ganha um talento de Origem à sua escolha. Repetível, desde que sejam talentos diferentes.",
+      "grants": [],
+      "min_level": 2
+    },
+    {
+      "id": "bruxo.mascara-das-muitas-faces",
+      "name": "Máscara das Muitas Faces",
+      "prereq_text": "Bruxo 2",
+      "text": "Você pode conjurar Disfarçar-se sem gastar espaço.",
+      "grants": [
+        {
+          "kind": "spell",
+          "spell_id": "disfarcar-se",
+          "always_prepared": true
+        }
+      ],
+      "min_level": 2
+    },
+    {
+      "id": "bruxo.mente-mistica",
+      "name": "Mente Mística",
+      "prereq_text": "",
+      "text": "Você tem Vantagem em salvaguardas de Constituição para manter a Concentração.",
+      "grants": [],
+      "min_level": 1
+    },
+    {
+      "id": "bruxo.mestre-das-infindaveis-formas",
+      "name": "Mestre das Infindáveis Formas",
+      "prereq_text": "Bruxo 5",
+      "text": "Você pode conjurar Alterar-se sem gastar espaço.",
+      "grants": [
+        {
+          "kind": "spell",
+          "spell_id": "alterar-se",
+          "always_prepared": true
+        }
+      ],
+      "min_level": 5
+    },
+    {
+      "id": "bruxo.olhar-de-duas-mentes",
+      "name": "Olhar de Duas Mentes",
+      "prereq_text": "Bruxo 5",
+      "text": "Como uma Ação Bônus, você toca uma criatura voluntária e percebe pelos sentidos dela até o fim do seu próximo turno. Você pode manter o efeito com uma Ação Bônus e conjurar magias a 18 metros como se estivesse no espaço dela.",
+      "grants": [],
+      "min_level": 5
+    },
+    {
+      "id": "bruxo.pacto-da-corrente",
+      "name": "Pacto da Corrente",
+      "prereq_text": "",
+      "text": "Você aprende a conjurar Convocar Familiar e pode conjurá-la sem gastar espaço. Você ganha formas especiais para o seu familiar e, ao usar a ação Atacar, pode trocar um dos seus ataques pelo ataque do familiar (Reação).",
+      "grants": [],
+      "min_level": 1
+    },
+    {
+      "id": "bruxo.pacto-da-lamina",
+      "name": "Pacto da Lâmina",
+      "prereq_text": "",
+      "text": "Como uma Ação Bônus, você conjura ou vincula uma arma de pacto (Corpo a Corpo Simples ou Marcial). Você usa Carisma para ataque e dano com ela e pode causar dano Necrótico, Psíquico ou Radiante.",
+      "grants": [],
+      "min_level": 1
+    },
+    {
+      "id": "bruxo.pacto-do-tomo",
+      "name": "Pacto do Tomo",
+      "prereq_text": "",
+      "text": "Ao fim de um Descanso Curto ou Longo, você ganha um Livro das Sombras com 3 truques e 2 magias de 1º círculo com marcador Ritual, de qualquer classe. Pode usar o livro como Foco de Conjuração.",
+      "grants": [],
+      "min_level": 1
+    },
+    {
+      "id": "bruxo.passo-ascendente",
+      "name": "Passo Ascendente",
+      "prereq_text": "Bruxo 5",
+      "text": "Você pode conjurar Levitação em si mesmo sem gastar espaço.",
+      "grants": [
+        {
+          "kind": "spell",
+          "spell_id": "levitacao",
+          "always_prepared": true
+        }
+      ],
+      "min_level": 5
+    },
+    {
+      "id": "bruxo.presente-das-profundezas",
+      "name": "Presente das Profundezas",
+      "prereq_text": "Bruxo 5",
+      "text": "Você respira debaixo d'água e tem Natação igual ao seu Deslocamento. Pode conjurar Respirar na Água sem gastar espaço, uma vez e novamente a cada Descanso Longo.",
+      "grants": [
+        {
+          "kind": "spell",
+          "spell_id": "respirar-na-agua",
+          "always_prepared": true
+        }
+      ],
+      "min_level": 5
+    },
+    {
+      "id": "bruxo.presente-dos-protetores",
+      "name": "Presente dos Protetores",
+      "prereq_text": "Bruxo 9; Pacto do Tomo",
+      "text": "Você ganha uma página no Livro das Sombras com nomes de criaturas (até o seu modificador de Carisma). Uma criatura nomeada reduzida a 0 PV fica com 1 PV, uma vez até o próximo Descanso Longo.",
+      "grants": [],
+      "min_level": 9
+    },
+    {
+      "id": "bruxo.punicao-mistica",
+      "name": "Punição Mística",
+      "prereq_text": "Bruxo 5; Pacto da Lâmina",
+      "text": "Uma vez por turno, ao acertar com a arma de pacto, você pode gastar um espaço de Magia de Pacto para causar 1d8 de dano Energético adicional por círculo do espaço. Se o alvo for Enorme ou menor, ele fica Caído.",
+      "grants": [],
+      "min_level": 5
+    },
+    {
+      "id": "bruxo.salto-sobrenatural",
+      "name": "Salto Sobrenatural",
+      "prereq_text": "Bruxo 2",
+      "text": "Você pode conjurar Salto em si mesmo sem gastar espaço.",
+      "grants": [
+        {
+          "kind": "spell",
+          "spell_id": "salto",
+          "always_prepared": true
+        }
+      ],
+      "min_level": 2
+    },
+    {
+      "id": "bruxo.sorvedouro-de-vida",
+      "name": "Sorvedouro de Vida",
+      "prereq_text": "Bruxo 9; Pacto da Lâmina",
+      "text": "Uma vez por turno, ao acertar com a arma de pacto, você causa 1d6 de dano Necrótico, Psíquico ou Radiante adicional. Você também pode gastar um Dado de Vida para curar a si mesmo (Dado + modificador de Constituição, mínimo de 1).",
+      "grants": [],
+      "min_level": 9
+    },
+    {
+      "id": "bruxo.uno-com-as-sombras",
+      "name": "Uno com as Sombras",
+      "prereq_text": "Bruxo 5",
+      "text": "Em Meia-luz ou Escuridão, você pode conjurar Invisibilidade em si mesmo sem gastar espaço.",
+      "grants": [
+        {
+          "kind": "spell",
+          "spell_id": "invisibilidade",
+          "always_prepared": true
+        }
+      ],
+      "min_level": 5
+    },
+    {
+      "id": "bruxo.vigor-infero",
+      "name": "Vigor Ínfero",
+      "prereq_text": "Bruxo 2",
+      "text": "Você pode conjurar Vitalidade Vazia em si mesmo sem gastar espaço, e recebe o valor máximo do dado em PV temporários.",
+      "grants": [
+        {
+          "kind": "spell",
+          "spell_id": "vitalidade-vazia",
+          "always_prepared": true
+        }
+      ],
+      "min_level": 2
+    },
+    {
+      "id": "bruxo.visao-da-bruxa",
+      "name": "Visão da Bruxa",
+      "prereq_text": "Bruxo 15",
+      "text": "Você tem Visão Verdadeira com alcance de 9 metros.",
+      "grants": [],
+      "min_level": 15
+    },
+    {
+      "id": "bruxo.visao-diabolica",
+      "name": "Visão Diabólica",
+      "prereq_text": "Bruxo 2",
+      "text": "Você enxerga normalmente em Meia-luz e Escuridão, mágicas e não mágicas, a 36 metros.",
+      "grants": [],
+      "min_level": 2
+    },
+    {
+      "id": "bruxo.visoes-de-reinos-distantes",
+      "name": "Visões de Reinos Distantes",
+      "prereq_text": "Bruxo 9",
+      "text": "Você pode conjurar Olho Arcano sem gastar espaço.",
+      "grants": [
+        {
+          "kind": "spell",
+          "spell_id": "olho-arcano",
+          "always_prepared": true
+        }
+      ],
+      "min_level": 9
+    },
+    {
+      "id": "bruxo.visoes-nebulosas",
+      "name": "Visões Nebulosas",
+      "prereq_text": "Bruxo 2",
+      "text": "Você pode conjurar Imagem Silenciosa sem gastar espaço.",
+      "grants": [
+        {
+          "kind": "spell",
+          "spell_id": "imagem-silenciosa",
+          "always_prepared": true
+        }
+      ],
+      "min_level": 2
+    }
+  ],
+  "spellcasting": {
+    "ability": "car",
+    "kind": "pact",
+    "cantrips_col": "truques",
+    "prepared_col": "magias-preparadas",
+    "slots_cols": [],
+    "pact_slots_col": "espacos-pacto",
+    "pact_level_col": "circulo-pacto",
+    "spell_list": [
+      "amigos",
+      "badalar-funebre",
+      "golpe-certeiro",
+      "ilusao-menor",
+      "maos-magicas",
+      "prestidigitacao-arcana",
+      "protecao-contra-laminas",
+      "raio-mistico",
+      "rajada-de-veneno",
+      "talho-mental",
+      "toque-necrotico",
+      "trovao",
+      "armadura-de-agathys",
+      "bracos-de-hadar",
+      "compreender-idiomas",
+      "danacao",
+      "detectar-magia",
+      "enfeiticar-pessoa",
+      "escrita-ilusoria",
+      "falar-com-animais",
+      "gargalhada-nefasta-de-tasha",
+      "perdicao",
+      "protecao-contra-o-bem-e-o-mal",
+      "raio-de-bruxa",
+      "repreensao-diabolica",
+      "retirada-acelerada",
+      "servo-invisivel",
+      "cativar",
+      "coroa-da-loucura",
+      "escalada-de-aranha",
+      "escuridao",
+      "espinho-mental",
+      "invisibilidade",
+      "nuvem-de-adagas",
+      "paralisar-pessoa",
+      "passo-nebuloso",
+      "raio-do-enfraquecimento",
+      "reflexos",
+      "sugestao",
+      "circulo-magico",
+      "contramagia",
+      "convocar-feerico",
+      "dissipar-magia",
+      "fome-de-hadar",
+      "forma-gasosa",
+      "imagem-maior",
+      "invocar-morto-vivo",
+      "linguas",
+      "medo",
+      "padrao-hipnotico",
+      "remover-maldicao",
+      "toque-vampirico",
+      "voo",
+      "banimento",
+      "enfeiticar-monstro",
+      "invocar-aberracao",
+      "malogro",
+      "porta-dimensional",
+      "terreno-alucinatorio",
+      "ancora-planar",
+      "circulo-de-teleporte",
+      "contato-extraplanar",
+      "despistar",
+      "estatica-sinaptica",
+      "paralisar-monstro",
+      "sonho",
+      "tempestade-radiante-de-jallarzi",
+      "videncia",
+      "caldeirao-borbulhante-de-tasha",
+      "circulo-da-morte",
+      "criar-mortos-vivos",
+      "invocar-infero",
+      "mau-olhado",
+      "portais-arcanos",
+      "visao-da-verdade",
+      "carcere-de-energia",
+      "dedo-da-morte",
+      "forma-eterea",
+      "transicao-planar",
+      "dominar-monstro",
+      "loquacidade",
+      "palavra-de-poder-atordoar",
+      "semiplano",
+      "suplicio",
+      "aprisionamento",
+      "encarnacao-fantasmagorica",
+      "palavra-de-poder-matar",
+      "polimorfia-total",
+      "portal",
+      "projecao-astral",
+      "sexto-sentido"
+    ]
+  }
+}

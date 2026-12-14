@@ -1,0 +1,777 @@
+{
+  "id": "barbaro",
+  "name": "Bárbaro",
+  "hit_die": 12,
+  "hp_fixed": 7,
+  "primary": {
+    "any_of": [
+      "for"
+    ]
+  },
+  "saves": [
+    "for",
+    "con"
+  ],
+  "skill_choice": {
+    "id": "barbaro.pericias",
+    "label": "Perícias de Bárbaro",
+    "count": "2",
+    "options": {
+      "kind": "skills",
+      "skills": [
+        "atletismo",
+        "intimidacao",
+        "lidar-com-animais",
+        "natureza",
+        "percepcao",
+        "sobrevivencia"
+      ]
+    }
+  },
+  "weapon_profs": [
+    {
+      "kind": "weapon_prof",
+      "id": "simples"
+    },
+    {
+      "kind": "weapon_prof",
+      "id": "marciais"
+    }
+  ],
+  "armor_profs": [
+    {
+      "kind": "armor_prof",
+      "id": "leve"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "media"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "escudo"
+    }
+  ],
+  "tool_grants": [],
+  "tool_choices": [],
+  "starting_equipment": {
+    "a": [
+      {
+        "item_id": "machadinha",
+        "qty": 4
+      },
+      {
+        "item_id": "machado-grande",
+        "qty": 1
+      },
+      {
+        "item_id": "kit-de-aventureiro",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 1500,
+    "b_gold_pc": 7500
+  },
+  "multiclass_grants": [
+    {
+      "kind": "weapon_prof",
+      "id": "marciais"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "escudo"
+    }
+  ],
+  "progression": [
+    {
+      "key": "furias",
+      "label": "Fúrias",
+      "kind": "int",
+      "values": [
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "6",
+        "6",
+        "6",
+        "6"
+      ]
+    },
+    {
+      "key": "dano-da-furia",
+      "label": "Dano da Fúria",
+      "kind": "int",
+      "values": [
+        "+2",
+        "+2",
+        "+2",
+        "+2",
+        "+2",
+        "+2",
+        "+2",
+        "+2",
+        "+3",
+        "+3",
+        "+3",
+        "+3",
+        "+3",
+        "+3",
+        "+3",
+        "+4",
+        "+4",
+        "+4",
+        "+4",
+        "+4"
+      ]
+    },
+    {
+      "key": "maestria-em-armas",
+      "label": "Maestria em Arma",
+      "kind": "int",
+      "values": [
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "barbaro.defesa-sem-armadura",
+      "name": "Defesa sem Armadura",
+      "level": 1,
+      "text": "Sem armadura, sua CA é 10 + modificador de Destreza + modificador de Constituição. Você pode usar Escudo.",
+      "grants": [
+        {
+          "kind": "passive",
+          "effect": {
+            "id": "barbaro.defesa-sem-armadura.efeito",
+            "name": "Defesa sem Armadura",
+            "changes": [
+              {
+                "target": "ac.base",
+                "op": "max",
+                "value": "10+@abl.des.mod+@abl.con.mod",
+                "when": "unarmored"
+              }
+            ],
+            "notes": null
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "barbaro.furia",
+      "name": "Fúria",
+      "level": 1,
+      "text": "Ação Bônus para entrar em Fúria. Não pode estar com armadura Pesada. Enquanto ativa: resistência a dano Contundente, Cortante e Perfurante; bônus no dano de ataques com Força (Dano da Fúria); vantagem em testes e salvaguardas de Força; não pode manter Concentração nem conjurar magias. Dura até o fim do próximo turno e se estende por mais um turno com Ação Bônus, ao atacar, forçar salvaguarda ou causar dano a inimigo; máximo 10 minutos. Termina se vestir armadura Pesada ou ficar Incapacitado.\n\nUsos: Fúrias (ver Progressão). Recupera: Descanso Curto (1 uso) e Descanso Longo (todos).",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "barbaro.furia",
+            "name": "Fúrias",
+            "max": "@scale.barbaro.furias",
+            "recovery": {
+              "short": {
+                "amount": "1"
+              },
+              "long": "all"
+            }
+          }
+        },
+        {
+          "kind": "toggle",
+          "effect": {
+            "id": "barbaro.furia.efeito",
+            "name": "Fúria",
+            "changes": [
+              {
+                "target": "resist.contundente",
+                "op": "grant",
+                "value": "",
+                "when": null
+              },
+              {
+                "target": "resist.cortante",
+                "op": "grant",
+                "value": "",
+                "when": null
+              },
+              {
+                "target": "resist.perfurante",
+                "op": "grant",
+                "value": "",
+                "when": null
+              },
+              {
+                "target": "damage.melee.bonus",
+                "op": "add",
+                "value": "@scale.barbaro.dano-da-furia",
+                "when": "strength_attack"
+              },
+              {
+                "target": "check.for.adv",
+                "op": "grant",
+                "value": "",
+                "when": null
+              },
+              {
+                "target": "save.for.adv",
+                "op": "grant",
+                "value": "",
+                "when": null
+              }
+            ],
+            "notes": "Ação Bônus para entrar. Resistência a Contundente, Cortante e Perfurante; Dano da Fúria em ataques com Força; vantagem em testes e salvaguardas de Força."
+          },
+          "cost": [
+            "barbaro.furia",
+            1
+          ]
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "barbaro.maestria-em-arma",
+      "name": "Maestria em Arma",
+      "level": 1,
+      "text": "Use a propriedade de maestria de armas Simples ou Marciais com que você tem proficiência. O número de tipos de arma aumenta conforme a Progressão.",
+      "grants": [
+        {
+          "kind": "weapon_mastery_count",
+          "formula": "@scale.barbaro.maestria-em-armas"
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "barbaro.ataque-imprudente",
+      "name": "Ataque Imprudente",
+      "level": 2,
+      "text": "Na primeira jogada de ataque do seu turno, pode atacar com imprudência: Vantagem em ataques com Força até o início do seu próximo turno, mas ataques contra você também têm Vantagem nesse período.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "barbaro.sentido-de-perigo",
+      "name": "Sentido de Perigo",
+      "level": 2,
+      "text": "Vantagem em salvaguardas de Destreza, exceto se estiver Incapacitado.",
+      "grants": [
+        {
+          "kind": "passive",
+          "effect": {
+            "id": "barbaro.sentido-de-perigo.efeito",
+            "name": "Sentido de Perigo",
+            "changes": [
+              {
+                "target": "save.des.adv",
+                "op": "grant",
+                "value": "",
+                "when": null
+              }
+            ],
+            "notes": "Não se aplica se estiver Incapacitado."
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "barbaro.conhecimento-primordial",
+      "name": "Conhecimento Primordial",
+      "level": 3,
+      "text": "Proficiência em uma perícia extra da lista de Bárbaro. Enquanto Fúria ativa, pode usar Força no lugar de Destreza em Acrobacia e Furtividade, Força no lugar de Carisma em Intimidação, e Força no lugar de Sabedoria em Percepção e Sobrevivência.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "barbaro.conhecimento-primordial.pericia",
+          "label": "Perícia extra",
+          "count": "1",
+          "options": {
+            "kind": "skills",
+            "skills": [
+              "atletismo",
+              "intimidacao",
+              "lidar-com-animais",
+              "natureza",
+              "percepcao",
+              "sobrevivencia"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "barbaro.aumento-de-atributo.4",
+      "name": "Aumento no Valor de Atributo (4)",
+      "level": 4,
+      "text": "Ganhe o talento Aumento no Valor de Atributo ou outro talento para o qual atenda os pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "barbaro.aumento-de-atributo.4.escolha",
+          "label": "Talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "barbaro.aumento-de-atributo.8",
+      "name": "Aumento no Valor de Atributo (8)",
+      "level": 8,
+      "text": "Ganhe o talento Aumento no Valor de Atributo ou outro talento para o qual atenda os pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "barbaro.aumento-de-atributo.8.escolha",
+          "label": "Talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "barbaro.aumento-de-atributo.12",
+      "name": "Aumento no Valor de Atributo (12)",
+      "level": 12,
+      "text": "Ganhe o talento Aumento no Valor de Atributo ou outro talento para o qual atenda os pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "barbaro.aumento-de-atributo.12.escolha",
+          "label": "Talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "barbaro.aumento-de-atributo.16",
+      "name": "Aumento no Valor de Atributo (16)",
+      "level": 16,
+      "text": "Ganhe o talento Aumento no Valor de Atributo ou outro talento para o qual atenda os pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "barbaro.aumento-de-atributo.16.escolha",
+          "label": "Talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "barbaro.ataque-extra",
+      "name": "Ataque Extra",
+      "level": 5,
+      "text": "Pode atacar duas vezes ao executar a ação Atacar.",
+      "grants": [
+        {
+          "kind": "attacks_per_action",
+          "count": 2
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "barbaro.movimento-rapido",
+      "name": "Movimento Rápido",
+      "level": 5,
+      "text": "+3 m de Deslocamento enquanto não estiver usando armadura Pesada.",
+      "grants": [
+        {
+          "kind": "passive",
+          "effect": {
+            "id": "barbaro.movimento-rapido.efeito",
+            "name": "Movimento Rápido",
+            "changes": [
+              {
+                "target": "speed.walk",
+                "op": "add",
+                "value": "30",
+                "when": "unarmored"
+              }
+            ],
+            "notes": "Aplicado sem armadura. A regra exata exclui apenas armadura Pesada."
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "barbaro.bote-instintivo",
+      "name": "Bote Instintivo",
+      "level": 7,
+      "text": "Como parte da Ação Bônus para entrar em Fúria, pode se mover até metade do Deslocamento.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "barbaro.instintos-primitivos",
+      "name": "Instintos Primitivos",
+      "level": 7,
+      "text": "Vantagem em jogadas de Iniciativa.",
+      "grants": [
+        {
+          "kind": "passive",
+          "effect": {
+            "id": "barbaro.instintos-primitivos.efeito",
+            "name": "Instintos Primitivos",
+            "changes": [
+              {
+                "target": "initiative.adv",
+                "op": "grant",
+                "value": "",
+                "when": null
+              }
+            ],
+            "notes": null
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "barbaro.golpe-brutal",
+      "name": "Golpe Brutal",
+      "level": 9,
+      "text": "Ao usar Ataque Imprudente, pode renunciar à Vantagem em uma jogada de ataque com Força. Se atingir, o alvo sofre 1d10 de dano extra do mesmo tipo da arma e pode aplicar um efeito: Golpe Debilitador (Deslocamento do alvo −4,5 m até o início do seu próximo turno) ou Golpe Poderoso (empurra o alvo 4,5 m; você pode se mover até metade do Deslocamento em direção a ele sem Ataque de Oportunidade).",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "barbaro.furia-implacavel",
+      "name": "Fúria Implacável",
+      "level": 11,
+      "text": "Ao cair a 0 PV com Fúria ativa (sem morrer), faça salvaguarda de Constituição CD 10; sucesso → PV = 2 × nível de Bárbaro. Cada uso após o primeiro aumenta a CD em 5. Volta a CD 10 no Descanso Curto ou Longo.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "barbaro.golpe-brutal-fortalecido",
+      "name": "Golpe Brutal Fortalecido",
+      "level": 13,
+      "text": "Novas opções de Golpe Brutal: Golpe Atordoante (alvo tem Desvantagem na próxima salvaguarda e não pode fazer Ataques de Oportunidade até o início do seu próximo turno) e Golpe Destruidor (a próxima jogada de ataque contra o alvo, por outra criatura, recebe +5 até o início do seu próximo turno).",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "barbaro.furia-persistente",
+      "name": "Fúria Persistente",
+      "level": 15,
+      "text": "Ao rolar Iniciativa, recupera todos os usos gastos de Fúria (uma vez por Descanso Longo). A Fúria dura 10 minutos sem precisar ser estendida; encerra se ficar Inconsciente ou vestir armadura Pesada.\n\nUsos: Recuperação de Fúria pela Iniciativa (1×). Recupera: Descanso Longo.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "barbaro.golpe-brutal-ampliado",
+      "name": "Golpe Brutal Fortalecido (17)",
+      "level": 17,
+      "text": "O dano extra do Golpe Brutal passa a 2d10; pode usar dois efeitos diferentes por uso.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "barbaro.forca-indomavel",
+      "name": "Força Indomável",
+      "level": 18,
+      "text": "Se o total de um teste ou salvaguarda de Força for menor que seu valor de Força, use o valor de Força no lugar do total.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "barbaro.dadiva-epica",
+      "name": "Dádiva Épica",
+      "level": 19,
+      "text": "Ganhe um talento de Dádiva Épica ou outro talento para o qual atenda os pré-requisitos. Recomendado: Dádiva do Ataque Irresistível.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "barbaro.dadiva-epica.escolha",
+          "label": "Dádiva Épica",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "epic_boon",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "barbaro.campeao-primitivo",
+      "name": "Campeão Primitivo",
+      "level": 20,
+      "text": "Força e Constituição +4, máximo 25.",
+      "grants": [
+        {
+          "kind": "passive",
+          "effect": {
+            "id": "barbaro.campeao-primitivo.efeito",
+            "name": "Campeão Primitivo",
+            "changes": [
+              {
+                "target": "abl.for.max",
+                "op": "add",
+                "value": "4",
+                "when": null
+              },
+              {
+                "target": "abl.con.max",
+                "op": "add",
+                "value": "4",
+                "when": null
+              },
+              {
+                "target": "abl.for.score",
+                "op": "add",
+                "value": "4",
+                "when": null
+              },
+              {
+                "target": "abl.con.score",
+                "op": "add",
+                "value": "4",
+                "when": null
+              }
+            ],
+            "notes": null
+          }
+        }
+      ],
+      "choices": []
+    }
+  ],
+  "subclass_level": 3,
+  "subclasses": [
+    {
+      "id": "barbaro.arvore-do-mundo",
+      "name": "Trilha da Árvore do Mundo",
+      "summary": "Vitalidade e teleporte pela Árvore do Mundo (Yggdrasil).",
+      "text": "Vitalidade e teleporte pela Árvore do Mundo (Yggdrasil).",
+      "features": [
+        {
+          "id": "barbaro.arvore-do-mundo.vitalidade-da-arvore",
+          "name": "Vitalidade da Árvore",
+          "level": 3,
+          "text": "Força Revigorante: no início do seu turno com Fúria, concede PV temporários a uma criatura a 3 m (d6 = Dano da Fúria). Surto de Vitalidade: ao ativar Fúria, ganha PV temporários igual ao seu nível de Bárbaro.\n\nUsos: Surto de Vitalidade (1× por Fúria).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "barbaro.arvore-do-mundo.ramos-da-arvore",
+          "name": "Ramos da Árvore",
+          "level": 6,
+          "text": "Reação quando criatura a 9 m começa o turno com Fúria: salvaguarda de Força (CD 8 + mod. Força + BP) ou é teleportada 1,5 m; você pode reduzir o Deslocamento dela a 0 até o fim do turno.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "barbaro.arvore-do-mundo.raizes-devastadoras",
+          "name": "Raízes Devastadoras",
+          "level": 10,
+          "text": "Com armas Pesadas ou Versáteis, seu alcance aumenta em 3 m no turno; pode ativar Derrubar ou Empurrar além da outra propriedade de maestria.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "barbaro.arvore-do-mundo.percorrer-a-arvore",
+          "name": "Percorrer a Árvore",
+          "level": 14,
+          "text": "Ação Bônus com Fúria: teleporte 18 m. 1× por Fúria, alcance de 45 m e leva até 6 criaturas a até 3 m.\n\nUsos: Percorrer a Árvore (1× por Fúria).",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "barbaro.berserker",
+      "name": "Trilha do Berserker",
+      "summary": "Fúria violenta e frenesi de combate.",
+      "text": "Fúria violenta e frenesi de combate.",
+      "features": [
+        {
+          "id": "barbaro.berserker.frenesi",
+          "name": "Frenesi",
+          "level": 3,
+          "text": "Com Ataque Imprudente em Fúria: ao primeiro alvo que atingir no turno com ataque de Força, causa dano extra (d6 = Dano da Fúria) do mesmo tipo da arma.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "barbaro.berserker.furia-irracional",
+          "name": "Fúria Irracional",
+          "level": 6,
+          "text": "Imunidade às condições Amedrontado e Enfeitiçado enquanto estiver em Fúria; entrar em Fúria encerra essas condições.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "barbaro.berserker.retaliacao",
+          "name": "Retaliação",
+          "level": 10,
+          "text": "Reação ao sofrer dano de criatura a 1,5 m: ataque corpo a corpo contra ela.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "barbaro.berserker.presenca-intimidante",
+          "name": "Presença Intimidante",
+          "level": 14,
+          "text": "Ação Bônus, Emanação de 9 m: criaturas devem fazer salvaguarda de Sabedoria (CD 8 + mod. Força + BP) ou ficam Amedrontadas por 1 minuto (repetem no fim de cada turno delas).\n\nUsos: Presença Intimidante (1×). Recupera: Descanso Longo, ou gastando 1 uso de Fúria sem ação.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "barbaro.coracao-selvagem",
+      "name": "Trilha do Coração Selvagem",
+      "summary": "Comunhão com animais; a Fúria assume aspectos animais.",
+      "text": "Comunhão com animais; a Fúria assume aspectos animais.",
+      "features": [
+        {
+          "id": "barbaro.coracao-selvagem.arauto-da-fauna",
+          "name": "Arauto da Fauna",
+          "level": 3,
+          "text": "Falar com Animais e Sentido Feral como Rituais (atributo Sabedoria).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "barbaro.coracao-selvagem.furia-dos-selvagens",
+          "name": "Fúria dos Selvagens",
+          "level": 3,
+          "text": "Ao ativar Fúria, escolha um aspecto: Águia (Correr e Desengajar como Ação Bônus); Lobo (aliados têm Vantagem em ataques contra inimigos a 1,5 m); Urso (resistência a todos os tipos exceto Energético, Necrótico, Psíquico e Radiante).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "barbaro.coracao-selvagem.aspecto-dos-selvagens",
+          "name": "Aspecto dos Selvagens",
+          "level": 6,
+          "text": "Escolha um aspecto: Coruja (Visão no Escuro 18 m, ou +18 m se já tiver); Pantera (Escalada igual ao Deslocamento); Salmão (Natação igual ao Deslocamento). Pode trocar a cada Descanso Longo.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "barbaro.coracao-selvagem.arauto-da-natureza",
+          "name": "Arauto da Natureza",
+          "level": 10,
+          "text": "Comunhão com a Natureza como Ritual (atributo Sabedoria).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "barbaro.coracao-selvagem.poder-dos-selvagens",
+          "name": "Poder dos Selvagens",
+          "level": 14,
+          "text": "Ao ativar Fúria, escolha um aspecto: Carneiro (ataque corpo a corpo pode impor Caído em criatura Grande ou menor); Falcão (Voo igual ao Deslocamento sem armadura); Leão (inimigos a 1,5 m têm Desvantagem em ataques contra alvos que não sejam você ou Bárbaros com Leão).",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "barbaro.fanatico",
+      "name": "Trilha do Fanático",
+      "summary": "Fúria como êxtase divino; reserva de dados de cura e dano Necrótico ou Radiante.",
+      "text": "Fúria como êxtase divino; reserva de dados de cura e dano Necrótico ou Radiante.",
+      "features": [
+        {
+          "id": "barbaro.fanatico.campeao-dos-deuses",
+          "name": "Campeão dos Deuses",
+          "level": 3,
+          "text": "Reserva de 4d12 (5 no nível 6, 6 no nível 12, 7 no nível 17). Ação Bônus: gaste dados, jogue-os e recupere PV igual ao total. A reserva é restaurada no Descanso Longo.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "barbaro.fanatico.furia-divina",
+          "name": "Fúria Divina",
+          "level": 3,
+          "text": "Em cada turno com Fúria, o primeiro alvo que você atingir sofre 1d6 + metade do nível de Bárbaro (arredondado para baixo) de dano Necrótico ou Radiante.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "barbaro.fanatico.concentracao-fanatica",
+          "name": "Concentração Fanática",
+          "level": 6,
+          "text": "1× por Fúria, se falhar em uma salvaguarda, pode refazê-la com bônus igual ao Dano da Fúria, usando o novo resultado.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "barbaro.fanatico.presenca-zelosa",
+          "name": "Presença Zelosa",
+          "level": 10,
+          "text": "Ação Bônus: até 10 criaturas a 18 m ganham Vantagem em ataques e salvaguardas até o início do seu próximo turno. Uso 1× por Descanso Longo, ou gastando 1 uso de Fúria sem ação.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "barbaro.fanatico.furia-dos-deuses",
+          "name": "Fúria dos Deuses",
+          "level": 14,
+          "text": "Ao ativar Fúria, assume forma de combatente divino por 1 minuto (ou até 0 PV). 1× por Descanso Longo. Resistência a Necrótico, Psíquico e Radiante; Revivificação (Reação, gasta 1 uso de Fúria: criatura a 9 m com 0 PV tem PV igual ao seu nível de Bárbaro); Voo igual ao Deslocamento, com pairar.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    }
+  ],
+  "options": [],
+  "spellcasting": null
+}

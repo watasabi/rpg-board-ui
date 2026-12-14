@@ -1,0 +1,1454 @@
+{
+  "id": "clerigo",
+  "name": "Clérigo",
+  "hit_die": 8,
+  "hp_fixed": 5,
+  "primary": {
+    "any_of": [
+      "sab"
+    ]
+  },
+  "saves": [
+    "sab",
+    "car"
+  ],
+  "skill_choice": {
+    "id": "clerigo.pericias",
+    "label": "Perícias",
+    "count": "2",
+    "options": {
+      "kind": "skills",
+      "skills": [
+        "historia",
+        "intuicao",
+        "medicina",
+        "persuasao",
+        "religiao"
+      ]
+    }
+  },
+  "weapon_profs": [
+    {
+      "kind": "weapon_prof",
+      "id": "simples"
+    }
+  ],
+  "armor_profs": [
+    {
+      "kind": "armor_prof",
+      "id": "leve"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "media"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "escudo"
+    }
+  ],
+  "tool_grants": [],
+  "tool_choices": [],
+  "starting_equipment": {
+    "a": [
+      {
+        "item_id": "cota-de-malha-parcial",
+        "qty": 1
+      },
+      {
+        "item_id": "escudo",
+        "qty": 1
+      },
+      {
+        "item_id": "maca",
+        "qty": 1
+      },
+      {
+        "item_id": "simbolo-sagrado",
+        "qty": 1
+      },
+      {
+        "item_id": "livro-de-oracoes",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 700,
+    "b_gold_pc": 11000
+  },
+  "multiclass_grants": [
+    {
+      "kind": "armor_prof",
+      "id": "leve"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "media"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "escudo"
+    }
+  ],
+  "progression": [
+    {
+      "key": "canalizar-divindade",
+      "label": "Canalizar Divindade",
+      "kind": "int",
+      "values": [
+        "—",
+        "2",
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4"
+      ]
+    },
+    {
+      "key": "truques",
+      "label": "Truques",
+      "kind": "int",
+      "values": [
+        "3",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5",
+        "5"
+      ]
+    },
+    {
+      "key": "magias-preparadas",
+      "label": "Magias Preparadas",
+      "kind": "int",
+      "values": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "9",
+        "10",
+        "11",
+        "12",
+        "14",
+        "15",
+        "16",
+        "16",
+        "17",
+        "17",
+        "18",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22"
+      ]
+    },
+    {
+      "key": "espacos-1",
+      "label": "1º",
+      "kind": "int",
+      "values": [
+        "2",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ]
+    },
+    {
+      "key": "espacos-2",
+      "label": "2º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "espacos-3",
+      "label": "3º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "espacos-4",
+      "label": "4º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "espacos-5",
+      "label": "5º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "espacos-6",
+      "label": "6º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "key": "espacos-7",
+      "label": "7º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "key": "espacos-8",
+      "label": "8º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "key": "espacos-9",
+      "label": "9º",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "key": "golpe-divino",
+      "label": "Golpe Divino",
+      "kind": "dice",
+      "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1d8",
+        "1d8",
+        "1d8",
+        "1d8",
+        "1d8",
+        "1d8",
+        "1d8",
+        "2d8",
+        "2d8",
+        "2d8",
+        "2d8",
+        "2d8",
+        "2d8",
+        "2d8"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "clerigo.conjuracao",
+      "name": "Conjuração",
+      "level": 1,
+      "text": "Você conjura magias divinas usando Sabedoria como atributo de conjuração. Consulte o capítulo 7 para as regras gerais de conjuração. Truques e magias preparadas estão indicados na tabela de progressão do Clérigo.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "clerigo.ordem-divina",
+      "name": "Ordem Divina",
+      "level": 1,
+      "text": "Você escolhe uma ordem que reflete seu foco sagrado: Protetor ou Taumaturgo.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "clerigo.ordem-divina.escolha",
+          "label": "Ordem Divina",
+          "count": "1",
+          "options": {
+            "kind": "ids",
+            "ids_kind": "option",
+            "ids": [
+              "clerigo.protetor",
+              "clerigo.taumaturgo"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "clerigo.canalizar-divindade",
+      "name": "Canalizar Divindade",
+      "level": 2,
+      "text": "Você ganha a capacidade de canalizar energia divina para efeitos especiais. Você começa com as opções Centelha Divina e Expulsar Mortos-Vivos, e ganha mais opções em níveis superiores. Como uma Ação, você usa esta característica e escolhe uma das opções. Você pode usar a característica um número de vezes indicado na tabela de progressão, recuperando um uso em um Descanso Curto e todos os usos em um Descanso Longo.\n\n- **Centelha Divina.** Uma criatura a até 9 metros que você possa ver deve fazer uma salvaguarda de Constituição. Em uma falha, sofre 1d8 de dano Radiante (ou 2d8 em níveis superiores); em um sucesso, metade do dano.\n- **Expulsar Mortos-Vivos.** Mortos-vivos a até 9 metros que possam vê-lo ou ouvi-lo devem fazer salvaguarda de Sabedoria. Em uma falha, ficam Amedrontados por 1 minuto ou até sofrer dano.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "clerigo.canalizar-divindade",
+            "name": "Canalizar Divindade",
+            "max": "@scale.clerigo.canalizar-divindade",
+            "recovery": {
+              "short": {
+                "amount": "1"
+              },
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "clerigo.subclasse",
+      "name": "Domínio Divino",
+      "level": 3,
+      "text": "Você escolhe um domínio divino, que concede magias e características especiais. Escolha entre Guerra, Luz, Trapaça ou Vida.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "clerigo.fulminar-mortos-vivos",
+      "name": "Fulminar Mortos-Vivos",
+      "level": 5,
+      "text": "Quando um morto-vivo falha na salvaguarda contra Expulsar Mortos-Vivos, ele é destruído se seu nível de desafio for igual ou inferior a metade do seu nível de Clérigo (arredondado para baixo) ou de um valor inferior a isso, conforme indicado na descrição do efeito.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "clerigo.golpes-abencoados",
+      "name": "Golpes Abençoados",
+      "level": 7,
+      "text": "Você recebe um dos benefícios a seguir à sua escolha: Conjuração Poderosa ou Golpe Divino.\n\n- **Conjuração Poderosa.** Você pode somar seu modificador de Sabedoria à salvaguarda de magias de Clérigo que você conjura.\n- **Golpe Divino.** Uma vez por turno, quando você acerta uma criatura com um ataque corpo a corpo, pode causar 1d8 de dano Radiante adicional (2d8 em níveis superiores).",
+      "grants": [],
+      "choices": [
+        {
+          "id": "clerigo.golpes-abencoados.escolha",
+          "label": "Golpes Abençoados",
+          "count": "1",
+          "options": {
+            "kind": "ids",
+            "ids_kind": "option",
+            "ids": [
+              "clerigo.conjuracao-poderosa",
+              "clerigo.golpe-divino"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "clerigo.intervencao-divina",
+      "name": "Intervenção Divina",
+      "level": 10,
+      "text": "Você pode pedir a seu deus para intervir em seu favor. Como uma Ação, escolha um efeito de magia de Clérigo de qualquer círculo que você conheça (ou que esteja na lista da sua classe). A magia é conjurada sem gastar espaço. Após usar esta característica, você deve esperar 7 dias para usá-la novamente, ou ter sucesso em um teste de 1d20 cujo resultado seja igual ou inferior ao seu nível de Clérigo.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "clerigo.intervencao-divina",
+            "name": "Intervenção Divina",
+            "max": "1",
+            "recovery": {
+              "short": null,
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "clerigo.golpes-abencoados-aprimorados",
+      "name": "Golpes Abençoados Aprimorados",
+      "level": 14,
+      "text": "O dano de Golpe Divino aumenta para 2d8 (ver o nível 7). Conjuração Poderosa permanece como descrito no nível 7.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "clerigo.aumento-de-atributo.4",
+      "name": "Aumento no Valor de Atributo (4)",
+      "level": 4,
+      "text": "Você pode aumentar um valor de atributo em 2 ou dois valores em 1, até um máximo de 20. Alternativamente, escolha um talento geral.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "clerigo.aumento-de-atributo.4.talento",
+          "label": "Talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "clerigo.aumento-de-atributo.8",
+      "name": "Aumento no Valor de Atributo (8)",
+      "level": 8,
+      "text": "Você pode aumentar um valor de atributo em 2 ou dois valores em 1, até um máximo de 20. Alternativamente, escolha um talento geral.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "clerigo.aumento-de-atributo.8.talento",
+          "label": "Talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "clerigo.aumento-de-atributo.12",
+      "name": "Aumento no Valor de Atributo (12)",
+      "level": 12,
+      "text": "Você pode aumentar um valor de atributo em 2 ou dois valores em 1, até um máximo de 20. Alternativamente, escolha um talento geral.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "clerigo.aumento-de-atributo.12.talento",
+          "label": "Talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "clerigo.aumento-de-atributo.16",
+      "name": "Aumento no Valor de Atributo (16)",
+      "level": 16,
+      "text": "Você pode aumentar um valor de atributo em 2 ou dois valores em 1, até um máximo de 20. Alternativamente, escolha um talento geral.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "clerigo.aumento-de-atributo.16.talento",
+          "label": "Talento",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "clerigo.dadiva-epica",
+      "name": "Dádiva Épica",
+      "level": 19,
+      "text": "Você ganha uma Dádiva Épica à sua escolha. Recomendamos uma dádiva que melhore sua Sabedoria ou que ofereça uma capacidade de conjuração útil.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "clerigo.dadiva-epica.escolha",
+          "label": "Dádiva Épica",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "epic_boon",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "clerigo.intervencao-divina-maior",
+      "name": "Intervenção Divina Maior",
+      "level": 20,
+      "text": "Sua Intervenção Divina é automaticamente bem-sucedida. Você não precisa mais esperar 7 dias para usá-la novamente, e ela não exige um teste após o primeiro uso.",
+      "grants": [],
+      "choices": []
+    }
+  ],
+  "subclass_level": 3,
+  "subclasses": [
+    {
+      "id": "clerigo.guerra",
+      "name": "Domínio da Guerra",
+      "summary": "Clérigos que canalizam a bravura e a força do deus da guerra.",
+      "text": "Clérigos do Domínio da Guerra são campeões que levam a fé ao campo de batalha.",
+      "features": [
+        {
+          "id": "clerigo.guerra.magias-3",
+          "name": "Magias do Domínio da Guerra (3)",
+          "level": 3,
+          "text": "Você sempre tem estas magias preparadas: Arma Espiritual, Arma Mágica, Escudo da Fé, Raio Guia.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "arma-espiritual",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "arma-magica",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "escudo-da-fe",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "raio-guia",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.guerra.ataque-direcionado",
+          "name": "Ataque Direcionado",
+          "level": 3,
+          "text": "Quando você usa Ataque em sua ação, pode usar Canalizar Divindade como parte da ação para fazer um ataque com arma adicional.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.guerra.sacerdote-da-guerra",
+          "name": "Sacerdote da Guerra",
+          "level": 3,
+          "text": "Quando você usa Ação Bônus para conjurar uma magia, pode fazer um ataque com arma. Você pode usar esta característica um número de vezes igual ao seu modificador de Sabedoria (mínimo de uma vez), recuperando todos os usos em um Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "clerigo.guerra.sacerdote-da-guerra",
+                "name": "Sacerdote da Guerra",
+                "max": "max(1,@abl.sab.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.guerra.magias-5",
+          "name": "Magias do Domínio da Guerra (5)",
+          "level": 5,
+          "text": "Você sempre tem estas magias preparadas: Guardiões Espirituais, Manto do Cruzado.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "guardioes-espirituais",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "manto-do-cruzado",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.guerra.bencao-do-deus-da-guerra",
+          "name": "Bênção do Deus da Guerra",
+          "level": 6,
+          "text": "Quando uma criatura a até 9 metros que você possa ver erra um ataque, você pode usar sua Reação e gastar um uso de Canalizar Divindade para fazer essa criatura rolar 1d20 e somar o resultado à sua jogada de ataque.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.guerra.magias-7",
+          "name": "Magias do Domínio da Guerra (7)",
+          "level": 7,
+          "text": "Você sempre tem estas magias preparadas: Escudo Ardente, Movimentação Livre.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "escudo-ardente",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "movimentacao-livre",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.guerra.magias-9",
+          "name": "Magias do Domínio da Guerra (9)",
+          "level": 9,
+          "text": "Você sempre tem estas magias preparadas: Golpe de Arco, Paralisar Monstro.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "golpe-de-arco",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "paralisar-monstro",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.guerra.avatar-da-guerra",
+          "name": "Avatar da Guerra",
+          "level": 17,
+          "text": "Você tem Resistência a dano Contundente, Cortante e Perfurante causado por armas não mágicas.",
+          "grants": [
+            {
+              "kind": "passive",
+              "effect": {
+                "id": "clerigo.guerra.avatar-da-guerra",
+                "name": "Avatar da Guerra",
+                "changes": [
+                  {
+                    "target": "resist.contundente",
+                    "op": "grant",
+                    "value": "",
+                    "when": null
+                  },
+                  {
+                    "target": "resist.cortante",
+                    "op": "grant",
+                    "value": "",
+                    "when": null
+                  },
+                  {
+                    "target": "resist.perfurante",
+                    "op": "grant",
+                    "value": "",
+                    "when": null
+                  }
+                ],
+                "notes": null
+              }
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "clerigo.luz",
+      "name": "Domínio da Luz",
+      "summary": "Clérigos que empunham o fogo e a luz do amanhecer contra as trevas.",
+      "text": "Clérigos do Domínio da Luz canalizam a chama sagrada para revelar verdades e proteger aliados.",
+      "features": [
+        {
+          "id": "clerigo.luz.magias-3",
+          "name": "Magias do Domínio da Luz (3)",
+          "level": 3,
+          "text": "Você sempre tem estas magias preparadas: Fogo das Fadas, Mãos Ardentes, Raio Ardente, Ver o Invisível.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "fogo-das-fadas",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "maos-ardentes",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "raio-ardente",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "ver-o-invisivel",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.luz.labareda-protetora",
+          "name": "Labareda Protetora",
+          "level": 3,
+          "text": "Você pode usar Canalizar Divindade para proteger aliados com uma labareda. Quando uma criatura a até 9 metros sofre dano, você pode usar sua Reação para reduzir o dano em 1d10 + seu nível de Clérigo. Você pode usar esta característica um número de vezes igual ao seu modificador de Sabedoria (mínimo de uma vez), recuperando todos os usos em um Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "clerigo.luz.labareda-protetora",
+                "name": "Labareda Protetora",
+                "max": "max(1,@abl.sab.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.luz.magias-5",
+          "name": "Magias do Domínio da Luz (5)",
+          "level": 5,
+          "text": "Você sempre tem estas magias preparadas: Bola de Fogo, Luz do Dia.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "bola-de-fogo",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "luz-do-dia",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.luz.labareda-protetora-aprimorada",
+          "name": "Labareda Protetora Aprimorada",
+          "level": 6,
+          "text": "A redução de dano de Labareda Protetora passa a ser de 2d10 + seu nível de Clérigo.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.luz.magias-7",
+          "name": "Magias do Domínio da Luz (7)",
+          "level": 7,
+          "text": "Você sempre tem estas magias preparadas: Muralha de Fogo, Olho Arcano.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "muralha-de-fogo",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "olho-arcano",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.luz.magias-9",
+          "name": "Magias do Domínio da Luz (9)",
+          "level": 9,
+          "text": "Você sempre tem estas magias preparadas: Coluna de Chamas, Visão da Verdade.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "coluna-de-chamas",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "visao-da-verdade",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.luz.coroa-de-luz",
+          "name": "Coroa de Luz",
+          "level": 17,
+          "text": "Você pode usar uma Ação Bônus para emitir luz intensa em volta de si. Por 1 minuto, você emite luz brilhante em 9 metros e luz fraca em mais 9 metros. Você tem Resistência a dano Necrótico e pode causar 2d10 de dano Radiante adicional com magias de dano. Você pode usar esta característica um número de vezes igual ao seu modificador de Sabedoria (mínimo de uma vez), recuperando todos os usos em um Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "clerigo.luz.coroa-de-luz",
+                "name": "Coroa de Luz",
+                "max": "max(1,@abl.sab.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "clerigo.trapaca",
+      "name": "Domínio da Trapaça",
+      "summary": "Clérigos que usam ilusões e astúcia para servir a divindade.",
+      "text": "Clérigos do Domínio da Trapaça enganam e confundem os inimigos da fé com ilusões e truques.",
+      "features": [
+        {
+          "id": "clerigo.trapaca.magias-3",
+          "name": "Magias do Domínio da Trapaça (3)",
+          "level": 3,
+          "text": "Você sempre tem estas magias preparadas: Disfarçar-se, Enfeitiçar Pessoa, Invisibilidade, Passo Sem Rastro.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "disfarcar-se",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "enfeiticar-pessoa",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "invisibilidade",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "passo-sem-rastro",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.trapaca.bencao-do-trapaceiro",
+          "name": "Bênção do Trapaceiro",
+          "level": 3,
+          "text": "Como uma Ação, você pode tocar uma criatura voluntária para que ela ganhe vantagem em testes de Furtividade. Você pode usar Canalizar Divindade para ocultar a criatura durante o efeito.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.trapaca.invocar-duplicidade",
+          "name": "Invocar Duplicidade",
+          "level": 3,
+          "text": "Como uma Ação Bônus, você pode usar Canalizar Divindade para criar uma ilusão de si mesmo por 1 minuto. A ilusão funciona como uma imagem silenciosa, mas você pode usar Ação Bônus para mover a ilusão.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.trapaca.magias-5",
+          "name": "Magias do Domínio da Trapaça (5)",
+          "level": 5,
+          "text": "Você sempre tem estas magias preparadas: Indetectável, Padrão Hipnótico.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "indetectavel",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "padrao-hipnotico",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.trapaca.transposicao",
+          "name": "Transposição",
+          "level": 6,
+          "text": "Como uma Ação Bônus, você pode trocar de lugar com uma criatura voluntária ou com a ilusão criada por Invocar Duplicidade. Você pode usar esta característica um número de vezes igual ao seu modificador de Carisma (mínimo de uma vez), recuperando todos os usos em um Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "clerigo.trapaca.transposicao",
+                "name": "Transposição",
+                "max": "max(1,@abl.car.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.trapaca.magias-7",
+          "name": "Magias do Domínio da Trapaça (7)",
+          "level": 7,
+          "text": "Você sempre tem estas magias preparadas: Confusão, Porta Dimensional.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "confusao",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "porta-dimensional",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.trapaca.magias-9",
+          "name": "Magias do Domínio da Trapaça (9)",
+          "level": 9,
+          "text": "Você sempre tem estas magias preparadas: Dominar Pessoa, Modificar Memória.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "dominar-pessoa",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "modificar-memoria",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.trapaca.duplicidade-aprimorada",
+          "name": "Duplicidade Aprimorada",
+          "level": 17,
+          "text": "Quando você usa Invocar Duplicidade, pode usar a ilusão para conjurar uma magia de Clérigo de círculo até 2 ou menor, com origem a partir dela. Além disso, quando uma criatura é atacada por você ou pela ilusão, ela tem Desvantagem na jogada de ataque se estiver adjacente a outra criatura sua.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "clerigo.vida",
+      "name": "Domínio da Vida",
+      "summary": "Clérigos que canalizam a energia vital para curar e proteger.",
+      "text": "Clérigos do Domínio da Vida são curandeiros dedicados à preservação da vida.",
+      "features": [
+        {
+          "id": "clerigo.vida.magias-3",
+          "name": "Magias do Domínio da Vida (3)",
+          "level": 3,
+          "text": "Você sempre tem estas magias preparadas: Auxílio, Bênção, Curar Ferimentos, Restauração Menor.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "auxilio",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "bencao",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "curar-ferimentos",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "restauracao-menor",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.vida.discipulo-da-vida",
+          "name": "Discípulo da Vida",
+          "level": 3,
+          "text": "Sempre que você conjura uma magia de Clérigo de círculo 1 ou superior que restaura Pontos de Vida, a criatura curada recupera Pontos de Vida adicionais iguais a 2 + o círculo da magia.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.vida.preservar-a-vida",
+          "name": "Preservar a Vida",
+          "level": 3,
+          "text": "Como uma Ação, você pode usar Canalizar Divindade para curar criaturas feridas a até 9 metros, distribuindo até 5 vezes o seu nível de Clérigo entre elas. Nenhuma criatura pode receber mais da metade de seus Pontos de Vida máximos com este efeito.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.vida.magias-5",
+          "name": "Magias do Domínio da Vida (5)",
+          "level": 5,
+          "text": "Você sempre tem estas magias preparadas: Palavra Curativa em Massa, Revivificar.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "palavra-curativa-em-massa",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "revivificar",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.vida.curandeiro-abencoado",
+          "name": "Curandeiro Abençoado",
+          "level": 6,
+          "text": "Quando você cura outra criatura com uma magia ou característica, você também recupera Pontos de Vida igual a 2 + o círculo da magia (ou igual a 2 para truques).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.vida.magias-7",
+          "name": "Magias do Domínio da Vida (7)",
+          "level": 7,
+          "text": "Você sempre tem estas magias preparadas: Aura de Vida, Proteção Contra a Morte.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "aura-de-vida",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "protecao-contra-a-morte",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.vida.magias-9",
+          "name": "Magias do Domínio da Vida (9)",
+          "level": 9,
+          "text": "Você sempre tem estas magias preparadas: Cura Completa em Massa, Restauração Maior.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "cura-completa-em-massa",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "restauracao-maior",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.vida.cura-suprema",
+          "name": "Cura Suprema",
+          "level": 17,
+          "text": "Ao rolar dados para restaurar Pontos de Vida com uma magia ou característica, você pode usar o valor máximo de cada dado em vez de rolá-lo.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "clerigo.protetor",
+      "name": "Protetor",
+      "prereq_text": "",
+      "text": "Você ganha proficiência com armas Marciais e com armaduras Pesadas.",
+      "grants": [
+        {
+          "kind": "weapon_prof",
+          "id": "marciais"
+        },
+        {
+          "kind": "armor_prof",
+          "id": "pesada"
+        }
+      ],
+      "min_level": 1
+    },
+    {
+      "id": "clerigo.taumaturgo",
+      "name": "Taumaturgo",
+      "prereq_text": "",
+      "text": "Você aprende o truque Taumaturgia (se ainda não o conhece) e pode aprender um truque adicional de Clérigo. Seu atributo de conjuração para estes truques é Sabedoria. Além disso, você pode usar Sabedoria para os efeitos de Taumaturgia e pode criar um efeito adicional de Taumaturgia.",
+      "grants": [
+        {
+          "kind": "spell",
+          "spell_id": "taumaturgia",
+          "always_prepared": true
+        }
+      ],
+      "min_level": 1
+    },
+    {
+      "id": "clerigo.conjuracao-poderosa",
+      "name": "Conjuração Poderosa",
+      "prereq_text": "",
+      "text": "Você pode somar seu modificador de Sabedoria à salvaguarda de magias de Clérigo que você conjura.",
+      "grants": [],
+      "min_level": 7
+    },
+    {
+      "id": "clerigo.golpe-divino",
+      "name": "Golpe Divino",
+      "prereq_text": "",
+      "text": "Uma vez por turno, quando você acerta uma criatura com um ataque corpo a corpo, pode causar dano Radiante adicional (1d8, ou 2d8 no nível 14).",
+      "grants": [
+        {
+          "kind": "passive",
+          "effect": {
+            "id": "clerigo.golpe-divino",
+            "name": "Golpe Divino",
+            "changes": [
+              {
+                "target": "damage.melee.bonus",
+                "op": "add",
+                "value": "@scale.clerigo.golpe-divino",
+                "when": "melee_attack"
+              }
+            ],
+            "notes": null
+          }
+        }
+      ],
+      "min_level": 7
+    }
+  ],
+  "spellcasting": {
+    "ability": "sab",
+    "kind": "full",
+    "cantrips_col": "truques",
+    "prepared_col": "magias-preparadas",
+    "slots_cols": [
+      "espacos-1",
+      "espacos-2",
+      "espacos-3",
+      "espacos-4",
+      "espacos-5",
+      "espacos-6",
+      "espacos-7",
+      "espacos-8",
+      "espacos-9"
+    ],
+    "pact_slots_col": null,
+    "pact_level_col": null,
+    "spell_list": [
+      "acudir-os-moribundos",
+      "badalar-funebre",
+      "chama-sagrada",
+      "luz",
+      "orientacao",
+      "palavra-de-radiancia",
+      "reparar",
+      "resistencia",
+      "taumaturgia",
+      "bencao",
+      "comando",
+      "criar-ou-destruir-agua",
+      "curar-ferimentos",
+      "detectar-magia",
+      "detectar-o-bem-e-o-mal",
+      "detectar-veneno-e-doenca",
+      "escudo-da-fe",
+      "infligir-ferimentos",
+      "palavra-curativa",
+      "perdicao",
+      "protecao-contra-o-bem-e-o-mal",
+      "purificar-alimentos-e-bebidas",
+      "raio-guia",
+      "santuario",
+      "acalmar-emocoes",
+      "aprimorar-atributo",
+      "arma-espiritual",
+      "augurio",
+      "auxilio",
+      "cegueira-surdez",
+      "chama-continua",
+      "encontrar-armadilhas",
+      "localizar-objeto",
+      "oracao-de-cura",
+      "paralisar-pessoa",
+      "protecao-contra-veneno",
+      "repouso-tranquilo",
+      "restauracao-menor",
+      "silencio",
+      "vinculo-de-protecao",
+      "zona-da-verdade",
+      "animar-mortos",
+      "aura-de-vitalidade",
+      "caminhar-sobre-as-aguas",
+      "circulo-magico",
+      "clarividencia",
+      "criar-comida-e-agua",
+      "dissipar-magia",
+      "falar-com-mortos",
+      "glifo-de-protecao",
+      "guardioes-espirituais",
+      "linguas",
+      "luz-do-dia",
+      "mesclar-se-as-rochas",
+      "palavra-curativa-em-massa",
+      "protecao-contra-energia",
+      "remeter",
+      "remover-maldicao",
+      "revivificar",
+      "rogar-maldicao",
+      "simular-morte",
+      "sinal-de-esperanca",
+      "aura-de-pureza",
+      "aura-de-vida",
+      "banimento",
+      "controlar-agua",
+      "defensor-da-fe",
+      "localizar-criatura",
+      "moldar-rochas",
+      "movimentacao-livre",
+      "pressagio",
+      "protecao-contra-a-morte",
+      "ancora-planar",
+      "circulo-de-poder",
+      "coluna-de-chamas",
+      "comunhao",
+      "consagrar",
+      "contagio",
+      "convocar-celestial",
+      "curar-ferimentos-em-massa",
+      "dissipar-o-bem-e-o-mal",
+      "lendas-e-historias",
+      "missao",
+      "praga-de-insetos",
+      "restauracao-maior",
+      "reviver-os-mortos",
+      "videncia",
+      "aliado-extraplanar",
+      "banquete-de-herois",
+      "barreira-de-laminas",
+      "criar-mortos-vivos",
+      "cura-completa",
+      "encontrar-o-caminho",
+      "molestia",
+      "palavra-de-regresso",
+      "proibicao",
+      "raio-solar",
+      "visao-da-verdade",
+      "forma-eterea",
+      "invocar-celestial",
+      "palavra-de-poder-fortificar",
+      "palavra-sagrada",
+      "regeneracao",
+      "ressurreicao",
+      "simbolo",
+      "tempestade-de-fogo",
+      "transicao-planar",
+      "aura-sagrada",
+      "campo-antimagia",
+      "controlar-o-clima",
+      "explosao-solar",
+      "terremoto",
+      "cura-completa-em-massa",
+      "palavra-de-poder-salvar",
+      "portal",
+      "projecao-astral",
+      "ressurreicao-verdadeira"
+    ]
+  }
+}
