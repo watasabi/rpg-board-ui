@@ -6,6 +6,10 @@ This document provides guidelines for AI agents working on this codebase. **Alwa
 
 rpg-board-ui — a user interface to get a better vision of rpgs sessions
 
+## Domain Rules
+
+Regras do jogo seguem o Livro do Jogador D&D 5e 2024 (pt-BR). Consulte `docs/README.md` antes de implementar qualquer regra; use a terminologia de `docs/regras/glossario.md`. Página do livro = página do PDF − 6.
+
 ## Tech Stack
 
 | Component | Technology |
