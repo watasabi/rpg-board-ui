@@ -1,0 +1,38 @@
+[package]
+name = "rpg_server"
+version = "0.1.0"
+edition.workspace = true
+
+[lib]
+name = "rpg_server"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rpg-board-server"
+path = "src/main.rs"
+
+[dependencies]
+rpg_rules = { path = "../rules" }
+rpg_content = { path = "../content" }
+axum = { workspace = true, features = ["ws"] }
+tokio = { workspace = true }
+tower-http = { workspace = true }
+sqlx = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+argon2 = { workspace = true }
+rand = { workspace = true }
+uuid = { workspace = true }
+sha2 = { workspace = true }
+base64 = { workspace = true }
+chrono = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true, features = ["env-filter"] }
+futures-util = "0.3"
+
+[dev-dependencies]
+tokio-tungstenite = { workspace = true }
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"

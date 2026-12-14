@@ -1,0 +1,500 @@
+//! Testes de integração da API REST e WebSocket sobre o compêndio de fixture.
+
+use std::path::Path;
+use std::sync::LazyLock;
+use std::time::Duration;
+
+use axum::Router;
+use axum::body::Body;
+use axum::http::{Method, Request, StatusCode, header};
+use futures_util::StreamExt;
+use http_body_util::BodyExt;
+use rpg_server::{AppState, app, db};
+use serde_json::{Value, json};
+use tokio::net::TcpListener;
+use tokio_tungstenite::tungstenite::Message;
+use tower::ServiceExt;
+
+const PW: &str = "senha-forte-123";
+
+/// Fixture mínimo, com um antecedente e uma criatura acrescentados em código.
+fn compendium() -> &'static rpg_rules::content::Compendium {
+    static COMP: LazyLock<rpg_rules::content::Compendium> = LazyLock::new(build_compendium);
+    &COMP
+}
+
+fn build_compendium() -> rpg_rules::content::Compendium {
+    let mut comp = rpg_content::from_dir(Path::new(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../rules/tests/fixtures/mini"
+    )))
+    .expect("fixture carrega");
+    comp.backgrounds.insert(
+        "soldado".into(),
+        serde_json::from_value(json!({
+            "id": "soldado",
+            "name": "Soldado",
+            "abilities": ["for", "des", "con"],
+            "feat": "defesa",
+            "skills": ["atletismo", "intimidacao"],
+            "tool": {"kind": "tool_prof", "id": "ferramentas-de-carpinteiro"},
+            "equipment_a": [],
+            "a_gold_pc": 0,
+            "b_gold_pc": 0
+        }))
+        .expect("antecedente"),
+    );
+    comp.creatures.insert(
+        "lobo".into(),
+        serde_json::from_value(json!({
+            "id": "lobo",
+            "name": "Lobo",
+            "size": "medio",
+            "ctype": "Fera",
+            "ac": 13,
+            "hp_avg": 11,
+            "hp_dice": "2d8+2",
+            "speed_text": "12 m",
+            "abilities": [12, 15, 12, 3, 12, 6],
+            "cr": "1/4",
+            "page": 1
+        }))
+        .expect("criatura"),
+    );
+    comp
+}
+
+async fn setup() -> Router {
+    let pool = db::open_memory().await.expect("banco em memória");
+    let state = AppState::new(pool, compendium(), true).expect("estado");
+    app(state, Path::new("/nao-existe"))
+}
+
+async fn call(
+    app: &Router,
+    method: Method,
+    uri: &str,
+    token: Option<&str>,
+    body: Option<Value>,
+) -> (StatusCode, Value) {
+    let mut req = Request::builder().method(method).uri(uri);
+    if let Some(t) = token {
+        req = req.header(header::AUTHORIZATION, format!("Bearer {t}"));
+    }
+    let req = match body {
+        Some(v) => req
+            .header(header::CONTENT_TYPE, "application/json")
+            .body(Body::from(v.to_string())),
+        None => req.body(Body::empty()),
+    }
+    .expect("requisição válida");
+    let resp = app.clone().oneshot(req).await.expect("serviço responde");
+    let status = resp.status();
+    let bytes = resp.into_body().collect().await.expect("corpo").to_bytes();
+    let json = if bytes.is_empty() {
+        Value::Null
+    } else {
+        serde_json::from_slice(&bytes).unwrap_or(Value::Null)
+    };
+    (status, json)
+}
+
+async fn register(app: &Router, user: &str) -> String {
+    let (s, body) = call(
+        app,
+        Method::POST,
+        "/api/auth/register",
+        None,
+        Some(json!({"username": user, "password": PW})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{body}");
+    body["token"].as_str().expect("token").to_string()
+}
+
+fn barbarian(name: &str) -> Value {
+    json!({
+        "schema_version": 1,
+        "name": name,
+        "alignment": null,
+        "appearance": "",
+        "notes": "",
+        "species": {"id": "humano", "lineage": null, "size": "medio"},
+        "background": {"id": "soldado", "bonuses": {"for": 2, "con": 1}},
+        "ability_method": "standard",
+        "base_scores": [15, 14, 13, 12, 10, 8],
+        "classes": [{"class_id": "barbaro", "level": 3, "subclass_id": "barbaro.berserker", "hp": [{"kind": "fixed"}, {"kind": "fixed"}]}],
+        "choices": {"barbaro.pericias": ["percepcao", "intuicao"]},
+        "feats": [],
+        "spells": [],
+        "starting_equipment": {"class": "a", "background": "a"},
+        "weapon_masteries": []
+    })
+}
+
+async fn criar(app: &Router, token: &str, name: &str) -> String {
+    let (s, body) = call(
+        app,
+        Method::POST,
+        "/api/characters",
+        Some(token),
+        Some(json!({"build": barbarian(name)})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{body}");
+    body["id"].as_str().expect("id").to_string()
+}
+
+async fn mesa(app: &Router, gm: &str, jogadores: &[&str]) -> String {
+    let (s, camp) = call(
+        app,
+        Method::POST,
+        "/api/campaigns",
+        Some(gm),
+        Some(json!({"name": "Teste"})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{camp}");
+    let id = camp["id"].as_str().expect("id da mesa").to_string();
+    let (_, detail) = call(
+        app,
+        Method::GET,
+        &format!("/api/campaigns/{id}"),
+        Some(gm),
+        None,
+    )
+    .await;
+    let code = detail["invite_code"].as_str().expect("código").to_string();
+    for j in jogadores {
+        let (s, body) = call(
+            app,
+            Method::POST,
+            "/api/campaigns/join",
+            Some(j),
+            Some(json!({"invite_code": code})),
+        )
+        .await;
+        assert!(s.is_success(), "{body}");
+    }
+    id
+}
+
+async fn vincular(app: &Router, token: &str, personagem: &str, camp: &str) {
+    let (s, body) = call(
+        app,
+        Method::PUT,
+        &format!("/api/characters/{personagem}/campaign"),
+        Some(token),
+        Some(json!({"campaign_id": camp})),
+    )
+    .await;
+    assert!(s.is_success(), "{body}");
+}
+
+#[tokio::test]
+async fn auth_registra_loga_e_recusa_usuario_repetido() {
+    let app = setup().await;
+    let token = register(&app, "jogador").await;
+
+    let (s, body) = call(
+        &app,
+        Method::POST,
+        "/api/auth/login",
+        None,
+        Some(json!({"username": "jogador", "password": PW})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{body}");
+
+    let (s, me) = call(&app, Method::GET, "/api/me", Some(&token), None).await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(me["username"], "jogador");
+
+    let (s, _) = call(
+        &app,
+        Method::POST,
+        "/api/auth/register",
+        None,
+        Some(json!({"username": "jogador", "password": PW})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CONFLICT);
+}
+
+#[tokio::test]
+async fn personagem_valido_nasce_com_pv_cheios_e_build_invalido_retorna_422() {
+    let app = setup().await;
+    let token = register(&app, "jogador").await;
+
+    let (s, sheet) = call(
+        &app,
+        Method::POST,
+        "/api/characters",
+        Some(&token),
+        Some(json!({"build": barbarian("Bran")})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{sheet}");
+    assert_eq!(sheet["state"]["hp_current"], sheet["hp_max"]);
+
+    let mut bad = barbarian("Ruim");
+    bad["base_scores"] = json!([15, 15, 15, 15, 8, 8]);
+    let (s, body) = call(
+        &app,
+        Method::POST,
+        "/api/characters",
+        Some(&token),
+        Some(json!({"build": bad})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{body}");
+    assert!(!body["issues"].as_array().expect("issues").is_empty());
+}
+
+#[tokio::test]
+async fn mesa_limita_visao_do_jogador_e_permissoes_de_acao() {
+    let app = setup().await;
+    let gm = register(&app, "mestre").await;
+    let p1 = register(&app, "jogador").await;
+    let p2 = register(&app, "jogador2").await;
+    let camp = mesa(&app, &gm, &[&p1, &p2]).await;
+    let id1 = criar(&app, &p1, "Bran").await;
+    let id2 = criar(&app, &p2, "Lyra").await;
+    vincular(&app, &p1, &id1, &camp).await;
+    vincular(&app, &p2, &id2, &camp).await;
+
+    let (s, b) = call(
+        &app,
+        Method::GET,
+        &format!("/api/characters/{id1}"),
+        Some(&p2),
+        None,
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{b}");
+    assert!(b.get("summary").is_some() && b.get("full").is_none());
+
+    let (s, b) = call(
+        &app,
+        Method::GET,
+        &format!("/api/characters/{id1}"),
+        Some(&p1),
+        None,
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{b}");
+    assert!(b.get("full").is_some());
+
+    let actions = format!("/api/characters/{id1}/actions");
+    let dano = json!({"action": {"type": "damage", "amount": 3, "dtype": null, "critical": false}});
+    let (s, _) = call(&app, Method::POST, &actions, Some(&p2), Some(dano)).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+
+    let cura = json!({"action": {"type": "heal", "amount": 2}, "source_character_id": id2});
+    let (s, b) = call(&app, Method::POST, &actions, Some(&p2), Some(cura)).await;
+    assert_eq!(s, StatusCode::OK, "{b}");
+
+    let (s, _) = call(
+        &app,
+        Method::PUT,
+        &format!("/api/characters/{id1}/build"),
+        Some(&p1),
+        Some(json!({"version": 999, "build": barbarian("Bran")})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CONFLICT);
+}
+
+#[tokio::test]
+async fn websocket_envia_personagem_ao_dono_apos_dano_do_mestre() {
+    let app = setup().await;
+    let gm = register(&app, "mestre").await;
+    let p1 = register(&app, "jogador").await;
+    let camp = mesa(&app, &gm, &[&p1]).await;
+    let id1 = criar(&app, &p1, "Bran").await;
+    vincular(&app, &p1, &id1, &camp).await;
+
+    let listener = TcpListener::bind("127.0.0.1:0").await.expect("porta livre");
+    let addr = listener.local_addr().expect("endereço");
+    let server_app = app.clone();
+    tokio::spawn(async move { axum::serve(listener, server_app).await.expect("servidor") });
+
+    let url = format!("ws://{addr}/api/ws?token={p1}");
+    let (mut ws, _) = tokio_tungstenite::connect_async(url)
+        .await
+        .expect("conecta");
+    tokio::time::sleep(Duration::from_millis(100)).await;
+
+    let dano =
+        json!({"action": {"type": "damage", "amount": 10, "dtype": "cortante", "critical": false}});
+    let (s, b) = call(
+        &app,
+        Method::POST,
+        &format!("/api/characters/{id1}/actions"),
+        Some(&gm),
+        Some(dano),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{b}");
+
+    let msg = tokio::time::timeout(Duration::from_secs(5), async {
+        loop {
+            if let Message::Text(t) = ws
+                .next()
+                .await
+                .expect("conexão aberta")
+                .expect("quadro válido")
+            {
+                let v: Value = serde_json::from_str(&t.to_string()).expect("json");
+                if v["type"] == "character" {
+                    return v;
+                }
+            }
+        }
+    })
+    .await
+    .expect("evento chega a tempo");
+    assert_eq!(msg["type"], "character");
+}
+
+#[tokio::test]
+async fn combate_oculta_pv_de_npcs_e_next_expira_condicao() {
+    let app = setup().await;
+    let gm = register(&app, "mestre").await;
+    let p1 = register(&app, "jogador").await;
+    let camp = mesa(&app, &gm, &[&p1]).await;
+    let id1 = criar(&app, &p1, "Bran").await;
+    vincular(&app, &p1, &id1, &camp).await;
+
+    let cond =
+        json!({"action": {"type": "apply_condition", "condition_id": "envenenado", "rounds": 1}});
+    let (s, b) = call(
+        &app,
+        Method::POST,
+        &format!("/api/characters/{id1}/actions"),
+        Some(&gm),
+        Some(cond),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{b}");
+
+    let comb = format!("/api/campaigns/{camp}/combat/actions");
+    for acao in [
+        json!({"type": "start"}),
+        json!({"type": "add_character", "character_id": id1}),
+        json!({"type": "add_creature", "creature_id": "lobo", "count": 2}),
+    ] {
+        let (s, b) = call(&app, Method::POST, &comb, Some(&gm), Some(acao)).await;
+        assert!(s.is_success(), "{b}");
+    }
+
+    let (_, view) = call(
+        &app,
+        Method::GET,
+        &format!("/api/campaigns/{camp}/combat"),
+        Some(&gm),
+        None,
+    )
+    .await;
+    let uid = |nome: &str| -> String {
+        view["combatants"]
+            .as_array()
+            .expect("combatentes")
+            .iter()
+            .find(|c| c["name"] == nome)
+            .unwrap_or_else(|| panic!("{nome} na ordem"))["uid"]
+            .as_str()
+            .expect("uid")
+            .to_string()
+    };
+    let (bran, lobo1, lobo2) = (uid("Bran"), uid("Lobo 1"), uid("Lobo 2"));
+    for (u, v) in [(&bran, 20), (&lobo1, 10), (&lobo2, 5)] {
+        let (s, b) = call(
+            &app,
+            Method::POST,
+            &comb,
+            Some(&gm),
+            Some(json!({"type": "set_initiative", "uid": u, "value": v})),
+        )
+        .await;
+        assert!(s.is_success(), "{b}");
+    }
+    let (s, b) = call(
+        &app,
+        Method::POST,
+        &comb,
+        Some(&gm),
+        Some(json!({"type": "npc_damage", "uid": lobo1, "amount": 3})),
+    )
+    .await;
+    assert!(s.is_success(), "{b}");
+
+    let (s, view) = call(
+        &app,
+        Method::GET,
+        &format!("/api/campaigns/{camp}/combat"),
+        Some(&p1),
+        None,
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    let lobo = view["combatants"]
+        .as_array()
+        .expect("combatentes")
+        .iter()
+        .find(|c| c["name"] == "Lobo 1")
+        .expect("Lobo 1 visível ao jogador");
+    assert!(lobo["hp"].is_null(), "jogador não vê PV de NPC");
+    assert_eq!(lobo["status"], "Ferido");
+
+    for _ in 0..2 {
+        let (s, b) = call(
+            &app,
+            Method::POST,
+            &comb,
+            Some(&gm),
+            Some(json!({"type": "next"})),
+        )
+        .await;
+        assert!(s.is_success(), "{b}");
+    }
+    let (_, sheet) = call(
+        &app,
+        Method::GET,
+        &format!("/api/characters/{id1}"),
+        Some(&gm),
+        None,
+    )
+    .await;
+    assert_eq!(
+        sheet["full"]["state"]["conditions"]
+            .as_array()
+            .expect("condições")
+            .len(),
+        1
+    );
+
+    let (s, b) = call(
+        &app,
+        Method::POST,
+        &comb,
+        Some(&gm),
+        Some(json!({"type": "next"})),
+    )
+    .await;
+    assert!(s.is_success(), "{b}");
+    let (_, sheet) = call(
+        &app,
+        Method::GET,
+        &format!("/api/characters/{id1}"),
+        Some(&gm),
+        None,
+    )
+    .await;
+    assert!(
+        sheet["full"]["state"]["conditions"]
+            .as_array()
+            .expect("condições")
+            .is_empty()
+    );
+}

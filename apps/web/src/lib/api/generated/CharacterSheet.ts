@@ -14,4 +14,9 @@ import type { Skill } from "./Skill";
 import type { SkillEntry } from "./SkillEntry";
 import type { SpellcastingEntry } from "./SpellcastingEntry";
 
-export type CharacterSheet = { build: CharacterBuild, state: CharacterState, abilities: { [key in Ability]?: AbilityScore }, proficiency_bonus: bigint, ac: bigint, ac_breakdown: Array<[string, bigint]>, hp_max: bigint, saves: { [key in Ability]?: SaveEntry }, skills: { [key in Skill]?: SkillEntry }, passive_perception: bigint, initiative: bigint, speed_dm: { [key in string]?: bigint }, carry_capacity_g: bigint, total_weight_g: bigint, spellcasting: { [key in string]?: SpellcastingEntry }, pact: PactEntry | null, resources: { [key in string]?: ResourceEntry }, attacks: Array<AttackEntry>, attacks_per_action: number, roll_modes: { [key in string]?: RollModeEntry }, dice_bonuses: { [key in string]?: Array<DiceBonus> }, flags: DamageFlags, d20_bonus: bigint, warnings: Array<string>, };
+export type CharacterSheet = { 
+/**
+ * Preenchidos pelo servidor após `derive()` (não calculados aqui — são
+ * metadados de persistência, não derivados de regra).
+ */
+id: string, version: number, campaign_id: string | null, build: CharacterBuild, state: CharacterState, abilities: { [key in Ability]?: AbilityScore }, proficiency_bonus: bigint, ac: bigint, ac_breakdown: Array<[string, bigint]>, hp_max: bigint, saves: { [key in Ability]?: SaveEntry }, skills: { [key in Skill]?: SkillEntry }, passive_perception: bigint, initiative: bigint, speed_dm: { [key in string]?: bigint }, carry_capacity_g: bigint, total_weight_g: bigint, spellcasting: { [key in string]?: SpellcastingEntry }, pact: PactEntry | null, resources: { [key in string]?: ResourceEntry }, attacks: Array<AttackEntry>, attacks_per_action: number, roll_modes: { [key in string]?: RollModeEntry }, dice_bonuses: { [key in string]?: Array<DiceBonus> }, flags: DamageFlags, d20_bonus: bigint, warnings: Array<string>, };
