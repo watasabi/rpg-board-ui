@@ -50,7 +50,8 @@ Casos obrigatórios:
 - [ ] `RPG_DB=/tmp/e2e.db cargo run -p rpg_server` + duas janelas (mestre/jogador), fluxo completo de criação, dano, condição, iniciativa, descanso — ver plan.md para o roteiro.
 
 ## 5. Desktop (se libs disponíveis)
-- [ ] `npm --prefix apps/desktop ci && npm --prefix apps/desktop run tauri build` gera `.deb`/AppImage; app conecta via `/connect` e atualiza ao vivo.
+- [x] `apps/desktop` criado (Tauri 2, `tauri.conf.json`, ícones gerados via `tauri icon`).
+- [ ] **BLOQUEADO**: `cargo check` em `apps/desktop/src-tauri` falha (`glib-2.0` não encontrado via pkg-config) — faltam `libwebkit2gtk-4.1-dev libjavascriptcoregtk-4.1-dev libsoup-3.0-dev librsvg2-dev libayatana-appindicator3-dev build-essential libssl-dev` no Linux local; instalação requer `sudo`, que o agente não executa. `npm --prefix apps/desktop run tauri build` gera `.deb`/AppImage depois que essas libs forem instaladas pelo usuário; validar o cliente pelo navegador (`apps/web`) enquanto isso.
 
 ## 6. Docker
 - [ ] `docker build -t rpg-board .` conclui; `docker run -p 7420:7420 -v /tmp/rpgdata:/data rpg-board` serve a UI em `http://localhost:7420`.
