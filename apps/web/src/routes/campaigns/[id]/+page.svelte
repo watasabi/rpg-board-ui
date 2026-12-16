@@ -120,6 +120,7 @@
       await roll(cid, {
         kind: { kind: 'save', ability: 'con', purpose: 'concentration' },
         mode: null,
+        bonus: null,
         visibility: 'public'
       });
     });

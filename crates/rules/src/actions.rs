@@ -900,7 +900,24 @@ pub struct RollRequest {
     pub kind: RollKind,
     #[serde(default)]
     pub mode: Option<D20Mode>,
+    /// Modificador manual (ex.: circunstância, Ajudar) somado ao total antes de arredondar.
+    #[serde(default)]
+    pub bonus: Option<i64>,
     pub visibility: RollVisibility,
+}
+
+/// Soma um bônus manual ao resultado de uma rolagem de dano/cura/livre, como
+/// um termo constante extra visível no detalhamento.
+fn apply_manual_bonus(result: &mut RollResult, bonus: Option<i64>) {
+    if let Some(b) = bonus
+        && b != 0
+    {
+        result.total += b;
+        result.terms.push(crate::expr::RollTerm::Const {
+            value: b,
+            label: Some("Bônus manual".to_string()),
+        });
+    }
 }
 
 struct EmptyCtx2;
@@ -956,7 +973,7 @@ pub fn roll(
     let empty = EmptyCtx2;
     match &request.kind {
         RollKind::Ability { ability } => {
-            let bonus = sheet.abilities.get(ability)?.modifier;
+            let bonus = sheet.abilities.get(ability)?.modifier + request.bonus.unwrap_or(0);
             let mode = request.mode.unwrap_or(D20Mode::Normal);
             Some(roll_d20_check(
                 &format!("Teste de {}", ability.label()),
@@ -968,7 +985,7 @@ pub fn roll(
             ))
         }
         RollKind::Save { ability, purpose } => {
-            let bonus = sheet.saves.get(ability)?.bonus;
+            let bonus = sheet.saves.get(ability)?.bonus + request.bonus.unwrap_or(0);
             let mode = request.mode.unwrap_or(D20Mode::Normal);
             let label = match purpose {
                 DeathSavePurpose::Death => "Salvaguarda contra Morte".to_string(),
@@ -978,7 +995,7 @@ pub fn roll(
             Some(roll_d20_check(&label, bonus, mode, &[], &empty, rng))
         }
         RollKind::Skill { skill } => {
-            let bonus = sheet.skills.get(skill)?.bonus;
+            let bonus = sheet.skills.get(skill)?.bonus + request.bonus.unwrap_or(0);
             let mode = request.mode.unwrap_or(D20Mode::Normal);
             Some(roll_d20_check(
                 &format!("Teste de {}", skill.label()),
@@ -996,7 +1013,7 @@ pub fn roll(
                 .unwrap_or(D20Mode::Normal);
             Some(roll_d20_check(
                 "Iniciativa",
-                sheet.initiative,
+                sheet.initiative + request.bonus.unwrap_or(0),
                 mode,
                 &[],
                 &empty,
@@ -1020,7 +1037,7 @@ pub fn roll(
                 .unwrap_or_default();
             Some(roll_d20_check(
                 &format!("Ataque: {}", attack.name),
-                attack.attack_bonus,
+                attack.attack_bonus + request.bonus.unwrap_or(0),
                 mode,
                 &extra,
                 &empty,
@@ -1032,9 +1049,10 @@ pub fn roll(
             critical,
         } => {
             let attack = sheet.attacks.iter().find(|a| &a.id == attack_id)?;
-            let r = Formula::new(attack.damage_formula.clone())
+            let mut r = Formula::new(attack.damage_formula.clone())
                 .eval_roll(&empty, rng, *critical)
                 .ok()?;
+            apply_manual_bonus(&mut r, request.bonus);
             Some(simple_outcome(
                 &format!("Dano: {}", attack.name),
                 r,
@@ -1050,7 +1068,7 @@ pub fn roll(
                 .unwrap_or(D20Mode::Normal);
             Some(roll_d20_check(
                 "Ataque de Magia",
-                sc.attack_bonus,
+                sc.attack_bonus + request.bonus.unwrap_or(0),
                 mode,
                 &[],
                 &empty,
@@ -1071,9 +1089,10 @@ pub fn roll(
                     formula = format!("{formula}+{}", per_slot.0);
                 }
             }
-            let r = Formula::new(formula)
+            let mut r = Formula::new(formula)
                 .eval_roll(&empty, rng, *critical)
                 .ok()?;
+            apply_manual_bonus(&mut r, request.bonus);
             Some(simple_outcome(
                 &format!("Dano de {}", spell.name),
                 r,
@@ -1090,21 +1109,24 @@ pub fn roll(
                     formula = format!("{formula}+{}", per_slot.0);
                 }
             }
-            let r = Formula::new(formula).eval_roll(&empty, rng, false).ok()?;
+            let mut r = Formula::new(formula).eval_roll(&empty, rng, false).ok()?;
+            apply_manual_bonus(&mut r, request.bonus);
             Some(simple_outcome(&format!("Cura de {}", spell.name), r, false))
         }
         RollKind::HitDie { die } => {
             let con_mod = sheet.abilities.get(&Ability::Con)?.modifier;
-            let r = Formula::new(format!("1d{die}+{con_mod}"))
+            let mut r = Formula::new(format!("1d{die}+{con_mod}"))
                 .eval_roll(&empty, rng, false)
                 .ok()?;
+            apply_manual_bonus(&mut r, request.bonus);
             Some(simple_outcome("Dado de Vida", r, false))
         }
         RollKind::Custom { formula } => {
             let ctx = SheetCtx { sheet };
-            let r = Formula::new(formula.clone())
+            let mut r = Formula::new(formula.clone())
                 .eval_roll(&ctx, rng, false)
                 .ok()?;
+            apply_manual_bonus(&mut r, request.bonus);
             Some(simple_outcome("Rolagem livre", r, false))
         }
     }

@@ -3,4 +3,8 @@ import type { D20Mode } from "./D20Mode";
 import type { RollKind } from "./RollKind";
 import type { RollVisibility } from "./RollVisibility";
 
-export type RollRequest = { kind: RollKind, mode: D20Mode | null, visibility: RollVisibility, };
+export type RollRequest = { kind: RollKind, mode: D20Mode | null, 
+/**
+ * Modificador manual (ex.: circunstância, Ajudar) somado ao total antes de arredondar.
+ */
+bonus: bigint | null, visibility: RollVisibility, };

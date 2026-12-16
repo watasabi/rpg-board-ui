@@ -227,6 +227,10 @@ pub struct CharacterSheet {
     pub resources: BTreeMap<Id, ResourceEntry>,
     pub attacks: Vec<AttackEntry>,
     pub attacks_per_action: u8,
+    /// Magias sempre preparadas por característica de classe/subclasse
+    /// (`Grant::Spell{always_prepared: true}`), como pares `(class_id, spell_id)`.
+    /// Não ficam em `build.spells`: o jogador não as escolhe nem pode removê-las.
+    pub always_prepared_spells: Vec<(Id, Id)>,
     pub roll_modes: BTreeMap<String, RollModeEntry>,
     pub dice_bonuses: BTreeMap<String, Vec<DiceBonus>>,
     pub flags: DamageFlags,
@@ -418,6 +422,38 @@ fn collect_feats<'a>(build: &CharacterBuild, comp: &'a Compendium) -> Vec<&'a Fe
         .iter()
         .filter_map(|p| comp.feats.get(&p.feat_id))
         .collect()
+}
+
+/// Como [`collect_grants`], mas só de características de classe/subclasse e
+/// preservando o `class_id` que concedeu cada grant (necessário para magias
+/// sempre preparadas e para o dado de Ataque Desarmado, que dependem de a
+/// qual classe do build a característica pertence).
+fn class_feature_grants(build: &CharacterBuild, comp: &Compendium) -> Vec<(Id, Grant)> {
+    let mut out = Vec::new();
+    for entry in &build.classes {
+        let Some(class) = comp.classes.get(&entry.class_id) else {
+            continue;
+        };
+        for feature in &class.features {
+            if feature.level <= entry.level {
+                for g in &feature.grants {
+                    out.push((entry.class_id.clone(), g.clone()));
+                }
+            }
+        }
+        if let Some(sub_id) = &entry.subclass_id
+            && let Some(sub) = class.subclasses.iter().find(|s| &s.id == sub_id)
+        {
+            for feature in &sub.features {
+                if feature.level <= entry.level {
+                    for g in &feature.grants {
+                        out.push((entry.class_id.clone(), g.clone()));
+                    }
+                }
+            }
+        }
+    }
+    out
 }
 
 /// Calcula a ficha derivada completa.
@@ -920,12 +956,43 @@ pub fn derive(build: &CharacterBuild, state: &CharacterState, comp: &Compendium)
             proficient,
         });
     }
-    // Ataque Desarmado: sempre disponível.
+    // Ataque Desarmado: sempre disponível. Monges e similares usam o dado de
+    // `UnarmoredStrikeDie` (ex.: Artes Marciais) em vez do 1 fixo, com o maior
+    // entre For e Des somado ao dano (per o M1: "`1 + mod For`, ou o dado de
+    // `UnarmoredStrikeDie` + max(For, Des)").
+    let unarmored_strike_die = class_feature_grants(build, comp)
+        .into_iter()
+        .find_map(|(class_id, g)| match g {
+            Grant::UnarmoredStrikeDie { column } => Some((class_id, column)),
+            _ => None,
+        })
+        .and_then(
+            |(class_id, column)| match ctx.scales.get(&format!("{class_id}.{column}")) {
+                Some(RefValue::Dice(c, s)) => Some((*c, *s)),
+                _ => None,
+            },
+        );
+    let unarmed_mod = unarmored_strike_die
+        .map(|_| for_mod.max(des_mod))
+        .unwrap_or(for_mod);
+    let unarmed_damage = match unarmored_strike_die {
+        Some((c, s)) => {
+            let bonus = unarmed_mod + damage_all_bonus;
+            if bonus == 0 {
+                format!("{c}d{s}")
+            } else if bonus > 0 {
+                format!("{c}d{s}+{bonus}")
+            } else {
+                format!("{c}d{s}{bonus}")
+            }
+        }
+        None => format!("{}", (1 + unarmed_mod + damage_all_bonus).max(0)),
+    };
     attacks.push(AttackEntry {
         id: "desarmado".to_string(),
         name: "Ataque Desarmado".to_string(),
-        attack_bonus: for_mod + prof + attack_all_bonus,
-        damage_formula: format!("{}", (1 + for_mod + damage_all_bonus).max(0)),
+        attack_bonus: unarmed_mod + prof + attack_all_bonus,
+        damage_formula: unarmed_damage,
         dtype: crate::ids::DamageType::Contundente,
         range: crate::content::AttackRange::Melee,
         mastery: None,
@@ -939,6 +1006,16 @@ pub fn derive(build: &CharacterBuild, state: &CharacterState, comp: &Compendium)
         })
         .max()
         .unwrap_or(1);
+    let always_prepared_spells: Vec<(Id, Id)> = class_feature_grants(build, comp)
+        .into_iter()
+        .filter_map(|(class_id, g)| match g {
+            Grant::Spell {
+                spell_id,
+                always_prepared: true,
+            } => Some((class_id, spell_id)),
+            _ => None,
+        })
+        .collect();
 
     // -- 12-13. Modos de rolagem e d20 bonus --
     let mut roll_modes: BTreeMap<String, RollModeEntry> = BTreeMap::new();
@@ -1048,6 +1125,7 @@ pub fn derive(build: &CharacterBuild, state: &CharacterState, comp: &Compendium)
         resources,
         attacks,
         attacks_per_action,
+        always_prepared_spells,
         roll_modes,
         dice_bonuses: agg.dice_adds,
         flags,

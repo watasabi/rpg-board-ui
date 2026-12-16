@@ -3,9 +3,49 @@
 
 use std::path::Path;
 
+use rpg_rules::character::{
+    AbilityMethod, BackgroundChoice, CharacterBuild, CharacterState, ClassEntry, HpChoice,
+    SpeciesChoice,
+};
+use rpg_rules::derive::derive;
+use rpg_rules::ids::Size;
+
 fn load() -> rpg_rules::content::Compendium {
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content");
     rpg_content::from_dir(&path).expect("content/ deve carregar")
+}
+
+/// Build mínimo com uma única classe (e subclasse opcional), atributos manuais.
+fn build(species: &str, classes: &[(&str, u8, Option<&str>)]) -> CharacterBuild {
+    CharacterBuild {
+        schema_version: 1,
+        name: "Personagem de Teste".to_string(),
+        alignment: None,
+        appearance: String::new(),
+        notes: String::new(),
+        species: SpeciesChoice {
+            id: species.to_string(),
+            lineage: None,
+            size: Size::Medio,
+        },
+        background: BackgroundChoice::default(),
+        ability_method: AbilityMethod::Manual,
+        base_scores: [14, 14, 14, 10, 10, 10],
+        classes: classes
+            .iter()
+            .map(|(id, level, subclass_id)| ClassEntry {
+                class_id: id.to_string(),
+                level: *level,
+                subclass_id: subclass_id.map(|s| s.to_string()),
+                hp: vec![HpChoice::Fixed; level.saturating_sub(1) as usize],
+            })
+            .collect(),
+        choices: Default::default(),
+        feats: vec![],
+        spells: vec![],
+        starting_equipment: Default::default(),
+        weapon_masteries: vec![],
+    }
 }
 
 #[test]
@@ -119,4 +159,48 @@ fn amostra_barbaro_nivel_3() {
         .column("dano-da-furia")
         .expect("coluna dano-da-furia");
     assert_eq!(dano.at(3), "+2");
+}
+
+/// Clérigo do Domínio da Vida nível 3 tem Auxílio, Bênção, Curar Ferimentos e
+/// Restauração Menor sempre preparadas, sem o jogador escolher (`always_prepared`).
+#[test]
+fn clerigo_dominio_da_vida_magias_sempre_preparadas() {
+    let comp = load();
+    let b = build("humano", &[("clerigo", 3, Some("clerigo.vida"))]);
+    let s = CharacterState::new(0);
+    let sheet = derive(&b, &s, &comp);
+
+    let ids: Vec<&str> = sheet
+        .always_prepared_spells
+        .iter()
+        .filter(|(class_id, _)| class_id == "clerigo")
+        .map(|(_, spell_id)| spell_id.as_str())
+        .collect();
+    for expected in ["auxilio", "bencao", "curar-ferimentos", "restauracao-menor"] {
+        assert!(
+            ids.contains(&expected),
+            "esperava {expected} sempre preparada, tinha {ids:?}"
+        );
+    }
+}
+
+/// Ataque Desarmado do Monge usa o dado de Artes Marciais (1d6 no nível 1),
+/// não o `1 + mod For` genérico das outras classes.
+#[test]
+fn monge_ataque_desarmado_usa_dado_de_artes_marciais() {
+    let comp = load();
+    let b = build("humano", &[("monge", 1, None)]);
+    let s = CharacterState::new(0);
+    let sheet = derive(&b, &s, &comp);
+
+    let desarmado = sheet
+        .attacks
+        .iter()
+        .find(|a| a.id == "desarmado")
+        .expect("ataque desarmado deve existir");
+    assert!(
+        desarmado.damage_formula.starts_with("1d6"),
+        "esperava dado de artes marciais 1d6, teve {}",
+        desarmado.damage_formula
+    );
 }
