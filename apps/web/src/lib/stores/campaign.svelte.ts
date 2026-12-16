@@ -10,18 +10,33 @@ export type CampaignState = {
 
 class Campaigns {
   byId = new SvelteMap<string, CampaignState>();
+  private static readonly EMPTY: CampaignState = { detail: null, combat: null, chat: [] };
 
+  /**
+   * Cria (se preciso) e devolve a entrada mutável; só chamar fora de `$derived`/`$effect`.
+   * A entrada é criada com `$state(...)` para que escrever em `slot(id).detail = …` etc.
+   * (em vez de `byId.set(id, novoValor)`) seja observado pelos componentes — um objeto
+   * comum guardado num `SvelteMap` só notifica leitores quando a própria chave muda de
+   * valor, não quando uma propriedade sua é mutada depois.
+   */
   private slot(id: string): CampaignState {
     let s = this.byId.get(id);
     if (!s) {
-      s = { detail: null, combat: null, chat: [] };
+      s = Campaigns.freshState();
       this.byId.set(id, s);
     }
     return s;
   }
 
+  /** `$state(...)` só pode ser o inicializador direto de uma declaração — daí a função à parte. */
+  private static freshState(): CampaignState {
+    let s = $state<CampaignState>({ detail: null, combat: null, chat: [] });
+    return s;
+  }
+
+  /** Leitura pura (sem criar a entrada): segura dentro de `$derived`. */
   get(id: string): CampaignState {
-    return this.slot(id);
+    return this.byId.get(id) ?? Campaigns.EMPTY;
   }
 
   async loadDetail(id: string): Promise<void> {
