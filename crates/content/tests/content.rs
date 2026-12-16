@@ -4,11 +4,11 @@
 use std::path::Path;
 
 use rpg_rules::character::{
-    AbilityMethod, BackgroundChoice, CharacterBuild, CharacterState, ClassEntry, HpChoice,
-    SpeciesChoice,
+    AbilityMethod, BackgroundChoice, CharacterBuild, CharacterState, ClassEntry, FeatPick,
+    HpChoice, SpeciesChoice,
 };
 use rpg_rules::derive::derive;
-use rpg_rules::ids::Size;
+use rpg_rules::ids::{Ability, Size, Skill};
 
 fn load() -> rpg_rules::content::Compendium {
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content");
@@ -202,5 +202,65 @@ fn monge_ataque_desarmado_usa_dado_de_artes_marciais() {
         desarmado.damage_formula.starts_with("1d6"),
         "esperava dado de artes marciais 1d6, teve {}",
         desarmado.damage_formula
+    );
+}
+
+/// A escolha de perícias da classe (`skill_choice`, guardada em `build.choices`) precisa virar
+/// proficiência de verdade na ficha — não só ficar validada e ignorada no cálculo.
+#[test]
+fn escolha_de_pericia_da_classe_concede_proficiencia() {
+    let comp = load();
+    let mut b = build("humano", &[("guerreiro", 1, None)]);
+    b.choices.insert(
+        "guerreiro.pericias".to_string(),
+        vec!["atletismo".to_string(), "percepcao".to_string()],
+    );
+    let s = CharacterState::new(0);
+    let sheet = derive(&b, &s, &comp);
+
+    assert!(
+        sheet.skills[&Skill::Atletismo].proficient,
+        "Atletismo deveria estar marcada como proficiente"
+    );
+    assert!(
+        sheet.skills[&Skill::Percepcao].proficient,
+        "Percepção deveria estar marcada como proficiente"
+    );
+    assert!(
+        !sheet.skills[&Skill::Historia].proficient,
+        "Perícia não escolhida não deveria virar proficiência"
+    );
+}
+
+/// O talento Aumento no Valor de Atributo (escolhido na característica de nível 4) precisa
+/// somar no atributo final da ficha, inclusive quando as 2 escolhas caem no mesmo atributo
+/// (+2 num só, em vez de +1 em dois diferentes).
+#[test]
+fn aumento_no_valor_de_atributo_soma_no_atributo_final() {
+    let comp = load();
+    let mut b = build("humano", &[("guerreiro", 4, None)]);
+    b.choices.insert(
+        "guerreiro.aumento-de-atributo-4".to_string(),
+        vec!["aumento-no-valor-de-atributo".to_string()],
+    );
+    b.feats.push(FeatPick {
+        feat_id: "aumento-no-valor-de-atributo".to_string(),
+        source: "guerreiro.aumento-de-atributo-4".to_string(),
+        choices: [(
+            "aumento-atributo".to_string(),
+            vec!["for".to_string(), "for".to_string()],
+        )]
+        .into_iter()
+        .collect(),
+    });
+    let s = CharacterState::new(0);
+    let sheet = derive(&b, &s, &comp);
+
+    // base_scores no helper `build()` é [14,14,14,10,10,10]: For começa em 14.
+    assert_eq!(
+        sheet.abilities[&Ability::For].score,
+        16,
+        "esperava +2 em Força (mesmo atributo escolhido duas vezes), teve {}",
+        sheet.abilities[&Ability::For].score
     );
 }

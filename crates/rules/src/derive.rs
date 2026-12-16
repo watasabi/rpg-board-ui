@@ -8,8 +8,8 @@ use ts_rs::TS;
 
 use crate::character::{CharacterBuild, CharacterState, ItemRef};
 use crate::content::{
-    ArmorCategory, Change, ColumnKind, Compendium, EffectDef, FeatDef, Grant, ItemDef, ItemKind,
-    Op, When,
+    ArmorCategory, Change, ChoiceDef, ColumnKind, Compendium, EffectDef, FeatDef, Grant, ItemDef,
+    ItemKind, Op, OptionSource, ToolGrantOrChoice, When,
 };
 use crate::expr::{D20Mode, ExprCtx, Formula, RefValue};
 use crate::ids::{Ability, Id, Skill};
@@ -415,6 +415,188 @@ pub(crate) fn collect_grants(build: &CharacterBuild, comp: &Compendium) -> Vec<(
     out
 }
 
+fn ability_from_id(id: &str) -> Option<Ability> {
+    serde_json::from_value(serde_json::Value::String(id.to_string())).ok()
+}
+
+fn skill_from_id(id: &str) -> Option<Skill> {
+    serde_json::from_value(serde_json::Value::String(id.to_string())).ok()
+}
+
+/// Todos os `ChoiceDef` "soltos" (fora de talentos) alcançáveis pelo build no nível atual:
+/// escolha de perícias/ferramentas da classe, escolhas de características de classe/subclasse
+/// até o nível, escolhas de traços de espécie/linhagem e a escolha de ferramenta do antecedente
+/// (quando ele usa `ChoiceDef` em vez de um `Grant` fixo).
+fn reachable_choices<'a>(
+    build: &CharacterBuild,
+    comp: &'a Compendium,
+) -> Vec<(&'a ChoiceDef, String)> {
+    let mut out = Vec::new();
+    for entry in &build.classes {
+        let Some(class) = comp.classes.get(&entry.class_id) else {
+            continue;
+        };
+        out.push((&class.skill_choice, class.name.clone()));
+        for c in &class.tool_choices {
+            out.push((c, class.name.clone()));
+        }
+        for feature in &class.features {
+            if feature.level <= entry.level {
+                for c in &feature.choices {
+                    out.push((c, format!("{}: {}", class.name, feature.name)));
+                }
+            }
+        }
+        if let Some(sub_id) = &entry.subclass_id
+            && let Some(sub) = class.subclasses.iter().find(|s| &s.id == sub_id)
+        {
+            for feature in &sub.features {
+                if feature.level <= entry.level {
+                    for c in &feature.choices {
+                        out.push((c, format!("{}: {}", sub.name, feature.name)));
+                    }
+                }
+            }
+        }
+    }
+    if let Some(species) = comp.species.get(&build.species.id) {
+        for f in &species.features {
+            for c in &f.choices {
+                out.push((c, format!("{}: {}", species.name, f.name)));
+            }
+        }
+        if let Some(lineage_id) = &build.species.lineage
+            && let Some(lineage) = species.lineages.iter().find(|l| &l.id == lineage_id)
+        {
+            for f in &lineage.features {
+                for c in &f.choices {
+                    out.push((c, format!("{}: {}", lineage.name, f.name)));
+                }
+            }
+        }
+    }
+    if let Some(bg) = comp.backgrounds.get(&build.background.id)
+        && let ToolGrantOrChoice::Choice(c) = &bg.tool
+    {
+        out.push((c, format!("Antecedente: {}", bg.name)));
+    }
+    out
+}
+
+/// Converte uma lista de ids escolhidos numa `OptionSource` genérica em `Grant`s: perícias,
+/// especialização, ferramentas, idiomas e opções de classe (invocações, metamagia, manobras
+/// etc., cujos próprios `grants` ficam em `ClassDef::options`). Escolhas de atributo (`Abilities`)
+/// não passam por aqui: aumento de valor é tratado em [`ability_increase_bonuses`] e proficiência
+/// em salvaguarda (talento Resiliente) é tratada no chamador, por id do `ChoiceDef`.
+fn push_option_grants(
+    out: &mut Vec<(Grant, String)>,
+    options: &OptionSource,
+    picked: &[Id],
+    comp: &Compendium,
+    label: &str,
+) {
+    match options {
+        OptionSource::Skills { .. } | OptionSource::AnySkill => {
+            for id in picked {
+                if let Some(skill) = skill_from_id(id) {
+                    out.push((Grant::SkillProf { skill }, label.to_string()));
+                }
+            }
+        }
+        OptionSource::ExpertiseFromProficient => {
+            for id in picked {
+                if let Some(skill) = skill_from_id(id) {
+                    out.push((Grant::Expertise { skill }, label.to_string()));
+                }
+            }
+        }
+        OptionSource::Tools { .. } => {
+            for id in picked {
+                out.push((Grant::ToolProf { id: id.clone() }, label.to_string()));
+            }
+        }
+        OptionSource::AnyLanguage => {
+            for id in picked {
+                out.push((Grant::Language { id: id.clone() }, label.to_string()));
+            }
+        }
+        OptionSource::Ids { ids_kind, .. } if ids_kind == "option" => {
+            for id in picked {
+                for class in comp.classes.values() {
+                    if let Some(opt) = class.options.iter().find(|o| &o.id == id) {
+                        for g in &opt.grants {
+                            out.push((g.clone(), label.to_string()));
+                        }
+                    }
+                }
+            }
+        }
+        _ => {}
+    }
+}
+
+/// `Grant`s vindos de escolhas (não de listas estáticas de característica): perícias e
+/// ferramentas da classe, escolhas de traços, opções de classe e as escolhas internas de
+/// talentos (exceto atributo, ver [`ability_increase_bonuses`]).
+fn choice_grants(build: &CharacterBuild, comp: &Compendium) -> Vec<(Grant, String)> {
+    let mut out = Vec::new();
+    for (choice, label) in reachable_choices(build, comp) {
+        if let Some(picked) = build.choices.get(&choice.id) {
+            push_option_grants(&mut out, &choice.options, picked, comp, &label);
+        }
+    }
+    for pick in &build.feats {
+        let Some(feat) = comp.feats.get(&pick.feat_id) else {
+            continue;
+        };
+        let label = format!("Talento: {}", feat.name);
+        for choice in &feat.choices {
+            let Some(picked) = pick.choices.get(&choice.id) else {
+                continue;
+            };
+            if choice.id == "aumento-atributo" {
+                continue;
+            }
+            if choice.id == "salvaguarda" {
+                for id in picked {
+                    if let Some(ability) = ability_from_id(id) {
+                        out.push((Grant::SaveProf { ability }, label.clone()));
+                    }
+                }
+                continue;
+            }
+            push_option_grants(&mut out, &choice.options, picked, comp, &label);
+        }
+    }
+    out
+}
+
+/// Bônus de atributo vindos da escolha "Aumento no Valor de Atributo" (a própria característica
+/// de classe nos níveis 4/8/... e os talentos gerais que a incluem como segundo benefício).
+/// Precisa ser calculado antes dos atributos finais (ver uso em [`derive`]); repetir o mesmo
+/// atributo duas vezes soma +2, como prevê a regra.
+fn ability_increase_bonuses(build: &CharacterBuild, comp: &Compendium) -> BTreeMap<Ability, i64> {
+    let mut out = BTreeMap::new();
+    for pick in &build.feats {
+        let Some(feat) = comp.feats.get(&pick.feat_id) else {
+            continue;
+        };
+        for choice in &feat.choices {
+            if choice.id != "aumento-atributo" {
+                continue;
+            }
+            if let Some(picked) = pick.choices.get(&choice.id) {
+                for id in picked {
+                    if let Some(ability) = ability_from_id(id) {
+                        *out.entry(ability).or_insert(0) += 1;
+                    }
+                }
+            }
+        }
+    }
+    out
+}
+
 #[allow(dead_code)]
 fn collect_feats<'a>(build: &CharacterBuild, comp: &'a Compendium) -> Vec<&'a FeatDef> {
     build
@@ -463,11 +645,17 @@ pub fn derive(build: &CharacterBuild, state: &CharacterState, comp: &Compendium)
     let prof = 2 + (total_level - 1).max(0) / 4;
 
     // -- 1-2. Atributos --
+    // Bônus de Aumento no Valor de Atributo (característica de classe nos níveis 4/8/... e
+    // talentos gerais que o incluem) precisam ser somados aqui, antes do `ctx` ser montado:
+    // ao contrário dos demais `Grant`s, eles afetam os próprios atributos usados por todas as
+    // outras fórmulas (`@abl.*.mod`), não um alvo agregado consumido depois.
+    let asi_bonuses = ability_increase_bonuses(build, comp);
     let mut abilities: BTreeMap<Ability, (i64, i64)> = BTreeMap::new();
     for ab in Ability::ALL {
         let base = build.base_score(ab) as i64;
         let bonus = *build.background.bonuses.get(&ab).unwrap_or(&0) as i64;
-        let score = (base + bonus).min(20);
+        let asi = *asi_bonuses.get(&ab).unwrap_or(&0);
+        let score = (base + bonus + asi).min(20);
         abilities.insert(ab, (score, ability_mod(score)));
     }
 
@@ -551,7 +739,10 @@ pub fn derive(build: &CharacterBuild, state: &CharacterState, comp: &Compendium)
 
     // -- 4-5. Efeitos ativos e agregação --
     let mut agg = Aggregator::default();
-    for (grant, source) in collect_grants(build, comp) {
+    for (grant, source) in collect_grants(build, comp)
+        .into_iter()
+        .chain(choice_grants(build, comp))
+    {
         match &grant {
             Grant::Passive { effect } => apply_effect(&mut agg, effect, &ctx, &gate),
             Grant::SaveProf { ability } => {
