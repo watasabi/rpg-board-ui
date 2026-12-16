@@ -50,14 +50,21 @@ pub async fn action(
     let role = member_role_or_404(&mut tx, &id, &user.id).await?;
     let is_gm = role == "gm";
     if !is_gm {
-        let CombatAction::SetInitiative { uid, .. } = &action else {
-            return Err(AppError::Forbidden);
+        // Jogador: só pode mexer na própria iniciativa (ficha vinculada a ele), seja digitando
+        // o valor (`SetInitiative`) ou rolando (`RollInitiative` com um único uid, o seu).
+        let uid = match &action {
+            CombatAction::SetInitiative { uid, .. } => *uid,
+            CombatAction::RollInitiative {
+                uids: Some(uids),
+                all_npcs: false,
+            } if uids.len() == 1 => uids[0],
+            _ => return Err(AppError::Forbidden),
         };
         let mut data = combat::load_data(&mut tx, &id).await?;
         let character_id = data
             .combatants
             .iter()
-            .find(|c| c.uid == *uid)
+            .find(|c| c.uid == uid)
             .and_then(|c| match &c.kind {
                 CombatantKind::Character { id } => Some(id.clone()),
                 _ => None,
@@ -69,8 +76,20 @@ pub async fn action(
         if !owned {
             return Err(AppError::Forbidden);
         }
+        let value = match &action {
+            CombatAction::SetInitiative { value, .. } => *value,
+            CombatAction::RollInitiative { .. } => {
+                let c = data
+                    .combatants
+                    .iter()
+                    .find(|c| c.uid == uid)
+                    .ok_or(AppError::NotFound)?;
+                sheet::roll_die(20) as i32 + c.init_bonus
+            }
+            _ => unreachable!(),
+        };
         data.sort();
-        return finish_set_initiative(tx, &state, &id, data, *uid, action).await;
+        return finish_set_initiative(tx, &state, &id, data, uid, value).await;
     }
 
     let mut data = combat::load_data(&mut tx, &id).await?;
@@ -204,15 +223,7 @@ pub async fn action(
             }
         }
         CombatAction::SetInitiative { uid, value } => {
-            return finish_set_initiative(
-                tx,
-                &state,
-                &id,
-                data,
-                uid,
-                CombatAction::SetInitiative { uid, value },
-            )
-            .await;
+            return finish_set_initiative(tx, &state, &id, data, uid, value).await;
         }
         CombatAction::Next => {
             if !data.active || data.combatants.is_empty() {
@@ -284,18 +295,16 @@ pub async fn action(
     Ok(StatusCode::NO_CONTENT)
 }
 
-/// Grava a iniciativa de um combatente (PJ ou NPC) e reordena; usado por GM e jogador.
+/// Grava a iniciativa de um combatente (PJ ou NPC) e reordena; usado por GM e jogador, tanto para
+/// digitar um valor (`SetInitiative`) quanto para rolar (`RollInitiative` da própria ficha).
 async fn finish_set_initiative(
     mut tx: Transaction<'_, Sqlite>,
     state: &SharedState,
     campaign_id: &str,
     mut data: CombatData,
     uid: Uuid,
-    action: CombatAction,
+    value: i32,
 ) -> Result<StatusCode, AppError> {
-    let CombatAction::SetInitiative { value, .. } = action else {
-        return Err(AppError::BadRequest("ação inválida".into()));
-    };
     if !data.active {
         return Err(AppError::BadRequest("combate não iniciado".into()));
     }

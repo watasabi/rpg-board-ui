@@ -498,3 +498,101 @@ async fn combate_oculta_pv_de_npcs_e_next_expira_condicao() {
             .is_empty()
     );
 }
+
+/// Jogador pode rolar a própria iniciativa (não só digitar), mas não a de outro combatente;
+/// o valor gravado é um d20 + o bônus de Iniciativa salvo quando o personagem entrou no combate.
+#[tokio::test]
+async fn jogador_rola_a_propria_iniciativa_mas_nao_a_de_outro() {
+    let app = setup().await;
+    let gm = register(&app, "mestre2").await;
+    let p1 = register(&app, "jogador1").await;
+    let p2 = register(&app, "jogador2").await;
+    let camp = mesa(&app, &gm, &[&p1, &p2]).await;
+    let id1 = criar(&app, &p1, "Aria").await;
+    let id2 = criar(&app, &p2, "Bram").await;
+    vincular(&app, &p1, &id1, &camp).await;
+    vincular(&app, &p2, &id2, &camp).await;
+
+    let comb = format!("/api/campaigns/{camp}/combat/actions");
+    for acao in [
+        json!({"type": "start"}),
+        json!({"type": "add_character", "character_id": id1}),
+        json!({"type": "add_character", "character_id": id2}),
+    ] {
+        let (s, b) = call(&app, Method::POST, &comb, Some(&gm), Some(acao)).await;
+        assert!(s.is_success(), "{b}");
+    }
+
+    let (_, view) = call(
+        &app,
+        Method::GET,
+        &format!("/api/campaigns/{camp}/combat"),
+        Some(&gm),
+        None,
+    )
+    .await;
+    let uid = |nome: &str| -> String {
+        view["combatants"]
+            .as_array()
+            .expect("combatentes")
+            .iter()
+            .find(|c| c["name"] == nome)
+            .unwrap_or_else(|| panic!("{nome} na ordem"))["uid"]
+            .as_str()
+            .expect("uid")
+            .to_string()
+    };
+    let (aria, bram) = (uid("Aria"), uid("Bram"));
+
+    // Aria rola a própria iniciativa: 200 e o valor fica preenchido.
+    let (s, b) = call(
+        &app,
+        Method::POST,
+        &comb,
+        Some(&p1),
+        Some(json!({"type": "roll_initiative", "uids": [aria], "all_npcs": false})),
+    )
+    .await;
+    assert!(s.is_success(), "{b}");
+    let (_, view) = call(
+        &app,
+        Method::GET,
+        &format!("/api/campaigns/{camp}/combat"),
+        Some(&gm),
+        None,
+    )
+    .await;
+    let aria_init = view["combatants"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["uid"] == aria)
+        .unwrap()["initiative"]
+        .as_i64();
+    assert!(
+        aria_init.is_some(),
+        "iniciativa de Aria deveria estar definida"
+    );
+
+    // Aria tentando rolar a iniciativa de Bram: 403.
+    let (s, _) = call(
+        &app,
+        Method::POST,
+        &comb,
+        Some(&p1),
+        Some(json!({"type": "roll_initiative", "uids": [bram], "all_npcs": false})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+
+    // Jogador não pode rolar "todos os NPCs" (nem existe NPC aqui, mas a ação já é negada).
+    let (s, _) = call(
+        &app,
+        Method::POST,
+        &comb,
+        Some(&p1),
+        Some(json!({"type": "roll_initiative", "uids": null, "all_npcs": true})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+}

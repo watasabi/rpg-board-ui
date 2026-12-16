@@ -25,6 +25,11 @@ pub enum CharacterAction {
     Heal {
         amount: i64,
     },
+    /// Salvaguarda contra morte registrada manualmente (sem rolar pelo app): sucesso ou falha
+    /// simples, sem os efeitos especiais de 1/20 natural de uma rolagem de verdade.
+    DeathSaveManual {
+        success: bool,
+    },
     SetTempHp {
         amount: i64,
     },
@@ -568,6 +573,9 @@ pub fn apply_action(
             critical,
         } => apply_damage(state, sheet, amount, dtype, critical),
         CharacterAction::Heal { amount } => apply_heal(state, sheet, amount),
+        CharacterAction::DeathSaveManual { success } => {
+            apply_death_save(state, if success { 10 } else { 9 })
+        }
         CharacterAction::SetTempHp { amount } => {
             state.hp_temp = state.hp_temp.max(amount.max(0));
             vec![LogEntry::Note {
