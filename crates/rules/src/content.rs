@@ -932,6 +932,55 @@ impl Compendium {
         for (key, cond) in &self.conditions {
             check_id(&mut errors, format!("conditions/{key}"), &cond.id);
         }
+
+        let check_grants = |errors: &mut Vec<ContentError>, path: String, grants: &[Grant]| {
+            for g in grants {
+                if let Grant::Spell { spell_id, .. } = g
+                    && !self.spells.contains_key(spell_id)
+                {
+                    errors.push(ContentError {
+                        path: path.clone(),
+                        message: format!("magia inexistente: '{spell_id}'"),
+                    });
+                }
+            }
+        };
+        let check_features = |errors: &mut Vec<ContentError>, path: &str, features: &[Feature]| {
+            for f in features {
+                check_grants(errors, format!("{path}/{}.grants", f.id), &f.grants);
+            }
+        };
+        for (key, class) in &self.classes {
+            check_features(&mut errors, &format!("classes/{key}"), &class.features);
+            for sc in &class.subclasses {
+                check_features(
+                    &mut errors,
+                    &format!("classes/{key}.subclasses/{}", sc.id),
+                    &sc.features,
+                );
+            }
+            for opt in &class.options {
+                check_grants(
+                    &mut errors,
+                    format!("classes/{key}.options/{}.grants", opt.id),
+                    &opt.grants,
+                );
+            }
+        }
+        for (key, species) in &self.species {
+            check_features(&mut errors, &format!("species/{key}"), &species.features);
+            for lin in &species.lineages {
+                check_features(
+                    &mut errors,
+                    &format!("species/{key}.lineages/{}", lin.id),
+                    &lin.features,
+                );
+            }
+        }
+        for (key, feat) in &self.feats {
+            check_grants(&mut errors, format!("feats/{key}.grants"), &feat.grants);
+        }
+
         errors
     }
 }
