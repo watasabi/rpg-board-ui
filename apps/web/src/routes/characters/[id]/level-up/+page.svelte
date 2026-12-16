@@ -6,6 +6,7 @@
   import { previewCharacter, saveBuild } from '$lib/actions';
   import { catalogValues } from '$lib/catalog';
   import { formatSigned } from '$lib/format';
+  import { spellDamageLabel } from '$lib/labels';
   import {
     choiceSelection,
     featChoiceSelection,
@@ -17,6 +18,7 @@
     totalLevel
   } from '$lib/build';
   import ChoiceInput from '$lib/components/ChoiceInput.svelte';
+  import RuleText from '$lib/components/RuleText.svelte';
   import type { PreviewResponse } from '$lib/api/wire';
   import { characters } from '$lib/stores/characters.svelte';
   import { compendium } from '$lib/stores/compendium.svelte';
@@ -251,6 +253,7 @@
         {#each newFeatures as f (f.id)}
           <h3>{f.name}</h3>
           <p class="meta">Nível {f.level}</p>
+          <RuleText text={f.text} />
         {/each}
       </section>
     {/if}
@@ -289,16 +292,22 @@
         <p class="meta">Escolha as magias que a classe passa a conhecer. Truques não são preparados.</p>
         <ul class="spells">
           {#each spellCandidates as s (s.id)}
+            {@const dmg = spellDamageLabel(s)}
             <li>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={picks.spells.some((p) => p.spell_id === s.id)}
-                  onchange={(e) => toggleSpell(s, e.currentTarget.checked)}
-                />
-                {s.name}
-              </label>
-              <span class="meta">{s.level === 0 ? 'Truque' : `${s.level}º Círculo`} · {s.school}</span>
+              <div class="row">
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={picks.spells.some((p) => p.spell_id === s.id)}
+                    onchange={(e) => toggleSpell(s, e.currentTarget.checked)}
+                  />
+                  {s.name}
+                </label>
+                <span class="meta">
+                  {s.level === 0 ? 'Truque' : `${s.level}º Círculo`} · {s.school}{s.ritual ? ' · Ritual' : ''}{s.duration.concentration ? ' · Concentração' : ''}{dmg ? ` · ${dmg}` : ''}
+                </span>
+              </div>
+              <RuleText text={s.text} />
             </li>
           {/each}
         </ul>
@@ -373,9 +382,23 @@
   }
   .spells li {
     display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .spells li:last-child {
+    border-bottom: none;
+  }
+  .spells .row {
+    display: flex;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.2rem 0;
+    flex-wrap: wrap;
+  }
+  .spells :global(.rule-text) {
+    font-size: 0.88rem;
+    color: var(--muted);
   }
   .issues .error {
     color: var(--hp);

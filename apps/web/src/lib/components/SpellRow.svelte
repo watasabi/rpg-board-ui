@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { SpellDef } from '$lib/api/generated';
+	import { spellDamageLabel } from '$lib/labels';
 	import KeywordChip from './KeywordChip.svelte';
 
 	type Props = {
@@ -16,12 +17,14 @@
 	const slot = $derived(chosen ?? castLevels[0] ?? spell.level);
 	const isCantrip = $derived(spell.level === 0);
 	const rollable = $derived(spell.attack !== null || spell.damage !== null || spell.heal !== null);
+	const dmgLabel = $derived(spellDamageLabel(spell));
 </script>
 
 <div class="spell">
 	<div class="head">
 		<KeywordChip kind="spell" id={spell.id} label={spell.name} />
 		<span class="small muted">{isCantrip ? 'Truque' : `${spell.level}º círculo`} · {spell.school}</span>
+		{#if dmgLabel}<span class="chip-flag" class:damage={!spell.heal} class:heal={Boolean(spell.heal)}>{dmgLabel}</span>{/if}
 		{#if spell.ritual}<span class="chip-flag" title="Ritual">R</span>{/if}
 		{#if spell.duration.concentration}<span class="chip-flag" title="Concentração">C</span>{/if}
 		{#if prepared !== null && onTogglePrepared}
@@ -65,5 +68,13 @@
 		border-radius: 3px;
 		padding: 0 0.25rem;
 		color: var(--muted);
+	}
+	.chip-flag.damage {
+		border-color: var(--hp);
+		color: var(--hp);
+	}
+	.chip-flag.heal {
+		border-color: var(--good);
+		color: var(--good);
 	}
 </style>

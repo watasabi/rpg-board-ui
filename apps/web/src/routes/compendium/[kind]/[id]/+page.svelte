@@ -5,7 +5,7 @@
   import { act, saveBuild } from '$lib/actions';
   import RuleText from '$lib/components/RuleText.svelte';
   import { formatDm, formatGrams, formatPc, formatSigned } from '$lib/format';
-  import { ABILITIES, ABILITY_LABEL, ABILITY_SHORT, FEAT_CATEGORY_LABEL, ITEM_KIND_LABEL, SIZE_LABEL, SKILL_LABEL } from '$lib/labels';
+  import { ABILITIES, ABILITY_LABEL, ABILITY_SHORT, FEAT_CATEGORY_LABEL, ITEM_KIND_LABEL, SIZE_LABEL, SKILL_LABEL, spellDamageLabel } from '$lib/labels';
   import type { LinkKind } from '$lib/richtext';
   import { characters } from '$lib/stores/characters.svelte';
   import { compendium } from '$lib/stores/compendium.svelte';
@@ -159,8 +159,9 @@
     {/if}
 
     {#if e.kind === 'spell'}
+      {@const dmg = spellDamageLabel(e.data)}
       <p class="meta">
-        {e.data.level === 0 ? 'Truque' : `${e.data.level}º Círculo`} · {e.data.school}{e.data.ritual ? ' · Ritual' : ''}{e.data.duration.concentration ? ' · Concentração' : ''}
+        {e.data.level === 0 ? 'Truque' : `${e.data.level}º Círculo`} · {e.data.school}{e.data.ritual ? ' · Ritual' : ''}{e.data.duration.concentration ? ' · Concentração' : ''}{dmg ? ` · ${dmg}` : ''}
       </p>
       <dl>
         <dt>Tempo de conjuração</dt>

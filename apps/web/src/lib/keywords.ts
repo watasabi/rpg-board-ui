@@ -4,7 +4,7 @@ import { findFeature } from './feature-lookup';
 import { compendium } from './stores/compendium.svelte';
 import { formatDm, formatGrams } from './format';
 import { num } from './api/client';
-import { ABILITY_LABEL, SKILL_ABILITY, SKILL_LABEL } from './labels';
+import { ABILITY_LABEL, SKILL_ABILITY, SKILL_LABEL, spellDamageLabel } from './labels';
 
 export type KeywordInfo = {
   title: string;
@@ -60,7 +60,11 @@ export function describeKeyword(kind: LinkKind, id: string): KeywordInfo | null 
       const s = c.spells[id];
       if (!s) return null;
       const lvl = s.level === 0 ? 'Truque' : `${s.level}º Círculo`;
-      const flags = [s.duration.concentration ? 'Concentração' : null, s.ritual ? 'Ritual' : null].filter(Boolean);
+      const flags = [
+        s.duration.concentration ? 'Concentração' : null,
+        s.ritual ? 'Ritual' : null,
+        spellDamageLabel(s),
+      ].filter(Boolean);
       return {
         title: s.name,
         tag: [lvl, s.school, ...flags].join(' · '),

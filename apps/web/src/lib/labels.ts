@@ -1,4 +1,4 @@
-import type { Ability, DamageType, FeatCategory, ItemKind, Size, Skill } from './api/generated';
+import type { Ability, DamageType, FeatCategory, ItemKind, Size, Skill, SpellDef } from './api/generated';
 
 export const ABILITIES: Ability[] = ['for', 'des', 'con', 'int', 'sab', 'car'];
 
@@ -100,6 +100,13 @@ export const DAMAGE_LABEL: Record<DamageType, string> = {
 };
 
 export const DAMAGE_TYPES: DamageType[] = Object.keys(DAMAGE_LABEL) as DamageType[];
+
+/** Rótulo curto do tipo de dano/cura de uma magia, para exibir junto do círculo e da escola. */
+export function spellDamageLabel(s: SpellDef): string | null {
+	if (s.damage) return `Dano ${DAMAGE_LABEL[s.damage.dtype]}`;
+	if (s.heal) return 'Cura';
+	return null;
+}
 
 export const SIZE_LABEL: Record<Size, string> = {
 	minusculo: 'Minúsculo',
