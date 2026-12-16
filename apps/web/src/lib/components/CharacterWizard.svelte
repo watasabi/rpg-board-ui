@@ -381,35 +381,7 @@
 				</label>
 
 				{#if bg}
-					<div class="bonus-box">
-						<div class="mode">
-							<label><input type="radio" name="bonus-mode" value="a" bind:group={bonusMode} onchange={applyBonuses} /> +2 / +1 em dois atributos</label>
-							<label><input type="radio" name="bonus-mode" value="b" bind:group={bonusMode} onchange={applyBonuses} /> +1 em cada um dos três</label>
-						</div>
-						{#if bonusMode === 'a'}
-							<label class="field">
-								+2 em
-								<select bind:value={bonusA} onchange={applyBonuses}>
-									<option value="">—</option>
-									{#each bg.abilities as a (a)}
-										<option value={a}>{ABILITY_LABEL[a]}</option>
-									{/each}
-								</select>
-							</label>
-							<label class="field">
-								+1 em
-								<select bind:value={bonusB} onchange={applyBonuses}>
-									<option value="">—</option>
-									{#each bg.abilities.filter((a) => a !== bonusA) as a (a)}
-										<option value={a}>{ABILITY_LABEL[a]}</option>
-									{/each}
-								</select>
-							</label>
-						{:else}
-							<p class="muted">+1 em {bg.abilities.map((a) => ABILITY_LABEL[a]).join(', ')}.</p>
-						{/if}
-						<p class="muted">Perícias: {bg.skills.map((s) => SKILL_LABEL[s]).join(' e ')}.</p>
-					</div>
+					<p class="muted">Perícias: {bg.skills.map((s) => SKILL_LABEL[s]).join(' e ')}. O bônus de atributo do antecedente é escolhido na etapa Atributos.</p>
 
 					{#if bg.feat}
 						{@const originFeat = comp.feats[bg.feat]}
@@ -514,6 +486,40 @@
 						</div>
 					{/each}
 				{/if}
+
+				{#if bg}
+					<h3>Bônus de antecedente ({bg.name})</h3>
+					<div class="bonus-box">
+						<div class="mode">
+							<label><input type="radio" name="bonus-mode" value="a" bind:group={bonusMode} onchange={applyBonuses} /> +2 / +1 em dois atributos</label>
+							<label><input type="radio" name="bonus-mode" value="b" bind:group={bonusMode} onchange={applyBonuses} /> +1 em cada um dos três</label>
+						</div>
+						{#if bonusMode === 'a'}
+							<label class="field">
+								+2 em
+								<select bind:value={bonusA} onchange={applyBonuses}>
+									<option value="">—</option>
+									{#each bg.abilities as a (a)}
+										<option value={a}>{ABILITY_LABEL[a]}</option>
+									{/each}
+								</select>
+							</label>
+							<label class="field">
+								+1 em
+								<select bind:value={bonusB} onchange={applyBonuses}>
+									<option value="">—</option>
+									{#each bg.abilities.filter((a) => a !== bonusA) as a (a)}
+										<option value={a}>{ABILITY_LABEL[a]}</option>
+									{/each}
+								</select>
+							</label>
+						{:else}
+							<p class="muted">+1 em {bg.abilities.map((a) => ABILITY_LABEL[a]).join(', ')}.</p>
+						{/if}
+					</div>
+				{:else}
+					<p class="muted">Escolha um antecedente na etapa Origem para aplicar o bônus de atributo.</p>
+				{/if}
 			{:else if current.key === 'equipamento'}
 				<h2>Equipamento</h2>
 				{#if cls}
@@ -609,6 +615,8 @@
 					{#each featSources as src (src)}
 						{@render featChoices(src)}
 					{/each}
+				{:else}
+					<p class="muted">Escolha uma classe na etapa Classe para ver os níveis.</p>
 				{/if}
 			{/if}
 
