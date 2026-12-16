@@ -7,18 +7,21 @@
 	import { getToken } from '$lib/api/client';
 	import { isTauri, SERVER_KEY } from '$lib/api/server';
 	import ConnectionDot from '$lib/components/ConnectionDot.svelte';
+	import ThemeSwitcher from '$lib/components/ThemeSwitcher.svelte';
 	import TooltipLayer from '$lib/components/TooltipLayer.svelte';
 	import { campaigns } from '$lib/stores/campaign.svelte';
 	import { characters } from '$lib/stores/characters.svelte';
 	import { compendium } from '$lib/stores/compendium.svelte';
 	import { connection } from '$lib/stores/connection.svelte';
 	import { session } from '$lib/stores/session.svelte';
+	import { theme } from '$lib/stores/theme.svelte';
 
 	let { children }: { children: Snippet } = $props();
 
 	const PUBLIC = ['/connect', '/login', '/register'];
 
 	onMount(() => {
+		theme.init();
 		const path = page.url.pathname;
 		if (isTauri() && !localStorage.getItem(SERVER_KEY)) {
 			if (path !== '/connect') void goto('/connect');
@@ -60,6 +63,7 @@
 		<a href="/compendium">Compêndio</a>
 	</nav>
 	<div class="spacer"></div>
+	<ThemeSwitcher />
 	<ConnectionDot />
 	{#if session.signedIn}
 		<span class="small muted">{session.user?.username}</span>
@@ -86,7 +90,8 @@
 		z-index: 10;
 	}
 	.brand {
-		font-family: Georgia, serif;
+		font-family: var(--font-heading);
+		font-weight: var(--heading-weight);
 		color: var(--gold);
 		font-size: 1.2rem;
 		text-decoration: none;

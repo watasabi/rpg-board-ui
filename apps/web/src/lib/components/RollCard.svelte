@@ -42,7 +42,7 @@
 		gap: 0.25rem;
 		background: var(--panel-2);
 		border: 1px solid var(--border);
-		border-radius: 6px;
+		border-radius: var(--radius);
 		padding: 0.4rem 0.6rem;
 	}
 	.head {
@@ -62,7 +62,7 @@
 		min-width: 1.6rem;
 		text-align: center;
 		border: 1px solid var(--border);
-		border-radius: 4px;
+		border-radius: var(--radius-sm);
 		padding: 0 0.2rem;
 	}
 	.dropped {
@@ -74,7 +74,7 @@
 		color: var(--muted);
 	}
 	.total {
-		font-family: Georgia, serif;
+		font-family: var(--font-heading);
 		font-size: 1.5rem;
 		color: var(--text);
 		cursor: help;

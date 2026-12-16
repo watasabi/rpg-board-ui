@@ -58,14 +58,14 @@
   .tip {
     background: var(--panel-2);
     border: 1px solid var(--gold);
-    border-radius: 6px;
+    border-radius: var(--radius);
     padding: 0.6rem 0.8rem;
     color: var(--text);
     box-shadow: 0 6px 24px #0008;
     font-size: 0.92rem;
   }
   .tip header { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
-  .tip header strong { font-family: Georgia, serif; color: var(--gold); }
+  .tip header strong { font-family: var(--font-heading); color: var(--gold); }
   .tag { display: block; color: var(--muted); font-size: 0.82rem; margin: 0.15rem 0; }
   .body { max-height: 40vh; overflow: auto; }
   .hover { position: fixed; z-index: 50; width: 320px; }

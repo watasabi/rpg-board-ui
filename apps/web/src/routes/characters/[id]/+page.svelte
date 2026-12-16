@@ -93,6 +93,59 @@
 		return comp?.spells[spellId];
 	}
 
+	/** Compêndio ids de armas com a propriedade Arremesso. */
+	const thrownItemIds = $derived.by(() => {
+		const out = new Set<string>();
+		if (!comp) return out;
+		for (const it of Object.values(comp.items)) {
+			if (it?.weapon?.properties.some((p) => p.id === 'arremesso')) out.add(it.id);
+		}
+		return out;
+	});
+
+	function attackIsThrown(a: { id: string }): boolean {
+		const inv = sheet?.state.inventory.find((i) => i.uid === a.id);
+		return inv?.item.kind === 'compendium' && thrownItemIds.has(inv.item.id);
+	}
+
+	const meleeRangedAttacks = $derived((sheet?.attacks ?? []).filter((a) => !attackIsThrown(a)));
+	const thrownAttacks = $derived((sheet?.attacks ?? []).filter((a) => attackIsThrown(a)));
+
+	/** Magias conhecidas com Tempo de Conjuração = Ação Bônus. */
+	const bonusActionSpells = $derived(
+		(sheet?.build.spells ?? []).filter((sp) => spellDef(sp.spell_id)?.casting_time.kind === 'bonus')
+	);
+
+	/** Itens do inventário "usáveis": têm cargas rastreadas ou são itens mágicos. */
+	const usableItems = $derived(
+		(sheet?.state.inventory ?? []).filter((it) => {
+			if (it.charges !== null) return true;
+			return it.item.kind === 'compendium' && comp?.items[it.item.id]?.kind === 'magic';
+		})
+	);
+
+	function useItemCharge(uid: string, charges: number | null): void {
+		if (charges === null || charges <= 0) return;
+		void apply({ type: 'update_item', uid, equipped: null, attuned: null, charges: charges - 1, notes: null, qty: null });
+	}
+
+	/** Agrupa as magias conhecidas por círculo (0 = truques) para a aba Magias. */
+	const spellsByLevel = $derived.by(() => {
+		const groups = new Map<number, { sp: CharacterSheet['build']['spells'][number]; def: SpellDef }[]>();
+		for (const sp of sheet?.build.spells ?? []) {
+			const def = spellDef(sp.spell_id);
+			if (!def) continue;
+			const list = groups.get(def.level) ?? [];
+			list.push({ sp, def });
+			groups.set(def.level, list);
+		}
+		return [...groups.entries()].sort((a, b) => a[0] - b[0]);
+	});
+
+	function circleLabel(level: number): string {
+		return level === 0 ? 'Truques' : `${level}º Círculo`;
+	}
+
 	function levelsAvailable(level: number, pact: boolean): number[] {
 		const s = sheet;
 		if (!s) return [];
@@ -303,17 +356,57 @@
 					onUse={(kind: ActionEconomyKind, value) => apply({ type: 'use_action_economy', kind, value })}
 					onMove={(dm) => apply({ type: 'move_dm', dm })}
 				/>
-				<h3>Ataques</h3>
+				<h3>Ações</h3>
 				<div class="cards">
-					{#each s.attacks as atk (atk.id)}
+					{#each meleeRangedAttacks as atk (atk.id)}
 						<AttackCard
 							attack={atk}
 							onAttack={() => rollKind({ kind: 'attack', attack_id: atk.id })}
 							onDamage={(critical) => rollKind({ kind: 'damage', attack_id: atk.id, critical })}
 						/>
 					{/each}
-					{#if s.attacks.length === 0}<p class="muted">Nenhum ataque equipado.</p>{/if}
+					{#if meleeRangedAttacks.length === 0}<p class="muted">Nenhum ataque equipado.</p>{/if}
 				</div>
+				{#if thrownAttacks.length}
+					<h3>Arremessar</h3>
+					<div class="cards">
+						{#each thrownAttacks as atk (atk.id)}
+							<AttackCard
+								attack={atk}
+								onAttack={() => rollKind({ kind: 'attack', attack_id: atk.id })}
+								onDamage={(critical) => rollKind({ kind: 'damage', attack_id: atk.id, critical })}
+							/>
+						{/each}
+					</div>
+				{/if}
+				{#if bonusActionSpells.length}
+					<h3>Ações Bônus</h3>
+					{#each bonusActionSpells as sp (sp.spell_id)}
+						{@const def = spellDef(sp.spell_id)}
+						{#if def}
+							<SpellRow
+								spell={def}
+								castLevels={levelsAvailable(def.level, false)}
+								prepared={sp.prepared}
+								onCast={(slot) => apply({ type: 'cast_spell', spell_id: def.id, slot, pact: false })}
+								onRoll={(slot) => rollSpell(def, slot)}
+							/>
+						{/if}
+					{/each}
+				{/if}
+				{#if usableItems.length}
+					<h3>Itens Usáveis</h3>
+					<ul class="list">
+						{#each usableItems as it (it.uid)}
+							<li>
+								<span>{itemName(it.item)}{#if it.charges !== null} <span class="small muted">({it.charges} carga{it.charges === 1 ? '' : 's'})</span>{/if}</span>
+								{#if it.charges !== null}
+									<button class="ghost" disabled={it.charges <= 0} onclick={() => useItemCharge(it.uid, it.charges)}>Usar</button>
+								{/if}
+							</li>
+						{/each}
+					</ul>
+				{/if}
 				{#if toggles.length}
 					<h3>Características ativáveis</h3>
 					<div class="cards">
@@ -373,10 +466,9 @@
 						onRestore={() => apply({ type: 'recover_slot', level: s.pact!.slot_level, pact: true })}
 					/>
 				{/if}
-				<h3>Magias</h3>
-				{#each s.build.spells as sp (sp.spell_id)}
-					{@const def = spellDef(sp.spell_id)}
-					{#if def}
+				{#each spellsByLevel as [level, entries] (level)}
+					<h3>{circleLabel(level)}</h3>
+					{#each entries as { sp, def } (sp.spell_id)}
 						<SpellRow
 							spell={def}
 							castLevels={levelsAvailable(def.level, false)}
@@ -384,8 +476,9 @@
 							onCast={(slot) => apply({ type: 'cast_spell', spell_id: def.id, slot, pact: false })}
 							onRoll={(slot) => rollSpell(def, slot)}
 						/>
-					{/if}
+					{/each}
 				{/each}
+				{#if spellsByLevel.length === 0}<p class="muted">Nenhuma magia conhecida.</p>{/if}
 			{:else if tab === 'inventario'}
 				<p class="small">
 					Peso {formatGrams(Number(s.total_weight_g))} de {formatGrams(Number(s.carry_capacity_g))} ·

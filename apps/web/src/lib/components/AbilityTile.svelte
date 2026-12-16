@@ -33,7 +33,7 @@
 		gap: 0.25rem;
 		background: var(--panel-2);
 		border: 1px solid var(--border);
-		border-radius: 6px;
+		border-radius: var(--radius);
 		padding: 0.4rem;
 	}
 	.check {
@@ -52,7 +52,7 @@
 		color: var(--muted);
 	}
 	.mod {
-		font-family: Georgia, serif;
+		font-family: var(--font-heading);
 		font-size: 1.4rem;
 		color: var(--gold);
 		text-align: center;

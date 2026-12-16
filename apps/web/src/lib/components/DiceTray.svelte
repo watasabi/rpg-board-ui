@@ -42,7 +42,7 @@
 		min-width: 6rem;
 	}
 	.res {
-		font-family: Georgia, serif;
+		font-family: var(--font-heading);
 		font-size: 1.3rem;
 		color: var(--gold);
 	}

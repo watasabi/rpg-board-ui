@@ -72,12 +72,12 @@
 <style>
 	.choice {
 		border: 1px solid var(--border);
-		border-radius: 6px;
+		border-radius: var(--radius);
 		padding: 0.5rem 0.7rem;
 	}
 	legend {
 		color: var(--gold);
-		font-family: Georgia, serif;
+		font-family: var(--font-heading);
 	}
 	.opts {
 		display: grid;
@@ -91,7 +91,7 @@
 		display: flex;
 		gap: 0.3rem;
 		align-items: center;
-		border-radius: 4px;
+		border-radius: var(--radius-sm);
 		padding: 0.1rem 0.2rem;
 	}
 	.opt.hoverable {
@@ -108,7 +108,7 @@
 	}
 	.group-label {
 		color: var(--gold);
-		font-family: Georgia, serif;
+		font-family: var(--font-heading);
 		font-size: 0.88rem;
 		margin: 0.5rem 0 0;
 	}

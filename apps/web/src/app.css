@@ -12,6 +12,74 @@
   --good: #4f9a5b;
   --warn: #d08a2e;
   --teal: #3a9a8f;
+  --on-accent: #1a1410;
+  --radius: 8px;
+  --radius-sm: 4px;
+  --font-heading: Georgia, serif;
+  --heading-weight: 600;
+  --glow: none;
+  --bg-image: none;
+  color-scheme: dark;
+}
+
+/* Safira: painel moderno escuro em azul, inspirado em dashboards e dados perolados azuis. */
+:root[data-theme='safira'] {
+  --bg: #0a0f1e;
+  --panel: #121a2e;
+  --panel-2: #1a2540;
+  --border: #253356;
+  --gold: #4f8ff7;
+  --text: #dce6f7;
+  --muted: #7e8fb3;
+  --hp: #ef4a68;
+  --temp: #38bdf8;
+  --magic: #a78bfa;
+  --good: #34d399;
+  --warn: #fbbf24;
+  --teal: #2dd4bf;
+  --on-accent: #ffffff;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --font-heading: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --heading-weight: 700;
+  --glow: 0 8px 24px -8px rgba(79, 143, 247, 0.35);
+  --bg-image: radial-gradient(circle at 15% 0%, rgba(79, 143, 247, 0.12), transparent 40%), radial-gradient(circle at 85% 20%, rgba(167, 139, 250, 0.08), transparent 45%);
+  color-scheme: dark;
+}
+
+/* Pergaminho: diário de personagem em papel envelhecido (tema claro). */
+:root[data-theme='pergaminho'] {
+  --bg: #ece0c6;
+  --panel: #f5ecd6;
+  --panel-2: #e6d9b8;
+  --border: #b8a06a;
+  --gold: #8a5a2b;
+  --text: #3b2a1a;
+  --muted: #7a6a4e;
+  --hp: #8c2f2f;
+  --temp: #2f5f8c;
+  --magic: #5c3a8a;
+  --good: #3a6b3f;
+  --warn: #a3671c;
+  --teal: #2f7a70;
+  color-scheme: light;
+}
+
+/* Arcano: dark fantasy saturado, inspirado em Baldur's Gate 3. */
+:root[data-theme='arcano'] {
+  --bg: #0b0a14;
+  --panel: #141224;
+  --panel-2: #1d1a33;
+  --border: #3a3560;
+  --gold: #d8b968;
+  --text: #e4e0f0;
+  --muted: #8f8ab3;
+  --hp: #c0304a;
+  --temp: #3a8fc9;
+  --magic: #a855f7;
+  --good: #45c07a;
+  --warn: #e0a83e;
+  --teal: #2dd4bf;
   color-scheme: dark;
 }
 
@@ -19,14 +87,15 @@
 
 html, body {
   margin: 0;
-  background: var(--bg);
+  background: var(--bg-image) var(--bg);
+  background-attachment: fixed;
   color: var(--text);
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 15px;
   line-height: 1.45;
 }
 
-h1, h2, h3, h4 { font-family: Georgia, serif; color: var(--gold); margin: 0.4em 0; font-weight: 600; }
+h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--gold); margin: 0.4em 0; font-weight: var(--heading-weight); }
 h1 { font-size: 1.6rem; }
 h2 { font-size: 1.25rem; }
 h3 { font-size: 1.05rem; }
@@ -38,21 +107,22 @@ input, select, textarea, button {
   color: var(--text);
   background: var(--panel-2);
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   padding: 0.3rem 0.55rem;
 }
 
 button { cursor: pointer; }
 button:hover:not(:disabled) { border-color: var(--gold); }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
-button.primary { background: var(--gold); color: #1a1410; border-color: var(--gold); font-weight: 600; }
+button.primary { background: var(--gold); color: var(--on-accent); border-color: var(--gold); font-weight: 600; }
 button.danger { border-color: var(--hp); color: #f0b0b0; }
 button.ghost { background: transparent; }
 
 .panel {
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
+  box-shadow: var(--glow);
   padding: 0.75rem;
 }
 
@@ -113,7 +183,7 @@ button.pip:hover { border-color: #fff; }
   top: 0;
   z-index: 20;
 }
-.topbar .brand { font-family: Georgia, serif; color: var(--gold); font-weight: 700; text-decoration: none; }
+.topbar .brand { font-family: var(--font-heading); color: var(--gold); font-weight: 700; text-decoration: none; }
 .topbar nav { display: flex; gap: 0.6rem; align-items: center; }
 .topbar nav a { color: var(--muted); text-decoration: none; }
 .topbar nav a:hover { color: var(--gold); }
@@ -135,7 +205,7 @@ button.pip:hover { border-color: #fff; }
   height: 1.1rem;
   background: #0b0908;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
 }
 .hp-bar .fill { position: absolute; inset: 0 auto 0 0; background: var(--hp); }
@@ -171,5 +241,5 @@ button.pip:hover { border-color: #fff; }
 }
 
 .stat-tile { text-align: center; }
-.stat-tile .value { font-size: 1.5rem; font-family: Georgia, serif; color: var(--gold); }
+.stat-tile .value { font-size: 1.5rem; font-family: var(--font-heading); color: var(--gold); }
 .stat-tile .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }

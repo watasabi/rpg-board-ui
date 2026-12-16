@@ -683,27 +683,27 @@
 <style>
 	.wizard { display: flex; flex-direction: column; gap: 1rem; }
 	.steps { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-	.steps button { background: var(--panel-2); color: var(--muted); border: 1px solid var(--border); padding: 0.35rem 0.7rem; border-radius: 4px; cursor: pointer; }
+	.steps button { background: var(--panel-2); color: var(--muted); border: 1px solid var(--border); padding: 0.35rem 0.7rem; border-radius: var(--radius-sm); cursor: pointer; }
 	.steps button.active { color: var(--gold); border-color: var(--gold); }
 	.steps button.done { color: var(--text); }
 	.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 	@media (min-width: 1100px) { .layout { grid-template-columns: minmax(0, 1fr) 320px; } }
-	.main, .preview { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
-	h2 { font-family: Georgia, serif; color: var(--gold); margin: 0; }
-	h3 { font-family: Georgia, serif; color: var(--text); margin: 0.5rem 0 0; font-size: 1rem; }
+	.main, .preview { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+	h2 { font-family: var(--font-heading); color: var(--gold); margin: 0; }
+	h3 { font-family: var(--font-heading); color: var(--text); margin: 0.5rem 0 0; font-size: 1rem; }
 	.class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.5rem; }
-	.class-card { display: flex; flex-direction: column; text-align: left; gap: 0.25rem; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem; cursor: pointer; }
+	.class-card { display: flex; flex-direction: column; text-align: left; gap: 0.25rem; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.6rem; cursor: pointer; }
 	.class-card.selected { border-color: var(--gold); }
 	.class-card span { color: var(--muted); font-size: 0.85rem; }
 	.field { display: flex; flex-direction: column; gap: 0.25rem; color: var(--muted); font-size: 0.9rem; }
-	.field input, .field select, .field textarea, .ability-row input, .ability-row select { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 0.35rem; }
-	.bonus-box, .level-block, .feat-block, .feature-block { display: flex; flex-direction: column; gap: 0.5rem; border: 1px dashed var(--border); border-radius: 6px; padding: 0.6rem; }
+	.field input, .field select, .field textarea, .ability-row input, .ability-row select { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.35rem; }
+	.bonus-box, .level-block, .feat-block, .feature-block { display: flex; flex-direction: column; gap: 0.5rem; border: 1px dashed var(--border); border-radius: var(--radius); padding: 0.6rem; }
 	.feature-block :global(.rule-text) { font-size: 0.9rem; color: var(--muted); }
 	.mode, .method { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 	.ability-row { display: flex; align-items: center; gap: 0.5rem; }
 	.ability-row span { min-width: 9rem; }
 	.nav-buttons { display: flex; justify-content: space-between; margin-top: 0.5rem; }
-	button { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 0.4rem 0.8rem; cursor: pointer; }
+	button { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.4rem 0.8rem; cursor: pointer; }
 	button:disabled { opacity: 0.5; cursor: default; }
 	button.primary { background: var(--gold); color: var(--bg); font-weight: 600; }
 	.muted { color: var(--muted); margin: 0; }
