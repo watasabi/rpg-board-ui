@@ -10,9 +10,8 @@
 		stable: boolean;
 		deathSaves: DeathSaves | null;
 		onAction: (action: CharacterAction) => void;
-		onDeathRoll?: () => void;
 	};
-	let { current, max, temp, dead, stable, deathSaves, onAction, onDeathRoll }: Props = $props();
+	let { current, max, temp, dead, stable, deathSaves, onAction }: Props = $props();
 
 	let amount = $state(0);
 	let dtype = $state<DamageType | ''>('');
@@ -81,8 +80,9 @@
 			{#each [0, 1, 2] as i (i)}
 				<span class="pip bad" class:on={i < deathSaves.failures}></span>
 			{/each}
-			{#if onDeathRoll && !stable}
-				<button onclick={onDeathRoll}>Salvaguarda contra morte</button>
+			{#if !stable}
+				<button onclick={() => onAction({ type: 'death_save_manual', success: true })}>+1 sucesso</button>
+				<button class="danger" onclick={() => onAction({ type: 'death_save_manual', success: false })}>+1 falha</button>
 			{/if}
 		</div>
 	{/if}

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { act, roll, saveBuild } from '$lib/actions';
+	import { act, saveBuild } from '$lib/actions';
 	import { ApiError } from '$lib/api/client';
 	import type {
 		AbilityScore,
@@ -10,9 +10,6 @@
 		CharacterSheet,
 		CurrencyUnit,
 		Feature,
-		RollKind,
-		RollOutcome,
-		D20Mode,
 		Ability,
 		Skill,
 		SpellDef
@@ -21,11 +18,8 @@
 	import ActionEconomyBar from '$lib/components/ActionEconomyBar.svelte';
 	import AttackCard from '$lib/components/AttackCard.svelte';
 	import ConditionBadge from '$lib/components/ConditionBadge.svelte';
-	import DiceAnimation from '$lib/components/DiceAnimation.svelte';
 	import HpBar from '$lib/components/HpBar.svelte';
 	import ResourcePips from '$lib/components/ResourcePips.svelte';
-	import RollCard from '$lib/components/RollCard.svelte';
-	import RollPromptModal from '$lib/components/RollPromptModal.svelte';
 	import RuleText from '$lib/components/RuleText.svelte';
 	import SlotPips from '$lib/components/SlotPips.svelte';
 	import SpellRow from '$lib/components/SpellRow.svelte';
@@ -52,7 +46,6 @@
 
 	let tab = $state<Tab>('acoes');
 	let error = $state<string | null>(null);
-	let rolls = $state<RollOutcome[]>([]);
 	let restOpen = $state(false);
 	let restDice = $state<Record<string, number>>({});
 	let notes = $state('');
@@ -80,59 +73,6 @@
 	function apply(action: CharacterAction): Promise<void> {
 		return run(() => act(id, action));
 	}
-
-	// -- Rolagens: prompt de vantagem/desvantagem/bônus, depois animação dos dados --
-	type RollPrompt = { label: string; showMode: boolean; defaultMode: D20Mode; adv: string[]; dis: string[] };
-	let pendingRoll = $state<RollPrompt | null>(null);
-	let rollModeChoice = $state<D20Mode>('normal');
-	let rollBonusChoice = $state(0);
-	let animatingOutcome = $state<RollOutcome | null>(null);
-	let resolvePending: ((v: { mode: D20Mode; bonus: number } | null) => void) | null = null;
-
-	function askRollMode(p: RollPrompt): Promise<{ mode: D20Mode; bonus: number } | null> {
-		return new Promise((resolve) => {
-			resolvePending = resolve;
-			rollModeChoice = p.defaultMode;
-			rollBonusChoice = 0;
-			pendingRoll = p;
-		});
-	}
-	function confirmRoll(): void {
-		const r = resolvePending;
-		pendingRoll = null;
-		resolvePending = null;
-		r?.({ mode: rollModeChoice, bonus: rollBonusChoice });
-	}
-	function cancelRoll(): void {
-		const r = resolvePending;
-		pendingRoll = null;
-		resolvePending = null;
-		r?.(null);
-	}
-	function onAnimationDone(): void {
-		if (animatingOutcome) {
-			rolls = [animatingOutcome, ...rolls].slice(0, 6);
-			animatingOutcome = null;
-		}
-	}
-
-	type RollOpts = { showMode?: boolean; defaultMode?: D20Mode | null; adv?: string[]; dis?: string[] };
-	async function rollKind(kind: RollKind, label: string, opts: RollOpts = {}): Promise<void> {
-		await run(async () => {
-			const showMode = opts.showMode ?? true;
-			const defaultMode = opts.defaultMode ?? 'normal';
-			const choice = await askRollMode({ label, showMode, defaultMode, adv: opts.adv ?? [], dis: opts.dis ?? [] });
-			if (!choice) return;
-			const mode = showMode ? choice.mode : (opts.defaultMode ?? null);
-			const out = await roll(id, { kind, mode, bonus: choice.bonus ? BigInt(choice.bonus) : null, visibility: 'public' });
-			animatingOutcome = out;
-		});
-	}
-
-	const rollAbility = (ability: Ability) => rollKind({ kind: 'ability', ability }, `Teste de ${ABILITY_LABEL[ability]}`);
-	const rollSave = (ability: Ability) =>
-		rollKind({ kind: 'save', ability, purpose: 'none' }, `Salvaguarda de ${ABILITY_LABEL[ability]}`);
-	const rollSkill = (skill: Skill) => rollKind({ kind: 'skill', skill }, `Teste de ${SKILL_LABEL[skill]}`);
 
 	function spellDef(spellId: string): SpellDef | undefined {
 		return comp?.spells[spellId];
@@ -288,26 +228,6 @@
 		});
 	}
 
-	function rollSpell(spell: SpellDef, slot: number): void {
-		if (spell.attack) {
-			void rollKind({ kind: 'spell_attack', spell_id: spell.id }, `Ataque de Magia: ${spell.name}`, attackModeOpts());
-		} else if (spell.damage) {
-			void rollKind(
-				{ kind: 'spell_damage', spell_id: spell.id, slot, critical: false },
-				`Dano de ${spell.name}`,
-				{ showMode: false }
-			);
-		} else if (spell.heal) {
-			void rollKind({ kind: 'heal', spell_id: spell.id, slot }, `Cura de ${spell.name}`, { showMode: false });
-		}
-	}
-
-	/** Modo padrão e fontes de vantagem/desvantagem calculadas pelo servidor para ataques. */
-	function attackModeOpts(): RollOpts {
-		const rm = sheet?.roll_modes['attack'];
-		return { defaultMode: rm?.mode ?? 'normal', adv: rm?.advantage_sources ?? [], dis: rm?.disadvantage_sources ?? [] };
-	}
-
 	function setTab(t: Tab): void {
 		tab = t;
 	}
@@ -358,8 +278,6 @@
 				stable={s.state.stable}
 				deathSaves={s.state.death_saves}
 				onAction={apply}
-				onDeathRoll={() =>
-					rollKind({ kind: 'save', ability: 'con', purpose: 'death' }, 'Salvaguarda contra Morte')}
 			/>
 			<div class="stats">
 				<div><span class="muted small">CA</span><strong>{Number(s.ac)}</strong></div>
@@ -386,8 +304,6 @@
 							modifier={Number(sc.modifier)}
 							saveBonus={Number(s.saves[a]?.bonus ?? 0)}
 							saveProficient={s.saves[a]?.proficient ?? false}
-							onCheck={() => rollAbility(a)}
-							onSave={() => rollSave(a)}
 						/>
 					{/if}
 				{/each}
@@ -434,12 +350,7 @@
 				<h3>Ações</h3>
 				<div class="cards">
 					{#each meleeRangedAttacks as atk (atk.id)}
-						<AttackCard
-							attack={atk}
-							onAttack={() => rollKind({ kind: 'attack', attack_id: atk.id }, `Ataque: ${atk.name}`, attackModeOpts())}
-							onDamage={(critical) =>
-								rollKind({ kind: 'damage', attack_id: atk.id, critical }, `Dano: ${atk.name}`, { showMode: false })}
-						/>
+						<AttackCard attack={atk} />
 					{/each}
 					{#if meleeRangedAttacks.length === 0}<p class="muted">Nenhum ataque equipado.</p>{/if}
 				</div>
@@ -447,12 +358,7 @@
 					<h3>Arremessar</h3>
 					<div class="cards">
 						{#each thrownAttacks as atk (atk.id)}
-							<AttackCard
-								attack={atk}
-								onAttack={() => rollKind({ kind: 'attack', attack_id: atk.id }, `Ataque: ${atk.name}`, attackModeOpts())}
-								onDamage={(critical) =>
-									rollKind({ kind: 'damage', attack_id: atk.id, critical }, `Dano: ${atk.name}`, { showMode: false })}
-							/>
+							<AttackCard attack={atk} />
 						{/each}
 					</div>
 				{/if}
@@ -466,7 +372,6 @@
 								castLevels={levelsAvailable(def.level, false)}
 								prepared={sp.prepared}
 								onCast={(slot) => apply({ type: 'cast_spell', spell_id: def.id, slot, pact: false })}
-								onRoll={(slot) => rollSpell(def, slot)}
 							/>
 						{/if}
 					{/each}
@@ -553,7 +458,6 @@
 							castLevels={levelsAvailable(e.def.level, false)}
 							prepared={e.prepared}
 							onCast={(slot) => apply({ type: 'cast_spell', spell_id: e.def.id, slot, pact: false })}
-							onRoll={(slot) => rollSpell(e.def, slot)}
 						/>
 					{/each}
 				{/each}
@@ -663,7 +567,7 @@
 					<tbody>
 						{#each ABILITIES as a (a)}
 							<tr>
-								<td><button class="link" onclick={() => rollSave(a)}>{ability(a)}{s.saves[a]?.proficient ? ' ●' : ''}</button></td>
+								<td>{ability(a)}{s.saves[a]?.proficient ? ' ●' : ''}</td>
 								<td>{formatSigned(s.saves[a]?.bonus ?? 0)}</td>
 							</tr>
 						{/each}
@@ -676,7 +580,7 @@
 							{@const e = s.skills[sk]}
 							<tr>
 								<td>
-									<button class="link" onclick={() => rollSkill(sk)}>{SKILL_LABEL[sk]}</button>
+									{SKILL_LABEL[sk]}
 									{#if e?.expertise}<span class="badge">Especialização</span>{:else if e?.proficient}<span class="badge">●</span>{/if}
 								</td>
 								<td>{ABILITY_LABEL[SKILL_ABILITY[sk]]}</td>
@@ -726,33 +630,10 @@
 			{#if entry?.campaignId}
 				<a href={`/campaigns/${entry.campaignId}`} class="button ghost">Abrir mesa</a>
 			{/if}
-			<h3>Rolagens</h3>
-			{#each rolls as r, i (i)}
-				<RollCard outcome={r} />
-			{/each}
-			{#if rolls.length === 0}<p class="muted small">Nenhuma rolagem ainda.</p>{/if}
 			<a class="button ghost" href={`/characters/${id}/edit`}>Editar</a>
 			<a class="button ghost" href={`/characters/${id}/level-up`}>Subir de nível</a>
 		</aside>
 	</div>
-{/if}
-
-{#if pendingRoll}
-	<RollPromptModal
-		label={pendingRoll.label}
-		showMode={pendingRoll.showMode}
-		adv={pendingRoll.adv}
-		dis={pendingRoll.dis}
-		mode={rollModeChoice}
-		bonus={rollBonusChoice}
-		onModeChange={(m) => (rollModeChoice = m)}
-		onBonusChange={(b) => (rollBonusChoice = b)}
-		onConfirm={confirmRoll}
-		onCancel={cancelRoll}
-	/>
-{/if}
-{#if animatingOutcome}
-	<DiceAnimation terms={animatingOutcome.result.terms} onDone={onAnimationDone} />
 {/if}
 
 <style>
@@ -854,14 +735,6 @@
 		justify-content: space-between;
 		gap: 0.5rem;
 		padding: 0.25rem 0;
-	}
-	.link {
-		background: none;
-		border: none;
-		color: var(--text);
-		padding: 0;
-		cursor: pointer;
-		text-decoration: underline dotted;
 	}
 	.rest-box {
 		margin-top: 0.6rem;

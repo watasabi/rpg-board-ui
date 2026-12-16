@@ -9,21 +9,19 @@
 		modifier: number;
 		saveBonus: number;
 		saveProficient: boolean;
-		onCheck: () => void;
-		onSave: () => void;
 	};
-	let { ability, score, modifier, saveBonus, saveProficient, onCheck, onSave }: Props = $props();
+	let { ability, score, modifier, saveBonus, saveProficient }: Props = $props();
 </script>
 
 <div class="ability">
-	<button class="check" onclick={onCheck} title="Teste de {ABILITY_LABEL[ability]}">
+	<div class="check" title="{ABILITY_LABEL[ability]}">
 		<span class="short">{ABILITY_SHORT[ability]}</span>
 		<span class="mod">{formatSigned(modifier)}</span>
 		<span class="score">{score}</span>
-	</button>
-	<button class="save" class:prof={saveProficient} onclick={onSave} title="Salvaguarda de {ABILITY_LABEL[ability]}">
+	</div>
+	<div class="save" class:prof={saveProficient} title="Salvaguarda de {ABILITY_LABEL[ability]}">
 		Salv. {formatSigned(saveBonus)}
-	</button>
+	</div>
 </div>
 
 <style>
@@ -41,11 +39,7 @@
 		grid-template-columns: auto 1fr auto;
 		align-items: center;
 		gap: 0.3rem;
-		background: none;
-		border: none;
-		padding: 0;
 		color: var(--text);
-		cursor: pointer;
 	}
 	.short {
 		font-size: 0.75rem;

@@ -8,15 +8,13 @@
 		castLevels: number[];
 		prepared: boolean | null;
 		onCast: (slot: number) => void;
-		onRoll?: (slot: number) => void;
 		onTogglePrepared?: () => void;
 	};
-	let { spell, castLevels, prepared, onCast, onRoll, onTogglePrepared }: Props = $props();
+	let { spell, castLevels, prepared, onCast, onTogglePrepared }: Props = $props();
 
 	let chosen = $state<number | null>(null);
 	const slot = $derived(chosen ?? castLevels[0] ?? spell.level);
 	const isCantrip = $derived(spell.level === 0);
-	const rollable = $derived(spell.attack !== null || spell.damage !== null || spell.heal !== null);
 	const dmgLabel = $derived(spellDamageLabel(spell));
 </script>
 
@@ -41,9 +39,6 @@
 				{/each}
 			</select>
 			<button class="primary" disabled={castLevels.length === 0} onclick={() => onCast(slot)}>Conjurar</button>
-		{/if}
-		{#if rollable && onRoll}
-			<button onclick={() => onRoll(slot)}>Rolar</button>
 		{/if}
 	</div>
 </div>

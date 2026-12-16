@@ -7,10 +7,8 @@
 
 	type Props = {
 		attack: AttackEntry;
-		onAttack: () => void;
-		onDamage: (critical: boolean) => void;
 	};
-	let { attack, onAttack, onDamage }: Props = $props();
+	let { attack }: Props = $props();
 	const mastery = $derived(attack.mastery ? describeKeyword('rule', attack.mastery) : null);
 </script>
 
@@ -26,11 +24,6 @@
 		{#if attack.mastery}
 			<KeywordChip kind="rule" id={attack.mastery} label={mastery?.title ?? attack.mastery} />
 		{/if}
-	</div>
-	<div class="row">
-		<button class="primary" onclick={onAttack}>Atacar</button>
-		<button onclick={() => onDamage(false)}>Dano</button>
-		<button class="danger" onclick={() => onDamage(true)}>Dano crítico</button>
 	</div>
 </div>
 

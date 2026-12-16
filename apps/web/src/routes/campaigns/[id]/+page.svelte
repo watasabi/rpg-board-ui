@@ -4,7 +4,7 @@
   import type { CharacterAction, CharacterSheet, CharacterSummary, RollVisibility } from '$lib/api/generated';
   import type { CharacterView, Combatant, CombatAction, Member } from '$lib/api/wire';
   import { api } from '$lib/api/client';
-  import { act, roll } from '$lib/actions';
+  import { act } from '$lib/actions';
   import { catalogValues } from '$lib/catalog';
   import { formatSigned } from '$lib/format';
   import ChatLog from '$lib/components/ChatLog.svelte';
@@ -115,15 +115,9 @@
     await run(() => api<void>(`/campaigns/${id}/chat`, { method: 'POST', body: { text, visibility } }));
   }
 
-  async function concentrationRoll(cid: string): Promise<void> {
-    await run(async () => {
-      await roll(cid, {
-        kind: { kind: 'save', ability: 'con', purpose: 'concentration' },
-        mode: null,
-        bonus: null,
-        visibility: 'public'
-      });
-    });
+  /** Jogador rola a salvaguarda de Concentração fora do app; aqui só se registra se ela falhou. */
+  function endConcentration(cid: string): void {
+    charAct(cid, { type: 'end_concentration' });
   }
 
   function addCreatures(): void {
@@ -159,6 +153,11 @@
   function setInit(c: Combatant, value: number): void {
     if (!Number.isFinite(value)) return;
     void sendCombat({ type: 'set_initiative', uid: c.uid, value });
+  }
+
+  /** Única rolagem que o app ainda faz: a iniciativa, para destravar a ordem do combate. */
+  function rollInit(c: Combatant): void {
+    void sendCombat({ type: 'roll_initiative', uids: [c.uid], all_npcs: false });
   }
 
   function npcAmount(c: Combatant, input: HTMLInputElement, op: 'npc_damage' | 'npc_heal'): void {
@@ -257,7 +256,7 @@
                   {#if full.state.concentration}
                     <p class="conc">
                       Concentração: {full.state.concentration.spell_id}
-                      <button type="button" onclick={() => concentrationRoll(cid)}>Rolar salvaguarda de Concentração</button>
+                      <button type="button" onclick={() => endConcentration(cid)}>Perdeu concentração</button>
                     </p>
                   {/if}
                 </article>
@@ -369,6 +368,7 @@
                       value={c.initiative ?? ''}
                       onchange={(e) => setInit(c, Number(e.currentTarget.value))}
                     />
+                    <button type="button" onclick={() => rollInit(c)}>Rolar iniciativa</button>
                   {/if}
                 </div>
                 {#if c.hp !== null && c.hp_max !== null && c.kind.kind !== 'character' && isGm}
@@ -447,7 +447,7 @@
           messages={campaignState.chat}
           isGm={!!isGm}
           onSend={sendChat}
-          onConcentrationRoll={(cid) => concentrationRoll(cid)}
+          onConcentrationFail={(cid) => endConcentration(cid)}
         />
       </section>
     </aside>

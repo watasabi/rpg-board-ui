@@ -9,9 +9,9 @@
 		messages: ChatMessage[];
 		isGm: boolean;
 		onSend: (text: string, visibility: RollVisibility) => Promise<void>;
-		onConcentrationRoll?: (characterId: string, dc: number) => void;
+		onConcentrationFail?: (characterId: string) => void;
 	};
-	let { messages, isGm, onSend, onConcentrationRoll }: Props = $props();
+	let { messages, isGm, onSend, onConcentrationFail }: Props = $props();
 
 	let text = $state('');
 	let gmOnly = $state(false);
@@ -76,10 +76,8 @@
 					{@const payload = m.payload}
 					<div class="row">
 						<span>Teste de concentração (CD {payload.dc})</span>
-						{#if onConcentrationRoll}
-							<button onclick={() => onConcentrationRoll(payload.character_id, payload.dc)}>
-								Rolar salvaguarda de Concentração (CD {payload.dc})
-							</button>
+						{#if onConcentrationFail}
+							<button onclick={() => onConcentrationFail(payload.character_id)}>Perdeu concentração</button>
 						{/if}
 					</div>
 				{/if}
