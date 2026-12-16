@@ -873,6 +873,49 @@
     "page": 244
   },
   {
+    "id": "arremessar-glaive",
+    "name": "Arremessar Glaive",
+    "level": 1,
+    "school": "Evocação",
+    "classes": [
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você cria um warglaive demoníaco e o arremessa contra uma criatura ou objeto no alcance. Realize um ataque mágico à distância contra o alvo. Em caso de acerto, o alvo sofre 1d8 de dano Cortante mais 1d8 de dano Ígneo, e o glaive ricocheteia para um alvo diferente à sua escolha a até 9 metros do alvo original. Realize novas jogadas de ataque e de dano contra o novo alvo.",
+    "higher_levels": "O dano Ígneo aumenta em 1d8 para cada círculo de espaço de magia acima de 1. O glaive ricocheteia um número máximo de vezes igual ao círculo do espaço gasto; uma criatura só pode ser alvo uma vez a cada conjuração desta magia.",
+    "cantrip_upgrade": null,
+    "attack": "ranged",
+    "save": null,
+    "damage": {
+      "dice": "1d8",
+      "dtype": "igneo",
+      "per_slot": "1d8",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "arrombar",
     "name": "Arrombar",
     "level": 2,
@@ -1666,15 +1709,15 @@
     "cantrip_upgrade": null,
     "attack": null,
     "save": "des",
-  "damage": {
-    "dice": "8d6",
-    "dtype": "igneo",
-    "per_slot": "1d6",
-    "cantrip_scaling": false
-  },
-  "heal": null,
-  "effect": null,
-  "page": 248
+    "damage": {
+      "dice": "8d6",
+      "dtype": "igneo",
+      "per_slot": "1d6",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 248
   },
   {
     "id": "bola-de-fogo-adiavel",
@@ -2236,6 +2279,49 @@
     "page": 252
   },
   {
+    "id": "ceifar-almas",
+    "name": "Ceifar Almas",
+    "level": 3,
+    "school": "Necromancia",
+    "classes": [
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você abre uma fenda na realidade, enviando um raio de matéria cósmica contra uma criatura no alcance. Realize um ataque mágico à distância contra o alvo, que não recebe nenhum benefício de Cobertura Parcial ou Cobertura de Três Quartos. Em caso de acerto, você causa 6d6 de dano de Energia. Se tirar um 6 em um d6 para esta magia, pode rolar outro d6 e somá-lo ao dano. O número máximo desses d6 que você pode somar ao dano da magia é igual ao seu modificador do atributo de conjuração.",
+    "higher_levels": "O dano aumenta em 1d6 para cada círculo de espaço de magia acima de 3.",
+    "cantrip_upgrade": null,
+    "attack": "ranged",
+    "save": null,
+    "damage": {
+      "dice": "6d6",
+      "dtype": "energetico",
+      "per_slot": "1d6",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "celeridade",
     "name": "Celeridade",
     "level": 3,
@@ -2388,6 +2474,52 @@
     "heal": null,
     "effect": null,
     "page": 253
+  },
+  {
+    "id": "chama-viva",
+    "name": "Chama Viva",
+    "level": 1,
+    "school": "Evocação",
+    "classes": [
+      "feiticeiro"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Chamas tremeluzentes avançam contra uma criatura à sua escolha no alcance. Escolha uma destas opções: Chamas Curativas: o alvo recupera 2d6 Pontos de Vida. Chamas Ardentes: realize um ataque à distância contra o alvo; em caso de acerto, ele sofre 2d8 de dano Ígneo.",
+    "higher_levels": "A cada dois círculos de espaço de magia acima de 1, você pode escolher um alvo adicional (dois alvos com um espaço de 3º ou 4º círculo, três com um de 5º ou 6º, quatro com um de 7º ou 8º, e cinco com um de 9º círculo). Você escolhe o efeito das chamas separadamente para cada alvo.",
+    "cantrip_upgrade": null,
+    "attack": "ranged",
+    "save": null,
+    "damage": {
+      "dice": "2d8",
+      "dtype": "igneo",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": {
+      "dice": "2d6",
+      "per_slot": null
+    },
+    "effect": null,
+    "page": 0
   },
   {
     "id": "chicote-de-espinhos",
@@ -3134,6 +3266,49 @@
     "page": 257
   },
   {
+    "id": "consumir-alma",
+    "name": "Consumir Alma",
+    "level": 1,
+    "school": "Necromancia",
+    "classes": [
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você drena a essência de uma criatura no alcance, que faz uma salvaguarda de Constituição. Em caso de falha, ela sofre 4d4 pontos de dano de Energia, e você ganha Pontos de Vida Temporários iguais à metade do dano de Energia causado. Em caso de sucesso, ela sofre apenas metade do dano.",
+    "higher_levels": "O dano aumenta em 1d4 para cada círculo de espaço de magia acima de 1.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "con",
+    "damage": {
+      "dice": "4d4",
+      "dtype": "energetico",
+      "per_slot": "1d4",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "contagio",
     "name": "Contágio",
     "level": 5,
@@ -3658,6 +3833,49 @@
     "page": 263
   },
   {
+    "id": "convulsao",
+    "name": "Convulsão",
+    "level": 4,
+    "school": "Evocação",
+    "classes": [
+      "feiticeiro"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "27 metros",
+      "dm": 270
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Pedras flamejantes irrompem, preenchendo um Cilindro de 6 metros de raio e 3 metros de altura, originado em um ponto no chão à sua vista e no alcance. Cada criatura no Cilindro faz uma salvaguarda de Destreza. Em caso de falha, a criatura sofre 1d12 de dano Contundente mais 3d8 de dano Ígneo e é empurrada verticalmente até o topo do cilindro, caindo em seguida. Em caso de sucesso, a criatura sofre apenas metade do dano. Pedras incandescentes transformam o chão do Cilindro em Terreno Difícil até o fim do seu próximo turno.",
+    "higher_levels": "O dano Contundente aumenta em 1d12 para cada círculo de espaço de magia acima de 4.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "des",
+    "damage": {
+      "dice": "3d8",
+      "dtype": "igneo",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "corda-extradimensional",
     "name": "Corda Extradimensional",
     "level": 2,
@@ -3834,6 +4052,49 @@
     "heal": null,
     "effect": null,
     "page": 264
+  },
+  {
+    "id": "correntes-de-gelo",
+    "name": "Correntes de Gelo",
+    "level": 1,
+    "school": "Evocação",
+    "classes": [
+      "paladino"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "9 metros",
+      "dm": 90
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você cria correntes de gelo ao redor de uma criatura à sua vista e no alcance. O alvo faz uma salvaguarda de Destreza. Em caso de falha, o alvo sofre 1d10 pontos de dano Gélido, e seu Deslocamento fica reduzido à metade até o fim do próximo turno dele. Em caso de sucesso, o alvo sofre apenas metade do dano.",
+    "higher_levels": "O dano aumenta em 1d10 para cada círculo de espaço de magia acima de 1.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "des",
+    "damage": {
+      "dice": "1d10",
+      "dtype": "gelido",
+      "per_slot": "1d10",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
   },
   {
     "id": "crescer-espinhos",
@@ -5335,6 +5596,87 @@
     "page": 272
   },
   {
+    "id": "devastar",
+    "name": "Devastar",
+    "level": 7,
+    "school": "Evocação",
+    "classes": [
+      "feiticeiro"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você inspira profundamente e expele cinzas incandescentes ao longo de uma Linha de 36 metros de comprimento e 3 metros de largura, originada em você, na direção que escolher. Cada criatura na Linha faz uma salvaguarda de Destreza, sofrendo 12d6 de dano Ígneo em caso de falha ou metade em caso de sucesso. Em seguida, você se teleporta para um espaço desocupado a até 1,5 metro do fim da Linha.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "des",
+    "damage": {
+      "dice": "12d6",
+      "dtype": "igneo",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "dilatacao-temporal",
+    "name": "Dilatação Temporal",
+    "level": 4,
+    "school": "Abjuração",
+    "classes": [
+      "feiticeiro"
+    ],
+    "casting_time": {
+      "text": "Reação, que você realiza em resposta a você ou uma criatura à sua vista a até 18 metros sofrer dano",
+      "kind": "reaction",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "O alvo reduz o dano sofrido em 4d8. No fim de cada um dos turnos do alvo, ele perde 1d8 Ponto de Vida até ter perdido um total de 4d8 Pontos de Vida (role esses 4d8 separadamente da redução de dano).",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "disco-flutuante-de-tenser",
     "name": "Disco Flutuante de Tenser",
     "level": 1,
@@ -5955,6 +6297,49 @@
     "page": 277
   },
   {
+    "id": "erupcao",
+    "name": "Erupção",
+    "level": 2,
+    "school": "Evocação",
+    "classes": [
+      "feiticeiro"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "O chão em uma Esfera de 6 metros de raio centrada em um ponto no alcance irrompe em chamas. Cada criatura na Esfera faz uma salvaguarda de Destreza, sofrendo 3d8 de dano Ígneo em caso de falha ou metade em caso de sucesso. As rachaduras transformam o chão na Esfera em Terreno Difícil até o fim do seu próximo turno, quando se fecham.",
+    "higher_levels": "O dano aumenta em 1d8 para cada círculo de espaço de magia acima de 2.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "des",
+    "damage": {
+      "dice": "3d8",
+      "dtype": "igneo",
+      "per_slot": "1d8",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "escalada-de-aranha",
     "name": "Escalada de Aranha",
     "level": 2,
@@ -5997,6 +6382,53 @@
     "heal": null,
     "effect": null,
     "page": 277
+  },
+  {
+    "id": "escamas-abrasadoras",
+    "name": "Escamas Abrasadoras",
+    "level": 3,
+    "school": "Transmutação",
+    "classes": [
+      "feiticeiro"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "9 metros",
+      "dm": 90
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "uma escama de dragão",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Escolha uma criatura disposta à sua vista e no alcance. Cinco escamas explosivas se formam no alvo, concedendo a ele um bônus de +1 na CA durante a duração. Se uma criatura acertar o alvo com uma jogada de ataque corpo a corpo antes que a magia termine, uma escama explode, e a criatura atacante sofre 1d8 de dano Ígneo. A magia termina mais cedo se o alvo não tiver mais escamas explosivas.",
+    "higher_levels": "O número de escamas explosivas que se formam no alvo aumenta em uma para cada círculo de espaço de magia acima de 3.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": {
+      "dice": "1d8",
+      "dtype": "igneo",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
   },
   {
     "id": "escrita-ilusoria",
@@ -6517,6 +6949,44 @@
     "page": 280
   },
   {
+    "id": "espinhos-demoniacos",
+    "name": "Espinhos Demoníacos",
+    "level": 3,
+    "school": "Transmutação",
+    "classes": [
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "1 minuto",
+      "concentration": false,
+      "rounds": 10
+    },
+    "text": "Você se cobre de poder fel e brota espinhos duros e serrilhados. Você ganha um bônus de +2 na CA durante a duração, e quando uma criatura a até 1,5 metro de você a acerta com um ataque corpo a corpo, ela sofre 10 pontos de dano Perfurante.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "esquentar-metal",
     "name": "Esquentar Metal",
     "level": 2,
@@ -6609,6 +7079,92 @@
     "heal": null,
     "effect": null,
     "page": 280
+  },
+  {
+    "id": "estrela-colapsante",
+    "name": "Estrela Colapsante",
+    "level": 4,
+    "school": "Evocação",
+    "classes": [
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você canaliza energia do Vazio em uma explosão cataclísmica que preenche uma Esfera de 6 metros de raio centrada em um ponto à sua vista e no alcance. Cada criatura à sua escolha na Esfera faz uma salvaguarda de Constituição, sofrendo 4d12 de dano de Energia em caso de falha ou metade em caso de sucesso.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "con",
+    "damage": {
+      "dice": "4d12",
+      "dtype": "energetico",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "estrela-estilhacante",
+    "name": "Estrela Estilhaçante",
+    "level": 5,
+    "school": "Evocação",
+    "classes": [
+      "feiticeiro"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "27 metros",
+      "dm": 270
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você exala um raio de poder concentrado contra uma criatura no alcance. Realize um ataque mágico à distância contra o alvo. Em caso de acerto, o alvo sofre 10d8 de dano de Energia e recebe uma penalidade de −2 na CA até o início do seu próximo turno, enquanto o gelo que se agarra deixa seu exterior quebradiço.",
+    "higher_levels": "O dano aumenta em 1d8 para cada círculo de espaço de magia acima de 5.",
+    "cantrip_upgrade": null,
+    "attack": "ranged",
+    "save": null,
+    "damage": {
+      "dice": "10d8",
+      "dtype": "energetico",
+      "per_slot": "1d8",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
   },
   {
     "id": "explosao-elemental",
@@ -7088,6 +7644,47 @@
     "page": 282
   },
   {
+    "id": "flor-esmeralda",
+    "name": "Flor Esmeralda",
+    "level": 3,
+    "school": "Conjuração",
+    "classes": [
+      "feiticeiro"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Você conjura um bulbo espectral que brota do chão em um espaço desocupado à sua vista e no alcance. O bulbo dura pela duração. Ao fim de cada um dos seus turnos, o bulbo emite magia curativa em uma Emanação de 3 metros a partir dele. Aliados à sua escolha na Emanação recuperam 5 Pontos de Vida. O bulbo desaparece ao restaurar um total de 20 Pontos de Vida.",
+    "higher_levels": "O total de Pontos de Vida que o bulbo pode restaurar aumenta em 5 para cada círculo de espaço de magia acima de 3.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": {
+      "dice": "5",
+      "per_slot": "5"
+    },
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "fogo-das-fadas",
     "name": "Fogo das Fadas",
     "level": 1,
@@ -7125,6 +7722,49 @@
     "heal": null,
     "effect": null,
     "page": 283
+  },
+  {
+    "id": "foice-glacial",
+    "name": "Foice Glacial",
+    "level": 2,
+    "school": "Evocação",
+    "classes": [
+      "paladino"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Varrendo sua arma à sua frente, você libera uma rajada de frio intenso. Cada criatura em um Cone de 6 metros faz uma salvaguarda de Constituição. Em caso de falha, a criatura sofre 3d8 pontos de dano Gélido, e seu Deslocamento é reduzido em 3 metros por 1 minuto. Em caso de sucesso, a criatura sofre apenas metade do dano.",
+    "higher_levels": "O dano aumenta em 1d8 para cada círculo de espaço de magia acima de 2.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "con",
+    "damage": {
+      "dice": "3d8",
+      "dtype": "gelido",
+      "per_slot": "1d8",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
   },
   {
     "id": "fome-de-hadar",
@@ -7435,6 +8075,44 @@
     "page": 285
   },
   {
+    "id": "garra-da-morte",
+    "name": "Garra da Morte",
+    "level": 1,
+    "school": "Abjuração",
+    "classes": [
+      "paladino"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "9 metros",
+      "dm": 90
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você canaliza energias rúnicas para prender um inimigo a você. Uma criatura à sua escolha, à sua vista e no alcance deve ser bem-sucedida em uma salvaguarda de Força ou é puxada em linha reta até o espaço desocupado mais próximo a até 1,5 metro de você.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "for",
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "glifo-de-protecao",
     "name": "Glifo de Proteção",
     "level": 3,
@@ -7525,6 +8203,49 @@
     "heal": null,
     "effect": null,
     "page": 286
+  },
+  {
+    "id": "golpe-azul",
+    "name": "Golpe Azul",
+    "level": 1,
+    "school": "Evocação",
+    "classes": [
+      "feiticeiro"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "1 rodada",
+      "concentration": false,
+      "rounds": 1
+    },
+    "text": "Você dispara raios de energia arcana e gélida contra até dois alvos no alcance que estejam a até 9 metros um do outro. Realize um ataque mágico à distância para cada alvo. Em caso de acerto, o alvo sofre 2d6 de dano de Energia, e seu Deslocamento é reduzido em 3 metros até o fim do próximo turno dele.",
+    "higher_levels": "O dano aumenta em 1d6 para cada círculo de espaço de magia acima de 1.",
+    "cantrip_upgrade": null,
+    "attack": "ranged",
+    "save": null,
+    "damage": {
+      "dice": "2d6",
+      "dtype": "energetico",
+      "per_slot": "1d6",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
   },
   {
     "id": "golpe-certeiro",
@@ -7661,6 +8382,181 @@
     "heal": null,
     "effect": null,
     "page": 287
+  },
+  {
+    "id": "golpe-do-flagelo",
+    "name": "Golpe do Flagelo",
+    "level": 1,
+    "school": "Necromancia",
+    "classes": [
+      "paladino"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus, que você usa imediatamente após acertar um alvo com uma arma Corpo a Corpo ou um Ataque Desarmado",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "1 minuto",
+      "concentration": false,
+      "rounds": 10
+    },
+    "text": "O alvo sofre 2d6 pontos de dano Necrótico adicional do ataque e deve ser bem-sucedido em uma salvaguarda de Constituição ou fica com a condição Envenenado até a magia terminar. No fim de cada um de seus turnos, o alvo Envenenado repete a salvaguarda, encerrando a magia em si mesmo em caso de sucesso.",
+    "higher_levels": "O dano aumenta em 1d6 para cada círculo de espaço de magia acima de 1.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "con",
+    "damage": {
+      "dice": "2d6",
+      "dtype": "necrotico",
+      "per_slot": "1d6",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "golpe-infernal",
+    "name": "Golpe Infernal",
+    "level": 1,
+    "school": "Evocação",
+    "classes": [
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você salta pelos ares sem provocar Ataques de Oportunidade e pousa em um espaço desocupado a até 9 metros. Cada criatura em uma Emanação de 3 metros a partir de você faz uma salvaguarda de Destreza. Em caso de falha, a criatura sofre 2d6 pontos de dano Ígneo e tem Desvantagem em jogadas de ataque contra criaturas que não sejam você até o início do seu próximo turno. Em caso de sucesso, a criatura sofre apenas metade do dano.",
+    "higher_levels": "O dano aumenta em 1d6 para cada círculo de espaço de magia acima de 1.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "des",
+    "damage": {
+      "dice": "2d6",
+      "dtype": "igneo",
+      "per_slot": "1d6",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "golpe-runico",
+    "name": "Golpe Rúnico",
+    "level": 1,
+    "school": "Evocação",
+    "classes": [
+      "paladino"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus, que você usa imediatamente após acertar um alvo com uma arma Corpo a Corpo ou um Ataque Desarmado",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "O alvo sofre 2d8 pontos de dano Necrótico adicional. O dano aumenta em 1d8 se o alvo for um Celestial.",
+    "higher_levels": "O dano aumenta em 1d8 para cada círculo de espaço de magia acima de 1.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": {
+      "dice": "2d8",
+      "dtype": "necrotico",
+      "per_slot": "1d8",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "golpe-sanguessuga",
+    "name": "Golpe Sanguessuga",
+    "level": 3,
+    "school": "Necromancia",
+    "classes": [
+      "paladino"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus, que você usa imediatamente após acertar um alvo com uma arma Corpo a Corpo ou um Ataque Desarmado",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "O alvo atingido pelo golpe sofre 3d8 pontos de dano Necrótico adicional do ataque, e você recupera 3d4 Pontos de Vida.",
+    "higher_levels": "O dano aumenta em 1d8, e os Pontos de Vida recuperados aumentam em 1d4, para cada círculo de espaço de magia acima de 3.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": {
+      "dice": "3d8",
+      "dtype": "necrotico",
+      "per_slot": "1d8",
+      "cantrip_scaling": false
+    },
+    "heal": {
+      "dice": "3d4",
+      "per_slot": "1d4"
+    },
+    "effect": null,
+    "page": 0
   },
   {
     "id": "graxa",
@@ -8154,6 +9050,49 @@
     "page": 289
   },
   {
+    "id": "inverno-impiedoso",
+    "name": "Inverno Impiedoso",
+    "level": 3,
+    "school": "Evocação",
+    "classes": [
+      "paladino"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você drena o calor das criaturas próximas. Cada criatura à sua escolha em uma Emanação de 9 metros a partir de você faz uma salvaguarda de Constituição, sofrendo 6d6 pontos de dano Gélido em caso de falha ou metade desse dano em caso de sucesso. Seja qual for o resultado, o Deslocamento da criatura é reduzido para 3 metros até o fim do próximo turno dela, enquanto a geada grudenta atrapalha seu movimento.",
+    "higher_levels": "O dano aumenta em 1d6 para cada círculo de espaço de magia acima de 3.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "con",
+    "damage": {
+      "dice": "6d6",
+      "dtype": "gelido",
+      "per_slot": "1d6",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "inverter-a-gravidade",
     "name": "Inverter a Gravidade",
     "level": 7,
@@ -8196,6 +9135,49 @@
     "heal": null,
     "effect": null,
     "page": 290
+  },
+  {
+    "id": "investida-fel",
+    "name": "Investida Fel",
+    "level": 1,
+    "school": "Transmutação",
+    "classes": [
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Magia fel ardente o envolve e concede velocidade explosiva. Até o fim do turno, seu Deslocamento aumenta em 9 metros, e seu movimento não provoca Ataques de Oportunidade. Quando você se move a até 1,5 metro de uma criatura ou objeto que não esteja sendo usado ou carregado, ele faz uma salvaguarda de Destreza, sofrendo 2d6 pontos de dano Ígneo em caso de falha ou metade em caso de sucesso. Uma criatura ou objeto só pode sofrer esse dano uma vez por turno.",
+    "higher_levels": "O dano aumenta em 1d6 para cada círculo de espaço de magia acima de 1.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "des",
+    "damage": {
+      "dice": "2d6",
+      "dtype": "igneo",
+      "per_slot": "1d6",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
   },
   {
     "id": "invisibilidade",
@@ -10050,6 +11032,49 @@
     "page": 303
   },
   {
+    "id": "marca-flamejante",
+    "name": "Marca Flamejante",
+    "level": 2,
+    "school": "Evocação",
+    "classes": [
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "9 metros",
+      "dm": 90
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "1 minuto",
+      "concentration": false,
+      "rounds": 10
+    },
+    "text": "Você marca magicamente um símbolo demoníaco flamejante em uma criatura no alcance, que faz uma salvaguarda de Sabedoria. Em caso de falha, a criatura sofre 3d10 pontos de dano Ígneo e fica amaldiçoada. Enquanto estiver amaldiçoada, você tem Resistência a todo o dano que ela causa. Em caso de sucesso, ela sofre apenas metade do dano. Uma criatura amaldiçoada repete a salvaguarda ao fim de cada um dos seus turnos, encerrando a magia em caso de sucesso.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "sab",
+    "damage": {
+      "dice": "3d10",
+      "dtype": "igneo",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "mau-olhado",
     "name": "Mau Olhado",
     "level": 6,
@@ -10311,6 +11336,48 @@
     "heal": null,
     "effect": null,
     "page": 304
+  },
+  {
+    "id": "metamorfose-demoniaca",
+    "name": "Metamorfose Demoníaca",
+    "level": 3,
+    "school": "Transmutação",
+    "classes": [
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "um fragmento de alma, que a magia consome",
+        "cost_pc": null,
+        "consumed": true
+      }
+    },
+    "duration": {
+      "text": "1 minuto",
+      "concentration": false,
+      "rounds": 10
+    },
+    "text": "Proferindo uma incantação, você recorre à magia fel ou do Vazio para se transformar, adquirindo feições demoníacas. Você ganha um dos seguintes benefícios à sua escolha até a magia terminar: Devorador. Ao rolar dano de Energia de uma magia, arma ou característica, pode tratar qualquer 1 ou 2 em um dado de dano como um 3. Havoc. Sempre que você acertar uma criatura com uma jogada de ataque usando uma arma Corpo a Corpo, o alvo sofre 1d6 de dano Ígneo adicional. Vingança. Você ganha um bônus de +2 na CA, e seu máximo de Pontos de Vida e seus Pontos de Vida atuais aumentam em 5 pela duração.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
   },
   {
     "id": "miragem-arcana",
@@ -10601,6 +11668,49 @@
     "heal": null,
     "effect": null,
     "page": 307
+  },
+  {
+    "id": "morte-e-decadencia-runica",
+    "name": "Morte e Decadência Rúnica",
+    "level": 2,
+    "school": "Necromancia",
+    "classes": [
+      "paladino"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Corrupção se espalha em uma Esfera de 6 metros de raio a partir de um ponto no chão à sua vista e no alcance. Cada criatura na área faz uma salvaguarda de Sabedoria. Em caso de falha, um alvo sofre 2d6 pontos de dano Necrótico e fica amaldiçoado até o fim do seu próximo turno. Se você causar dano a um alvo amaldiçoado com uma jogada de ataque, ele sofre 1d6 pontos de dano Necrótico adicional. Em caso de sucesso, o alvo sofre apenas metade do dano.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "sab",
+    "damage": {
+      "dice": "2d6",
+      "dtype": "necrotico",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
   },
   {
     "id": "mover-terra",
@@ -11140,6 +12250,49 @@
     "heal": null,
     "effect": null,
     "page": 311
+  },
+  {
+    "id": "nova-do-caos",
+    "name": "Nova do Caos",
+    "level": 4,
+    "school": "Evocação",
+    "classes": [
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Energia caótica irrompe em uma Emanação de 6 metros a partir de você. Cada criatura à sua escolha na Emanação sofre 2d6 de dano de Energia e deve ser bem-sucedida em uma salvaguarda de Sabedoria ou fica com a condição Atordoado até o fim do seu próximo turno.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "sab",
+    "damage": {
+      "dice": "2d6",
+      "dtype": "energetico",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
   },
   {
     "id": "nuvem-de-adagas",
@@ -12544,6 +13697,44 @@
     "page": 316
   },
   {
+    "id": "poder-de-ebano",
+    "name": "Poder de Ébano",
+    "level": 1,
+    "school": "Transmutação",
+    "classes": [
+      "feiticeiro"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Ao invocar a força da plumagem negra, poder dracônico irrompe de você. Cada criatura à sua escolha em uma Emanação de 3 metros a partir de você fica fortalecida até o fim do seu próximo turno. Enquanto fortalecida, quando a criatura acerta um alvo com uma jogada de ataque, o ataque causa 1d4 de dano de Energia adicional.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "polimorfia",
     "name": "Polimorfia",
     "level": 4,
@@ -13831,6 +15022,49 @@
     "page": 324
   },
   {
+    "id": "raio-ocular",
+    "name": "Raio Ocular",
+    "level": 2,
+    "school": "Evocação",
+    "classes": [
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Você concentra sua magia em seus olhos. Ao conjurar a magia, e como uma ação Usar Magia em seus turnos seguintes durante a duração, você pode liberar uma explosão de magia fel. Cada criatura em um Cone de 4,5 metros faz uma salvaguarda de Destreza, sofrendo 3d6 pontos de dano de Energia em caso de falha ou metade em caso de sucesso.",
+    "higher_levels": "O dano aumenta em 1d6 para cada círculo de espaço de magia acima de 1.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "des",
+    "damage": {
+      "dice": "3d6",
+      "dtype": "energetico",
+      "per_slot": "1d6",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "raio-solar",
     "name": "Raio Solar",
     "level": 6,
@@ -14452,6 +15686,44 @@
     "page": 327
   },
   {
+    "id": "resgate",
+    "name": "Resgate",
+    "level": 5,
+    "school": "Conjuração",
+    "classes": [
+      "feiticeiro"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "36 metros",
+      "dm": 360
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você se teleporta para um espaço desocupado à sua vista no alcance. Uma criatura disposta a até 18 metros do espaço que você deixou também se teleporta para um espaço desocupado a até 1,5 metro do seu destino.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "resistencia",
     "name": "Resistência",
     "level": 0,
@@ -14941,6 +16213,56 @@
     "page": 330
   },
   {
+    "id": "sangue-vampirico",
+    "name": "Sangue Vampírico",
+    "level": 1,
+    "school": "Necromancia",
+    "classes": [
+      "paladino"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Durante a duração, seu máximo de Pontos de Vida aumenta em 10. Além disso, sempre que você recuperar Pontos de Vida, recupera 1d6 Pontos de Vida adicionais.",
+    "higher_levels": "A cura adicional aumenta em 1d6 para cada círculo de espaço de magia acima de 1.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": {
+      "id": "sangue-vampirico",
+      "name": "Sangue Vampírico",
+      "changes": [
+        {
+          "target": "hp.max.bonus",
+          "op": "add",
+          "value": "10",
+          "when": null
+        }
+      ],
+      "notes": "Também recupera 1d6 PV adicionais sempre que recuperar PV; aplique manualmente."
+    },
+    "page": 0
+  },
+  {
     "id": "santuario",
     "name": "Santuário",
     "level": 1,
@@ -15234,6 +16556,92 @@
     "heal": null,
     "effect": null,
     "page": 331
+  },
+  {
+    "id": "sigilo-de-chamas",
+    "name": "Sigilo de Chamas",
+    "level": 2,
+    "school": "Evocação",
+    "classes": [
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "27 metros",
+      "dm": 270
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você inscreve um sigilo no ar que aparece em uma criatura à sua vista e no alcance. O alvo faz uma salvaguarda de Constituição, sofrendo 2d8 pontos de dano Ígneo em caso de falha ou metade em caso de sucesso. Independentemente do resultado, o alvo irradia calor em uma Emanação de 3 metros a partir dele até o fim do seu próximo turno. No início do próximo turno do alvo, ele e cada criatura na Emanação devem ser bem-sucedidos em uma salvaguarda de Constituição ou sofrem 1d8 pontos de dano Ígneo.",
+    "higher_levels": "O dano (inicial e posterior) aumenta em 1d8 para cada círculo de espaço de magia acima de 2.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "con",
+    "damage": {
+      "dice": "2d8",
+      "dtype": "igneo",
+      "per_slot": "1d8",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "sigilo-de-correntes",
+    "name": "Sigilo de Correntes",
+    "level": 5,
+    "school": "Conjuração",
+    "classes": [
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "27 metros",
+      "dm": 270
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "1 rodada",
+      "concentration": false,
+      "rounds": 1
+    },
+    "text": "Um sigilo aparece em um ponto no chão à sua vista e no alcance, e então irrompe em uma Esfera de 6 metros de raio. Cada criatura na Esfera faz uma salvaguarda de Destreza. Em caso de falha, a criatura sofre 5d6 de dano de Energia, é puxada a até 3 metros em direção ao sigilo e fica com a condição Contido até o fim do seu próximo turno. Em caso de sucesso, a criatura sofre apenas metade do dano, e seu Deslocamento é reduzido em 3 metros até o fim do seu próximo turno.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "des",
+    "damage": {
+      "dice": "5d6",
+      "dtype": "energetico",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
   },
   {
     "id": "silencio",
@@ -15625,6 +17033,90 @@
     "heal": null,
     "effect": null,
     "page": 333
+  },
+  {
+    "id": "sopro-do-sonho",
+    "name": "Sopro do Sonho",
+    "level": 2,
+    "school": "Abjuração",
+    "classes": [
+      "feiticeiro"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você exala magia curativa verdejante. Cada criatura à sua escolha em um Cone de 4,5 metros recupera 2d6 Pontos de Vida.",
+    "higher_levels": "A cura aumenta em 2d6 para cada círculo de espaço de magia acima de 2.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": {
+      "dice": "2d6",
+      "per_slot": "2d6"
+    },
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "sopro-dos-eons",
+    "name": "Sopro dos Éons",
+    "level": 4,
+    "school": "Abjuração",
+    "classes": [
+      "feiticeiro"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Você invoca a magia da plumagem de bronze. Durante a duração, você ganha os seguintes benefícios. Feridas Temporais: quando você se move a até 1,5 metro de uma criatura, pode amaldiçoá-la até o início do seu próximo turno; enquanto amaldiçoada, na próxima vez que sofrer dano, ela sofre 1d10 de dano de Energia adicional, e a maldição termina. Uma criatura só pode ser amaldiçoada assim uma vez por turno. Asas: você brota asas espectrais nas costas, se ainda não tiver asas; ganha Deslocamento de Voo de 18 metros e pode pairar, e seu movimento não provoca Ataques de Oportunidade.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": {
+      "dice": "1d10",
+      "dtype": "energetico",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
   },
   {
     "id": "sugestao",
@@ -16109,6 +17601,49 @@
     "page": 336
   },
   {
+    "id": "tempestade-de-brasas",
+    "name": "Tempestade de Brasas",
+    "level": 4,
+    "school": "Evocação",
+    "classes": [
+      "feiticeiro"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Brasas incandescentes preenchem uma Esfera de 6 metros de raio centrada em um ponto à sua escolha no alcance. Cada criatura na Esfera faz uma salvaguarda de Constituição, sofrendo 6d8 de dano Ígneo em caso de falha ou metade em caso de sucesso. Criaturas e objetos inflamáveis na Esfera que não estejam sendo usados ou carregados começam a queimar, sofrendo 1d8 de dano Ígneo no início de cada um de seus turnos, em vez do dano normal de queimadura.",
+    "higher_levels": "O dano aumenta em 1d8 para cada círculo de espaço de magia acima de 4.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "con",
+    "damage": {
+      "dice": "6d8",
+      "dtype": "igneo",
+      "per_slot": "1d8",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "tempestade-de-fogo",
     "name": "Tempestade de Fogo",
     "level": 7,
@@ -16152,6 +17687,52 @@
     "heal": null,
     "effect": null,
     "page": 336
+  },
+  {
+    "id": "tempestade-de-ossos",
+    "name": "Tempestade de Ossos",
+    "level": 5,
+    "school": "Abjuração",
+    "classes": [
+      "paladino"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você conjura um turbilhão de ossos e entranhas ao seu redor. Você recupera 4d6 Pontos de Vida, e cada criatura em uma Emanação de 3 metros a partir de você faz uma salvaguarda de Constituição. O alvo sofre 4d8 pontos de dano Necrótico em caso de falha ou metade desse dano em caso de sucesso.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "con",
+    "damage": {
+      "dice": "4d8",
+      "dtype": "necrotico",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": {
+      "dice": "4d6",
+      "per_slot": null
+    },
+    "effect": null,
+    "page": 0
   },
   {
     "id": "tempestade-glacial",
@@ -16781,6 +18362,49 @@
     "page": 341
   },
   {
+    "id": "varredura-azul",
+    "name": "Varredura Azul",
+    "level": 6,
+    "school": "Evocação",
+    "classes": [
+      "feiticeiro"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "1 minuto",
+      "concentration": false,
+      "rounds": 10
+    },
+    "text": "Magia pura se espalha a partir de você em uma Emanação de 9 metros. Criaturas à sua escolha na Emanação fazem uma salvaguarda de Constituição. Em caso de falha, uma criatura sofre 7d8 de dano de Energia, e seu Deslocamento é reduzido em 6 metros durante a duração. Em caso de sucesso, o alvo sofre apenas metade do dano.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "con",
+    "damage": {
+      "dice": "7d8",
+      "dtype": "energetico",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "ver-o-invisivel",
     "name": "Ver o Invisível",
     "level": 2,
@@ -17185,6 +18809,47 @@
     "heal": null,
     "effect": null,
     "page": 343
+  },
+  {
+    "id": "voo-do-sonho",
+    "name": "Voo do Sonho",
+    "level": 5,
+    "school": "Abjuração",
+    "classes": [
+      "feiticeiro"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Você invoca a magia da plumagem verde. Durante a duração, você ganha os seguintes benefícios. Presença Curativa: quando você se move a até 1,5 metro de uma criatura, pode restaurar 5d4 Pontos de Vida a ela; uma criatura só pode recuperar esses Pontos de Vida uma vez por turno. Asas: você brota asas espectrais nas costas, se ainda não tiver asas; ganha Deslocamento de Voo de 18 metros e pode pairar, e seu movimento não provoca Ataques de Oportunidade.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": {
+      "dice": "5d4",
+      "per_slot": null
+    },
+    "effect": null,
+    "page": 0
   },
   {
     "id": "zombaria-perversa",

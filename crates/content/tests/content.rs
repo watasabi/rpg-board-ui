@@ -69,7 +69,10 @@ fn contagens() {
     assert_eq!(comp.conditions.len(), 15, "condições");
 
     let subclasses: usize = comp.classes.values().map(|c| c.subclasses.len()).sum();
-    assert_eq!(subclasses, 48, "subclasses (4 por classe x 12 classes)");
+    assert_eq!(
+        subclasses, 50,
+        "subclasses (4 por classe x 12 classes + Juramento da Lâmina de Ébano do Paladino e Caçador de Demônios do Guardião, de D&D: World of Warcraft)"
+    );
 
     let weapons = comp
         .items
@@ -94,21 +97,23 @@ fn contagens() {
 
     // Magias: o PHB 2024 pt-BR tem 391 magias (390 do catálogo verificado +
     // Animar Mortos, confirmada no texto e no índice do livro mas ausente do
-    // catálogo resumido em docs/regras/magias/catalogo.md).
-    assert_eq!(comp.spells.len(), 391, "magias");
+    // catálogo resumido em docs/regras/magias/catalogo.md), mais 39 magias
+    // novas de D&D: World of Warcraft (Cavaleiro da Morte, Caçador de
+    // Demônios, Evocador).
+    assert_eq!(comp.spells.len(), 430, "magias");
     let mut by_level: std::collections::BTreeMap<u8, usize> = Default::default();
     for spell in comp.spells.values() {
         *by_level.entry(spell.level).or_insert(0) += 1;
     }
     let expected: [(u8, usize); 10] = [
         (0, 34),
-        (1, 64),
-        (2, 63),
-        (3, 52),
-        (4, 41),
-        (5, 48),
-        (6, 34),
-        (7, 21),
+        (1, 76),
+        (2, 70),
+        (3, 59),
+        (4, 47),
+        (5, 53),
+        (6, 35),
+        (7, 22),
         (8, 18),
         (9, 16),
     ];

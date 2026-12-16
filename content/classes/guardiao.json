@@ -1047,6 +1047,132 @@
           "choices": []
         }
       ]
+    },
+    {
+      "id": "guardiao.cacador-de-demonios",
+      "name": "Caçador de Demônios (Demon Hunter)",
+      "summary": "Demon Hunter: poder fel e do Vazio contra a Legião Ardente, de D&D: World of Warcraft.",
+      "text": "Todos os caçadores de demônios do universo de Warcraft são elfos (elfos-sangrentos, elfos-da-noite ou elfos-do-vazio); confirme com o Mestre antes de jogar um de outra espécie.",
+      "features": [
+        {
+          "id": "guardiao.cacador-de-demonios.conjuracao",
+          "name": "Conjuração (Caçador de Demônios)",
+          "level": 1,
+          "text": "Você pode usar um Foco Arcano (não um Foco Druídico) como Foco de Conjuração para suas magias de Guardião.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.cacador-de-demonios.estilo-de-luta",
+          "name": "Estilo de Luta: Guerreiro do Vazio",
+          "level": 2,
+          "text": "Além das opções normais de Estilo de Luta (e da opção Guerreiro Druídico), você pode escolher Guerreiro do Vazio: aprende dois truques de Bruxo à sua escolha (Toque Arrepiante e Lasca Mental são recomendados). Os truques escolhidos contam como magias de Guardião para você, e Sabedoria é seu atributo de conjuração para eles. Sempre que ganhar um nível de Guardião, pode trocar um desses truques por outro truque de Bruxo.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.cacador-de-demonios.magias-3",
+          "name": "Magias do Caçador de Demônios",
+          "level": 3,
+          "text": "Arremessar Glaive sempre preparada (todas as especializações); escolha também uma coluna de especialização (Devorador, Havoc ou Vingança) para as magias adicionais sempre preparadas: Devorador ganha Consumir Alma; Havoc ganha Investida Fel; Vingança ganha Golpe Infernal.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "arremessar-glaive",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guardiao.cacador-de-demonios.fragmentos-de-alma",
+          "name": "Fragmentos de Alma",
+          "level": 3,
+          "text": "Ao completar um Descanso Longo, você ganha fragmentos de alma em número igual ao seu modificador de Sabedoria (mínimo de um); cada fragmento é um objeto Minúsculo em forma de cristal. Eles duram até você completar outro Descanso Longo, quando se desintegram. Se um efeito de fragmento de alma exigir salvaguarda, a CD é igual à sua CD de magia de Guardião. Pulo Duplo: gaste um fragmento para conjurar Queda de Pena ou Pulo sem gastar espaço de magia. Fenda da Alma: uma vez em cada turno, ao executar Atacar, gaste um fragmento e substitua um ataque por um turbilhão de energia de alma — cada criatura em uma Emanação de 3 metros a partir de você faz salvaguarda de Destreza, sofrendo dano Psíquico igual a 1d12 mais seu modificador de Sabedoria em caso de falha, e você recupera PV iguais ao seu modificador de Sabedoria. Quando um inimigo à sua vista a até 9 metros morre, pode usar uma Reação para recuperar um fragmento gasto. O número de fragmentos ganhos ao completar um Descanso Longo aumenta nos níveis de Guardião 13 (mod. Sabedoria + 1) e 17 (mod. Sabedoria + 2).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.cacador-de-demonios.visao-espectral",
+          "name": "Visão Espectral",
+          "level": 3,
+          "text": "Você tem Visão às Cegas com alcance de 3 metros.",
+          "grants": [
+            {
+              "kind": "sense",
+              "id": "visao-as-cegas",
+              "dm": 30
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guardiao.cacador-de-demonios.magias-5",
+          "name": "Magias do Caçador de Demônios",
+          "level": 5,
+          "text": "Sigilo de Chamas sempre preparada (todas as especializações); coluna de especialização: Devorador ganha Passo Nebuloso; Havoc ganha Raio Ocular; Vingança ganha Marca Flamejante.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "sigilo-de-chamas",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guardiao.cacador-de-demonios.tormento",
+          "name": "Tormento",
+          "level": 7,
+          "text": "Uma criatura marcada por sua magia Marca do Caçador tem Desvantagem em jogadas de ataque contra alvos que não sejam você. Além disso, uma vez por turno, ao acertar uma criatura marcada com uma jogada de ataque usando arma ou magia de Guardião, pode impor um destes efeitos: Aura da Dor: o alvo subtrai 1d4 da próxima salvaguarda que fizer antes do fim do seu próximo turno. Golpe do Caos: o alvo sofre 1d8 de dano Ígneo adicional.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.cacador-de-demonios.magias-9",
+          "name": "Magias do Caçador de Demônios",
+          "level": 9,
+          "text": "Metamorfose Demoníaca sempre preparada (todas as especializações); coluna de especialização: Devorador ganha Golpe de Arço; Havoc ganha Golpe de Arço; Vingança ganha Sigilo de Correntes.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "metamorfose-demoniaca",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guardiao.cacador-de-demonios.conhecimento-illidari",
+          "name": "Conhecimento Illidari",
+          "level": 11,
+          "text": "Nova maestria sobre as almas: Romper: gaste dois fragmentos de alma para conjurar Contramagia em resposta ao gatilho da magia, usando seu atributo de conjuração. Maestria do Warglaive: como uma Ação Bônus, gaste um fragmento de alma para conjurar Arremessar Glaive sem gastar espaço de magia.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.cacador-de-demonios.estilhacar-alma",
+          "name": "Estilhaçar Alma",
+          "level": 15,
+          "text": "Ao usar a opção Fenda da Alma de Fragmentos de Alma, o dano aumenta para 2d12 mais seu modificador de Sabedoria. Além disso, ao rolar Iniciativa, recupera um fragmento de alma se não tiver nenhum.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.cacador-de-demonios.visao-espectral-aprimorada",
+          "name": "Visão Espectral Aprimorada (substitui Sentidos Selvagens)",
+          "level": 18,
+          "text": "Substitui Sentidos Selvagens. Você tem Visão Verdadeira com alcance de 9 metros.",
+          "grants": [
+            {
+              "kind": "sense",
+              "id": "visao-verdadeira",
+              "dm": 90
+            }
+          ],
+          "choices": []
+        }
+      ]
     }
   ],
   "options": [

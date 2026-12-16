@@ -1219,6 +1219,179 @@
           "choices": []
         }
       ]
+    },
+    {
+      "id": "paladino.ebon-blade",
+      "name": "Juramento da Lâmina de Ébano (Cavaleiro da Morte)",
+      "summary": "Death Knight: magia rúnica negra e poder sobre a morte, de D&D: World of Warcraft.",
+      "text": "Este juramento altera várias características básicas do Paladino. Ignore Mãos Consagradas, Destruição do Paladino, Golpes Radiantes e Toque Restaurador da classe base: eles são substituídos pelas características abaixo. Seu tipo de criatura passa a ser Morto-vivo.",
+      "features": [
+        {
+          "id": "paladino.ebon-blade.golpe-do-coracao-gelado",
+          "name": "Golpe do Coração Gelado (substitui Mãos Consagradas)",
+          "level": 1,
+          "text": "Substitui Mãos Consagradas. Você ganha a habilidade de manipular energia negativa, com uma reserva de d8s igual a 1 + seu modificador de Carisma (mínimo de um dado). Como uma Ação Bônus, escolha uma criatura à sua vista a até 18 metros e force-a a uma salvaguarda de Constituição, gastando dados da reserva (no máximo um número de dados igual ao seu modificador de Carisma, mínimo um). Role os dados gastos: o alvo sofre dano Necrótico igual ao total em caso de falha, ou metade em caso de sucesso. Se o alvo for Morto-vivo, pode optar por fazê-lo recuperar Pontos de Vida iguais ao total rolado em vez de sofrer dano. A reserva se restaura por completo ao fim de um Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "paladino.ebon-blade.reserva-runica",
+                "name": "Reserva Rúnica (Golpe do Coração Gelado)",
+                "max": "max(1,1+@abl.car.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.ebon-blade.golpe-runico",
+          "name": "Golpe Rúnico (substitui Destruição do Paladino)",
+          "level": 2,
+          "text": "Substitui Destruição do Paladino. Você sempre tem Golpe Rúnico preparada. Pode conjurá-la uma vez sem gastar espaço de magia, recuperando essa possibilidade ao completar um Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "paladino.ebon-blade.golpe-runico",
+                "name": "Golpe Rúnico (uso gratuito)",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            },
+            {
+              "kind": "spell",
+              "spell_id": "golpe-runico",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.ebon-blade.magias-3",
+          "name": "Magias do Juramento da Lâmina de Ébano",
+          "level": 3,
+          "text": "Garra da Morte sempre preparada (todas as especializações).",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "garra-da-morte",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.ebon-blade.forjar-runas",
+          "name": "Forjar Runas",
+          "level": 3,
+          "text": "Ao completar um Descanso Longo, você pode inscrever uma das runas a seguir em uma arma corpo a corpo que esteja segurando (ou transferi-la para outra arma); ao subir de nível, pode trocar a runa inscrita. Sangue: ao inscrever esta runa, e sempre que completar um Descanso Longo com ela inscrita, ganha Pontos de Vida Temporários iguais ao seu modificador de Carisma mais seu nível de Paladino; enquanto empunha a arma com a runa, ganha esses PV temporários sempre que reduzir um inimigo a 0 PV. Gelo: enquanto empunha a arma com esta runa, o dano de suas armas, magias de Paladino e características de Paladino ignora Resistência a dano Gélido; quando realiza o ataque extra da propriedade Leve e acerta empunhando a arma, causa 1d4 de dano Gélido adicional. Profano: enquanto empunha a arma com esta runa, o dano de suas armas, magias de Paladino e características de Paladino ignora Resistência a dano Necrótico; se a arma tiver a propriedade Pesada, a primeira criatura que você acertar com ela em cada turno sofre dano Necrótico adicional igual ao seu modificador de Carisma (mínimo 1).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.ebon-blade.magias-5",
+          "name": "Magias do Juramento da Lâmina de Ébano",
+          "level": 5,
+          "text": "Morte e Decadência Rúnica sempre preparada (todas as especializações); Golpe Sanguessuga sempre preparada se a runa de Sangue estiver inscrita; Foice Glacial se a de Gelo; Golpe do Flagelo se a Profana.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "morte-e-decadencia-runica",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.ebon-blade.poder-runico",
+          "name": "Poder Rúnico",
+          "level": 3,
+          "text": "Logo após conjurar Golpe Rúnico, pode gastar 1 uso de Canalizar Divindade para um destes efeitos, de acordo com a runa inscrita: Sangue: recupera PV iguais ao dano Necrótico causado pelo Golpe Rúnico. Gelo: o alvo do Golpe Rúnico e cada inimigo em uma Emanação de 3 metros a partir dele sofrem 2d6 de dano Gélido. Profana: o alvo do Golpe Rúnico fica amaldiçoado até o fim do seu próximo turno; na próxima salvaguarda que fizer, subtrai 1d6 do resultado, e a maldição termina.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.ebon-blade.montaria-sombria",
+          "name": "Montaria Fiel (Cavaleiro da Morte)",
+          "level": 5,
+          "text": "Além dos benefícios de Montaria Fiel, ao conjurar Convocar Montaria sua Montaria Sobrenatural pode ser Morto-vivo. Uma montaria Morto-vivo causa dano Necrótico com sua ação de Investida Sobrenatural e ganha a Ação Bônus Passo Espectral (Apenas Morto-vivo; recarrega após um Descanso Longo): a montaria e o cavaleiro podem se mover através de outras criaturas e objetos neste turno como se fossem Terreno Difícil; ambos sofrem 1d10 de dano de Energia se terminarem o turno dentro de um objeto.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.ebon-blade.aura-da-resistencia-mortal",
+          "name": "Aura da Resistência Mortal",
+          "level": 7,
+          "text": "Você e aliados em sua Aura de Proteção têm Resistência a dano Gélido, Necrótico e Psíquico.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.ebon-blade.golpes-runicos",
+          "name": "Golpes Rúnicos (substitui Golpes Radiantes)",
+          "level": 11,
+          "text": "Substitui Golpes Radiantes. Ao acertar um alvo com uma jogada de ataque usando uma arma Corpo a Corpo ou um Ataque Desarmado, o alvo sofre 1d8 de dano Necrótico adicional.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.ebon-blade.golpe-melhorado",
+          "name": "Golpe do Coração Gelado Aprimorado (substitui Toque Restaurador)",
+          "level": 14,
+          "text": "Substitui Toque Restaurador. Ao usar Golpe do Coração Gelado para causar dano, o alvo sofre dano Necrótico adicional igual ao seu modificador de Carisma (mínimo 1), tenha ou não sucesso na salvaguarda. Se o alvo for Morto-vivo e você o fizer recuperar Pontos de Vida, ele recupera Pontos de Vida adicionais iguais ao seu nível de Paladino.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.ebon-blade.maestria-runica",
+          "name": "Maestria Rúnica",
+          "level": 15,
+          "text": "Você pode invocar o poder da runa inscrita em sua arma. Uma vez usada, só pode usar de novo após um Descanso Longo. Sangue: quando uma criatura à sua vista a até 3 metros é acertada por uma jogada de ataque, pode usar uma Reação para reduzir o dano sofrido pelo alvo em um valor igual ao seu nível de Paladino, perdendo então esse tanto de Pontos de Vida. Gelo: ao executar Atacar, pode substituir um ataque por uma exalação de magia de gelo em um Cone de 9 metros; cada criatura na área faz salvaguarda de Destreza contra sua CD de magia, sofrendo 8d6 de dano Gélido em caso de falha ou metade em caso de sucesso. Profana: ao conjurar Convocar Morto-vivo, pode torná-la sem Concentração (duração passa a 1 minuto); o Espírito Morto-vivo invocado ganha PV Temporários iguais ao seu nível de Paladino mais seu modificador de Carisma, e a primeira vez que acertar uma criatura em cada turno causa dano Necrótico adicional igual à metade do seu nível de Paladino (arredondado para cima).",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "paladino.ebon-blade.maestria-runica",
+                "name": "Maestria Rúnica",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.ebon-blade.aspecto-dos-cavaleiros",
+          "name": "Aspecto dos Cavaleiros",
+          "level": 20,
+          "text": "Como uma Ação Bônus, ganha os seguintes benefícios por 10 minutos ou até encerrá-los (sem gastar ação). Uma vez usada, só pode usar de novo após um Descanso Longo (ou gastando um espaço de magia de 5º círculo para recuperar o uso, sem gastar ação). Gerar Poder Rúnico: pode recuperar um uso de Maestria Rúnica gastando um espaço de 4º círculo (sem gastar ação). Forjar Runas: ao usar Poder Rúnico e Maestria Rúnica, pode escolher qualquer efeito, não apenas o correspondente à runa inscrita.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "paladino.ebon-blade.aspecto-dos-cavaleiros",
+                "name": "Aspecto dos Cavaleiros",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        }
+      ]
     }
   ],
   "options": [],
