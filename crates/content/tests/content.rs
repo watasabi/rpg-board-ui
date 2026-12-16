@@ -61,8 +61,8 @@ fn contagens() {
     assert_eq!(comp.classes.len(), 12, "classes");
     assert_eq!(
         comp.species.len(),
-        11,
-        "espécies (10 do PHB + Dracthyr de D&D: World of Warcraft)"
+        21,
+        "espécies (10 do PHB + 11 de D&D: World of Warcraft: Dracthyr, Draenei, Earthen, Forsaken, Goblin, Haranir, Pandaren, Tauren, Troll, Vulpera, Worgen)"
     );
     assert_eq!(comp.backgrounds.len(), 16, "antecedentes");
     assert_eq!(comp.feats.len(), 75, "talentos");
