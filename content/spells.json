@@ -1,5 +1,43 @@
 [
   {
+    "id": "abraco-entropico",
+    "name": "Abraço Entrópico",
+    "level": 1,
+    "school": "Necromancia",
+    "classes": [
+      "bruxo"
+    ],
+    "casting_time": {
+      "text": "Reação, que você realiza quando faz um Teste de d20 com Vantagem ou Desvantagem e tira o mesmo número nos dois dados",
+      "kind": "reaction",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "1 minuto",
+      "concentration": false,
+      "rounds": 10
+    },
+    "text": "Você é fortalecido pela essência do Vazio durante a duração, envolto em sombras e com uma aparência azul-escura ou arroxeada. Enquanto esse efeito durar, você ganha os seguintes benefícios. Calma Sobrenatural: você automaticamente tem sucesso em salvaguardas de Constituição para manter a Concentração. Manto Sombrio: você fica envolto em sombras, deixando seu espaço Levemente Obscurecido. Toque do Vazio: uma vez em cada um dos seus turnos, pode causar 1d4 de dano Necrótico adicional a uma criatura ao causar dano a ela, ou restaurar 1d4 Pontos de Vida adicionais a uma criatura ao curá-la.",
+    "higher_levels": "O dano ou a cura adicional do efeito Toque do Vazio aumenta em 1d4 para cada círculo de espaço de magia acima de 1.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "acalmar-emocoes",
     "name": "Acalmar Emoções",
     "level": 2,
@@ -14539,6 +14577,49 @@
     "heal": null,
     "effect": null,
     "page": 321
+  },
+  {
+    "id": "pulso-arcano",
+    "name": "Pulso Arcano",
+    "level": 0,
+    "school": "Evocação",
+    "classes": [
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "1 rodada",
+      "concentration": false,
+      "rounds": 1
+    },
+    "text": "Você cria um pulso de energia arcana em uma Emanação de 3 metros a partir de você. Cada criatura à sua escolha nessa área faz uma salvaguarda de Constituição. Em caso de falha, ela sofre 1d8 de dano de Energia, e seu Deslocamento é reduzido em 3 metros (no mínimo 0) até o fim do seu próximo turno.",
+    "higher_levels": null,
+    "cantrip_upgrade": "O dano aumenta em 1d8 quando você atinge os níveis 5 (2d8), 11 (3d8) e 17 (4d8).",
+    "attack": null,
+    "save": "con",
+    "damage": {
+      "dice": "1d8",
+      "dtype": "energetico",
+      "per_slot": null,
+      "cantrip_scaling": true
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
   },
   {
     "id": "purificar-alimentos-e-bebidas",

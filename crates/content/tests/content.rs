@@ -65,7 +65,11 @@ fn contagens() {
         "espécies (10 do PHB + 11 de D&D: World of Warcraft: Dracthyr, Draenei, Earthen, Forsaken, Goblin, Haranir, Pandaren, Tauren, Troll, Vulpera, Worgen)"
     );
     assert_eq!(comp.backgrounds.len(), 16, "antecedentes");
-    assert_eq!(comp.feats.len(), 75, "talentos");
+    assert_eq!(
+        comp.feats.len(),
+        78,
+        "talentos (75 do PHB + 3 de D&D: World of Warcraft: Herança Arathi, Filho do Mar, Vontade de Sobreviver)"
+    );
     assert_eq!(comp.conditions.len(), 15, "condições");
 
     let subclasses: usize = comp.classes.values().map(|c| c.subclasses.len()).sum();
@@ -97,17 +101,17 @@ fn contagens() {
 
     // Magias: o PHB 2024 pt-BR tem 391 magias (390 do catálogo verificado +
     // Animar Mortos, confirmada no texto e no índice do livro mas ausente do
-    // catálogo resumido em docs/regras/magias/catalogo.md), mais 39 magias
+    // catálogo resumido em docs/regras/magias/catalogo.md), mais 41 magias
     // novas de D&D: World of Warcraft (Cavaleiro da Morte, Caçador de
-    // Demônios, Evocador).
-    assert_eq!(comp.spells.len(), 430, "magias");
+    // Demônios, Evocador, Nightborne/Elfo do Vazio).
+    assert_eq!(comp.spells.len(), 432, "magias");
     let mut by_level: std::collections::BTreeMap<u8, usize> = Default::default();
     for spell in comp.spells.values() {
         *by_level.entry(spell.level).or_insert(0) += 1;
     }
     let expected: [(u8, usize); 10] = [
-        (0, 34),
-        (1, 76),
+        (0, 35),
+        (1, 77),
         (2, 70),
         (3, 59),
         (4, 47),

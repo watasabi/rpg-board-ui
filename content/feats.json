@@ -2341,5 +2341,73 @@
       }
     ],
     "choices": []
+  },
+  {
+    "id": "heranca-arathi",
+    "name": "Herança Arathi",
+    "category": "origin",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha de D&D: World of Warcraft; espécie Humano."
+    },
+    "repeatable": false,
+    "text": "Como descendente de humanos de Arathor e altos-elfos de Quel'Thalas, você ganha os seguintes benefícios: Ancestralidade Feérica: Vantagem em salvaguardas para evitar ou encerrar a condição Enfeitiçado. Resiliência Letárgica: ao falhar em uma salvaguarda para evitar ou encerrar a condição Inconsciente, pode ter sucesso em vez disso. Usos: 1 · Recupera: a cada 1d4 Descansos Longos.",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "filho-do-mar",
+    "name": "Filho do Mar",
+    "category": "origin",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha de D&D: World of Warcraft; espécie Humano."
+    },
+    "repeatable": false,
+    "text": "Como um Kul Tiran, você ganha os seguintes benefícios: Fôlego Duradouro: pode prender a respiração por um número de minutos igual a 2 + seu modificador de Constituição (mínimo de 1 minuto). Nascido do Oceano: você tem Deslocamento de Natação igual ao seu Deslocamento.",
+    "grants": [
+      {
+        "kind": "passive",
+        "effect": {
+          "id": "filho-do-mar",
+          "name": "Filho do Mar",
+          "changes": [
+            {
+              "target": "speed.swim",
+              "op": "set",
+              "value": "@speed.walk.base",
+              "when": null
+            }
+          ],
+          "notes": "Fôlego Duradouro (prender a respiração por 2 + mod. Constituição minutos, mín. 1) não é automatizado."
+        }
+      }
+    ],
+    "choices": []
+  },
+  {
+    "id": "vontade-de-sobreviver",
+    "name": "Vontade de Sobreviver",
+    "category": "origin",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha de D&D: World of Warcraft; espécie Humano."
+    },
+    "repeatable": false,
+    "text": "Enquanto tiver a condição Incapacitado mas não a condição Inconsciente, você pode recorrer ao orgulhoso legado de Stormwind ou Stromgarde para ignorar a condição Incapacitado no seu turno. Se fizer isso, ganha 1 nível de Exaustão.",
+    "grants": [],
+    "choices": []
   }
 ]

@@ -1,221 +1,3346 @@
 [
-{"id":"aasimar","name":"Aasimar","creature_type":"Humanoide","sizes":["medio","pequeno"],"speed_dm":90,"lineages":[],"features":[
-{"id":"aasimar.resistencia-celestial","name":"Resistência Celestial","level":1,"text":"Resistência a dano Necrótico e Radiante.","grants":[{"kind":"passive","effect":{"id":"aasimar.resistencia-celestial","name":"Resistência Celestial","changes":[{"target":"resist.necrotico","op":"grant","value":""},{"target":"resist.radiante","op":"grant","value":""}],"notes":null}}],"choices":[]},
-{"id":"aasimar.visao-no-escuro","name":"Visão no Escuro","level":1,"text":"Visão no escuro de 18 m.","grants":[{"kind":"sense","id":"visao-no-escuro","dm":180}],"choices":[]},
-{"id":"aasimar.maos-curativas","name":"Mãos Curativas","level":1,"text":"Ação Usar Magia: toque em criatura e restaure PV igual à soma de d4 × BP. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"resource","def":{"id":"aasimar.maos-curativas","name":"Mãos Curativas","max":"1","recovery":{"long":"all"}}}],"choices":[]},
-{"id":"aasimar.portador-da-luz","name":"Portador da Luz","level":1,"text":"Você conhece o truque Luz. O atributo de conjuração para ele é Carisma.","grants":[{"kind":"spell","spell_id":"luz","always_prepared":true}],"choices":[]},
-{"id":"aasimar.revelacao-celestial","name":"Revelação Celestial","level":3,"text":"Ação Bônus, dura 1 minuto. Escolha uma forma: **Asas Celestiais** (Deslocamento de Voo igual ao Deslocamento), **Manto Necrótico** (criaturas não aliadas a 3 m fazem salvaguarda de Carisma ou ficam Amedrontadas até o fim do próximo turno delas) ou **Transfiguração Radiante** (Luz Plena em 3 m e Meia-luz +3 m; no fim do turno de cada criatura a 3 m, dano Radiante igual ao BP). Enquanto dura, você causa dano extra de 1×/turno igual ao BP (Necrótico com Manto Necrótico; Radiante com as outras formas). Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"resource","def":{"id":"aasimar.revelacao-celestial","name":"Revelação Celestial","max":"1","recovery":{"long":"all"}}}],"choices":[{"id":"aasimar.revelacao-celestial","label":"Forma da Revelação Celestial","count":"1","options":{"kind":"ids","ids_kind":"revelacao-celestial","ids":["asas-celestiais","manto-necrotico","transfiguracao-radiante"]}}]}
-]},
-{"id":"anao","name":"Anão","creature_type":"Humanoide","sizes":["medio"],"speed_dm":90,"lineages":[],"features":[
-{"id":"anao.visao-no-escuro","name":"Visão no Escuro","level":1,"text":"Visão no escuro de 36 m.","grants":[{"kind":"sense","id":"visao-no-escuro","dm":360}],"choices":[]},
-{"id":"anao.resistencia-ana","name":"Resistência Anã","level":1,"text":"Resistência a dano Venenoso. Vantagem em salvaguardas contra a condição Envenenado.","grants":[{"kind":"passive","effect":{"id":"anao.resistencia-ana","name":"Resistência Anã","changes":[{"target":"resist.venenoso","op":"grant","value":""}],"notes":"Vantagem em salvaguardas contra a condição Envenenado."}}],"choices":[]},
-{"id":"anao.tenacidade-ana","name":"Tenacidade Anã","level":1,"text":"Seu PV máximo aumenta em 1 por nível (retroativo ao obter este traço).","grants":[{"kind":"passive","effect":{"id":"anao.tenacidade-ana","name":"Tenacidade Anã","changes":[{"target":"hp.max.bonus","op":"add","value":"@level"}],"notes":null}}],"choices":[]},
-{"id":"anao.conhecimento-de-pedras","name":"Conhecimento de Pedras","level":1,"text":"Ação Bônus: Sismiconsciência 18 m por 10 minutos, em contato com superfície de pedra. Usos: BP · Recupera: Descanso Longo.","grants":[{"kind":"resource","def":{"id":"anao.conhecimento-de-pedras","name":"Conhecimento de Pedras","max":"@prof","recovery":{"long":"all"}}}],"choices":[]}
-]},
-{"id":"draconato","name":"Draconato","creature_type":"Humanoide","sizes":["medio"],"speed_dm":90,"lineages":[
-{"id":"draconato.azul","name":"Azul","features":[{"id":"draconato.azul.heranca","name":"Herança Dracônica (Azul)","level":1,"text":"Dano do tipo Elétrico. Resistência a dano Elétrico.","grants":[{"kind":"passive","effect":{"id":"draconato.azul.heranca","name":"Herança Dracônica (Azul)","changes":[{"target":"resist.eletrico","op":"grant","value":""}],"notes":null}}],"choices":[]}]},
-{"id":"draconato.bronze","name":"Bronze","features":[{"id":"draconato.bronze.heranca","name":"Herança Dracônica (Bronze)","level":1,"text":"Dano do tipo Elétrico. Resistência a dano Elétrico.","grants":[{"kind":"passive","effect":{"id":"draconato.bronze.heranca","name":"Herança Dracônica (Bronze)","changes":[{"target":"resist.eletrico","op":"grant","value":""}],"notes":null}}],"choices":[]}]},
-{"id":"draconato.branco","name":"Branco","features":[{"id":"draconato.branco.heranca","name":"Herança Dracônica (Branco)","level":1,"text":"Dano do tipo Gélido. Resistência a dano Gélido.","grants":[{"kind":"passive","effect":{"id":"draconato.branco.heranca","name":"Herança Dracônica (Branco)","changes":[{"target":"resist.gelido","op":"grant","value":""}],"notes":null}}],"choices":[]}]},
-{"id":"draconato.cobre","name":"Cobre","features":[{"id":"draconato.cobre.heranca","name":"Herança Dracônica (Cobre)","level":1,"text":"Dano do tipo Ácido. Resistência a dano Ácido.","grants":[{"kind":"passive","effect":{"id":"draconato.cobre.heranca","name":"Herança Dracônica (Cobre)","changes":[{"target":"resist.acido","op":"grant","value":""}],"notes":null}}],"choices":[]}]},
-{"id":"draconato.latao","name":"Latão","features":[{"id":"draconato.latao.heranca","name":"Herança Dracônica (Latão)","level":1,"text":"Dano do tipo Ígneo. Resistência a dano Ígneo.","grants":[{"kind":"passive","effect":{"id":"draconato.latao.heranca","name":"Herança Dracônica (Latão)","changes":[{"target":"resist.igneo","op":"grant","value":""}],"notes":null}}],"choices":[]}]},
-{"id":"draconato.negro","name":"Negro","features":[{"id":"draconato.negro.heranca","name":"Herança Dracônica (Negro)","level":1,"text":"Dano do tipo Ácido. Resistência a dano Ácido.","grants":[{"kind":"passive","effect":{"id":"draconato.negro.heranca","name":"Herança Dracônica (Negro)","changes":[{"target":"resist.acido","op":"grant","value":""}],"notes":null}}],"choices":[]}]},
-{"id":"draconato.ouro","name":"Ouro","features":[{"id":"draconato.ouro.heranca","name":"Herança Dracônica (Ouro)","level":1,"text":"Dano do tipo Ígneo. Resistência a dano Ígneo.","grants":[{"kind":"passive","effect":{"id":"draconato.ouro.heranca","name":"Herança Dracônica (Ouro)","changes":[{"target":"resist.igneo","op":"grant","value":""}],"notes":null}}],"choices":[]}]},
-{"id":"draconato.prata","name":"Prata","features":[{"id":"draconato.prata.heranca","name":"Herança Dracônica (Prata)","level":1,"text":"Dano do tipo Gélido. Resistência a dano Gélido.","grants":[{"kind":"passive","effect":{"id":"draconato.prata.heranca","name":"Herança Dracônica (Prata)","changes":[{"target":"resist.gelido","op":"grant","value":""}],"notes":null}}],"choices":[]}]},
-{"id":"draconato.verde","name":"Verde","features":[{"id":"draconato.verde.heranca","name":"Herança Dracônica (Verde)","level":1,"text":"Dano do tipo Venenoso. Resistência a dano Venenoso.","grants":[{"kind":"passive","effect":{"id":"draconato.verde.heranca","name":"Herança Dracônica (Verde)","changes":[{"target":"resist.venenoso","op":"grant","value":""}],"notes":null}}],"choices":[]}]},
-{"id":"draconato.vermelho","name":"Vermelho","features":[{"id":"draconato.vermelho.heranca","name":"Herança Dracônica (Vermelho)","level":1,"text":"Dano do tipo Ígneo. Resistência a dano Ígneo.","grants":[{"kind":"passive","effect":{"id":"draconato.vermelho.heranca","name":"Herança Dracônica (Vermelho)","changes":[{"target":"resist.igneo","op":"grant","value":""}],"notes":null}}],"choices":[]}]}
-],"features":[
-{"id":"draconato.heranca-dracônica","name":"Herança Dracônica","level":1,"text":"Escolha uma cor (linhagem). Ela define o tipo de dano da sua Herança Dracônica e a sua Resistência a dano. Cor: Azul/Bronze = Elétrico; Branco/Prata = Gélido; Negro/Cobre = Ácido; Ouro/Latão/Vermelho = Ígneo; Verde = Venenoso.","grants":[],"choices":[]},
-{"id":"draconato.visao-no-escuro","name":"Visão no Escuro","level":1,"text":"Visão no escuro de 18 m.","grants":[{"kind":"sense","id":"visao-no-escuro","dm":180}],"choices":[]},
-{"id":"draconato.ataque-de-sopro","name":"Ataque de Sopro","level":1,"text":"Ao executar a ação Atacar, substitua um dos ataques por um Cone de 4,5 m ou Linha de 9 m × 1,5 m. Salvaguarda de Destreza (CD = 8 + mod Con + BP): falha causa 1d10 de dano do tipo da Herança (2d10 no nível 5, 3d10 no nível 11, 4d10 no nível 17); sucesso causa metade. Usos: BP · Recupera: Descanso Longo.","grants":[{"kind":"resource","def":{"id":"draconato.ataque-de-sopro","name":"Ataque de Sopro","max":"@prof","recovery":{"long":"all"}}}],"choices":[]},
-{"id":"draconato.voo-draconico","name":"Voo Dracônico","level":5,"text":"Ação Bônus, dura 10 minutos: Deslocamento de Voo igual ao Deslocamento. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"resource","def":{"id":"draconato.voo-draconico","name":"Voo Dracônico","max":"1","recovery":{"long":"all"}}},{"kind":"toggle","effect":{"id":"draconato.voo-draconico","name":"Voo Dracônico","changes":[{"target":"speed.fly","op":"add","value":"@speed.walk.base"}],"notes":null},"cost":["draconato.voo-draconico",1]}],"choices":[]}
-]},
-{"id":"dracthyr","name":"Dracthyr","creature_type":"Dragão","sizes":["medio"],"speed_dm":90,"lineages":[],"features":[
-{"id":"dracthyr.visao-no-escuro","name":"Visão no Escuro","level":1,"text":"Visão no escuro de 18 m.","grants":[{"kind":"sense","id":"visao-no-escuro","dm":180}],"choices":[]},
-{"id":"dracthyr.asas-planadoras","name":"Asas Planadoras","level":1,"text":"Na forma natural, sem a condição Incapacitado: ao cair, desconte até 30 m da distância da queda para calcular o dano, e mova-se até 60 cm na horizontal para cada 30 cm que descer.","grants":[],"choices":[]},
-{"id":"dracthyr.armamento-natural","name":"Armamento Natural","level":1,"text":"Na forma natural, suas asas e cauda são armas poderosas. Ação Bônus: use-as para um Ataque Desarmado de Empurrar.","grants":[],"choices":[]},
-{"id":"dracthyr.semblante","name":"Semblante","level":1,"text":"Ação de Magia: transforme-se numa forma humanoide (seu semblante) ou volte à forma natural. O semblante tem a aparência que você escolheu ao criar o personagem (cor, altura, peso, cabelo); a mudança não altera roupas, equipamento ou estatísticas de jogo.","grants":[],"choices":[]},
-{"id":"dracthyr.voo-dracthyr","name":"Voo Dracthyr","level":5,"text":"Ação Bônus, dura 10 minutos: Deslocamento de Voo igual ao Deslocamento. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"resource","def":{"id":"dracthyr.voo-dracthyr","name":"Voo Dracthyr","max":"1","recovery":{"long":"all"}}},{"kind":"toggle","effect":{"id":"dracthyr.voo-dracthyr","name":"Voo Dracthyr","changes":[{"target":"speed.fly","op":"add","value":"@speed.walk.base"}],"notes":null},"cost":["dracthyr.voo-dracthyr",1]}],"choices":[]}
-]},
-{"id":"draenei","name":"Draenei","creature_type":"Humanoide","sizes":["medio"],"speed_dm":90,"lineages":[
-{"id":"draenei.draenei","name":"Draenei","features":[
-{"id":"draenei.draenei.linhagem","name":"Linhagem Eredar (Draenei)","level":1,"text":"Resistência a dano Necrótico. Você conhece o truque Acudir os Moribundos.","grants":[{"kind":"passive","effect":{"id":"draenei.draenei.linhagem","name":"Linhagem Eredar (Draenei)","changes":[{"target":"resist.necrotico","op":"grant","value":""}],"notes":null}},{"kind":"spell","spell_id":"acudir-os-moribundos","always_prepared":true}],"choices":[]},
-{"id":"draenei.draenei.magia-3","name":"Magia da Linhagem (Draenei)","level":3,"text":"Você sempre tem Palavra Curativa preparada.","grants":[{"kind":"spell","spell_id":"palavra-curativa","always_prepared":true}],"choices":[]},
-{"id":"draenei.draenei.magia-5","name":"Magia da Linhagem (Draenei)","level":5,"text":"Você sempre tem Oração de Cura preparada.","grants":[{"kind":"spell","spell_id":"oracao-de-cura","always_prepared":true}],"choices":[]}
-]},
-{"id":"draenei.krokul","name":"Krokul","features":[
-{"id":"draenei.krokul.linhagem","name":"Linhagem Eredar (Krokul)","level":1,"text":"Resistência a dano Venenoso. Você conhece o truque Rajada de Veneno.","grants":[{"kind":"passive","effect":{"id":"draenei.krokul.linhagem","name":"Linhagem Eredar (Krokul)","changes":[{"target":"resist.venenoso","op":"grant","value":""}],"notes":null}},{"kind":"spell","spell_id":"rajada-de-veneno","always_prepared":true}],"choices":[]},
-{"id":"draenei.krokul.magia-3","name":"Magia da Linhagem (Krokul)","level":3,"text":"Você sempre tem Raio Nauseante preparada.","grants":[{"kind":"spell","spell_id":"raio-nauseante","always_prepared":true}],"choices":[]},
-{"id":"draenei.krokul.magia-5","name":"Magia da Linhagem (Krokul)","level":5,"text":"Você sempre tem Paralisar Pessoa preparada.","grants":[{"kind":"spell","spell_id":"paralisar-pessoa","always_prepared":true}],"choices":[]}
-]},
-{"id":"draenei.lightforged","name":"Draenei Forjado pela Luz","features":[
-{"id":"draenei.lightforged.linhagem","name":"Linhagem Eredar (Forjado pela Luz)","level":1,"text":"Resistência a dano Radiante. Você conhece o truque Chama Sagrada.","grants":[{"kind":"passive","effect":{"id":"draenei.lightforged.linhagem","name":"Linhagem Eredar (Forjado pela Luz)","changes":[{"target":"resist.radiante","op":"grant","value":""}],"notes":null}},{"kind":"spell","spell_id":"chama-sagrada","always_prepared":true}],"choices":[]},
-{"id":"draenei.lightforged.magia-3","name":"Magia da Linhagem (Forjado pela Luz)","level":3,"text":"Você sempre tem Raio Guia preparada.","grants":[{"kind":"spell","spell_id":"raio-guia","always_prepared":true}],"choices":[]},
-{"id":"draenei.lightforged.magia-5","name":"Magia da Linhagem (Forjado pela Luz)","level":5,"text":"Você sempre tem Auxílio preparada.","grants":[{"kind":"spell","spell_id":"auxilio","always_prepared":true}],"choices":[]}
-]},
-{"id":"draenei.manari","name":"Man'ari","features":[
-{"id":"draenei.manari.linhagem","name":"Linhagem Eredar (Man'ari)","level":1,"text":"Resistência a dano Ígneo. Você conhece o truque Raio de Fogo.","grants":[{"kind":"passive","effect":{"id":"draenei.manari.linhagem","name":"Linhagem Eredar (Man'ari)","changes":[{"target":"resist.igneo","op":"grant","value":""}],"notes":null}},{"kind":"spell","spell_id":"raio-de-fogo","always_prepared":true}],"choices":[]},
-{"id":"draenei.manari.magia-3","name":"Magia da Linhagem (Man'ari)","level":3,"text":"Você sempre tem Repreensão Diabólica preparada.","grants":[{"kind":"spell","spell_id":"repreensao-diabolica","always_prepared":true}],"choices":[]},
-{"id":"draenei.manari.magia-5","name":"Magia da Linhagem (Man'ari)","level":5,"text":"Você sempre tem Escuridão preparada.","grants":[{"kind":"spell","spell_id":"escuridao","always_prepared":true}],"choices":[]}
-]}
-],"features":[
-{"id":"draenei.visao-no-escuro","name":"Visão no Escuro","level":1,"text":"Visão no escuro de 18 m.","grants":[{"kind":"sense","id":"visao-no-escuro","dm":180}],"choices":[]},
-{"id":"draenei.linhagem-eredar","name":"Linhagem Eredar","level":1,"text":"Escolha uma linhagem: Draenei, Krokul, Draenei Forjado pela Luz ou Man'ari. Inteligência, Sabedoria ou Carisma é seu atributo de conjuração para as magias da linhagem (escolha ao selecionar a espécie).","grants":[],"choices":[]},
-{"id":"draenei.presenca-heroica","name":"Presença Heroica","level":1,"text":"Ao conjurar uma magia concedida pela Linhagem Eredar, se não tiver Inspiração Heroica, você a ganha. Só pode ganhar Inspiração Heroica assim uma vez, recuperando a possibilidade ao completar um Descanso Curto ou Longo.","grants":[],"choices":[]}
-]},
-{"id":"earthen","name":"Earthen","creature_type":"Humanoide","sizes":["medio"],"speed_dm":90,"lineages":[],"features":[
-{"id":"earthen.investida-de-azerite","name":"Investida de Azerite","level":1,"text":"Ao executar Atacar, pode substituir um dos ataques por uma explosão de energia de Azerita num Cone de 4,5 m. Cada criatura à sua escolha no Cone recupera 1d10 PV. As demais fazem salvaguarda de Destreza (CD = 8 + Bônus de Proficiência + mod. Constituição): falha causa 1d10 de dano Radiante, sucesso causa metade. O dado de cura e de dano aumenta para 2d10 no nível 5, 3d10 no nível 11 e 4d10 no nível 17. Usos: Bônus de Proficiência · Recupera: Descanso Longo.","grants":[{"kind":"resource","def":{"id":"earthen.investida-de-azerite","name":"Investida de Azerite","max":"@prof","recovery":{"long":"all"}}}],"choices":[]},
-{"id":"earthen.visao-no-escuro","name":"Visão no Escuro","level":1,"text":"Visão no escuro de 36 m.","grants":[{"kind":"sense","id":"visao-no-escuro","dm":360}],"choices":[]},
-{"id":"earthen.resiliencia-da-terra","name":"Resiliência da Terra","level":1,"text":"Resistência a dano Venenoso. Vantagem em salvaguardas para evitar ou encerrar a condição Envenenado.","grants":[{"kind":"passive","effect":{"id":"earthen.resiliencia-da-terra","name":"Resiliência da Terra","changes":[{"target":"resist.venenoso","op":"grant","value":""}],"notes":"Vantagem em salvaguardas contra a condição Envenenado."}}],"choices":[]},
-{"id":"earthen.ingestao-de-minerais","name":"Ingestão de Minerais","level":1,"text":"Você não sofre Exaustão por desnutrição.","grants":[],"choices":[]},
-{"id":"earthen.contemplacao-silenciosa","name":"Contemplação Silenciosa","level":1,"text":"Ao gastar Dados de Vida para recuperar PV após um Descanso Curto, recupera 1 PV adicional por dado gasto.","grants":[],"choices":[]}
-]},
-{"id":"elfo","name":"Elfo","creature_type":"Humanoide","sizes":["medio"],"speed_dm":90,"lineages":[
-{"id":"elfo.alto-elfo","name":"Alto Elfo","features":[
-{"id":"elfo.alto-elfo.prestidigitacao-arcana","name":"Prestidigitação Arcana","level":1,"text":"Você conhece o truque Prestidigitação Arcana. Pode trocá-lo por outro truque de Mago a cada Descanso Longo.","grants":[{"kind":"spell","spell_id":"prestidigitacao-arcana","always_prepared":true}],"choices":[]},
-{"id":"elfo.alto-elfo.detectar-magia","name":"Detectar Magia","level":3,"text":"Você conhece Detectar Magia. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"spell","spell_id":"detectar-magia","always_prepared":true},{"kind":"resource","def":{"id":"elfo.alto-elfo.detectar-magia","name":"Detectar Magia","max":"1","recovery":{"long":"all"}}}],"choices":[]},
-{"id":"elfo.alto-elfo.passo-nebuloso","name":"Passo Nebuloso","level":5,"text":"Você conhece Passo Nebuloso. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"spell","spell_id":"passo-nebuloso","always_prepared":true},{"kind":"resource","def":{"id":"elfo.alto-elfo.passo-nebuloso","name":"Passo Nebuloso","max":"1","recovery":{"long":"all"}}}],"choices":[]}
-]},
-{"id":"elfo.drow","name":"Drow","features":[
-{"id":"elfo.drow.visao-no-escuro","name":"Visão no Escuro Superior","level":1,"text":"Visão no escuro de 36 m (substitui a visão no escuro de 18 m da espécie).","grants":[{"kind":"sense","id":"visao-no-escuro","dm":360}],"choices":[]},
-{"id":"elfo.drow.luzes-dancantes","name":"Luzes Dançantes","level":1,"text":"Você conhece o truque Luzes Dançantes.","grants":[{"kind":"spell","spell_id":"luzes-dancantes","always_prepared":true}],"choices":[]},
-{"id":"elfo.drow.fogo-das-fadas","name":"Fogo das Fadas","level":3,"text":"Você conhece Fogo das Fadas. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"spell","spell_id":"fogo-das-fadas","always_prepared":true},{"kind":"resource","def":{"id":"elfo.drow.fogo-das-fadas","name":"Fogo das Fadas","max":"1","recovery":{"long":"all"}}}],"choices":[]},
-{"id":"elfo.drow.escuridao","name":"Escuridão","level":5,"text":"Você conhece Escuridão. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"spell","spell_id":"escuridao","always_prepared":true},{"kind":"resource","def":{"id":"elfo.drow.escuridao","name":"Escuridão","max":"1","recovery":{"long":"all"}}}],"choices":[]}
-]},
-{"id":"elfo.elfo-silvestre","name":"Elfo Silvestre","features":[
-{"id":"elfo.elfo-silvestre.deslocamento","name":"Deslocamento Élfico","level":1,"text":"Deslocamento de 10,5 m.","grants":[{"kind":"passive","effect":{"id":"elfo.elfo-silvestre.deslocamento","name":"Deslocamento Élfico","changes":[{"target":"speed.walk","op":"add","value":"15"}],"notes":null}}],"choices":[]},
-{"id":"elfo.elfo-silvestre.arte-druidica","name":"Arte Druídica","level":1,"text":"Você conhece um truque de Druida à sua escolha.","grants":[],"choices":[{"id":"elfo.elfo-silvestre.arte-druidica","label":"Truque de Druida (Arte Druídica)","count":"1","options":{"kind":"spells","list_class":"druida","max_level":0,"cantrips":true}}]},
-{"id":"elfo.elfo-silvestre.passos-largos","name":"Passos Largos","level":3,"text":"Você conhece Passos Largos. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"spell","spell_id":"passos-largos","always_prepared":true},{"kind":"resource","def":{"id":"elfo.elfo-silvestre.passos-largos","name":"Passos Largos","max":"1","recovery":{"long":"all"}}}],"choices":[]},
-{"id":"elfo.elfo-silvestre.passos-sem-rastro","name":"Passos Sem Rastro","level":5,"text":"Você conhece Passos Sem Rastro. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"spell","spell_id":"passo-sem-rastro","always_prepared":true},{"kind":"resource","def":{"id":"elfo.elfo-silvestre.passos-sem-rastro","name":"Passos Sem Rastro","max":"1","recovery":{"long":"all"}}}],"choices":[]}
-]}
-],"features":[
-{"id":"elfo.ancestralidade-feerica","name":"Ancestralidade Feérica","level":1,"text":"Vantagem em salvaguardas contra a condição Enfeitiçado.","grants":[],"choices":[]},
-{"id":"elfo.sentidos-agucados","name":"Sentidos Aguçados","level":1,"text":"Você tem proficiência em uma perícia à escolha: Intuição, Percepção ou Sobrevivência.","grants":[],"choices":[{"id":"elfo.sentidos-agucados","label":"Sentidos Aguçados","count":"1","options":{"kind":"skills","skills":["intuicao","percepcao","sobrevivencia"]}}]},
-{"id":"elfo.transe","name":"Transe","level":1,"text":"4 horas de transe substituem 8 horas de Descanso Longo.","grants":[],"choices":[]},
-{"id":"elfo.visao-no-escuro","name":"Visão no Escuro","level":1,"text":"Visão no escuro de 18 m.","grants":[{"kind":"sense","id":"visao-no-escuro","dm":180}],"choices":[]},
-{"id":"elfo.linhagem-elfica","name":"Linhagem Élfica","level":1,"text":"Escolha uma linhagem. Suas magias de linhagem usam um atributo de conjuração à escolha entre Inteligência, Sabedoria e Carisma.","grants":[],"choices":[{"id":"elfo.linhagem-elfica","label":"Atributo de conjuração da linhagem","count":"1","options":{"kind":"abilities","abilities":["int","sab","car"]}}]}
-]},
-{"id":"forsaken","name":"Forsaken","creature_type":"Morto-vivo","sizes":["medio","pequeno"],"speed_dm":90,"lineages":[],"features":[
-{"id":"forsaken.visao-no-escuro","name":"Visão no Escuro","level":1,"text":"Visão no escuro de 18 m.","grants":[{"kind":"sense","id":"visao-no-escuro","dm":180}],"choices":[]},
-{"id":"forsaken.resistencia-mortal","name":"Resistência Mortal","level":1,"text":"Resistência a dano Necrótico.","grants":[{"kind":"passive","effect":{"id":"forsaken.resistencia-mortal","name":"Resistência Mortal","changes":[{"target":"resist.necrotico","op":"grant","value":""}],"notes":null}}],"choices":[]},
-{"id":"forsaken.eterno","name":"Eterno","level":1,"text":"Você não sofre Exaustão por desidratação, desnutrição ou asfixia. Não precisa dormir, e magia não pode colocá-lo para dormir. Pode completar um Descanso Longo em 4 horas se passar esse tempo inativo e imóvel, mantendo a consciência.","grants":[],"choices":[]},
-{"id":"forsaken.toque-da-sepultura","name":"Toque da Sepultura","level":1,"text":"Ao causar dano a uma criatura, role d4s em número igual ao seu Bônus de Proficiência: a criatura sofre dano Necrótico extra igual ao total, e você recupera PV iguais a esse dano. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"resource","def":{"id":"forsaken.toque-da-sepultura","name":"Toque da Sepultura","max":"1","recovery":{"long":"all"}}}],"choices":[]},
-{"id":"forsaken.vontade-dos-renegados","name":"Vontade dos Renegados","level":1,"text":"Vantagem em salvaguardas para evitar ou encerrar as condições Enfeitiçado ou Amedrontado.","grants":[],"choices":[]}
-]},
-{"id":"gnomo","name":"Gnomo","creature_type":"Humanoide","sizes":["pequeno"],"speed_dm":90,"lineages":[
-{"id":"gnomo.gnomo-das-rochas","name":"Gnomo das Rochas","features":[
-{"id":"gnomo.gnomo-das-rochas.prestidigitacao-arcana","name":"Prestidigitação Arcana","level":1,"text":"Você conhece o truque Prestidigitação Arcana.","grants":[{"kind":"spell","spell_id":"prestidigitacao-arcana","always_prepared":true}],"choices":[]},
-{"id":"gnomo.gnomo-das-rochas.reparar","name":"Reparar","level":1,"text":"Você conhece o truque Reparar.","grants":[{"kind":"spell","spell_id":"reparar","always_prepared":true}],"choices":[]},
-{"id":"gnomo.gnomo-das-rochas.dispositivos-mecanicos","name":"Dispositivos Mecânicos","level":1,"text":"Usando ferramentas de artesão, cria dispositivos mecânicos minúsculos (CA 5, 1 PV) por 10 minutos, conjurando Prestidigitação Arcana. Máximo de 3 dispositivos ao mesmo tempo; cada um se desfaz em 8 horas ou ao ser desmontado (ação Usar Objeto).","grants":[],"choices":[]}
-]},
-{"id":"gnomo.gnomo-do-bosque","name":"Gnomo do Bosque","features":[
-{"id":"gnomo.gnomo-do-bosque.ilusao-menor","name":"Ilusão Menor","level":1,"text":"Você conhece o truque Ilusão Menor.","grants":[{"kind":"spell","spell_id":"ilusao-menor","always_prepared":true}],"choices":[]},
-{"id":"gnomo.gnomo-do-bosque.falar-com-animais","name":"Falar com Animais","level":1,"text":"Você sempre tem a magia Falar com Animais preparada, conjurável 1× sem espaço por Descanso Longo (ou com espaço de magia). Usos: BP · Recupera: Descanso Longo.","grants":[{"kind":"spell","spell_id":"falar-com-animais","always_prepared":true},{"kind":"resource","def":{"id":"gnomo.gnomo-do-bosque.falar-com-animais","name":"Falar com Animais","max":"@prof","recovery":{"long":"all"}}}],"choices":[]}
-]}
-],"features":[
-{"id":"gnomo.visao-no-escuro","name":"Visão no Escuro","level":1,"text":"Visão no escuro de 18 m.","grants":[{"kind":"sense","id":"visao-no-escuro","dm":180}],"choices":[]},
-{"id":"gnomo.astucia-de-gnomo","name":"Astúcia de Gnomo","level":1,"text":"Vantagem em salvaguardas de Inteligência, Sabedoria e Carisma.","grants":[{"kind":"passive","effect":{"id":"gnomo.astucia-de-gnomo","name":"Astúcia de Gnomo","changes":[{"target":"save.int.adv","op":"grant","value":""},{"target":"save.sab.adv","op":"grant","value":""},{"target":"save.car.adv","op":"grant","value":""}],"notes":null}}],"choices":[]},
-{"id":"gnomo.linhagem-gnomica","name":"Linhagem Gnômica","level":1,"text":"Escolha uma linhagem: Gnomo das Rochas ou Gnomo do Bosque.","grants":[],"choices":[]}
-]},
-{"id":"goblin","name":"Goblin","creature_type":"Humanoide","sizes":["pequeno"],"speed_dm":90,"lineages":[],"features":[
-{"id":"goblin.visao-no-escuro","name":"Visão no Escuro","level":1,"text":"Visão no escuro de 18 m.","grants":[{"kind":"sense","id":"visao-no-escuro","dm":180}],"choices":[]},
-{"id":"goblin.ancestralidade-feerica","name":"Ancestralidade Feérica","level":1,"text":"Vantagem em salvaguardas para evitar ou encerrar a condição Enfeitiçado.","grants":[],"choices":[]},
-{"id":"goblin.furia-do-pequeno","name":"Fúria do Pequeno","level":1,"text":"Ao causar dano com um ataque ou magia a uma criatura de tamanho maior que o seu, pode causar dano extra igual ao seu Bônus de Proficiência, do mesmo tipo do dano causado. No máximo uma vez por turno. Usos: Bônus de Proficiência · Recupera: Descanso Longo.","grants":[{"kind":"resource","def":{"id":"goblin.furia-do-pequeno","name":"Fúria do Pequeno","max":"@prof","recovery":{"long":"all"}}}],"choices":[]},
-{"id":"goblin.fuga-agil","name":"Fuga Ágil","level":1,"text":"Pode executar a ação Desengajar ou Esconder como Ação Bônus em cada um dos seus turnos.","grants":[],"choices":[]}
-]},
-{"id":"golias","name":"Golias","creature_type":"Humanoide","sizes":["medio"],"speed_dm":105,"lineages":[
-{"id":"golias.gigante-da-colina","name":"Gigante da Colina","features":[{"id":"golias.gigante-da-colina.tombo-da-colina","name":"Tombo da Colina","level":1,"text":"Ao acertar uma criatura Grande ou menor, ela fica Caída.","grants":[],"choices":[]}]},
-{"id":"golias.gigante-da-pedra","name":"Gigante da Pedra","features":[{"id":"golias.gigante-da-pedra.resistencia-da-pedra","name":"Resistência da Pedra","level":1,"text":"Reação: ao sofrer dano, reduza-o em 1d12 + mod Con.","grants":[],"choices":[]}]},
-{"id":"golias.gigante-da-tempestade","name":"Gigante da Tempestade","features":[{"id":"golias.gigante-da-tempestade.trovao-da-tempestade","name":"Trovão da Tempestade","level":1,"text":"Reação: 1d8 de dano Trovejante a criatura a 18 m que causou dano a você.","grants":[],"choices":[]}]},
-{"id":"golias.gigante-das-nuvens","name":"Gigante das Nuvens","features":[{"id":"golias.gigante-das-nuvens.salto-da-nuvem","name":"Salto da Nuvem","level":1,"text":"Ação Bônus: teleporte de 9 m.","grants":[],"choices":[]}]},
-{"id":"golias.gigante-de-fogo","name":"Gigante de Fogo","features":[{"id":"golias.gigante-de-fogo.queimadura-de-fogo","name":"Queimadura de Fogo","level":1,"text":"Ao acertar, causa 1d10 de dano Ígneo adicional.","grants":[],"choices":[]}]},
-{"id":"golias.gigante-do-gelo","name":"Gigante do Gelo","features":[{"id":"golias.gigante-do-gelo.arrepio-do-gelo","name":"Arrepio do Gelo","level":1,"text":"Ao acertar, causa 1d6 de dano Gélido adicional; o alvo tem Deslocamento −3 m até o seu próximo turno.","grants":[],"choices":[]}]}
-],"features":[
-{"id":"golias.ancestralidade-gigante","name":"Ancestralidade Gigante","level":1,"text":"Escolha uma linhagem de gigante. Usos: BP · Recupera: Descanso Longo.","grants":[{"kind":"resource","def":{"id":"golias.ancestralidade-gigante","name":"Ancestralidade Gigante","max":"@prof","recovery":{"long":"all"}}}],"choices":[]},
-{"id":"golias.forma-grande","name":"Forma Grande","level":5,"text":"Ação Bônus, dura 10 minutos: Vantagem em testes de Força e +3 m de Deslocamento. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"resource","def":{"id":"golias.forma-grande","name":"Forma Grande","max":"1","recovery":{"long":"all"}}},{"kind":"toggle","effect":{"id":"golias.forma-grande","name":"Forma Grande","changes":[{"target":"speed.walk","op":"add","value":"30"},{"target":"check.for.adv","op":"grant","value":""}],"notes":null},"cost":["golias.forma-grande",1]}],"choices":[]},
-{"id":"golias.porte-poderoso","name":"Porte Poderoso","level":1,"text":"Vantagem para encerrar a condição Imobilizado. Conta como um tamanho maior para capacidade de carga.","grants":[],"choices":[]}
-]},
-{"id":"haranir","name":"Haranir","creature_type":"Humanoide","sizes":["medio"],"speed_dm":90,"lineages":[],"features":[
-{"id":"haranir.visao-no-escuro","name":"Visão no Escuro","level":1,"text":"Visão no escuro de 36 m.","grants":[{"kind":"sense","id":"visao-no-escuro","dm":360}],"choices":[]},
-{"id":"haranir.dadiva-das-arvores-do-mundo","name":"Dádiva das Árvores do Mundo","level":1,"text":"Proficiência nas perícias Natureza e Sobrevivência.","grants":[{"kind":"skill_prof","skill":"natureza"},{"kind":"skill_prof","skill":"sobrevivencia"}],"choices":[]},
-{"id":"haranir.magia-haranir-1","name":"Magia Haranir","level":1,"text":"Você conhece os truques Arte Druídica e Chicote de Espinhos. Inteligência, Sabedoria ou Carisma é seu atributo de conjuração para eles (escolha ao selecionar a espécie).","grants":[{"kind":"spell","spell_id":"arte-druidica","always_prepared":true},{"kind":"spell","spell_id":"chicote-de-espinhos","always_prepared":true}],"choices":[]},
-{"id":"haranir.magia-haranir-3","name":"Magia Haranir","level":3,"text":"Você sempre tem Emaranhar preparada. Pode conjurá-la uma vez sem gastar espaço de magia, recuperando essa habilidade ao completar um Descanso Longo; também pode conjurá-la usando espaços de magia normalmente.","grants":[{"kind":"spell","spell_id":"emaranhar","always_prepared":true}],"choices":[]},
-{"id":"haranir.magia-haranir-5","name":"Magia Haranir","level":5,"text":"Você sempre tem Crescer Espinhos preparada, com o mesmo funcionamento da Magia Haranir de nível 3.","grants":[{"kind":"spell","spell_id":"crescer-espinhos","always_prepared":true}],"choices":[]}
-]},
-{"id":"humano","name":"Humano","creature_type":"Humanoide","sizes":["medio","pequeno"],"speed_dm":90,"lineages":[],"features":[
-{"id":"humano.eficiente","name":"Eficiente","level":1,"text":"Ao completar um Descanso Longo, você recebe Inspiração Heroica.","grants":[],"choices":[]},
-{"id":"humano.habil","name":"Hábil","level":1,"text":"Você tem proficiência em uma perícia à escolha.","grants":[],"choices":[{"id":"humano.habil","label":"Perícia de Hábil","count":"1","options":{"kind":"any_skill"}}]},
-{"id":"humano.versatil","name":"Versátil","level":1,"text":"Você recebe um talento de Origem à escolha.","grants":[],"choices":[{"id":"humano.versatil","label":"Talento de Origem (Versátil)","count":"1","options":{"kind":"feats","category":"origin","max_level_prereq":null}}]}
-]},
-{"id":"orc","name":"Orc","creature_type":"Humanoide","sizes":["medio"],"speed_dm":90,"lineages":[],"features":[
-{"id":"orc.visao-no-escuro","name":"Visão no Escuro","level":1,"text":"Visão no escuro de 36 m.","grants":[{"kind":"sense","id":"visao-no-escuro","dm":360}],"choices":[]},
-{"id":"orc.pico-de-adrenalina","name":"Pico de Adrenalina","level":1,"text":"Ação Bônus: Correr e ganhar PV Temporários igual ao BP. Usos: BP · Recupera: Descanso Curto ou Longo.","grants":[{"kind":"resource","def":{"id":"orc.pico-de-adrenalina","name":"Pico de Adrenalina","max":"@prof","recovery":{"short":"all","long":"all"}}}],"choices":[]},
-{"id":"orc.vigor-implacavel","name":"Vigor Implacável","level":1,"text":"Ao cair a 0 PV sem morrer imediatamente, você fica com 1 PV. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"resource","def":{"id":"orc.vigor-implacavel","name":"Vigor Implacável","max":"1","recovery":{"long":"all"}}}],"choices":[]}
-]},
-{"id":"pandaren","name":"Pandaren","creature_type":"Humanoide","sizes":["medio"],"speed_dm":90,"lineages":[],"features":[
-{"id":"pandaren.saltitante","name":"Saltitante","level":1,"text":"Resistência a dano Contundente de quedas.","grants":[],"choices":[]},
-{"id":"pandaren.visao-no-escuro","name":"Visão no Escuro","level":1,"text":"Visão no escuro de 18 m.","grants":[{"kind":"sense","id":"visao-no-escuro","dm":180}],"choices":[]},
-{"id":"pandaren.paz-interior","name":"Paz Interior","level":1,"text":"Ao gastar Dados de Vida para recuperar PV após um Descanso Curto, recupera 1 PV adicional por dado gasto.","grants":[],"choices":[]},
-{"id":"pandaren.palma-tremula","name":"Palma Trêmula","level":1,"text":"Ao acertar uma criatura com um ataque corpo a corpo no seu turno, seu movimento não provoca Ataques de Oportunidade dessa criatura até o fim do turno.","grants":[],"choices":[]}
-]},
-{"id":"pequenino","name":"Pequenino","creature_type":"Humanoide","sizes":["pequeno"],"speed_dm":90,"lineages":[],"features":[
-{"id":"pequenino.corajoso","name":"Corajoso","level":1,"text":"Vantagem em salvaguardas contra a condição Amedrontado.","grants":[],"choices":[]},
-{"id":"pequenino.agilidade-pequenina","name":"Agilidade Pequenina","level":1,"text":"Você pode se mover pelo espaço de criaturas de tamanho pelo menos um maior que o seu.","grants":[],"choices":[]},
-{"id":"pequenino.sorte","name":"Sorte","level":1,"text":"Quando rolar 1 natural em d20, pode rolar o dado novamente e usar o novo resultado.","grants":[],"choices":[]},
-{"id":"pequenino.furtividade-natural","name":"Furtividade Natural","level":1,"text":"Você pode se Esconder atrás de criatura de tamanho pelo menos um maior que o seu.","grants":[],"choices":[]}
-]},
-{"id":"tauren","name":"Tauren","creature_type":"Humanoide","sizes":["medio"],"speed_dm":90,"lineages":[
-{"id":"tauren.mulgore","name":"Tauren de Mulgore","features":[{"id":"tauren.mulgore.patada-de-guerra","name":"Linhagem Tauren (Mulgore)","level":1,"text":"Ao executar Atacar, pode substituir um dos ataques por uma pisada mágica no chão (não pode usar se estiver Caído, voando, escalando ou nadando): criaturas à sua escolha numa Emanação de 1,5 m a partir de você fazem salvaguarda de Constituição (CD = 8 + Bônus de Proficiência + mod. Força, Constituição ou Sabedoria, à escolha) ou ficam Atordoadas até o fim do seu turno atual.","grants":[],"choices":[]}]},
-{"id":"tauren.highmountain","name":"Tauren das Altimontanhas","features":[{"id":"tauren.highmountain.investida","name":"Linhagem Tauren (Altimontanhas)","level":1,"text":"Ação: mova-se até seu Deslocamento sem provocar Ataques de Oportunidade, podendo atravessar o espaço de outras criaturas. Cada criatura Média ou menor cujo espaço você entra faz salvaguarda de Força (mesma CD da linhagem) ou sofre dano Contundente igual ao Bônus de Proficiência + mod. Força e fica Caída. Só uma vez por turno por criatura.","grants":[],"choices":[]}]},
-{"id":"tauren.taunka","name":"Taunka","features":[{"id":"tauren.taunka.pele-grossa","name":"Linhagem Tauren (Taunka)","level":1,"text":"+1 na CA. Resistência a dano Gélido.","grants":[{"kind":"passive","effect":{"id":"tauren.taunka.pele-grossa","name":"Pele Grossa Taunka","changes":[{"target":"ac.bonus","op":"add","value":"1"},{"target":"resist.gelido","op":"grant","value":""}],"notes":null}}],"choices":[]}]}
-],"features":[
-{"id":"tauren.chifres","name":"Chifres","level":1,"text":"Seus chifres são armas naturais poderosas: ao acertar com Ataque Desarmado, pode causar dano Perfurante igual a 1d6 + mod. Força em vez do dano normal.","grants":[],"choices":[]},
-{"id":"tauren.investida-cornada","name":"Investida Cornada","level":1,"text":"Logo após executar a ação Disparada e mover pelo menos 6 m, pode fazer um Ataque Desarmado como Ação Bônus.","grants":[],"choices":[]},
-{"id":"tauren.chifres-martelantes","name":"Chifres Martelantes","level":1,"text":"Logo após acertar uma criatura com ataque corpo a corpo na ação Atacar, pode usar Ação Bônus para empurrá-la com um Ataque Desarmado a até 3 m de distância (em vez de 1,5 m), se ela estiver a até 1,5 m de você.","grants":[],"choices":[]},
-{"id":"tauren.linhagem-tauren","name":"Linhagem Tauren","level":1,"text":"Escolha uma linhagem: Tauren de Mulgore, Tauren das Altimontanhas ou Taunka.","grants":[],"choices":[]}
-]},
-{"id":"tiferino","name":"Tiferino","creature_type":"Humanoide","sizes":["medio","pequeno"],"speed_dm":90,"lineages":[
-{"id":"tiferino.abissal","name":"Abissal","features":[
-{"id":"tiferino.abissal.resistencia","name":"Resistência Abissal","level":1,"text":"Resistência a dano Venenoso.","grants":[{"kind":"passive","effect":{"id":"tiferino.abissal.resistencia","name":"Resistência Abissal","changes":[{"target":"resist.venenoso","op":"grant","value":""}],"notes":null}}],"choices":[]},
-{"id":"tiferino.abissal.rajada-de-veneno","name":"Rajada de Veneno","level":1,"text":"Você conhece Rajada de Veneno. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"spell","spell_id":"rajada-de-veneno","always_prepared":true},{"kind":"resource","def":{"id":"tiferino.abissal.rajada-de-veneno","name":"Rajada de Veneno","max":"1","recovery":{"long":"all"}}}],"choices":[]},
-{"id":"tiferino.abissal.raio-nauseante","name":"Raio Nauseante","level":3,"text":"Você conhece Raio Nauseante. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"spell","spell_id":"raio-nauseante","always_prepared":true},{"kind":"resource","def":{"id":"tiferino.abissal.raio-nauseante","name":"Raio Nauseante","max":"1","recovery":{"long":"all"}}}],"choices":[]},
-{"id":"tiferino.abissal.paralisar-pessoa","name":"Paralisar Pessoa","level":5,"text":"Você conhece Paralisar Pessoa. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"spell","spell_id":"paralisar-pessoa","always_prepared":true},{"kind":"resource","def":{"id":"tiferino.abissal.paralisar-pessoa","name":"Paralisar Pessoa","max":"1","recovery":{"long":"all"}}}],"choices":[]}
-]},
-{"id":"tiferino.ctonico","name":"Ctônico","features":[
-{"id":"tiferino.ctonico.resistencia","name":"Resistência Ctônica","level":1,"text":"Resistência a dano Necrótico.","grants":[{"kind":"passive","effect":{"id":"tiferino.ctonico.resistencia","name":"Resistência Ctônica","changes":[{"target":"resist.necrotico","op":"grant","value":""}],"notes":null}}],"choices":[]},
-{"id":"tiferino.ctonico.toque-necrotico","name":"Toque Necrótico","level":1,"text":"Você conhece Toque Necrótico. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"spell","spell_id":"toque-necrotico","always_prepared":true},{"kind":"resource","def":{"id":"tiferino.ctonico.toque-necrotico","name":"Toque Necrótico","max":"1","recovery":{"long":"all"}}}],"choices":[]},
-{"id":"tiferino.ctonico.vitalidade-vazia","name":"Vitalidade Vazia","level":3,"text":"Você conhece Vitalidade Vazia. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"spell","spell_id":"vitalidade-vazia","always_prepared":true},{"kind":"resource","def":{"id":"tiferino.ctonico.vitalidade-vazia","name":"Vitalidade Vazia","max":"1","recovery":{"long":"all"}}}],"choices":[]},
-{"id":"tiferino.ctonico.raio-do-enfraquecimento","name":"Raio do Enfraquecimento","level":5,"text":"Você conhece Raio do Enfraquecimento. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"spell","spell_id":"raio-do-enfraquecimento","always_prepared":true},{"kind":"resource","def":{"id":"tiferino.ctonico.raio-do-enfraquecimento","name":"Raio do Enfraquecimento","max":"1","recovery":{"long":"all"}}}],"choices":[]}
-]},
-{"id":"tiferino.infernal","name":"Infernal","features":[
-{"id":"tiferino.infernal.resistencia","name":"Resistência Infernal","level":1,"text":"Resistência a dano Ígneo.","grants":[{"kind":"passive","effect":{"id":"tiferino.infernal.resistencia","name":"Resistência Infernal","changes":[{"target":"resist.igneo","op":"grant","value":""}],"notes":null}}],"choices":[]},
-{"id":"tiferino.infernal.raio-de-fogo","name":"Raio de Fogo","level":1,"text":"Você conhece Raio de Fogo. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"spell","spell_id":"raio-de-fogo","always_prepared":true},{"kind":"resource","def":{"id":"tiferino.infernal.raio-de-fogo","name":"Raio de Fogo","max":"1","recovery":{"long":"all"}}}],"choices":[]},
-{"id":"tiferino.infernal.repreensao-diabolica","name":"Repreensão Diabólica","level":3,"text":"Você conhece Repreensão Diabólica. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"spell","spell_id":"repreensao-diabolica","always_prepared":true},{"kind":"resource","def":{"id":"tiferino.infernal.repreensao-diabolica","name":"Repreensão Diabólica","max":"1","recovery":{"long":"all"}}}],"choices":[]},
-{"id":"tiferino.infernal.escuridao","name":"Escuridão","level":5,"text":"Você conhece Escuridão. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.","grants":[{"kind":"spell","spell_id":"escuridao","always_prepared":true},{"kind":"resource","def":{"id":"tiferino.infernal.escuridao","name":"Escuridão","max":"1","recovery":{"long":"all"}}}],"choices":[]}
-]}
-],"features":[
-{"id":"tiferino.visao-no-escuro","name":"Visão no Escuro","level":1,"text":"Visão no escuro de 18 m.","grants":[{"kind":"sense","id":"visao-no-escuro","dm":180}],"choices":[]},
-{"id":"tiferino.presenca-sobrenatural","name":"Presença Sobrenatural","level":1,"text":"Você conhece o truque Taumaturgia.","grants":[{"kind":"spell","spell_id":"taumaturgia","always_prepared":true}],"choices":[]},
-{"id":"tiferino.legado-infero","name":"Legado Ínfero","level":1,"text":"Escolha um legado: Abissal, Ctônico ou Infernal. Suas magias de linhagem usam um atributo de conjuração à escolha entre Inteligência, Sabedoria e Carisma.","grants":[],"choices":[{"id":"tiferino.legado-infero","label":"Atributo de conjuração do legado","count":"1","options":{"kind":"abilities","abilities":["int","sab","car"]}}]}
-]},
-{"id":"troll","name":"Troll","creature_type":"Humanoide","sizes":["medio"],"speed_dm":90,"lineages":[
-{"id":"troll.amani","name":"Troll Amani","features":[{"id":"troll.amani.inspiracao","name":"Linhagem Troll (Amani)","level":1,"text":"Sempre que gastar Inspiração Heroica, recupera 1 Dado de Vida gasto.","grants":[],"choices":[]}]},
-{"id":"troll.darkspear","name":"Troll Darkspear","features":[{"id":"troll.darkspear.corrida","name":"Linhagem Troll (Darkspear)","level":1,"text":"Ao executar a ação Disparada, Terreno Difícil de gelo, entulho, neve ou vegetação não custa movimento extra até o fim do turno.","grants":[],"choices":[]}]},
-{"id":"troll.zandalari","name":"Troll Zandalari","features":[{"id":"troll.zandalari.sorte","name":"Linhagem Troll (Zandalari)","level":1,"text":"Se tirar 1 num Teste de d20, ganha Inspiração Heroica no fim do turno atual.","grants":[],"choices":[]}]}
-],"features":[
-{"id":"troll.frenesi-ensanguentado","name":"Frenesi Ensanguentado","level":1,"text":"Enquanto Ensanguentado, tem Vantagem em jogadas de ataque.","grants":[],"choices":[]},
-{"id":"troll.visao-no-escuro","name":"Visão no Escuro","level":1,"text":"Visão no escuro de 18 m.","grants":[{"kind":"sense","id":"visao-no-escuro","dm":180}],"choices":[]},
-{"id":"troll.cura-trollesca","name":"Cura Trollesca","level":1,"text":"Ao gastar Dados de Vida para recuperar PV após um Descanso Curto, cada dado recupera o valor máximo + mod. Constituição, em vez de ser rolado.","grants":[],"choices":[]},
-{"id":"troll.linhagem-troll","name":"Linhagem Troll","level":1,"text":"Escolha uma linhagem: Troll Amani, Troll Darkspear ou Troll Zandalari.","grants":[],"choices":[]}
-]},
-{"id":"vulpera","name":"Vulpera","creature_type":"Humanoide","sizes":["pequeno"],"speed_dm":90,"lineages":[],"features":[
-{"id":"vulpera.visao-no-escuro","name":"Visão no Escuro","level":1,"text":"Visão no escuro de 18 m.","grants":[{"kind":"sense","id":"visao-no-escuro","dm":180}],"choices":[]},
-{"id":"vulpera.resistencia-ao-fogo","name":"Resistência ao Fogo","level":1,"text":"Resistência a dano Ígneo.","grants":[{"kind":"passive","effect":{"id":"vulpera.resistencia-ao-fogo","name":"Resistência ao Fogo","changes":[{"target":"resist.igneo","op":"grant","value":""}],"notes":null}}],"choices":[]},
-{"id":"vulpera.faro-para-encrenca","name":"Faro para Encrenca","level":1,"text":"A primeira vez que sofrer dano depois de rolar Iniciativa, reduz o dano sofrido em um valor igual ao seu nível (mínimo 0).","grants":[],"choices":[]},
-{"id":"vulpera.agilidade-vulpera","name":"Agilidade Vulpera","level":1,"text":"Pode se mover através do espaço de qualquer criatura de tamanho maior que o seu, mas não pode parar nesse espaço.","grants":[],"choices":[]}
-]},
-{"id":"worgen","name":"Worgen","creature_type":"Humanoide","sizes":["medio"],"speed_dm":90,"lineages":[],"features":[
-{"id":"worgen.forma-sombria","name":"Forma Sombria","level":1,"text":"Ação Bônus: transforme-se numa aparência mais bestial por 1 minuto (ou até reverter como Ação Bônus). Ao entrar na forma, ganha PV temporários iguais a 2× seu Bônus de Proficiência. Enquanto transformado: Deslocamento +3 m; pode usar Reação para se mover até 3 m quando uma criatura termina o turno a até 1,5 m de você, sem provocar Ataques de Oportunidade; Resistência a dano Necrótico. Usos: Bônus de Proficiência · Recupera: Descanso Longo.","grants":[{"kind":"resource","def":{"id":"worgen.forma-sombria","name":"Forma Sombria","max":"@prof","recovery":{"long":"all"}}},{"kind":"toggle","effect":{"id":"worgen.forma-sombria","name":"Forma Sombria","changes":[{"target":"speed.walk","op":"add","value":"30"},{"target":"resist.necrotico","op":"grant","value":""}],"notes":"PV temporários de 2× Bônus de Proficiência e a Reação de movimento extra não são automatizados; aplique manualmente ao ativar."},"cost":["worgen.forma-sombria",1]}],"choices":[]},
-{"id":"worgen.visao-no-escuro","name":"Visão no Escuro","level":1,"text":"Visão no escuro de 18 m.","grants":[{"kind":"sense","id":"visao-no-escuro","dm":180}],"choices":[]},
-{"id":"worgen.mudanca-instintiva","name":"Mudança Instintiva","level":1,"text":"Ao rolar Iniciativa com pelo menos um uso de Forma Sombria disponível, pode usá-la imediatamente para se transformar, sem gastar ação.","grants":[],"choices":[]}
-]}
+  {
+    "id": "aasimar",
+    "name": "Aasimar",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio",
+      "pequeno"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "aasimar.resistencia-celestial",
+        "name": "Resistência Celestial",
+        "level": 1,
+        "text": "Resistência a dano Necrótico e Radiante.",
+        "grants": [
+          {
+            "kind": "passive",
+            "effect": {
+              "id": "aasimar.resistencia-celestial",
+              "name": "Resistência Celestial",
+              "changes": [
+                {
+                  "target": "resist.necrotico",
+                  "op": "grant",
+                  "value": ""
+                },
+                {
+                  "target": "resist.radiante",
+                  "op": "grant",
+                  "value": ""
+                }
+              ],
+              "notes": null
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "aasimar.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "aasimar.maos-curativas",
+        "name": "Mãos Curativas",
+        "level": 1,
+        "text": "Ação Usar Magia: toque em criatura e restaure PV igual à soma de d4 × BP. Usos: 1 · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "aasimar.maos-curativas",
+              "name": "Mãos Curativas",
+              "max": "1",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "aasimar.portador-da-luz",
+        "name": "Portador da Luz",
+        "level": 1,
+        "text": "Você conhece o truque Luz. O atributo de conjuração para ele é Carisma.",
+        "grants": [
+          {
+            "kind": "spell",
+            "spell_id": "luz",
+            "always_prepared": true
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "aasimar.revelacao-celestial",
+        "name": "Revelação Celestial",
+        "level": 3,
+        "text": "Ação Bônus, dura 1 minuto. Escolha uma forma: **Asas Celestiais** (Deslocamento de Voo igual ao Deslocamento), **Manto Necrótico** (criaturas não aliadas a 3 m fazem salvaguarda de Carisma ou ficam Amedrontadas até o fim do próximo turno delas) ou **Transfiguração Radiante** (Luz Plena em 3 m e Meia-luz +3 m; no fim do turno de cada criatura a 3 m, dano Radiante igual ao BP). Enquanto dura, você causa dano extra de 1×/turno igual ao BP (Necrótico com Manto Necrótico; Radiante com as outras formas). Usos: 1 · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "aasimar.revelacao-celestial",
+              "name": "Revelação Celestial",
+              "max": "1",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "aasimar.revelacao-celestial",
+            "label": "Forma da Revelação Celestial",
+            "count": "1",
+            "options": {
+              "kind": "ids",
+              "ids_kind": "revelacao-celestial",
+              "ids": [
+                "asas-celestiais",
+                "manto-necrotico",
+                "transfiguracao-radiante"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anao",
+    "name": "Anão",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "anao.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 36 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 360
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "anao.resistencia-ana",
+        "name": "Resistência Anã",
+        "level": 1,
+        "text": "Resistência a dano Venenoso. Vantagem em salvaguardas contra a condição Envenenado.",
+        "grants": [
+          {
+            "kind": "passive",
+            "effect": {
+              "id": "anao.resistencia-ana",
+              "name": "Resistência Anã",
+              "changes": [
+                {
+                  "target": "resist.venenoso",
+                  "op": "grant",
+                  "value": ""
+                }
+              ],
+              "notes": "Vantagem em salvaguardas contra a condição Envenenado."
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "anao.tenacidade-ana",
+        "name": "Tenacidade Anã",
+        "level": 1,
+        "text": "Seu PV máximo aumenta em 1 por nível (retroativo ao obter este traço).",
+        "grants": [
+          {
+            "kind": "passive",
+            "effect": {
+              "id": "anao.tenacidade-ana",
+              "name": "Tenacidade Anã",
+              "changes": [
+                {
+                  "target": "hp.max.bonus",
+                  "op": "add",
+                  "value": "@level"
+                }
+              ],
+              "notes": null
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "anao.conhecimento-de-pedras",
+        "name": "Conhecimento de Pedras",
+        "level": 1,
+        "text": "Ação Bônus: Sismiconsciência 18 m por 10 minutos, em contato com superfície de pedra. Usos: BP · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "anao.conhecimento-de-pedras",
+              "name": "Conhecimento de Pedras",
+              "max": "@prof",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "draconato",
+    "name": "Draconato",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio"
+    ],
+    "speed_dm": 90,
+    "lineages": [
+      {
+        "id": "draconato.azul",
+        "name": "Azul",
+        "features": [
+          {
+            "id": "draconato.azul.heranca",
+            "name": "Herança Dracônica (Azul)",
+            "level": 1,
+            "text": "Dano do tipo Elétrico. Resistência a dano Elétrico.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "draconato.azul.heranca",
+                  "name": "Herança Dracônica (Azul)",
+                  "changes": [
+                    {
+                      "target": "resist.eletrico",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "draconato.bronze",
+        "name": "Bronze",
+        "features": [
+          {
+            "id": "draconato.bronze.heranca",
+            "name": "Herança Dracônica (Bronze)",
+            "level": 1,
+            "text": "Dano do tipo Elétrico. Resistência a dano Elétrico.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "draconato.bronze.heranca",
+                  "name": "Herança Dracônica (Bronze)",
+                  "changes": [
+                    {
+                      "target": "resist.eletrico",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "draconato.branco",
+        "name": "Branco",
+        "features": [
+          {
+            "id": "draconato.branco.heranca",
+            "name": "Herança Dracônica (Branco)",
+            "level": 1,
+            "text": "Dano do tipo Gélido. Resistência a dano Gélido.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "draconato.branco.heranca",
+                  "name": "Herança Dracônica (Branco)",
+                  "changes": [
+                    {
+                      "target": "resist.gelido",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "draconato.cobre",
+        "name": "Cobre",
+        "features": [
+          {
+            "id": "draconato.cobre.heranca",
+            "name": "Herança Dracônica (Cobre)",
+            "level": 1,
+            "text": "Dano do tipo Ácido. Resistência a dano Ácido.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "draconato.cobre.heranca",
+                  "name": "Herança Dracônica (Cobre)",
+                  "changes": [
+                    {
+                      "target": "resist.acido",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "draconato.latao",
+        "name": "Latão",
+        "features": [
+          {
+            "id": "draconato.latao.heranca",
+            "name": "Herança Dracônica (Latão)",
+            "level": 1,
+            "text": "Dano do tipo Ígneo. Resistência a dano Ígneo.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "draconato.latao.heranca",
+                  "name": "Herança Dracônica (Latão)",
+                  "changes": [
+                    {
+                      "target": "resist.igneo",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "draconato.negro",
+        "name": "Negro",
+        "features": [
+          {
+            "id": "draconato.negro.heranca",
+            "name": "Herança Dracônica (Negro)",
+            "level": 1,
+            "text": "Dano do tipo Ácido. Resistência a dano Ácido.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "draconato.negro.heranca",
+                  "name": "Herança Dracônica (Negro)",
+                  "changes": [
+                    {
+                      "target": "resist.acido",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "draconato.ouro",
+        "name": "Ouro",
+        "features": [
+          {
+            "id": "draconato.ouro.heranca",
+            "name": "Herança Dracônica (Ouro)",
+            "level": 1,
+            "text": "Dano do tipo Ígneo. Resistência a dano Ígneo.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "draconato.ouro.heranca",
+                  "name": "Herança Dracônica (Ouro)",
+                  "changes": [
+                    {
+                      "target": "resist.igneo",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "draconato.prata",
+        "name": "Prata",
+        "features": [
+          {
+            "id": "draconato.prata.heranca",
+            "name": "Herança Dracônica (Prata)",
+            "level": 1,
+            "text": "Dano do tipo Gélido. Resistência a dano Gélido.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "draconato.prata.heranca",
+                  "name": "Herança Dracônica (Prata)",
+                  "changes": [
+                    {
+                      "target": "resist.gelido",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "draconato.verde",
+        "name": "Verde",
+        "features": [
+          {
+            "id": "draconato.verde.heranca",
+            "name": "Herança Dracônica (Verde)",
+            "level": 1,
+            "text": "Dano do tipo Venenoso. Resistência a dano Venenoso.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "draconato.verde.heranca",
+                  "name": "Herança Dracônica (Verde)",
+                  "changes": [
+                    {
+                      "target": "resist.venenoso",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "draconato.vermelho",
+        "name": "Vermelho",
+        "features": [
+          {
+            "id": "draconato.vermelho.heranca",
+            "name": "Herança Dracônica (Vermelho)",
+            "level": 1,
+            "text": "Dano do tipo Ígneo. Resistência a dano Ígneo.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "draconato.vermelho.heranca",
+                  "name": "Herança Dracônica (Vermelho)",
+                  "changes": [
+                    {
+                      "target": "resist.igneo",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      }
+    ],
+    "features": [
+      {
+        "id": "draconato.heranca-dracônica",
+        "name": "Herança Dracônica",
+        "level": 1,
+        "text": "Escolha uma cor (linhagem). Ela define o tipo de dano da sua Herança Dracônica e a sua Resistência a dano. Cor: Azul/Bronze = Elétrico; Branco/Prata = Gélido; Negro/Cobre = Ácido; Ouro/Latão/Vermelho = Ígneo; Verde = Venenoso.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "draconato.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "draconato.ataque-de-sopro",
+        "name": "Ataque de Sopro",
+        "level": 1,
+        "text": "Ao executar a ação Atacar, substitua um dos ataques por um Cone de 4,5 m ou Linha de 9 m × 1,5 m. Salvaguarda de Destreza (CD = 8 + mod Con + BP): falha causa 1d10 de dano do tipo da Herança (2d10 no nível 5, 3d10 no nível 11, 4d10 no nível 17); sucesso causa metade. Usos: BP · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "draconato.ataque-de-sopro",
+              "name": "Ataque de Sopro",
+              "max": "@prof",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "draconato.voo-draconico",
+        "name": "Voo Dracônico",
+        "level": 5,
+        "text": "Ação Bônus, dura 10 minutos: Deslocamento de Voo igual ao Deslocamento. Usos: 1 · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "draconato.voo-draconico",
+              "name": "Voo Dracônico",
+              "max": "1",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          },
+          {
+            "kind": "toggle",
+            "effect": {
+              "id": "draconato.voo-draconico",
+              "name": "Voo Dracônico",
+              "changes": [
+                {
+                  "target": "speed.fly",
+                  "op": "add",
+                  "value": "@speed.walk.base"
+                }
+              ],
+              "notes": null
+            },
+            "cost": [
+              "draconato.voo-draconico",
+              1
+            ]
+          }
+        ],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "dracthyr",
+    "name": "Dracthyr",
+    "creature_type": "Dragão",
+    "sizes": [
+      "medio"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "dracthyr.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "dracthyr.asas-planadoras",
+        "name": "Asas Planadoras",
+        "level": 1,
+        "text": "Na forma natural, sem a condição Incapacitado: ao cair, desconte até 30 m da distância da queda para calcular o dano, e mova-se até 60 cm na horizontal para cada 30 cm que descer.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "dracthyr.armamento-natural",
+        "name": "Armamento Natural",
+        "level": 1,
+        "text": "Na forma natural, suas asas e cauda são armas poderosas. Ação Bônus: use-as para um Ataque Desarmado de Empurrar.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "dracthyr.semblante",
+        "name": "Semblante",
+        "level": 1,
+        "text": "Ação de Magia: transforme-se numa forma humanoide (seu semblante) ou volte à forma natural. O semblante tem a aparência que você escolheu ao criar o personagem (cor, altura, peso, cabelo); a mudança não altera roupas, equipamento ou estatísticas de jogo.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "dracthyr.voo-dracthyr",
+        "name": "Voo Dracthyr",
+        "level": 5,
+        "text": "Ação Bônus, dura 10 minutos: Deslocamento de Voo igual ao Deslocamento. Usos: 1 · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "dracthyr.voo-dracthyr",
+              "name": "Voo Dracthyr",
+              "max": "1",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          },
+          {
+            "kind": "toggle",
+            "effect": {
+              "id": "dracthyr.voo-dracthyr",
+              "name": "Voo Dracthyr",
+              "changes": [
+                {
+                  "target": "speed.fly",
+                  "op": "add",
+                  "value": "@speed.walk.base"
+                }
+              ],
+              "notes": null
+            },
+            "cost": [
+              "dracthyr.voo-dracthyr",
+              1
+            ]
+          }
+        ],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "draenei",
+    "name": "Draenei",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio"
+    ],
+    "speed_dm": 90,
+    "lineages": [
+      {
+        "id": "draenei.draenei",
+        "name": "Draenei",
+        "features": [
+          {
+            "id": "draenei.draenei.linhagem",
+            "name": "Linhagem Eredar (Draenei)",
+            "level": 1,
+            "text": "Resistência a dano Necrótico. Você conhece o truque Acudir os Moribundos.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "draenei.draenei.linhagem",
+                  "name": "Linhagem Eredar (Draenei)",
+                  "changes": [
+                    {
+                      "target": "resist.necrotico",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              },
+              {
+                "kind": "spell",
+                "spell_id": "acudir-os-moribundos",
+                "always_prepared": true
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "draenei.draenei.magia-3",
+            "name": "Magia da Linhagem (Draenei)",
+            "level": 3,
+            "text": "Você sempre tem Palavra Curativa preparada.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "palavra-curativa",
+                "always_prepared": true
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "draenei.draenei.magia-5",
+            "name": "Magia da Linhagem (Draenei)",
+            "level": 5,
+            "text": "Você sempre tem Oração de Cura preparada.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "oracao-de-cura",
+                "always_prepared": true
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "draenei.krokul",
+        "name": "Krokul",
+        "features": [
+          {
+            "id": "draenei.krokul.linhagem",
+            "name": "Linhagem Eredar (Krokul)",
+            "level": 1,
+            "text": "Resistência a dano Venenoso. Você conhece o truque Rajada de Veneno.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "draenei.krokul.linhagem",
+                  "name": "Linhagem Eredar (Krokul)",
+                  "changes": [
+                    {
+                      "target": "resist.venenoso",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              },
+              {
+                "kind": "spell",
+                "spell_id": "rajada-de-veneno",
+                "always_prepared": true
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "draenei.krokul.magia-3",
+            "name": "Magia da Linhagem (Krokul)",
+            "level": 3,
+            "text": "Você sempre tem Raio Nauseante preparada.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "raio-nauseante",
+                "always_prepared": true
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "draenei.krokul.magia-5",
+            "name": "Magia da Linhagem (Krokul)",
+            "level": 5,
+            "text": "Você sempre tem Paralisar Pessoa preparada.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "paralisar-pessoa",
+                "always_prepared": true
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "draenei.lightforged",
+        "name": "Draenei Forjado pela Luz",
+        "features": [
+          {
+            "id": "draenei.lightforged.linhagem",
+            "name": "Linhagem Eredar (Forjado pela Luz)",
+            "level": 1,
+            "text": "Resistência a dano Radiante. Você conhece o truque Chama Sagrada.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "draenei.lightforged.linhagem",
+                  "name": "Linhagem Eredar (Forjado pela Luz)",
+                  "changes": [
+                    {
+                      "target": "resist.radiante",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              },
+              {
+                "kind": "spell",
+                "spell_id": "chama-sagrada",
+                "always_prepared": true
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "draenei.lightforged.magia-3",
+            "name": "Magia da Linhagem (Forjado pela Luz)",
+            "level": 3,
+            "text": "Você sempre tem Raio Guia preparada.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "raio-guia",
+                "always_prepared": true
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "draenei.lightforged.magia-5",
+            "name": "Magia da Linhagem (Forjado pela Luz)",
+            "level": 5,
+            "text": "Você sempre tem Auxílio preparada.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "auxilio",
+                "always_prepared": true
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "draenei.manari",
+        "name": "Man'ari",
+        "features": [
+          {
+            "id": "draenei.manari.linhagem",
+            "name": "Linhagem Eredar (Man'ari)",
+            "level": 1,
+            "text": "Resistência a dano Ígneo. Você conhece o truque Raio de Fogo.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "draenei.manari.linhagem",
+                  "name": "Linhagem Eredar (Man'ari)",
+                  "changes": [
+                    {
+                      "target": "resist.igneo",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              },
+              {
+                "kind": "spell",
+                "spell_id": "raio-de-fogo",
+                "always_prepared": true
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "draenei.manari.magia-3",
+            "name": "Magia da Linhagem (Man'ari)",
+            "level": 3,
+            "text": "Você sempre tem Repreensão Diabólica preparada.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "repreensao-diabolica",
+                "always_prepared": true
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "draenei.manari.magia-5",
+            "name": "Magia da Linhagem (Man'ari)",
+            "level": 5,
+            "text": "Você sempre tem Escuridão preparada.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "escuridao",
+                "always_prepared": true
+              }
+            ],
+            "choices": []
+          }
+        ]
+      }
+    ],
+    "features": [
+      {
+        "id": "draenei.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "draenei.linhagem-eredar",
+        "name": "Linhagem Eredar",
+        "level": 1,
+        "text": "Escolha uma linhagem: Draenei, Krokul, Draenei Forjado pela Luz ou Man'ari. Inteligência, Sabedoria ou Carisma é seu atributo de conjuração para as magias da linhagem (escolha ao selecionar a espécie).",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "draenei.presenca-heroica",
+        "name": "Presença Heroica",
+        "level": 1,
+        "text": "Ao conjurar uma magia concedida pela Linhagem Eredar, se não tiver Inspiração Heroica, você a ganha. Só pode ganhar Inspiração Heroica assim uma vez, recuperando a possibilidade ao completar um Descanso Curto ou Longo.",
+        "grants": [],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "earthen",
+    "name": "Earthen",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "earthen.investida-de-azerite",
+        "name": "Investida de Azerite",
+        "level": 1,
+        "text": "Ao executar Atacar, pode substituir um dos ataques por uma explosão de energia de Azerita num Cone de 4,5 m. Cada criatura à sua escolha no Cone recupera 1d10 PV. As demais fazem salvaguarda de Destreza (CD = 8 + Bônus de Proficiência + mod. Constituição): falha causa 1d10 de dano Radiante, sucesso causa metade. O dado de cura e de dano aumenta para 2d10 no nível 5, 3d10 no nível 11 e 4d10 no nível 17. Usos: Bônus de Proficiência · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "earthen.investida-de-azerite",
+              "name": "Investida de Azerite",
+              "max": "@prof",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "earthen.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 36 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 360
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "earthen.resiliencia-da-terra",
+        "name": "Resiliência da Terra",
+        "level": 1,
+        "text": "Resistência a dano Venenoso. Vantagem em salvaguardas para evitar ou encerrar a condição Envenenado.",
+        "grants": [
+          {
+            "kind": "passive",
+            "effect": {
+              "id": "earthen.resiliencia-da-terra",
+              "name": "Resiliência da Terra",
+              "changes": [
+                {
+                  "target": "resist.venenoso",
+                  "op": "grant",
+                  "value": ""
+                }
+              ],
+              "notes": "Vantagem em salvaguardas contra a condição Envenenado."
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "earthen.ingestao-de-minerais",
+        "name": "Ingestão de Minerais",
+        "level": 1,
+        "text": "Você não sofre Exaustão por desnutrição.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "earthen.contemplacao-silenciosa",
+        "name": "Contemplação Silenciosa",
+        "level": 1,
+        "text": "Ao gastar Dados de Vida para recuperar PV após um Descanso Curto, recupera 1 PV adicional por dado gasto.",
+        "grants": [],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "elfo",
+    "name": "Elfo",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio"
+    ],
+    "speed_dm": 90,
+    "lineages": [
+      {
+        "id": "elfo.alto-elfo",
+        "name": "Alto Elfo",
+        "features": [
+          {
+            "id": "elfo.alto-elfo.prestidigitacao-arcana",
+            "name": "Prestidigitação Arcana",
+            "level": 1,
+            "text": "Você conhece o truque Prestidigitação Arcana. Pode trocá-lo por outro truque de Mago a cada Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "prestidigitacao-arcana",
+                "always_prepared": true
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "elfo.alto-elfo.detectar-magia",
+            "name": "Detectar Magia",
+            "level": 3,
+            "text": "Você conhece Detectar Magia. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "detectar-magia",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "elfo.alto-elfo.detectar-magia",
+                  "name": "Detectar Magia",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "elfo.alto-elfo.passo-nebuloso",
+            "name": "Passo Nebuloso",
+            "level": 5,
+            "text": "Você conhece Passo Nebuloso. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "passo-nebuloso",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "elfo.alto-elfo.passo-nebuloso",
+                  "name": "Passo Nebuloso",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "elfo.drow",
+        "name": "Drow",
+        "features": [
+          {
+            "id": "elfo.drow.visao-no-escuro",
+            "name": "Visão no Escuro Superior",
+            "level": 1,
+            "text": "Visão no escuro de 36 m (substitui a visão no escuro de 18 m da espécie).",
+            "grants": [
+              {
+                "kind": "sense",
+                "id": "visao-no-escuro",
+                "dm": 360
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "elfo.drow.luzes-dancantes",
+            "name": "Luzes Dançantes",
+            "level": 1,
+            "text": "Você conhece o truque Luzes Dançantes.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "luzes-dancantes",
+                "always_prepared": true
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "elfo.drow.fogo-das-fadas",
+            "name": "Fogo das Fadas",
+            "level": 3,
+            "text": "Você conhece Fogo das Fadas. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "fogo-das-fadas",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "elfo.drow.fogo-das-fadas",
+                  "name": "Fogo das Fadas",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "elfo.drow.escuridao",
+            "name": "Escuridão",
+            "level": 5,
+            "text": "Você conhece Escuridão. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "escuridao",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "elfo.drow.escuridao",
+                  "name": "Escuridão",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "elfo.elfo-da-noite",
+        "name": "Elfo da Noite",
+        "features": [
+          {
+            "id": "elfo.elfo-da-noite.furtividade",
+            "name": "Furtividade Élfica",
+            "level": 1,
+            "text": "Você tem proficiência na perícia Furtividade. Enquanto estiver em Penumbra ou Escuridão, pode executar a ação Esconder como Ação Bônus.",
+            "grants": [
+              {
+                "kind": "skill_prof",
+                "skill": "furtividade"
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "elfo.elfo-da-noite.passos-largos",
+            "name": "Passos Largos",
+            "level": 3,
+            "text": "Você conhece Passos Largos. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "passos-largos",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "elfo.elfo-da-noite.passos-largos",
+                  "name": "Passos Largos",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "elfo.elfo-da-noite.passo-sem-rastro",
+            "name": "Passo Sem Rastro",
+            "level": 5,
+            "text": "Você conhece Passo Sem Rastro. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "passo-sem-rastro",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "elfo.elfo-da-noite.passo-sem-rastro",
+                  "name": "Passo Sem Rastro",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "elfo.elfo-de-sangue",
+        "name": "Elfo de Sangue",
+        "features": [
+          {
+            "id": "elfo.elfo-de-sangue.prestidigitacao",
+            "name": "Prestidigitação",
+            "level": 1,
+            "text": "Você conhece o truque Prestidigitação. Pode trocá-lo por outro truque de Mago a cada Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "prestidigitacao-arcana",
+                "always_prepared": true
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "elfo.elfo-de-sangue.detectar-magia",
+            "name": "Detectar Magia",
+            "level": 3,
+            "text": "Você conhece Detectar Magia. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "detectar-magia",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "elfo.elfo-de-sangue.detectar-magia",
+                  "name": "Detectar Magia",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "elfo.elfo-de-sangue.vigor-arcano",
+            "name": "Vigor Arcano",
+            "level": 5,
+            "text": "Você conhece Vigor Arcano. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "vigor-arcano",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "elfo.elfo-de-sangue.vigor-arcano",
+                  "name": "Vigor Arcano",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "elfo.elfo-do-vazio",
+        "name": "Elfo do Vazio",
+        "features": [
+          {
+            "id": "elfo.elfo-do-vazio.talho-mental",
+            "name": "Talho Mental",
+            "level": 1,
+            "text": "Você conhece o truque Talho Mental. Sua Visão no Escuro aumenta para 36 m.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "talho-mental",
+                "always_prepared": true
+              },
+              {
+                "kind": "sense",
+                "id": "visao-no-escuro",
+                "dm": 360
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "elfo.elfo-do-vazio.abraco-entropico",
+            "name": "Abraço Entrópico",
+            "level": 3,
+            "text": "Você conhece Abraço Entrópico. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "abraco-entropico",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "elfo.elfo-do-vazio.abraco-entropico",
+                  "name": "Abraço Entrópico",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "elfo.elfo-do-vazio.passo-nebuloso",
+            "name": "Passo Nebuloso",
+            "level": 5,
+            "text": "Você conhece Passo Nebuloso. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "passo-nebuloso",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "elfo.elfo-do-vazio.passo-nebuloso",
+                  "name": "Passo Nebuloso",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "elfo.elfo-silvestre",
+        "name": "Elfo Silvestre",
+        "features": [
+          {
+            "id": "elfo.elfo-silvestre.deslocamento",
+            "name": "Deslocamento Élfico",
+            "level": 1,
+            "text": "Deslocamento de 10,5 m.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "elfo.elfo-silvestre.deslocamento",
+                  "name": "Deslocamento Élfico",
+                  "changes": [
+                    {
+                      "target": "speed.walk",
+                      "op": "add",
+                      "value": "15"
+                    }
+                  ],
+                  "notes": null
+                }
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "elfo.elfo-silvestre.arte-druidica",
+            "name": "Arte Druídica",
+            "level": 1,
+            "text": "Você conhece um truque de Druida à sua escolha.",
+            "grants": [],
+            "choices": [
+              {
+                "id": "elfo.elfo-silvestre.arte-druidica",
+                "label": "Truque de Druida (Arte Druídica)",
+                "count": "1",
+                "options": {
+                  "kind": "spells",
+                  "list_class": "druida",
+                  "max_level": 0,
+                  "cantrips": true
+                }
+              }
+            ]
+          },
+          {
+            "id": "elfo.elfo-silvestre.passos-largos",
+            "name": "Passos Largos",
+            "level": 3,
+            "text": "Você conhece Passos Largos. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "passos-largos",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "elfo.elfo-silvestre.passos-largos",
+                  "name": "Passos Largos",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "elfo.elfo-silvestre.passos-sem-rastro",
+            "name": "Passos Sem Rastro",
+            "level": 5,
+            "text": "Você conhece Passos Sem Rastro. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "passo-sem-rastro",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "elfo.elfo-silvestre.passos-sem-rastro",
+                  "name": "Passos Sem Rastro",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "elfo.nightborne",
+        "name": "Nightborne",
+        "features": [
+          {
+            "id": "elfo.nightborne.pulso-arcano",
+            "name": "Pulso Arcano",
+            "level": 1,
+            "text": "Você conhece o truque Pulso Arcano. Sua Visão no Escuro aumenta para 36 m.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "pulso-arcano",
+                "always_prepared": true
+              },
+              {
+                "kind": "sense",
+                "id": "visao-no-escuro",
+                "dm": 360
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "elfo.nightborne.fogo-das-fadas",
+            "name": "Fogo das Fadas",
+            "level": 3,
+            "text": "Você conhece Fogo das Fadas. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "fogo-das-fadas",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "elfo.nightborne.fogo-das-fadas",
+                  "name": "Fogo das Fadas",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "elfo.nightborne.escuridao",
+            "name": "Escuridão",
+            "level": 5,
+            "text": "Você conhece Escuridão. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "escuridao",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "elfo.nightborne.escuridao",
+                  "name": "Escuridão",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      }
+    ],
+    "features": [
+      {
+        "id": "elfo.ancestralidade-feerica",
+        "name": "Ancestralidade Feérica",
+        "level": 1,
+        "text": "Vantagem em salvaguardas contra a condição Enfeitiçado.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "elfo.sentidos-agucados",
+        "name": "Sentidos Aguçados",
+        "level": 1,
+        "text": "Você tem proficiência em uma perícia à escolha: Intuição, Percepção ou Sobrevivência.",
+        "grants": [],
+        "choices": [
+          {
+            "id": "elfo.sentidos-agucados",
+            "label": "Sentidos Aguçados",
+            "count": "1",
+            "options": {
+              "kind": "skills",
+              "skills": [
+                "intuicao",
+                "percepcao",
+                "sobrevivencia"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "elfo.transe",
+        "name": "Transe",
+        "level": 1,
+        "text": "4 horas de transe substituem 8 horas de Descanso Longo.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "elfo.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "elfo.linhagem-elfica",
+        "name": "Linhagem Élfica",
+        "level": 1,
+        "text": "Escolha uma linhagem. Suas magias de linhagem usam um atributo de conjuração à escolha entre Inteligência, Sabedoria e Carisma.",
+        "grants": [],
+        "choices": [
+          {
+            "id": "elfo.linhagem-elfica",
+            "label": "Atributo de conjuração da linhagem",
+            "count": "1",
+            "options": {
+              "kind": "abilities",
+              "abilities": [
+                "int",
+                "sab",
+                "car"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "forsaken",
+    "name": "Forsaken",
+    "creature_type": "Morto-vivo",
+    "sizes": [
+      "medio",
+      "pequeno"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "forsaken.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "forsaken.resistencia-mortal",
+        "name": "Resistência Mortal",
+        "level": 1,
+        "text": "Resistência a dano Necrótico.",
+        "grants": [
+          {
+            "kind": "passive",
+            "effect": {
+              "id": "forsaken.resistencia-mortal",
+              "name": "Resistência Mortal",
+              "changes": [
+                {
+                  "target": "resist.necrotico",
+                  "op": "grant",
+                  "value": ""
+                }
+              ],
+              "notes": null
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "forsaken.eterno",
+        "name": "Eterno",
+        "level": 1,
+        "text": "Você não sofre Exaustão por desidratação, desnutrição ou asfixia. Não precisa dormir, e magia não pode colocá-lo para dormir. Pode completar um Descanso Longo em 4 horas se passar esse tempo inativo e imóvel, mantendo a consciência.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "forsaken.toque-da-sepultura",
+        "name": "Toque da Sepultura",
+        "level": 1,
+        "text": "Ao causar dano a uma criatura, role d4s em número igual ao seu Bônus de Proficiência: a criatura sofre dano Necrótico extra igual ao total, e você recupera PV iguais a esse dano. Usos: 1 · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "forsaken.toque-da-sepultura",
+              "name": "Toque da Sepultura",
+              "max": "1",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "forsaken.vontade-dos-renegados",
+        "name": "Vontade dos Renegados",
+        "level": 1,
+        "text": "Vantagem em salvaguardas para evitar ou encerrar as condições Enfeitiçado ou Amedrontado.",
+        "grants": [],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "gnomo",
+    "name": "Gnomo",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "pequeno"
+    ],
+    "speed_dm": 90,
+    "lineages": [
+      {
+        "id": "gnomo.gnomo-das-rochas",
+        "name": "Gnomo das Rochas",
+        "features": [
+          {
+            "id": "gnomo.gnomo-das-rochas.prestidigitacao-arcana",
+            "name": "Prestidigitação Arcana",
+            "level": 1,
+            "text": "Você conhece o truque Prestidigitação Arcana.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "prestidigitacao-arcana",
+                "always_prepared": true
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "gnomo.gnomo-das-rochas.reparar",
+            "name": "Reparar",
+            "level": 1,
+            "text": "Você conhece o truque Reparar.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "reparar",
+                "always_prepared": true
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "gnomo.gnomo-das-rochas.dispositivos-mecanicos",
+            "name": "Dispositivos Mecânicos",
+            "level": 1,
+            "text": "Usando ferramentas de artesão, cria dispositivos mecânicos minúsculos (CA 5, 1 PV) por 10 minutos, conjurando Prestidigitação Arcana. Máximo de 3 dispositivos ao mesmo tempo; cada um se desfaz em 8 horas ou ao ser desmontado (ação Usar Objeto).",
+            "grants": [],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "gnomo.gnomo-do-bosque",
+        "name": "Gnomo do Bosque",
+        "features": [
+          {
+            "id": "gnomo.gnomo-do-bosque.ilusao-menor",
+            "name": "Ilusão Menor",
+            "level": 1,
+            "text": "Você conhece o truque Ilusão Menor.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "ilusao-menor",
+                "always_prepared": true
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "gnomo.gnomo-do-bosque.falar-com-animais",
+            "name": "Falar com Animais",
+            "level": 1,
+            "text": "Você sempre tem a magia Falar com Animais preparada, conjurável 1× sem espaço por Descanso Longo (ou com espaço de magia). Usos: BP · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "falar-com-animais",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "gnomo.gnomo-do-bosque.falar-com-animais",
+                  "name": "Falar com Animais",
+                  "max": "@prof",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "gnomo.mecagnomo",
+        "name": "Mecagnomo",
+        "features": [
+          {
+            "id": "gnomo.mecagnomo.feito-para-o-sucesso",
+            "name": "Feito para o Sucesso",
+            "level": 1,
+            "text": "Pode somar 1d4 a um Teste de d20 que fizer, podendo fazer isso depois de rolar o dado mas antes de resolver os efeitos da rolagem. Usos: Bônus de Proficiência · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "gnomo.mecagnomo.feito-para-o-sucesso",
+                  "name": "Feito para o Sucesso",
+                  "max": "@prof",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "gnomo.mecagnomo.protocolo-de-emergencia",
+            "name": "Protocolo de Emergência",
+            "level": 1,
+            "text": "Ao ficar Ensanguentado, pode usar uma Reação para gastar um Dado de Vida, rolá-lo e recuperar PV iguais ao resultado + mod. Constituição (mínimo 1 PV). Usos: 1 · Recupera: Descanso Curto ou Longo.",
+            "grants": [
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "gnomo.mecagnomo.protocolo-de-emergencia",
+                  "name": "Protocolo de Emergência",
+                  "max": "1",
+                  "recovery": {
+                    "short": {
+                      "amount": "1"
+                    },
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "gnomo.mecagnomo.natureza-mecanica",
+            "name": "Natureza Mecânica",
+            "level": 1,
+            "text": "Resistência a dano Venenoso. Vantagem em salvaguardas para evitar ou encerrar as condições Paralisado ou Envenenado. Você não sofre Exaustão por desidratação, desnutrição ou asfixia.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "gnomo.mecagnomo.natureza-mecanica",
+                  "name": "Natureza Mecânica",
+                  "changes": [
+                    {
+                      "target": "resist.venenoso",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": "Vantagem em salvaguardas contra as condições Paralisado ou Envenenado; sem Exaustão por desidratação/desnutrição/asfixia."
+                }
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "gnomo.mecagnomo.descanso-sentinela",
+            "name": "Descanso Sentinela",
+            "level": 1,
+            "text": "Você não precisa dormir. Pode completar um Descanso Longo em 6 horas se passar esse tempo inativo e imóvel, mantendo a consciência.",
+            "grants": [],
+            "choices": []
+          },
+          {
+            "id": "gnomo.mecagnomo.projeto-especializado",
+            "name": "Projeto Especializado",
+            "level": 1,
+            "text": "Você ganha proficiência com duas ferramentas à sua escolha.",
+            "grants": [],
+            "choices": [
+              {
+                "id": "gnomo.mecagnomo.projeto-especializado",
+                "label": "Ferramentas (Projeto Especializado)",
+                "count": "2",
+                "options": {
+                  "kind": "tools",
+                  "ids": [
+                    "ferramentas-de-carpinteiro",
+                    "ferramentas-de-cartografo",
+                    "ferramentas-de-coureiro",
+                    "ferramentas-de-entalhador",
+                    "ferramentas-de-ferreiro",
+                    "ferramentas-de-funileiro",
+                    "ferramentas-de-joalheiro",
+                    "ferramentas-de-oleiro",
+                    "ferramentas-de-pedreiro",
+                    "ferramentas-de-sapateiro",
+                    "ferramentas-de-tecelao",
+                    "ferramentas-de-vidreiro",
+                    "ferramentas-de-ladrao",
+                    "ferramentas-de-navegador",
+                    "instrumento-musical",
+                    "kit-de-disfarce",
+                    "kit-de-falsificacao",
+                    "kit-de-herbalismo",
+                    "kit-de-jogos",
+                    "kit-de-veneno",
+                    "suprimentos-de-alquimista",
+                    "suprimentos-de-caligrafo",
+                    "suprimentos-de-cervejeiro",
+                    "suprimentos-de-pintor",
+                    "utensilios-de-cozinheiro"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "features": [
+      {
+        "id": "gnomo.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "gnomo.astucia-de-gnomo",
+        "name": "Astúcia de Gnomo",
+        "level": 1,
+        "text": "Vantagem em salvaguardas de Inteligência, Sabedoria e Carisma.",
+        "grants": [
+          {
+            "kind": "passive",
+            "effect": {
+              "id": "gnomo.astucia-de-gnomo",
+              "name": "Astúcia de Gnomo",
+              "changes": [
+                {
+                  "target": "save.int.adv",
+                  "op": "grant",
+                  "value": ""
+                },
+                {
+                  "target": "save.sab.adv",
+                  "op": "grant",
+                  "value": ""
+                },
+                {
+                  "target": "save.car.adv",
+                  "op": "grant",
+                  "value": ""
+                }
+              ],
+              "notes": null
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "gnomo.linhagem-gnomica",
+        "name": "Linhagem Gnômica",
+        "level": 1,
+        "text": "Escolha uma linhagem: Gnomo das Rochas ou Gnomo do Bosque. Se for um Mecagnomo (D&D: World of Warcraft), escolha a linhagem Mecagnomo em vez disso, que substitui todos os traços de Gnomo das Rochas/Gnomo do Bosque e de Astúcia de Gnomo.",
+        "grants": [],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "goblin",
+    "name": "Goblin",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "pequeno"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "goblin.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "goblin.ancestralidade-feerica",
+        "name": "Ancestralidade Feérica",
+        "level": 1,
+        "text": "Vantagem em salvaguardas para evitar ou encerrar a condição Enfeitiçado.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "goblin.furia-do-pequeno",
+        "name": "Fúria do Pequeno",
+        "level": 1,
+        "text": "Ao causar dano com um ataque ou magia a uma criatura de tamanho maior que o seu, pode causar dano extra igual ao seu Bônus de Proficiência, do mesmo tipo do dano causado. No máximo uma vez por turno. Usos: Bônus de Proficiência · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "goblin.furia-do-pequeno",
+              "name": "Fúria do Pequeno",
+              "max": "@prof",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "goblin.fuga-agil",
+        "name": "Fuga Ágil",
+        "level": 1,
+        "text": "Pode executar a ação Desengajar ou Esconder como Ação Bônus em cada um dos seus turnos.",
+        "grants": [],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "golias",
+    "name": "Golias",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio"
+    ],
+    "speed_dm": 105,
+    "lineages": [
+      {
+        "id": "golias.gigante-da-colina",
+        "name": "Gigante da Colina",
+        "features": [
+          {
+            "id": "golias.gigante-da-colina.tombo-da-colina",
+            "name": "Tombo da Colina",
+            "level": 1,
+            "text": "Ao acertar uma criatura Grande ou menor, ela fica Caída.",
+            "grants": [],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "golias.gigante-da-pedra",
+        "name": "Gigante da Pedra",
+        "features": [
+          {
+            "id": "golias.gigante-da-pedra.resistencia-da-pedra",
+            "name": "Resistência da Pedra",
+            "level": 1,
+            "text": "Reação: ao sofrer dano, reduza-o em 1d12 + mod Con.",
+            "grants": [],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "golias.gigante-da-tempestade",
+        "name": "Gigante da Tempestade",
+        "features": [
+          {
+            "id": "golias.gigante-da-tempestade.trovao-da-tempestade",
+            "name": "Trovão da Tempestade",
+            "level": 1,
+            "text": "Reação: 1d8 de dano Trovejante a criatura a 18 m que causou dano a você.",
+            "grants": [],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "golias.gigante-das-nuvens",
+        "name": "Gigante das Nuvens",
+        "features": [
+          {
+            "id": "golias.gigante-das-nuvens.salto-da-nuvem",
+            "name": "Salto da Nuvem",
+            "level": 1,
+            "text": "Ação Bônus: teleporte de 9 m.",
+            "grants": [],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "golias.gigante-de-fogo",
+        "name": "Gigante de Fogo",
+        "features": [
+          {
+            "id": "golias.gigante-de-fogo.queimadura-de-fogo",
+            "name": "Queimadura de Fogo",
+            "level": 1,
+            "text": "Ao acertar, causa 1d10 de dano Ígneo adicional.",
+            "grants": [],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "golias.gigante-do-gelo",
+        "name": "Gigante do Gelo",
+        "features": [
+          {
+            "id": "golias.gigante-do-gelo.arrepio-do-gelo",
+            "name": "Arrepio do Gelo",
+            "level": 1,
+            "text": "Ao acertar, causa 1d6 de dano Gélido adicional; o alvo tem Deslocamento −3 m até o seu próximo turno.",
+            "grants": [],
+            "choices": []
+          }
+        ]
+      }
+    ],
+    "features": [
+      {
+        "id": "golias.ancestralidade-gigante",
+        "name": "Ancestralidade Gigante",
+        "level": 1,
+        "text": "Escolha uma linhagem de gigante. Usos: BP · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "golias.ancestralidade-gigante",
+              "name": "Ancestralidade Gigante",
+              "max": "@prof",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "golias.forma-grande",
+        "name": "Forma Grande",
+        "level": 5,
+        "text": "Ação Bônus, dura 10 minutos: Vantagem em testes de Força e +3 m de Deslocamento. Usos: 1 · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "golias.forma-grande",
+              "name": "Forma Grande",
+              "max": "1",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          },
+          {
+            "kind": "toggle",
+            "effect": {
+              "id": "golias.forma-grande",
+              "name": "Forma Grande",
+              "changes": [
+                {
+                  "target": "speed.walk",
+                  "op": "add",
+                  "value": "30"
+                },
+                {
+                  "target": "check.for.adv",
+                  "op": "grant",
+                  "value": ""
+                }
+              ],
+              "notes": null
+            },
+            "cost": [
+              "golias.forma-grande",
+              1
+            ]
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "golias.porte-poderoso",
+        "name": "Porte Poderoso",
+        "level": 1,
+        "text": "Vantagem para encerrar a condição Imobilizado. Conta como um tamanho maior para capacidade de carga.",
+        "grants": [],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "haranir",
+    "name": "Haranir",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "haranir.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 36 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 360
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "haranir.dadiva-das-arvores-do-mundo",
+        "name": "Dádiva das Árvores do Mundo",
+        "level": 1,
+        "text": "Proficiência nas perícias Natureza e Sobrevivência.",
+        "grants": [
+          {
+            "kind": "skill_prof",
+            "skill": "natureza"
+          },
+          {
+            "kind": "skill_prof",
+            "skill": "sobrevivencia"
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "haranir.magia-haranir-1",
+        "name": "Magia Haranir",
+        "level": 1,
+        "text": "Você conhece os truques Arte Druídica e Chicote de Espinhos. Inteligência, Sabedoria ou Carisma é seu atributo de conjuração para eles (escolha ao selecionar a espécie).",
+        "grants": [
+          {
+            "kind": "spell",
+            "spell_id": "arte-druidica",
+            "always_prepared": true
+          },
+          {
+            "kind": "spell",
+            "spell_id": "chicote-de-espinhos",
+            "always_prepared": true
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "haranir.magia-haranir-3",
+        "name": "Magia Haranir",
+        "level": 3,
+        "text": "Você sempre tem Emaranhar preparada. Pode conjurá-la uma vez sem gastar espaço de magia, recuperando essa habilidade ao completar um Descanso Longo; também pode conjurá-la usando espaços de magia normalmente.",
+        "grants": [
+          {
+            "kind": "spell",
+            "spell_id": "emaranhar",
+            "always_prepared": true
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "haranir.magia-haranir-5",
+        "name": "Magia Haranir",
+        "level": 5,
+        "text": "Você sempre tem Crescer Espinhos preparada, com o mesmo funcionamento da Magia Haranir de nível 3.",
+        "grants": [
+          {
+            "kind": "spell",
+            "spell_id": "crescer-espinhos",
+            "always_prepared": true
+          }
+        ],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "humano",
+    "name": "Humano",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio",
+      "pequeno"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "humano.eficiente",
+        "name": "Eficiente",
+        "level": 1,
+        "text": "Ao completar um Descanso Longo, você recebe Inspiração Heroica.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "humano.habil",
+        "name": "Hábil",
+        "level": 1,
+        "text": "Você tem proficiência em uma perícia à escolha.",
+        "grants": [],
+        "choices": [
+          {
+            "id": "humano.habil",
+            "label": "Perícia de Hábil",
+            "count": "1",
+            "options": {
+              "kind": "any_skill"
+            }
+          }
+        ]
+      },
+      {
+        "id": "humano.versatil",
+        "name": "Versátil",
+        "level": 1,
+        "text": "Você recebe um talento de Origem à escolha.",
+        "grants": [],
+        "choices": [
+          {
+            "id": "humano.versatil",
+            "label": "Talento de Origem (Versátil)",
+            "count": "1",
+            "options": {
+              "kind": "feats",
+              "category": "origin",
+              "max_level_prereq": null
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orc",
+    "name": "Orc",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "orc.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 36 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 360
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "orc.pico-de-adrenalina",
+        "name": "Pico de Adrenalina",
+        "level": 1,
+        "text": "Ação Bônus: Correr e ganhar PV Temporários igual ao BP. Usos: BP · Recupera: Descanso Curto ou Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "orc.pico-de-adrenalina",
+              "name": "Pico de Adrenalina",
+              "max": "@prof",
+              "recovery": {
+                "short": "all",
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "orc.vigor-implacavel",
+        "name": "Vigor Implacável",
+        "level": 1,
+        "text": "Ao cair a 0 PV sem morrer imediatamente, você fica com 1 PV. Usos: 1 · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "orc.vigor-implacavel",
+              "name": "Vigor Implacável",
+              "max": "1",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "pandaren",
+    "name": "Pandaren",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "pandaren.saltitante",
+        "name": "Saltitante",
+        "level": 1,
+        "text": "Resistência a dano Contundente de quedas.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "pandaren.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "pandaren.paz-interior",
+        "name": "Paz Interior",
+        "level": 1,
+        "text": "Ao gastar Dados de Vida para recuperar PV após um Descanso Curto, recupera 1 PV adicional por dado gasto.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "pandaren.palma-tremula",
+        "name": "Palma Trêmula",
+        "level": 1,
+        "text": "Ao acertar uma criatura com um ataque corpo a corpo no seu turno, seu movimento não provoca Ataques de Oportunidade dessa criatura até o fim do turno.",
+        "grants": [],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "pequenino",
+    "name": "Pequenino",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "pequeno"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "pequenino.corajoso",
+        "name": "Corajoso",
+        "level": 1,
+        "text": "Vantagem em salvaguardas contra a condição Amedrontado.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "pequenino.agilidade-pequenina",
+        "name": "Agilidade Pequenina",
+        "level": 1,
+        "text": "Você pode se mover pelo espaço de criaturas de tamanho pelo menos um maior que o seu.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "pequenino.sorte",
+        "name": "Sorte",
+        "level": 1,
+        "text": "Quando rolar 1 natural em d20, pode rolar o dado novamente e usar o novo resultado.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "pequenino.furtividade-natural",
+        "name": "Furtividade Natural",
+        "level": 1,
+        "text": "Você pode se Esconder atrás de criatura de tamanho pelo menos um maior que o seu.",
+        "grants": [],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "tauren",
+    "name": "Tauren",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio"
+    ],
+    "speed_dm": 90,
+    "lineages": [
+      {
+        "id": "tauren.mulgore",
+        "name": "Tauren de Mulgore",
+        "features": [
+          {
+            "id": "tauren.mulgore.patada-de-guerra",
+            "name": "Linhagem Tauren (Mulgore)",
+            "level": 1,
+            "text": "Ao executar Atacar, pode substituir um dos ataques por uma pisada mágica no chão (não pode usar se estiver Caído, voando, escalando ou nadando): criaturas à sua escolha numa Emanação de 1,5 m a partir de você fazem salvaguarda de Constituição (CD = 8 + Bônus de Proficiência + mod. Força, Constituição ou Sabedoria, à escolha) ou ficam Atordoadas até o fim do seu turno atual.",
+            "grants": [],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "tauren.highmountain",
+        "name": "Tauren das Altimontanhas",
+        "features": [
+          {
+            "id": "tauren.highmountain.investida",
+            "name": "Linhagem Tauren (Altimontanhas)",
+            "level": 1,
+            "text": "Ação: mova-se até seu Deslocamento sem provocar Ataques de Oportunidade, podendo atravessar o espaço de outras criaturas. Cada criatura Média ou menor cujo espaço você entra faz salvaguarda de Força (mesma CD da linhagem) ou sofre dano Contundente igual ao Bônus de Proficiência + mod. Força e fica Caída. Só uma vez por turno por criatura.",
+            "grants": [],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "tauren.taunka",
+        "name": "Taunka",
+        "features": [
+          {
+            "id": "tauren.taunka.pele-grossa",
+            "name": "Linhagem Tauren (Taunka)",
+            "level": 1,
+            "text": "+1 na CA. Resistência a dano Gélido.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "tauren.taunka.pele-grossa",
+                  "name": "Pele Grossa Taunka",
+                  "changes": [
+                    {
+                      "target": "ac.bonus",
+                      "op": "add",
+                      "value": "1"
+                    },
+                    {
+                      "target": "resist.gelido",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      }
+    ],
+    "features": [
+      {
+        "id": "tauren.chifres",
+        "name": "Chifres",
+        "level": 1,
+        "text": "Seus chifres são armas naturais poderosas: ao acertar com Ataque Desarmado, pode causar dano Perfurante igual a 1d6 + mod. Força em vez do dano normal.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "tauren.investida-cornada",
+        "name": "Investida Cornada",
+        "level": 1,
+        "text": "Logo após executar a ação Disparada e mover pelo menos 6 m, pode fazer um Ataque Desarmado como Ação Bônus.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "tauren.chifres-martelantes",
+        "name": "Chifres Martelantes",
+        "level": 1,
+        "text": "Logo após acertar uma criatura com ataque corpo a corpo na ação Atacar, pode usar Ação Bônus para empurrá-la com um Ataque Desarmado a até 3 m de distância (em vez de 1,5 m), se ela estiver a até 1,5 m de você.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "tauren.linhagem-tauren",
+        "name": "Linhagem Tauren",
+        "level": 1,
+        "text": "Escolha uma linhagem: Tauren de Mulgore, Tauren das Altimontanhas ou Taunka.",
+        "grants": [],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "tiferino",
+    "name": "Tiferino",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio",
+      "pequeno"
+    ],
+    "speed_dm": 90,
+    "lineages": [
+      {
+        "id": "tiferino.abissal",
+        "name": "Abissal",
+        "features": [
+          {
+            "id": "tiferino.abissal.resistencia",
+            "name": "Resistência Abissal",
+            "level": 1,
+            "text": "Resistência a dano Venenoso.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "tiferino.abissal.resistencia",
+                  "name": "Resistência Abissal",
+                  "changes": [
+                    {
+                      "target": "resist.venenoso",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "tiferino.abissal.rajada-de-veneno",
+            "name": "Rajada de Veneno",
+            "level": 1,
+            "text": "Você conhece Rajada de Veneno. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "rajada-de-veneno",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "tiferino.abissal.rajada-de-veneno",
+                  "name": "Rajada de Veneno",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "tiferino.abissal.raio-nauseante",
+            "name": "Raio Nauseante",
+            "level": 3,
+            "text": "Você conhece Raio Nauseante. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "raio-nauseante",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "tiferino.abissal.raio-nauseante",
+                  "name": "Raio Nauseante",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "tiferino.abissal.paralisar-pessoa",
+            "name": "Paralisar Pessoa",
+            "level": 5,
+            "text": "Você conhece Paralisar Pessoa. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "paralisar-pessoa",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "tiferino.abissal.paralisar-pessoa",
+                  "name": "Paralisar Pessoa",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "tiferino.ctonico",
+        "name": "Ctônico",
+        "features": [
+          {
+            "id": "tiferino.ctonico.resistencia",
+            "name": "Resistência Ctônica",
+            "level": 1,
+            "text": "Resistência a dano Necrótico.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "tiferino.ctonico.resistencia",
+                  "name": "Resistência Ctônica",
+                  "changes": [
+                    {
+                      "target": "resist.necrotico",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "tiferino.ctonico.toque-necrotico",
+            "name": "Toque Necrótico",
+            "level": 1,
+            "text": "Você conhece Toque Necrótico. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "toque-necrotico",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "tiferino.ctonico.toque-necrotico",
+                  "name": "Toque Necrótico",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "tiferino.ctonico.vitalidade-vazia",
+            "name": "Vitalidade Vazia",
+            "level": 3,
+            "text": "Você conhece Vitalidade Vazia. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "vitalidade-vazia",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "tiferino.ctonico.vitalidade-vazia",
+                  "name": "Vitalidade Vazia",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "tiferino.ctonico.raio-do-enfraquecimento",
+            "name": "Raio do Enfraquecimento",
+            "level": 5,
+            "text": "Você conhece Raio do Enfraquecimento. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "raio-do-enfraquecimento",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "tiferino.ctonico.raio-do-enfraquecimento",
+                  "name": "Raio do Enfraquecimento",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "tiferino.infernal",
+        "name": "Infernal",
+        "features": [
+          {
+            "id": "tiferino.infernal.resistencia",
+            "name": "Resistência Infernal",
+            "level": 1,
+            "text": "Resistência a dano Ígneo.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "tiferino.infernal.resistencia",
+                  "name": "Resistência Infernal",
+                  "changes": [
+                    {
+                      "target": "resist.igneo",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "tiferino.infernal.raio-de-fogo",
+            "name": "Raio de Fogo",
+            "level": 1,
+            "text": "Você conhece Raio de Fogo. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "raio-de-fogo",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "tiferino.infernal.raio-de-fogo",
+                  "name": "Raio de Fogo",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "tiferino.infernal.repreensao-diabolica",
+            "name": "Repreensão Diabólica",
+            "level": 3,
+            "text": "Você conhece Repreensão Diabólica. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "repreensao-diabolica",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "tiferino.infernal.repreensao-diabolica",
+                  "name": "Repreensão Diabólica",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          },
+          {
+            "id": "tiferino.infernal.escuridao",
+            "name": "Escuridão",
+            "level": 5,
+            "text": "Você conhece Escuridão. Conjurável 1× sem espaço por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+            "grants": [
+              {
+                "kind": "spell",
+                "spell_id": "escuridao",
+                "always_prepared": true
+              },
+              {
+                "kind": "resource",
+                "def": {
+                  "id": "tiferino.infernal.escuridao",
+                  "name": "Escuridão",
+                  "max": "1",
+                  "recovery": {
+                    "long": "all"
+                  }
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      }
+    ],
+    "features": [
+      {
+        "id": "tiferino.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "tiferino.presenca-sobrenatural",
+        "name": "Presença Sobrenatural",
+        "level": 1,
+        "text": "Você conhece o truque Taumaturgia.",
+        "grants": [
+          {
+            "kind": "spell",
+            "spell_id": "taumaturgia",
+            "always_prepared": true
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "tiferino.legado-infero",
+        "name": "Legado Ínfero",
+        "level": 1,
+        "text": "Escolha um legado: Abissal, Ctônico ou Infernal. Suas magias de linhagem usam um atributo de conjuração à escolha entre Inteligência, Sabedoria e Carisma.",
+        "grants": [],
+        "choices": [
+          {
+            "id": "tiferino.legado-infero",
+            "label": "Atributo de conjuração do legado",
+            "count": "1",
+            "options": {
+              "kind": "abilities",
+              "abilities": [
+                "int",
+                "sab",
+                "car"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "troll",
+    "name": "Troll",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio"
+    ],
+    "speed_dm": 90,
+    "lineages": [
+      {
+        "id": "troll.amani",
+        "name": "Troll Amani",
+        "features": [
+          {
+            "id": "troll.amani.inspiracao",
+            "name": "Linhagem Troll (Amani)",
+            "level": 1,
+            "text": "Sempre que gastar Inspiração Heroica, recupera 1 Dado de Vida gasto.",
+            "grants": [],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "troll.darkspear",
+        "name": "Troll Darkspear",
+        "features": [
+          {
+            "id": "troll.darkspear.corrida",
+            "name": "Linhagem Troll (Darkspear)",
+            "level": 1,
+            "text": "Ao executar a ação Disparada, Terreno Difícil de gelo, entulho, neve ou vegetação não custa movimento extra até o fim do turno.",
+            "grants": [],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "troll.zandalari",
+        "name": "Troll Zandalari",
+        "features": [
+          {
+            "id": "troll.zandalari.sorte",
+            "name": "Linhagem Troll (Zandalari)",
+            "level": 1,
+            "text": "Se tirar 1 num Teste de d20, ganha Inspiração Heroica no fim do turno atual.",
+            "grants": [],
+            "choices": []
+          }
+        ]
+      }
+    ],
+    "features": [
+      {
+        "id": "troll.frenesi-ensanguentado",
+        "name": "Frenesi Ensanguentado",
+        "level": 1,
+        "text": "Enquanto Ensanguentado, tem Vantagem em jogadas de ataque.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "troll.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "troll.cura-trollesca",
+        "name": "Cura Trollesca",
+        "level": 1,
+        "text": "Ao gastar Dados de Vida para recuperar PV após um Descanso Curto, cada dado recupera o valor máximo + mod. Constituição, em vez de ser rolado.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "troll.linhagem-troll",
+        "name": "Linhagem Troll",
+        "level": 1,
+        "text": "Escolha uma linhagem: Troll Amani, Troll Darkspear ou Troll Zandalari.",
+        "grants": [],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "vulpera",
+    "name": "Vulpera",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "pequeno"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "vulpera.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "vulpera.resistencia-ao-fogo",
+        "name": "Resistência ao Fogo",
+        "level": 1,
+        "text": "Resistência a dano Ígneo.",
+        "grants": [
+          {
+            "kind": "passive",
+            "effect": {
+              "id": "vulpera.resistencia-ao-fogo",
+              "name": "Resistência ao Fogo",
+              "changes": [
+                {
+                  "target": "resist.igneo",
+                  "op": "grant",
+                  "value": ""
+                }
+              ],
+              "notes": null
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "vulpera.faro-para-encrenca",
+        "name": "Faro para Encrenca",
+        "level": 1,
+        "text": "A primeira vez que sofrer dano depois de rolar Iniciativa, reduz o dano sofrido em um valor igual ao seu nível (mínimo 0).",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "vulpera.agilidade-vulpera",
+        "name": "Agilidade Vulpera",
+        "level": 1,
+        "text": "Pode se mover através do espaço de qualquer criatura de tamanho maior que o seu, mas não pode parar nesse espaço.",
+        "grants": [],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "worgen",
+    "name": "Worgen",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "worgen.forma-sombria",
+        "name": "Forma Sombria",
+        "level": 1,
+        "text": "Ação Bônus: transforme-se numa aparência mais bestial por 1 minuto (ou até reverter como Ação Bônus). Ao entrar na forma, ganha PV temporários iguais a 2× seu Bônus de Proficiência. Enquanto transformado: Deslocamento +3 m; pode usar Reação para se mover até 3 m quando uma criatura termina o turno a até 1,5 m de você, sem provocar Ataques de Oportunidade; Resistência a dano Necrótico. Usos: Bônus de Proficiência · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "worgen.forma-sombria",
+              "name": "Forma Sombria",
+              "max": "@prof",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          },
+          {
+            "kind": "toggle",
+            "effect": {
+              "id": "worgen.forma-sombria",
+              "name": "Forma Sombria",
+              "changes": [
+                {
+                  "target": "speed.walk",
+                  "op": "add",
+                  "value": "30"
+                },
+                {
+                  "target": "resist.necrotico",
+                  "op": "grant",
+                  "value": ""
+                }
+              ],
+              "notes": "PV temporários de 2× Bônus de Proficiência e a Reação de movimento extra não são automatizados; aplique manualmente ao ativar."
+            },
+            "cost": [
+              "worgen.forma-sombria",
+              1
+            ]
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "worgen.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "worgen.mudanca-instintiva",
+        "name": "Mudança Instintiva",
+        "level": 1,
+        "text": "Ao rolar Iniciativa com pelo menos um uso de Forma Sombria disponível, pode usá-la imediatamente para se transformar, sem gastar ação.",
+        "grants": [],
+        "choices": []
+      }
+    ]
+  }
 ]
