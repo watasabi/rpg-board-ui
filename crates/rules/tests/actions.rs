@@ -1,7 +1,8 @@
 mod common;
 
 use rpg_rules::actions::{
-    CharacterAction, apply_action, apply_damage, apply_death_save, long_rest, short_rest,
+    CharacterAction, apply_action, apply_damage, apply_death_save, apply_heal, long_rest,
+    short_rest,
 };
 use rpg_rules::character::ActiveEffect;
 use rpg_rules::content::{Change, EffectDef, Op};
@@ -65,7 +66,14 @@ fn fury_resist_halves_damage_then_consumes_temp_then_hp() {
     let sheet = derive(&build, &state, &comp);
     assert!(sheet.flags.resist.contains("cortante"));
 
-    apply_damage(&mut state, &sheet, 10, Some(DamageType::Cortante), false);
+    apply_damage(
+        &mut state,
+        &sheet,
+        10,
+        Some(DamageType::Cortante),
+        false,
+        None,
+    );
     assert_eq!(state.hp_temp, 0, "PV temporário todo consumido");
     assert_eq!(state.hp_current, 35 - 2, "resto do dano (2) aplicado ao PV");
 }
@@ -88,7 +96,7 @@ fn concentration_check_dc() {
     });
     let sheet = derive(&build, &state, &comp);
 
-    let log = apply_damage(&mut state, &sheet, 25, None, false);
+    let log = apply_damage(&mut state, &sheet, 25, None, false, None);
     let dc = log.iter().find_map(|e| match e {
         rpg_rules::actions::LogEntry::ConcentrationCheck { dc } => Some(*dc),
         _ => None,
@@ -96,7 +104,7 @@ fn concentration_check_dc() {
     assert_eq!(dc, Some(12));
 
     state.hp_current = 50;
-    let log = apply_damage(&mut state, &sheet, 70, None, false);
+    let log = apply_damage(&mut state, &sheet, 70, None, false, None);
     let dc = log.iter().find_map(|e| match e {
         rpg_rules::actions::LogEntry::ConcentrationCheck { dc } => Some(*dc),
         _ => None,
@@ -136,7 +144,8 @@ fn long_rest_and_short_rest_recovery() {
     state.hp_max_reduction = 5;
 
     let mut rng = NullRng;
-    short_rest(&mut state, &comp, &build, 3, &[12], &mut rng);
+    let sheet = derive(&build, &state, &comp);
+    short_rest(&mut state, &sheet, &comp, &build, 3, &[12], &mut rng);
     assert_eq!(
         *state.resources_used.get("barbaro.furia").unwrap(),
         2,
@@ -153,6 +162,61 @@ fn long_rest_and_short_rest_recovery() {
     assert_eq!(state.exhaustion, 1, "Exaustão -1");
     assert_eq!(state.hp_max_reduction, 0);
     assert_eq!(*state.resources_used.get("barbaro.furia").unwrap(), 0);
+}
+
+/// Histórico de combate: `LogEntry::Damage`/`Heal` levam a origem (arma/magia) e o PV/status
+/// resultante, para a mesa mostrar "sofreu X de Y (com Z) — W/V PV".
+#[test]
+fn damage_and_heal_log_source_and_resulting_hp() {
+    let comp = common::load_compendium();
+    let build = common::build(
+        "humano",
+        Size::Medio,
+        [16, 14, 16, 10, 10, 10],
+        &[("guerreiro", 1)],
+    );
+    let mut state = common::state();
+    state.hp_current = 12;
+    let sheet = derive(&build, &state, &comp);
+
+    let log = apply_damage(
+        &mut state,
+        &sheet,
+        5,
+        Some(DamageType::Cortante),
+        false,
+        Some("Espada Longa".to_string()),
+    );
+    let dmg = log
+        .iter()
+        .find_map(|e| match e {
+            rpg_rules::actions::LogEntry::Damage {
+                source,
+                hp_after,
+                hp_max,
+                dead,
+                ..
+            } => Some((source.clone(), *hp_after, *hp_max, *dead)),
+            _ => None,
+        })
+        .expect("entrada de dano no log");
+    assert_eq!(dmg.0, Some("Espada Longa".to_string()));
+    assert_eq!(dmg.1, 7, "12 - 5 = 7 PV restantes");
+    assert!(dmg.2 > 0);
+    assert!(!dmg.3);
+
+    let log = apply_heal(&mut state, &sheet, 3, Some("Curar Ferimentos".to_string()));
+    let heal = log
+        .iter()
+        .find_map(|e| match e {
+            rpg_rules::actions::LogEntry::Heal {
+                source, hp_after, ..
+            } => Some((source.clone(), *hp_after)),
+            _ => None,
+        })
+        .expect("entrada de cura no log");
+    assert_eq!(heal.0, Some("Curar Ferimentos".to_string()));
+    assert_eq!(heal.1, 10, "7 + 3 = 10 PV");
 }
 
 /// Entrada de diário: criar guarda título/texto/data e gera um uid novo; remover por uid

@@ -16,6 +16,8 @@
 	let amount = $state(0);
 	let dtype = $state<DamageType | ''>('');
 	let critical = $state(false);
+	/** Origem opcional (arma/magia/habilidade), só para o histórico de combate mostrar com o quê. */
+	let source = $state('');
 
 	const frac = (v: number) => (max > 0 ? Math.min(100, Math.max(0, (v / max) * 100)) : 0);
 	const hpPct = $derived(frac(current));
@@ -26,17 +28,22 @@
 		return Math.max(0, Math.floor(amount || 0));
 	}
 
+	function sourceValue(): string | null {
+		const s = source.trim();
+		return s || null;
+	}
+
 	function damage(): void {
 		const n = amountValue();
 		if (n === 0) return;
-		onAction({ type: 'damage', amount: BigInt(n), dtype: dtype || null, critical });
+		onAction({ type: 'damage', amount: BigInt(n), dtype: dtype || null, critical, source: sourceValue() });
 		amount = 0;
 	}
 
 	function heal(): void {
 		const n = amountValue();
 		if (n === 0) return;
-		onAction({ type: 'heal', amount: BigInt(n) });
+		onAction({ type: 'heal', amount: BigInt(n), source: sourceValue() });
 		amount = 0;
 	}
 
@@ -61,6 +68,7 @@
 				<option value={t}>{DAMAGE_LABEL[t]}</option>
 			{/each}
 		</select>
+		<input class="source" placeholder="Origem (ex.: Espada Longa)" bind:value={source} aria-label="Origem do dano/cura" />
 		<label class="small"><input type="checkbox" bind:checked={critical} /> Crítico</label>
 		<button class="danger" onclick={damage}>Dano</button>
 		<button onclick={heal}>Cura</button>
@@ -95,6 +103,9 @@
 	}
 	.hp-controls input[type='number'] {
 		width: 5rem;
+	}
+	.hp-controls .source {
+		width: 11rem;
 	}
 	.hp-state {
 		margin-top: 0.4rem;

@@ -32,10 +32,15 @@
 
 	function logLine(e: LogEntry): string {
 		switch (e.type) {
-			case 'damage':
-				return `Sofreu ${Number(e.applied)} de dano${e.dtype ? ` ${DAMAGE_LABEL[e.dtype].toLowerCase()}` : ''}`;
-			case 'heal':
-				return `Recuperou ${Number(e.amount)} PV`;
+			case 'damage': {
+				const src = e.source ? ` (${e.source})` : '';
+				const status = e.dead ? 'morreu' : `${Number(e.hp_after)}/${Number(e.hp_max)} PV`;
+				return `Sofreu ${Number(e.applied)} de dano${e.dtype ? ` ${DAMAGE_LABEL[e.dtype].toLowerCase()}` : ''}${src} — ${status}`;
+			}
+			case 'heal': {
+				const src = e.source ? ` (${e.source})` : '';
+				return `Recuperou ${Number(e.amount)} PV${src} — ${Number(e.hp_after)}/${Number(e.hp_max)} PV`;
+			}
 			case 'condition_applied':
 				return `Condição aplicada: ${describeKeyword('cond', e.condition_id)?.title ?? e.condition_id}`;
 			case 'condition_removed':

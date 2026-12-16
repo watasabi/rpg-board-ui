@@ -22,9 +22,15 @@ pub enum CharacterAction {
         amount: i64,
         dtype: Option<DamageType>,
         critical: bool,
+        /// Rótulo livre da fonte do dano (ex.: "Espada Longa", "Bola de Fogo"), para o
+        /// histórico de combate mostrar com qual habilidade/arma foi.
+        #[serde(default)]
+        source: Option<String>,
     },
     Heal {
         amount: i64,
+        #[serde(default)]
+        source: Option<String>,
     },
     /// Salvaguarda contra morte registrada manualmente (sem rolar pelo app): sucesso ou falha
     /// simples, sem os efeitos especiais de 1/20 natural de uma rolagem de verdade.
@@ -184,9 +190,16 @@ pub enum LogEntry {
         amount: i64,
         dtype: Option<DamageType>,
         applied: i64,
+        source: Option<String>,
+        hp_after: i64,
+        hp_max: i64,
+        dead: bool,
     },
     Heal {
         amount: i64,
+        source: Option<String>,
+        hp_after: i64,
+        hp_max: i64,
     },
     ConditionApplied {
         condition_id: Id,
@@ -219,6 +232,7 @@ pub fn apply_damage(
     amount: i64,
     dtype: Option<DamageType>,
     critical: bool,
+    source: Option<String>,
 ) -> Vec<LogEntry> {
     let mut log = Vec::new();
     let mut dmg = amount.max(0);
@@ -267,6 +281,10 @@ pub fn apply_damage(
             amount,
             dtype,
             applied: dmg,
+            source,
+            hp_after: state.hp_current,
+            hp_max: sheet.hp_max,
+            dead: state.dead,
         },
     );
 
@@ -281,6 +299,7 @@ pub fn apply_heal(
     state: &mut CharacterState,
     sheet: &CharacterSheet,
     amount: i64,
+    source: Option<String>,
 ) -> Vec<LogEntry> {
     let was_down = state.hp_current <= 0;
     state.hp_current = (state.hp_current + amount.max(0)).min(sheet.hp_max);
@@ -289,7 +308,12 @@ pub fn apply_heal(
         state.stable = false;
         state.dead = false;
     }
-    vec![LogEntry::Heal { amount }]
+    vec![LogEntry::Heal {
+        amount,
+        source,
+        hp_after: state.hp_current,
+        hp_max: sheet.hp_max,
+    }]
 }
 
 pub fn end_concentration(state: &mut CharacterState) -> Vec<LogEntry> {
@@ -310,6 +334,7 @@ pub fn end_concentration(state: &mut CharacterState) -> Vec<LogEntry> {
 /// com `recovery.short`, restaura espaços de Pacto.
 pub fn short_rest(
     state: &mut CharacterState,
+    sheet: &CharacterSheet,
     comp: &Compendium,
     build: &crate::character::CharacterBuild,
     con_mod: i64,
@@ -322,7 +347,12 @@ pub fn short_rest(
         let healed = (roll + con_mod).max(1);
         state.hp_current += healed;
         *state.hit_dice_spent.entry(die).or_insert(0) += 1;
-        log.push(LogEntry::Heal { amount: healed });
+        log.push(LogEntry::Heal {
+            amount: healed,
+            source: Some("Dado de Vida".to_string()),
+            hp_after: state.hp_current,
+            hp_max: sheet.hp_max,
+        });
     }
     for (grant, _) in all_resource_grants(build, comp) {
         if let crate::content::Grant::Resource { def } = grant {
@@ -580,8 +610,9 @@ pub fn apply_action(
             amount,
             dtype,
             critical,
-        } => apply_damage(state, sheet, amount, dtype, critical),
-        CharacterAction::Heal { amount } => apply_heal(state, sheet, amount),
+            source,
+        } => apply_damage(state, sheet, amount, dtype, critical, source),
+        CharacterAction::Heal { amount, source } => apply_heal(state, sheet, amount, source),
         CharacterAction::DeathSaveManual { success } => {
             apply_death_save(state, if success { 10 } else { 9 })
         }
@@ -690,7 +721,7 @@ pub fn apply_action(
                 .get(&Ability::Con)
                 .map(|a| a.modifier)
                 .unwrap_or(0);
-            short_rest(state, comp, build, con_mod, &hit_dice, rng)
+            short_rest(state, sheet, comp, build, con_mod, &hit_dice, rng)
         }
         CharacterAction::LongRest => long_rest(state, sheet, comp, build),
         CharacterAction::SetInspiration { value } => {
