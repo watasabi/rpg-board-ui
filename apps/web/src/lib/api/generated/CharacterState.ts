@@ -5,6 +5,7 @@ import type { Concentration } from "./Concentration";
 import type { Currency } from "./Currency";
 import type { DeathSaves } from "./DeathSaves";
 import type { InventoryItem } from "./InventoryItem";
+import type { JournalEntry } from "./JournalEntry";
 import type { TurnState } from "./TurnState";
 
-export type CharacterState = { hp_current: bigint, hp_temp: bigint, hp_max_reduction: bigint, hit_dice_spent: { [key in number]?: number }, death_saves: DeathSaves, stable: boolean, dead: boolean, exhaustion: number, conditions: Array<AppliedCondition>, effects: Array<ActiveEffect>, concentration: Concentration | null, slots_spent: [number, number, number, number, number, number, number, number, number], pact_slots_spent: number, resources_used: { [key in string]?: number }, inspiration: boolean, inventory: Array<InventoryItem>, currency: Currency, turn: TurnState, };
+export type CharacterState = { hp_current: bigint, hp_temp: bigint, hp_max_reduction: bigint, hit_dice_spent: { [key in number]?: number }, death_saves: DeathSaves, stable: boolean, dead: boolean, exhaustion: number, conditions: Array<AppliedCondition>, effects: Array<ActiveEffect>, concentration: Concentration | null, slots_spent: [number, number, number, number, number, number, number, number, number], pact_slots_spent: number, resources_used: { [key in string]?: number }, inspiration: boolean, inventory: Array<InventoryItem>, currency: Currency, turn: TurnState, journal: Array<JournalEntry>, };

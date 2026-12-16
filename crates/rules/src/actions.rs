@@ -7,6 +7,7 @@ use uuid::Uuid;
 
 use crate::character::{
     ActiveEffect, AppliedCondition, CharacterBuild, CharacterState, Concentration, InventoryItem,
+    JournalEntry,
 };
 use crate::content::{Compendium, EffectDef, Grant};
 use crate::derive::{CharacterSheet, ability_from_code, collect_grants};
@@ -29,6 +30,14 @@ pub enum CharacterAction {
     /// simples, sem os efeitos especiais de 1/20 natural de uma rolagem de verdade.
     DeathSaveManual {
         success: bool,
+    },
+    AddJournalEntry {
+        title: String,
+        text: String,
+        created_at: String,
+    },
+    RemoveJournalEntry {
+        uid: Uuid,
     },
     SetTempHp {
         amount: i64,
@@ -575,6 +584,27 @@ pub fn apply_action(
         CharacterAction::Heal { amount } => apply_heal(state, sheet, amount),
         CharacterAction::DeathSaveManual { success } => {
             apply_death_save(state, if success { 10 } else { 9 })
+        }
+        CharacterAction::AddJournalEntry {
+            title,
+            text,
+            created_at,
+        } => {
+            state.journal.push(JournalEntry {
+                uid: Uuid::new_v4(),
+                title,
+                text,
+                created_at,
+            });
+            vec![LogEntry::Note {
+                message: "Entrada de diário adicionada".to_string(),
+            }]
+        }
+        CharacterAction::RemoveJournalEntry { uid } => {
+            state.journal.retain(|e| e.uid != uid);
+            vec![LogEntry::Note {
+                message: "Entrada de diário removida".to_string(),
+            }]
         }
         CharacterAction::SetTempHp { amount } => {
             state.hp_temp = state.hp_temp.max(amount.max(0));

@@ -1,6 +1,8 @@
 mod common;
 
-use rpg_rules::actions::{apply_damage, apply_death_save, long_rest, short_rest};
+use rpg_rules::actions::{
+    CharacterAction, apply_action, apply_damage, apply_death_save, long_rest, short_rest,
+};
 use rpg_rules::character::ActiveEffect;
 use rpg_rules::content::{Change, EffectDef, Op};
 use rpg_rules::derive::derive;
@@ -151,4 +153,64 @@ fn long_rest_and_short_rest_recovery() {
     assert_eq!(state.exhaustion, 1, "Exaustão -1");
     assert_eq!(state.hp_max_reduction, 0);
     assert_eq!(*state.resources_used.get("barbaro.furia").unwrap(), 0);
+}
+
+/// Entrada de diário: criar guarda título/texto/data e gera um uid novo; remover por uid
+/// tira só a entrada certa, mantendo as outras.
+#[test]
+fn journal_add_and_remove_entry() {
+    let comp = common::load_compendium();
+    let build = common::build(
+        "humano",
+        Size::Medio,
+        [10, 10, 10, 10, 10, 10],
+        &[("guerreiro", 1)],
+    );
+    let mut state = common::state();
+    let sheet = derive(&build, &state, &comp);
+    let mut rng = NullRng;
+
+    apply_action(
+        &mut state,
+        &sheet,
+        &comp,
+        &build,
+        CharacterAction::AddJournalEntry {
+            title: "Sessão 1".to_string(),
+            text: "Chegamos à vila.".to_string(),
+            created_at: "2024-01-01T00:00:00Z".to_string(),
+        },
+        &mut rng,
+    );
+    apply_action(
+        &mut state,
+        &sheet,
+        &comp,
+        &build,
+        CharacterAction::AddJournalEntry {
+            title: "Sessão 2".to_string(),
+            text: "Derrotamos o lobo.".to_string(),
+            created_at: "2024-01-08T00:00:00Z".to_string(),
+        },
+        &mut rng,
+    );
+    assert_eq!(state.journal.len(), 2);
+    assert_eq!(state.journal[0].title, "Sessão 1");
+    assert_ne!(
+        state.journal[0].uid, state.journal[1].uid,
+        "cada entrada tem um uid próprio"
+    );
+
+    let keep = state.journal[1].uid;
+    let remove = state.journal[0].uid;
+    apply_action(
+        &mut state,
+        &sheet,
+        &comp,
+        &build,
+        CharacterAction::RemoveJournalEntry { uid: remove },
+        &mut rng,
+    );
+    assert_eq!(state.journal.len(), 1);
+    assert_eq!(state.journal[0].uid, keep);
 }

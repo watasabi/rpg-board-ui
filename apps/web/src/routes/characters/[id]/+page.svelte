@@ -228,6 +228,31 @@
 		});
 	}
 
+	// -- Diário: entradas separadas (título + texto + data), diferente das notas gerais acima --
+	let journalTitle = $state('');
+	let journalText = $state('');
+	const journalSorted = $derived(
+		[...(sheet?.state.journal ?? [])].sort((a, b) => b.created_at.localeCompare(a.created_at))
+	);
+
+	function journalDate(iso: string): string {
+		const d = new Date(iso);
+		return Number.isNaN(d.getTime()) ? iso : d.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+	}
+
+	function addJournalEntry(): void {
+		const title = journalTitle.trim() || 'Sem título';
+		const text = journalText.trim();
+		if (!journalTitle.trim() && !text) return;
+		void apply({ type: 'add_journal_entry', title, text, created_at: new Date().toISOString() });
+		journalTitle = '';
+		journalText = '';
+	}
+
+	function removeJournalEntry(uid: string): void {
+		void apply({ type: 'remove_journal_entry', uid });
+	}
+
 	function setTab(t: Tab): void {
 		tab = t;
 	}
@@ -621,8 +646,36 @@
 					{/each}
 				</ul>
 			{:else if tab === 'notas'}
-				<textarea class="notes-area" rows="28" bind:value={notes}></textarea>
+				<h3>Notas gerais</h3>
+				<textarea class="notes-area" rows="10" bind:value={notes}></textarea>
 				<button class="primary" onclick={saveNotes}>Salvar notas</button>
+
+				<h3>Diário</h3>
+				<div class="journal-form">
+					<input placeholder="Título (ex.: Sessão 7)" bind:value={journalTitle} aria-label="Título da entrada" />
+					<textarea rows="4" placeholder="O que aconteceu…" bind:value={journalText} aria-label="Texto da entrada"
+					></textarea>
+					<button
+						class="primary"
+						disabled={!journalTitle.trim() && !journalText.trim()}
+						onclick={addJournalEntry}
+					>
+						Adicionar entrada
+					</button>
+				</div>
+				<ul class="journal-list">
+					{#each journalSorted as e (e.uid)}
+						<li>
+							<div class="journal-head">
+								<strong>{e.title}</strong>
+								<span class="small muted">{journalDate(e.created_at)}</span>
+								<button class="ghost" onclick={() => removeJournalEntry(e.uid)}>Remover</button>
+							</div>
+							{#if e.text}<p class="journal-text">{e.text}</p>{/if}
+						</li>
+					{/each}
+					{#if journalSorted.length === 0}<p class="muted small">Nenhuma entrada no diário ainda.</p>{/if}
+				</ul>
 			{/if}
 		</section>
 
@@ -684,6 +737,55 @@
 		border-radius: var(--radius);
 		padding: 0.6rem;
 		resize: vertical;
+	}
+	.journal-form {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		margin-bottom: 0.8rem;
+	}
+	.journal-form input,
+	.journal-form textarea {
+		width: 100%;
+		box-sizing: border-box;
+		font-family: inherit;
+		font-size: 0.95rem;
+		background: var(--bg);
+		color: var(--text);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
+		padding: 0.5rem;
+		resize: vertical;
+	}
+	.journal-form button {
+		align-self: flex-start;
+	}
+	.journal-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+	}
+	.journal-list li {
+		background: var(--panel-2);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		padding: 0.6rem 0.8rem;
+	}
+	.journal-head {
+		display: flex;
+		align-items: baseline;
+		gap: 0.6rem;
+		flex-wrap: wrap;
+	}
+	.journal-head strong {
+		flex: 1;
+	}
+	.journal-text {
+		margin: 0.4rem 0 0;
+		white-space: pre-wrap;
 	}
 	.cards {
 		display: flex;

@@ -238,6 +238,18 @@ pub struct TurnState {
     pub movement_used_dm: u32,
 }
 
+/// Entrada de diário do personagem: anotações datadas e separadas (sessões, eventos),
+/// diferente de `CharacterBuild::notes` (um bloco de texto livre só).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct JournalEntry {
+    pub uid: Uuid,
+    pub title: String,
+    pub text: String,
+    /// Data/hora em ISO 8601, preenchida pelo cliente no momento de criar a entrada.
+    pub created_at: String,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[ts(export)]
 pub struct CharacterState {
@@ -276,6 +288,8 @@ pub struct CharacterState {
     pub currency: Currency,
     #[serde(default)]
     pub turn: TurnState,
+    #[serde(default)]
+    pub journal: Vec<JournalEntry>,
 }
 
 impl CharacterState {
@@ -299,6 +313,7 @@ impl CharacterState {
             inventory: Vec::new(),
             currency: Currency::default(),
             turn: TurnState::default(),
+            journal: Vec::new(),
         }
     }
 }
