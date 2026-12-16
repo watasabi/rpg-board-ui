@@ -1,6 +1,6 @@
-import type { LinkKind } from '$lib/richtext';
+import type { TipKey } from '$lib/richtext';
 
-export type TipKey = { kind: LinkKind; id: string };
+export type { TipKey };
 export type HoverTip = TipKey & { x: number; y: number };
 
 const OPEN_DELAY_MS = 300;

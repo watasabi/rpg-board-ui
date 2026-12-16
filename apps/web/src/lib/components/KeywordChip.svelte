@@ -33,6 +33,7 @@
   .chip-spell { color: var(--magic); }
   .chip-item { color: #3a9a8f; }
   .chip-rule { color: var(--muted); }
-  .chip-feature, .chip-feat, .chip-class, .chip-species, .chip-background { color: var(--gold); }
+  .chip-feature, .chip-feat, .chip-class, .chip-species, .chip-background, .chip-option { color: var(--gold); }
   .chip-creature { color: var(--text); }
+  .chip-skill, .chip-ability { color: var(--muted); }
 </style>

@@ -1,8 +1,28 @@
 import type { ChoiceDef, Compendium, OptionSource, Skill } from './api/generated';
 import { SKILLS, SKILL_LABEL, ABILITY_LABEL } from './labels';
 import { normalizeSearch } from './format';
+import type { TipKey } from './richtext';
 
-export type ChoiceOption = { value: string; label: string; hint: string };
+export type ChoiceOption = { value: string; label: string; hint: string; tip?: TipKey };
+
+/** Kind de referência de compêndio para cada `ids_kind` usado em `OptionSource::Ids`. */
+function tipForIdsKind(kind: string, id: string): TipKey | undefined {
+	switch (kind) {
+		case 'weapon':
+		case 'armor':
+		case 'item':
+		case 'tool':
+			return { kind: 'item', id };
+		case 'feat':
+			return { kind: 'feat', id };
+		case 'species':
+			return { kind: 'species', id };
+		case 'option':
+			return { kind: 'option', id };
+		default:
+			return undefined;
+	}
+}
 
 export type ChoiceContext = { skills?: Skill[] };
 
@@ -50,22 +70,28 @@ export function resolveOptions(source: OptionSource, comp: Compendium, ctx: Choi
 	const out: ChoiceOption[] = [];
 	switch (source.kind) {
 		case 'skills':
-			for (const s of source.skills) out.push({ value: s, label: SKILL_LABEL[s], hint: '' });
+			for (const s of source.skills) out.push({ value: s, label: SKILL_LABEL[s], hint: '', tip: { kind: 'skill', id: s } });
 			break;
 		case 'any_skill':
-			for (const s of SKILLS) out.push({ value: s, label: SKILL_LABEL[s], hint: '' });
+			for (const s of SKILLS) out.push({ value: s, label: SKILL_LABEL[s], hint: '', tip: { kind: 'skill', id: s } });
 			break;
 		case 'expertise_from_proficient':
-			for (const s of ctx.skills ?? SKILLS) out.push({ value: s, label: SKILL_LABEL[s], hint: '' });
+			for (const s of ctx.skills ?? SKILLS) out.push({ value: s, label: SKILL_LABEL[s], hint: '', tip: { kind: 'skill', id: s } });
 			break;
 		case 'ids':
-			for (const id of source.ids) out.push({ value: id, label: idLabel(source.ids_kind, id, comp), hint: '' });
+			for (const id of source.ids)
+				out.push({ value: id, label: idLabel(source.ids_kind, id, comp), hint: '', tip: tipForIdsKind(source.ids_kind, id) });
 			break;
 		case 'spells': {
 			for (const spell of Object.values(comp.spells)) {
 				if (!spell || !spell.classes.includes(source.list_class)) continue;
 				if (source.cantrips ? spell.level !== 0 : spell.level < 1 || spell.level > source.max_level) continue;
-				out.push({ value: spell.id, label: spell.name, hint: source.cantrips ? 'Truque' : `${spell.level}º círculo` });
+				out.push({
+					value: spell.id,
+					label: spell.name,
+					hint: source.cantrips ? 'Truque' : `${spell.level}º círculo`,
+					tip: { kind: 'spell', id: spell.id }
+				});
 			}
 			break;
 		}
@@ -78,7 +104,7 @@ export function resolveOptions(source: OptionSource, comp: Compendium, ctx: Choi
 					feat.prereq.min_level > source.max_level_prereq
 				)
 					continue;
-				out.push({ value: feat.id, label: feat.name, hint: '' });
+				out.push({ value: feat.id, label: feat.name, hint: '', tip: { kind: 'feat', id: feat.id } });
 			}
 			break;
 		case 'any_language':
@@ -87,10 +113,11 @@ export function resolveOptions(source: OptionSource, comp: Compendium, ctx: Choi
 			}
 			break;
 		case 'tools':
-			for (const id of source.ids) out.push({ value: id, label: idLabel('tool', id, comp), hint: '' });
+			for (const id of source.ids)
+				out.push({ value: id, label: idLabel('tool', id, comp), hint: '', tip: { kind: 'item', id } });
 			break;
 		case 'abilities':
-			for (const a of source.abilities) out.push({ value: a, label: ABILITY_LABEL[a], hint: '' });
+			for (const a of source.abilities) out.push({ value: a, label: ABILITY_LABEL[a], hint: '', tip: { kind: 'ability', id: a } });
 			break;
 	}
 	return out.sort(byLabel);

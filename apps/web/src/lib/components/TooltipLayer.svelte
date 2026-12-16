@@ -48,7 +48,7 @@
         </header>
         {#if info.tag}<span class="tag">{info.tag}</span>{/if}
         {#if info.text}<div class="body"><RuleText text={info.text} /></div>{/if}
-        <button type="button" class="link" onclick={() => goto(info.href)}>Abrir no compêndio</button>
+        {#if info.href}<button type="button" class="link" onclick={() => goto(info.href as string)}>Abrir no compêndio</button>{/if}
       </div>
     {/if}
   {/each}

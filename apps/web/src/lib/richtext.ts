@@ -8,7 +8,13 @@ export type LinkKind =
   | 'feature'
   | 'species'
   | 'background'
-  | 'creature';
+  | 'creature'
+  | 'skill'
+  | 'ability'
+  | 'option';
+
+/** Chave de referência para abrir um cartão de descrição (hover/fixado). */
+export type TipKey = { kind: LinkKind; id: string };
 
 export type Inline =
   | { t: 'text'; v: string }
@@ -31,7 +37,10 @@ const LINK_KINDS: Record<LinkKind, true> = {
   feature: true,
   species: true,
   background: true,
-  creature: true
+  creature: true,
+  skill: true,
+  ability: true,
+  option: true
 };
 
 const LINK_RE = /\{\{([a-z]+):([a-z0-9._-]+)(?:\|([^{}]*))?\}\}/y;

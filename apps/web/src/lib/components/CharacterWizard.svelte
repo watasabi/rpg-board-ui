@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Ability, AbilityMethod, CharacterBuild, ChoiceDef, ClassDef, Compendium, Skill } from '$lib/api/generated';
+	import type { Ability, AbilityMethod, CharacterBuild, ChoiceDef, ClassDef, Compendium, Feature, Skill } from '$lib/api/generated';
 	import type { PreviewResponse } from '$lib/api/wire';
 	import { previewCharacter, rollFormula } from '$lib/actions';
 	import { columnNumber, choiceSelection, classOf, featuresAtLevel, featChoiceSelection, masteryCount, maxCircle, POINT_BUY_TOTAL, pointBuySpent, setBackgroundFeat, setChoice, setFeatChoice, syncHp } from '$lib/build';
@@ -7,6 +7,7 @@
 	import { ABILITIES, ABILITY_LABEL, SKILL_LABEL } from '$lib/labels';
 	import { formatDm, formatPc, formatSigned } from '$lib/format';
 	import ChoiceInput from './ChoiceInput.svelte';
+	import RuleText from './RuleText.svelte';
 
 	type Props = {
 		comp: Compendium;
@@ -70,7 +71,7 @@
 	const level = $derived(build.classes[0]?.level ?? 1);
 	const ready = $derived(Boolean(build.classes[0]?.class_id && build.species.id && build.background.id));
 	const spell = $derived(cls?.spellcasting ?? null);
-	const listClass = $derived(spell ? (spell.spell_list[0] ?? cls?.id ?? '') : '');
+	const listClass = $derived(cls?.id ?? '');
 
 	const steps = $derived.by(() => {
 		const list: { key: StepKey; label: string }[] = [
@@ -123,11 +124,11 @@
 	const hasError = $derived(issues.some((i) => i.severity === 'error'));
 	const canSubmit = $derived(ready && preview !== null && !hasError && !previewing && !submitting && build.name.trim().length > 0);
 
-	function speciesChoices(): ChoiceDef[] {
+	function speciesFeatures(): Feature[] {
 		const s = comp.species[build.species.id];
 		if (!s) return [];
 		const lin = s.lineages.find((l) => l.id === build.species.lineage);
-		return [...s.features, ...(lin?.features ?? [])].flatMap((f) => f.choices);
+		return [...s.features, ...(lin?.features ?? [])];
 	}
 
 	function allowedChoices(): ChoiceDef[] {
@@ -139,7 +140,7 @@
 				for (const f of featuresAtLevel(c, lv, build.classes[0].subclass_id)) out.push(...f.choices);
 			}
 		}
-		out.push(...speciesChoices());
+		out.push(...speciesFeatures().flatMap((f) => f.choices));
 		const tool = bg?.tool;
 		if (tool && 'options' in tool) out.push(tool);
 		return out;
@@ -286,6 +287,16 @@
 	/>
 {/snippet}
 
+{#snippet featureBlock(f: Feature)}
+	<div class="feature-block">
+		<strong>{f.name}</strong>
+		<RuleText text={f.text} />
+		{#each f.choices as c (c.id)}
+			{@render choiceBlock(c)}
+		{/each}
+	</div>
+{/snippet}
+
 {#snippet featChoices(source: string)}
 	{#each build.feats.filter((f) => f.source === source) as pick, i (i)}
 		{@const feat = comp.feats[pick.feat_id]}
@@ -350,12 +361,10 @@
 						{@render choiceBlock(c)}
 					{/each}
 
-					{#if featuresAtLevel(cls, 1, null).some((f) => f.choices.length > 0)}
-						<h3>Escolhas de nível 1</h3>
+					{#if featuresAtLevel(cls, 1, build.classes[0].subclass_id).length > 0}
+						<h3>Características de nível 1</h3>
 						{#each featuresAtLevel(cls, 1, build.classes[0].subclass_id) as f (f.id)}
-							{#each f.choices as c (c.id)}
-								{@render choiceBlock(c)}
-							{/each}
+							{@render featureBlock(f)}
 						{/each}
 					{/if}
 				{/if}
@@ -403,7 +412,9 @@
 					</div>
 
 					{#if bg.feat}
-						<h3>Talento de origem: {comp.feats[bg.feat]?.name ?? bg.feat}</h3>
+						{@const originFeat = comp.feats[bg.feat]}
+						<h3>Talento de origem: {originFeat?.name ?? bg.feat}</h3>
+						{#if originFeat?.text}<RuleText text={originFeat.text} />{/if}
 						{@render featChoices('background')}
 					{/if}
 
@@ -443,9 +454,12 @@
 							</select>
 						</label>
 					{/if}
-					{#each speciesChoices() as c (c.id)}
-						{@render choiceBlock(c)}
-					{/each}
+					{#if speciesFeatures().length > 0}
+						<h3>Traços</h3>
+						{#each speciesFeatures() as f (f.id)}
+							{@render featureBlock(f)}
+						{/each}
+					{/if}
 				{/if}
 			{:else if current.key === 'atributos'}
 				<h2>Atributos</h2>
@@ -588,9 +602,7 @@
 								</select>
 							</label>
 							{#each featuresAtLevel(cls, lv, build.classes[0].subclass_id) as f (f.id)}
-								{#each f.choices as c (c.id)}
-									{@render choiceBlock(c)}
-								{/each}
+								{@render featureBlock(f)}
 							{/each}
 						</div>
 					{/each}
@@ -685,7 +697,8 @@
 	.class-card span { color: var(--muted); font-size: 0.85rem; }
 	.field { display: flex; flex-direction: column; gap: 0.25rem; color: var(--muted); font-size: 0.9rem; }
 	.field input, .field select, .field textarea, .ability-row input, .ability-row select { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 0.35rem; }
-	.bonus-box, .level-block, .feat-block { display: flex; flex-direction: column; gap: 0.5rem; border: 1px dashed var(--border); border-radius: 6px; padding: 0.6rem; }
+	.bonus-box, .level-block, .feat-block, .feature-block { display: flex; flex-direction: column; gap: 0.5rem; border: 1px dashed var(--border); border-radius: 6px; padding: 0.6rem; }
+	.feature-block :global(.rule-text) { font-size: 0.9rem; color: var(--muted); }
 	.mode, .method { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 	.ability-row { display: flex; align-items: center; gap: 0.5rem; }
 	.ability-row span { min-width: 9rem; }
