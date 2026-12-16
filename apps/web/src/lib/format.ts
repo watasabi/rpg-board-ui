@@ -49,6 +49,13 @@ export function formatPc(total: number | bigint): string {
   return formatCoins(coinsFromPc(num(total)));
 }
 
+/** Total em PC → só em peças de ouro ("155 PO", "1,5 PO"). Usado onde o valor é sempre
+ * tratado em ouro (ex.: ouro inicial de classe/antecedente), em vez de quebrado em várias
+ * moedas como no inventário. */
+export function formatGoldPc(total: number | bigint): string {
+  return `${decimalPt(num(total) / 100)} PO`;
+}
+
 export function formatSigned(v: number | bigint): string {
   const n = num(v);
   return n >= 0 ? `+${n}` : String(n);

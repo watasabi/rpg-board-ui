@@ -229,9 +229,31 @@
                   <p class="stats">CA {Number(full.ac)} · Percepção Passiva {Number(full.passive_perception)}</p>
                   <div class="badges">
                     {#each full.state.conditions as c (c.condition_id)}
-                      <ConditionBadge id={c.condition_id} rounds={c.rounds ?? null} />
+                      <ConditionBadge
+                        id={c.condition_id}
+                        rounds={c.rounds ?? null}
+                        onRemove={() => charAct(cid, { type: 'remove_condition', condition_id: c.condition_id })}
+                      />
                     {/each}
                   </div>
+                  {#if comp}
+                    <select
+                      class="set-status"
+                      aria-label={`Definir status de ${full.build.name}`}
+                      onchange={(ev) => {
+                        const v = (ev.currentTarget as HTMLSelectElement).value;
+                        if (v) charAct(cid, { type: 'apply_condition', condition_id: v, rounds: null });
+                        ev.currentTarget.value = '';
+                      }}
+                    >
+                      <option value="">+ Definir status…</option>
+                      {#each Object.values(comp.conditions) as cd (cd?.id)}
+                        {#if cd && !full.state.conditions.some((c) => c.condition_id === cd.id)}
+                          <option value={cd.id}>{cd.name}</option>
+                        {/if}
+                      {/each}
+                    </select>
+                  {/if}
                   {#if full.state.concentration}
                     <p class="conc">
                       Concentração: {full.state.concentration.spell_id}
@@ -404,6 +426,21 @@
     </main>
 
     <aside class="col">
+      {#if combat?.active}
+        <section class="panel order-compact">
+          <h2>Ordem da rodada</h2>
+          <ol class="order-compact-list">
+            {#each combatOrder as c (c.uid)}
+              <li class:current={c.uid === currentUid}>
+                <span class="init">{c.initiative ?? '—'}</span>
+                <span class="name">{c.name}</span>
+                {#if c.kind.kind !== 'character' && statusOf(c)}<span class="meta">{statusOf(c)}</span>{/if}
+              </li>
+            {/each}
+          </ol>
+        </section>
+      {/if}
+
       <section class="panel chat">
         <h2>Chat</h2>
         <ChatLog
@@ -483,6 +520,44 @@
   .conc {
     font-size: 0.9rem;
     color: var(--magic);
+  }
+  .set-status {
+    margin-top: 0.3rem;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.2rem;
+    font-size: 0.85rem;
+  }
+  .order-compact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .order-compact-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.2rem 0.4rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+  }
+  .order-compact-list li.current {
+    background: var(--panel-2);
+    border: 1px solid var(--gold);
+  }
+  .order-compact-list .init {
+    min-width: 1.6rem;
+    text-align: right;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .order-compact-list .name {
+    flex: 1;
   }
   .meta {
     color: var(--muted);

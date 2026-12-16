@@ -717,7 +717,7 @@
 					{/each}
 				</ul>
 			{:else if tab === 'notas'}
-				<textarea rows="12" bind:value={notes}></textarea>
+				<textarea class="notes-area" rows="28" bind:value={notes}></textarea>
 				<button class="primary" onclick={saveNotes}>Salvar notas</button>
 			{/if}
 		</section>
@@ -791,6 +791,18 @@
 	.tabs button.active {
 		border-color: var(--gold);
 		color: var(--gold);
+	}
+	.notes-area {
+		width: 100%;
+		box-sizing: border-box;
+		font-family: inherit;
+		font-size: 0.95rem;
+		background: var(--bg);
+		color: var(--text);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		padding: 0.6rem;
+		resize: vertical;
 	}
 	.cards {
 		display: flex;

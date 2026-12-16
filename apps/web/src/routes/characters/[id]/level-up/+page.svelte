@@ -2,13 +2,14 @@
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import type { CharacterBuild, HpChoice, Issue, SpellDef } from '$lib/api/generated';
+  import type { CharacterBuild, HpChoice, Issue, Skill, SpellDef } from '$lib/api/generated';
   import { previewCharacter, saveBuild } from '$lib/actions';
   import { catalogValues } from '$lib/catalog';
   import { formatSigned } from '$lib/format';
   import { spellDamageLabel } from '$lib/labels';
   import {
     choiceSelection,
+    columnNumber,
     featChoiceSelection,
     featuresAtLevel,
     maxCircle,
@@ -69,6 +70,27 @@
     !!cls && newLevel >= cls.subclass_level && !curEntry?.subclass_id
   );
   const effectiveSubclass = $derived(curEntry?.subclass_id ?? (subclassId || null));
+
+  /** Perícias já concedidas (classe + antecedente + outros talentos), para talentos com escolha
+   * de perícia (ex.: Habilidoso) não oferecerem de novo uma que o personagem já tem. */
+  const skillCtx = $derived.by(() => {
+    if (!comp || !base) return { skills: [] };
+    const classSkills = base.classes.flatMap((e) => {
+      const c = comp.classes[e.class_id];
+      return c ? choiceSelection(base!, c.skill_choice.id) : [];
+    });
+    const bgSkills = comp.backgrounds[base.background.id]?.skills ?? [];
+    const featSkills = picks
+      ? picks.feats.flatMap((pick) => {
+          const feat = comp.feats[pick.feat_id];
+          if (!feat) return [];
+          return feat.choices
+            .filter((c) => c.options.kind === 'skills' || c.options.kind === 'any_skill')
+            .flatMap((c) => featChoiceSelection(picks!, pick.source, pick.feat_id, c.id));
+        })
+      : [];
+    return { skills: [...classSkills, ...bgSkills, ...featSkills] as Skill[] };
+  });
 
   /** Build que será salvo: a base com o nível aplicado mais as escolhas do usuário. */
   const work = $derived.by((): CharacterBuild | null => {
@@ -159,7 +181,27 @@
     resetPicks();
   }
 
+  // Limite de truques/magias conhecidas: mesma coluna de progressão usada na criação (wizard),
+  // avaliada no novo nível da classe. `knownCount` já inclui as magias de níveis anteriores
+  // (vindas de `base`, nunca removidas aqui) mais as marcadas nesta tela.
+  const cantripCountLU = $derived(cls?.spellcasting ? columnNumber(cls, cls.spellcasting.cantrips_col, newLevel) : 0);
+  const preparedCountLU = $derived(cls?.spellcasting ? columnNumber(cls, cls.spellcasting.prepared_col, newLevel) : 0);
+
+  function isCantripLU(spellId: string): boolean {
+    return comp?.spells[spellId]?.level === 0;
+  }
+  function knownCount(cantrip: boolean): number {
+    if (!picks || !cls) return 0;
+    return picks.spells.filter((p) => p.class_id === cls!.id && isCantripLU(p.spell_id) === cantrip).length;
+  }
+  function spellFull(s: SpellDef): boolean {
+    const cantrip = s.level === 0;
+    const cap = cantrip ? cantripCountLU : preparedCountLU;
+    return knownCount(cantrip) >= cap;
+  }
+
   function toggleSpell(s: SpellDef, on: boolean): void {
+    if (on && spellFull(s)) return;
     mutate((b) => {
       b.spells = b.spells.filter((p) => p.spell_id !== s.id);
       if (on && cls) b.spells.push({ spell_id: s.id, class_id: cls.id, prepared: s.level > 0 });
@@ -263,6 +305,7 @@
         <ChoiceInput
           choice={c}
           comp={comp}
+          ctx={skillCtx}
           selected={choiceSelection(picks, c.id)}
           onChange={(ids: string[]) => mutate((b) => setChoice(b, c, ids))}
         />
@@ -276,6 +319,7 @@
                 <ChoiceInput
                   choice={sub}
                   comp={comp}
+                  ctx={skillCtx}
                   selected={featChoiceSelection(picks, c.id, feat.feat_id, sub.id)}
                   onChange={(ids: string[]) => mutate((b) => setFeatChoice(b, c.id, feat.feat_id, sub.id, ids))}
                 />
@@ -289,16 +333,20 @@
     {#if cls.spellcasting && spellCandidates.length > 0}
       <section class="block">
         <h2>Magias</h2>
-        <p class="meta">Escolha as magias que a classe passa a conhecer. Truques não são preparados.</p>
+        <p class="meta">
+          Truques: {knownCount(true)}/{cantripCountLU} · Magias: {knownCount(false)}/{preparedCountLU}. Truques não são preparados.
+        </p>
         <ul class="spells">
           {#each spellCandidates as s (s.id)}
             {@const dmg = spellDamageLabel(s)}
+            {@const checked = picks.spells.some((p) => p.spell_id === s.id)}
             <li>
               <div class="row">
                 <label>
                   <input
                     type="checkbox"
-                    checked={picks.spells.some((p) => p.spell_id === s.id)}
+                    {checked}
+                    disabled={!checked && spellFull(s)}
                     onchange={(e) => toggleSpell(s, e.currentTarget.checked)}
                   />
                   {s.name}

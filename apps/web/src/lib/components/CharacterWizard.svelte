@@ -5,7 +5,7 @@
 	import { columnNumber, choiceSelection, classOf, featuresAtLevel, featChoiceSelection, masteryCount, maxCircle, POINT_BUY_TOTAL, pointBuySpent, setBackgroundFeat, setChoice, setFeatChoice, syncHp } from '$lib/build';
 	import { choiceCount } from '$lib/choices';
 	import { ABILITIES, ABILITY_LABEL, SKILL_LABEL } from '$lib/labels';
-	import { formatDm, formatPc, formatSigned } from '$lib/format';
+	import { formatDm, formatGoldPc, formatSigned } from '$lib/format';
 	import ChoiceInput from './ChoiceInput.svelte';
 	import RuleText from './RuleText.svelte';
 
@@ -87,7 +87,17 @@
 	const current = $derived(steps[Math.min(step, steps.length - 1)]);
 
 	const skillCtx = $derived({
-		skills: [...(cls ? choiceSelection(build, cls.skill_choice.id) : []), ...(bg?.skills ?? [])] as Skill[]
+		skills: [
+			...(cls ? choiceSelection(build, cls.skill_choice.id) : []),
+			...(bg?.skills ?? []),
+			...build.feats.flatMap((pick) => {
+				const feat = comp.feats[pick.feat_id];
+				if (!feat) return [];
+				return feat.choices
+					.filter((c) => c.options.kind === 'skills' || c.options.kind === 'any_skill')
+					.flatMap((c) => featChoiceSelection(build, pick.source, pick.feat_id, c.id));
+			})
+		] as Skill[]
 	});
 
 	// Prévia: o servidor é a única fonte dos derivados. Respostas antigas são descartadas.
@@ -307,6 +317,7 @@
 					<ChoiceInput
 						choice={c}
 						comp={comp}
+						ctx={skillCtx}
 						selected={featChoiceSelection(build, source, pick.feat_id, c.id)}
 						onChange={(ids) => setFeatChoice(build, source, pick.feat_id, c.id, ids)}
 					/>
@@ -526,22 +537,22 @@
 					<h3>Classe: {cls.name}</h3>
 					<label class="radio-line">
 						<input type="radio" name="eq-class" value="a" checked={build.starting_equipment.class === 'a'} onchange={() => setStartingClass('a')} />
-						A: {equipList(cls.starting_equipment.a)}{cls.starting_equipment.a_gold_pc > 0 ? `, ${formatPc(Number(cls.starting_equipment.a_gold_pc))}` : ''}
+						A: {equipList(cls.starting_equipment.a)}{cls.starting_equipment.a_gold_pc > 0 ? `, ${formatGoldPc(Number(cls.starting_equipment.a_gold_pc))}` : ''}
 					</label>
 					<label class="radio-line">
 						<input type="radio" name="eq-class" value="b" checked={build.starting_equipment.class === 'b'} onchange={() => setStartingClass('b')} />
-						B: {formatPc(Number(cls.starting_equipment.b_gold_pc))}
+						B: {formatGoldPc(Number(cls.starting_equipment.b_gold_pc))}
 					</label>
 				{/if}
 				{#if bg}
 					<h3>Antecedente: {bg.name}</h3>
 					<label class="radio-line">
 						<input type="radio" name="eq-bg" value="a" checked={build.starting_equipment.background === 'a'} onchange={() => setStartingBackground('a')} />
-						A: {equipList(bg.equipment_a)}{bg.a_gold_pc > 0 ? `, ${formatPc(Number(bg.a_gold_pc))}` : ''}
+						A: {equipList(bg.equipment_a)}{bg.a_gold_pc > 0 ? `, ${formatGoldPc(Number(bg.a_gold_pc))}` : ''}
 					</label>
 					<label class="radio-line">
 						<input type="radio" name="eq-bg" value="b" checked={build.starting_equipment.background === 'b'} onchange={() => setStartingBackground('b')} />
-						B: {formatPc(Number(bg.b_gold_pc))}
+						B: {formatGoldPc(Number(bg.b_gold_pc))}
 					</label>
 				{/if}
 			{:else if current.key === 'magias' && spell}

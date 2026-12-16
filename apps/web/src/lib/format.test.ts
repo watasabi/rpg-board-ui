@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatCoins, formatDm, formatGrams, formatPc } from './format';
+import { formatCoins, formatDm, formatGoldPc, formatGrams, formatPc } from './format';
 
 describe('formatDm', () => {
   it('converte decímetros em metros com vírgula', () => {
@@ -25,6 +25,14 @@ describe('formatPc', () => {
 
   it('usa PL para o maior valor', () => {
     expect(formatPc(1000)).toBe('1 PL');
+  });
+});
+
+describe('formatGoldPc', () => {
+  it('converte cobre total em ouro com vírgula, sem quebrar em outras moedas', () => {
+    expect(formatGoldPc(15500)).toBe('155 PO');
+    expect(formatGoldPc(400)).toBe('4 PO');
+    expect(formatGoldPc(50)).toBe('0,5 PO');
   });
 });
 

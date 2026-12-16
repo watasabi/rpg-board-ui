@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { ChoiceDef, Compendium } from '$lib/api/generated';
+	import type { ChoiceDef, Compendium, Skill } from '$lib/api/generated';
 	import { choiceCount, filterOptions, resolveOptions, type ChoiceContext, type ChoiceOption } from '$lib/choices';
 	import { tooltips } from '$lib/stores/tooltips.svelte';
 
@@ -14,7 +14,18 @@
 
 	let query = $state('');
 	const count = $derived(choiceCount(choice));
-	const options = $derived(filterOptions(resolveOptions(choice.options, comp, ctx), query));
+	/** Escolhas de atributo com mais de 1 ponto (ex.: Aumento no Valor de Atributo) permitem
+	 * repetir o mesmo valor (+2 num único atributo), então usam um stepper em vez de caixas de
+	 * marcar — `selected` pode ter ids repetidos. */
+	const repeatable = $derived(choice.options.kind === 'abilities' && count > 1);
+	const SKILL_SOURCES = new Set(['skills', 'any_skill']);
+	const options = $derived.by(() => {
+		const resolved = filterOptions(resolveOptions(choice.options, comp, ctx), query);
+		if (!SKILL_SOURCES.has(choice.options.kind)) return resolved;
+		// Não ofereça de novo uma perícia já concedida por outra fonte (antecedente, escolha da
+		// classe etc.), a menos que seja a própria seleção atual deste controle.
+		return resolved.filter((o) => selected.includes(o.value) || !(ctx.skills ?? []).includes(o.value as Skill));
+	});
 	const full = $derived(count > 1 && selected.length >= count);
 	/** Agrupar por `hint` só ajuda quando a lista é de magias (círculo); outras escolhas ficam numa lista só. */
 	const grouped = $derived(choice.options.kind === 'spells');
@@ -33,6 +44,18 @@
 		if (selected.includes(value)) onChange(selected.filter((v) => v !== value));
 		else if (count === 1) onChange([value]);
 		else if (!full) onChange([...selected, value]);
+	}
+
+	function countOf(value: string): number {
+		return selected.filter((v) => v === value).length;
+	}
+	function addPoint(value: string): void {
+		if (selected.length < count) onChange([...selected, value]);
+	}
+	function removePoint(value: string): void {
+		const idx = selected.lastIndexOf(value);
+		if (idx === -1) return;
+		onChange([...selected.slice(0, idx), ...selected.slice(idx + 1)]);
 	}
 
 	function onEnter(ev: MouseEvent, tip: ChoiceOption['tip']): void {
@@ -56,17 +79,35 @@
 	</label>
 {/snippet}
 
+{#snippet stepperRow(o: ChoiceOption)}
+	{@const n = countOf(o.value)}
+	<div class="stepper-row">
+		<button type="button" disabled={n === 0} onclick={() => removePoint(o.value)} aria-label={`Remover ponto de ${o.label}`}>−</button>
+		<span class="stepper-label">{o.label}{n > 0 ? ` (+${n})` : ''}</span>
+		<button type="button" disabled={full} onclick={() => addPoint(o.value)} aria-label={`Adicionar ponto em ${o.label}`}>+</button>
+	</div>
+{/snippet}
+
 <fieldset class="choice">
 	<legend>{choice.label} <span class="small muted">({selected.length}/{count})</span></legend>
-	<input type="search" placeholder="Filtrar…" bind:value={query} aria-label="Filtrar opções" />
-	{#each groups as [label, opts] (label ?? '_')}
-		{#if label}<p class="group-label">{label}</p>{/if}
+	{#if repeatable}
+		<p class="muted small">Distribua {count} pontos entre os atributos; pode colocar os dois no mesmo.</p>
 		<div class="opts">
-			{#each opts as o (o.value)}
-				{@render optionRow(o)}
+			{#each options as o (o.value)}
+				{@render stepperRow(o)}
 			{/each}
 		</div>
-	{/each}
+	{:else}
+		<input type="search" placeholder="Filtrar…" bind:value={query} aria-label="Filtrar opções" />
+		{#each groups as [label, opts] (label ?? '_')}
+			{#if label}<p class="group-label">{label}</p>{/if}
+			<div class="opts">
+				{#each opts as o (o.value)}
+					{@render optionRow(o)}
+				{/each}
+			</div>
+		{/each}
+	{/if}
 </fieldset>
 
 <style>
@@ -111,5 +152,27 @@
 		font-family: var(--font-heading);
 		font-size: 0.88rem;
 		margin: 0.5rem 0 0;
+	}
+	.stepper-row {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+	}
+	.stepper-row button {
+		background: var(--panel-2);
+		color: var(--text);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
+		width: 1.6rem;
+		height: 1.6rem;
+		line-height: 1;
+		cursor: pointer;
+	}
+	.stepper-row button:disabled {
+		opacity: 0.4;
+		cursor: default;
+	}
+	.stepper-label {
+		min-width: 10rem;
 	}
 </style>
