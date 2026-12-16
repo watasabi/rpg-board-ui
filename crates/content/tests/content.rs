@@ -59,7 +59,11 @@ fn validate_sem_erros() {
 fn contagens() {
     let comp = load();
     assert_eq!(comp.classes.len(), 12, "classes");
-    assert_eq!(comp.species.len(), 10, "espécies");
+    assert_eq!(
+        comp.species.len(),
+        11,
+        "espécies (10 do PHB + Dracthyr de D&D: World of Warcraft)"
+    );
     assert_eq!(comp.backgrounds.len(), 16, "antecedentes");
     assert_eq!(comp.feats.len(), 75, "talentos");
     assert_eq!(comp.conditions.len(), 15, "condições");
@@ -203,6 +207,24 @@ fn monge_ataque_desarmado_usa_dado_de_artes_marciais() {
         "esperava dado de artes marciais 1d6, teve {}",
         desarmado.damage_formula
     );
+}
+
+/// Dracthyr (raça nova de D&D: World of Warcraft, ch. 2): o recurso de Voo Dracthyr (nível 5)
+/// aparece na ficha com 1 uso. (O grant `Sense` da Visão no Escuro não é lido em lugar nenhum
+/// do `derive()` hoje — gap pré-existente de todas as raças com visão no escuro, documentado em
+/// `.specs/codebase/TESTING.md`; não testado aqui por não ser um comportamento real do motor.)
+#[test]
+fn amostra_dracthyr() {
+    let comp = load();
+    let b = build("dracthyr", &[("guerreiro", 5, None)]);
+    let s = CharacterState::new(0);
+    let sheet = derive(&b, &s, &comp);
+
+    let voo = sheet
+        .resources
+        .get("dracthyr.voo-dracthyr")
+        .expect("recurso Voo Dracthyr deveria existir na ficha");
+    assert_eq!(voo.max, 1);
 }
 
 /// A escolha de perícias da classe (`skill_choice`, guardada em `build.choices`) precisa virar
