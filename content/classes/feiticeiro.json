@@ -861,7 +861,7 @@
       "id": "feiticeiro.draconica",
       "name": "Feitiçaria Dracônica",
       "summary": "Respire a Magia dos Dragões.",
-      "text": "Respire a Magia dos Dragões.",
+      "text": "Respire a Magia dos Dragões. Variante Evocador (D&D: World of Warcraft): para jogar um evocador, escolha esta subclasse normalmente, mas troque a característica Magias Dracônicas (3º Círculo) por um conjunto de magias sempre preparadas vindo da lista de Evocador (truques Elementalismo/Luz/Rajada Arcana/Trovão Estalante e magias como Golpe Azul, Chama Viva, Poder de Ébano, Erupção, Flor Esmeralda, Escamas Abrasadoras, Sopro dos Éons, Tempestade de Brasas, Dilatação Temporal, Convulsão, Voo do Sonho, Resgate, Estrela Estilhaçante, Varredura Azul e Devastar, de acordo com a especialização escolhida — aumentação, devastação ou preservação). Esse conjunto alternativo não é automatizado pelo motor; escolha as magias sempre preparadas manualmente ao criar um evocador.",
       "features": [
         {
           "id": "feiticeiro.draconica.magias-draconicas-3",
