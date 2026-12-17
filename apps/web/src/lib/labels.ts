@@ -135,5 +135,8 @@ export const FEAT_CATEGORY_LABEL: Record<FeatCategory, string> = {
 	origin: 'Talento de Origem',
 	general: 'Talento Geral',
 	fighting_style: 'Estilo de Luta',
-	epic_boon: 'Dádiva Épica'
+	epic_boon: 'Dádiva Épica',
+	dragonmark: 'Marca Dracônica',
+	planar_pact: 'Pacto Planar',
+	dark_gift: 'Dádiva Sombria'
 };

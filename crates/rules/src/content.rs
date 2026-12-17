@@ -400,6 +400,12 @@ pub enum FeatCategory {
     General,
     FightingStyle,
     EpicBoon,
+    /// Talentos de Marca Dracônica (Eberron, dnd2024.wikidot.com).
+    Dragonmark,
+    /// Talentos de Pacto Planar (dnd2024.wikidot.com).
+    PlanarPact,
+    /// Talentos de Dádiva Sombria (dnd2024.wikidot.com).
+    DarkGift,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, TS)]
