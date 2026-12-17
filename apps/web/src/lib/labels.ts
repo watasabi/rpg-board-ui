@@ -117,6 +117,17 @@ export const SIZE_LABEL: Record<Size, string> = {
 	imenso: 'Imenso'
 };
 
+/** Nomes conhecidos de sentidos (`Grant::Sense.id`, um `Id` livre, não um enum fechado). */
+const SENSE_LABEL: Record<string, string> = {
+	'visao-no-escuro': 'Visão no Escuro',
+	'visao-as-cegas': 'Visão às Cegas',
+	'visao-verdadeira': 'Visão Verdadeira'
+};
+
+export function senseLabel(id: string): string {
+	return SENSE_LABEL[id] ?? id.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 export const ITEM_KIND_LABEL: Record<ItemKind, string> = {
 	weapon: 'Arma',
 	armor: 'Armadura',

@@ -220,6 +220,10 @@ pub struct CharacterSheet {
     pub passive_perception: i64,
     pub initiative: i64,
     pub speed_dm: BTreeMap<String, i64>,
+    /// Sentidos concedidos por espécie/talentos (`Grant::Sense`), com o maior alcance por
+    /// id quando há mais de uma fonte (ex.: Visão no Escuro concedida duas vezes, por
+    /// espécie e por talento, fica com o maior dos dois alcances).
+    pub senses: BTreeMap<String, i64>,
     pub carry_capacity_g: i64,
     pub total_weight_g: i64,
     pub spellcasting: BTreeMap<Id, SpellcastingEntry>,
@@ -373,6 +377,20 @@ pub(crate) fn collect_grants(build: &CharacterBuild, comp: &Compendium) -> Vec<(
                     }
                 }
             }
+            // Proficiências iniciais (armas/armaduras/ferramentas) só valem para a primeira
+            // classe por inteiro; classes de multiclasse usam o conjunto reduzido de
+            // `multiclass_grants` abaixo, igual às perícias (ver `reachable_choices`).
+            if idx == 0 {
+                for g in &class.weapon_profs {
+                    out.push((g.clone(), format!("{}: proficiências iniciais", class.name)));
+                }
+                for g in &class.armor_profs {
+                    out.push((g.clone(), format!("{}: proficiências iniciais", class.name)));
+                }
+                for g in &class.tool_grants {
+                    out.push((g.clone(), format!("{}: proficiências iniciais", class.name)));
+                }
+            }
             // multiclasse: classes após a primeira usam multiclass_grants
             if idx > 0 {
                 for g in &class.multiclass_grants {
@@ -381,18 +399,23 @@ pub(crate) fn collect_grants(build: &CharacterBuild, comp: &Compendium) -> Vec<(
             }
         }
     }
+    let total_level = build.total_level();
     if let Some(species) = comp.species.get(&build.species.id) {
         for f in &species.features {
-            for g in &f.grants {
-                out.push((g.clone(), format!("{}: {}", species.name, f.name)));
+            if u32::from(f.level) <= total_level {
+                for g in &f.grants {
+                    out.push((g.clone(), format!("{}: {}", species.name, f.name)));
+                }
             }
         }
         if let Some(lineage_id) = &build.species.lineage
             && let Some(lineage) = species.lineages.iter().find(|l| &l.id == lineage_id)
         {
             for f in &lineage.features {
-                for g in &f.grants {
-                    out.push((g.clone(), format!("{}: {}", lineage.name, f.name)));
+                if u32::from(f.level) <= total_level {
+                    for g in &f.grants {
+                        out.push((g.clone(), format!("{}: {}", lineage.name, f.name)));
+                    }
                 }
             }
         }
@@ -459,18 +482,23 @@ fn reachable_choices<'a>(
             }
         }
     }
+    let total_level = build.total_level();
     if let Some(species) = comp.species.get(&build.species.id) {
         for f in &species.features {
-            for c in &f.choices {
-                out.push((c, format!("{}: {}", species.name, f.name)));
+            if u32::from(f.level) <= total_level {
+                for c in &f.choices {
+                    out.push((c, format!("{}: {}", species.name, f.name)));
+                }
             }
         }
         if let Some(lineage_id) = &build.species.lineage
             && let Some(lineage) = species.lineages.iter().find(|l| &l.id == lineage_id)
         {
             for f in &lineage.features {
-                for c in &f.choices {
-                    out.push((c, format!("{}: {}", lineage.name, f.name)));
+                if u32::from(f.level) <= total_level {
+                    for c in &f.choices {
+                        out.push((c, format!("{}: {}", lineage.name, f.name)));
+                    }
                 }
             }
         }
@@ -739,6 +767,7 @@ pub fn derive(build: &CharacterBuild, state: &CharacterState, comp: &Compendium)
 
     // -- 4-5. Efeitos ativos e agregação --
     let mut agg = Aggregator::default();
+    let mut senses: BTreeMap<String, i64> = BTreeMap::new();
     for (grant, source) in collect_grants(build, comp)
         .into_iter()
         .chain(choice_grants(build, comp))
@@ -757,10 +786,22 @@ pub fn derive(build: &CharacterBuild, state: &CharacterState, comp: &Compendium)
             Grant::WeaponProf { id } => {
                 agg.grants.insert(format!("weapon-prof.{id}"));
             }
+            Grant::ArmorProf { id } => {
+                agg.grants.insert(format!("armor-prof.{id}"));
+            }
+            Grant::ToolProf { id } => {
+                agg.grants.insert(format!("tool-prof.{id}"));
+            }
             Grant::Toggle { .. } => { /* ativado via ação; não entra por padrão */ }
             Grant::Resource { def } => {
                 // registrado em `resources` abaixo
                 let _ = (def, &source);
+            }
+            Grant::Sense { id, dm } => {
+                senses
+                    .entry(id.clone())
+                    .and_modify(|v| *v = (*v).max(*dm))
+                    .or_insert(*dm);
             }
             _ => {}
         }
@@ -1309,6 +1350,7 @@ pub fn derive(build: &CharacterBuild, state: &CharacterState, comp: &Compendium)
         passive_perception,
         initiative,
         speed_dm,
+        senses,
         carry_capacity_g,
         total_weight_g: total_weight_g_final,
         spellcasting,

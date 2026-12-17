@@ -24,7 +24,7 @@
 	import RuleText from '$lib/components/RuleText.svelte';
 	import SlotPips from '$lib/components/SlotPips.svelte';
 	import SpellRow from '$lib/components/SpellRow.svelte';
-	import { ABILITIES, ABILITY_LABEL, SKILL_ABILITY, SKILL_LABEL, SKILLS } from '$lib/labels';
+	import { ABILITIES, ABILITY_LABEL, SKILL_ABILITY, SKILL_LABEL, SKILLS, senseLabel } from '$lib/labels';
 	import { formatDm, formatGoldPc, formatGrams, formatSigned, pcFromCoins } from '$lib/format';
 	import { characters } from '$lib/stores/characters.svelte';
 	import { compendium } from '$lib/stores/compendium.svelte';
@@ -194,7 +194,7 @@
 		const sp = comp.species[sheet.build.species.id];
 		if (!sp) return [];
 		const lin = sp.lineages.find((l) => l.id === sheet.build.species.lineage);
-		const list = [...sp.features, ...(lin?.features ?? [])];
+		const list = [...sp.features, ...(lin?.features ?? [])].filter((f) => f.level <= totalLevel);
 		return list.map((f) => ({ source: sp.name, feature: f }));
 	});
 
@@ -324,6 +324,13 @@
 				<div><span class="muted small">Proficiência</span><strong>{formatSigned(s.proficiency_bonus)}</strong></div>
 				<div><span class="muted small">Percepção passiva</span><strong>{Number(s.passive_perception)}</strong></div>
 			</div>
+			{#if Object.keys(s.senses).length > 0}
+				<p class="senses small muted">
+					{Object.entries(s.senses)
+						.map(([id, dm]) => `${senseLabel(id)} ${formatDm(Number(dm))}`)
+						.join(' · ')}
+				</p>
+			{/if}
 			<label class="inline">
 				<input
 					type="checkbox"

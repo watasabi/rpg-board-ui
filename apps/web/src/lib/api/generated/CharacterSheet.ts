@@ -19,7 +19,13 @@ export type CharacterSheet = {
  * Preenchidos pelo servidor após `derive()` (não calculados aqui — são
  * metadados de persistência, não derivados de regra).
  */
-id: string, version: number, campaign_id: string | null, build: CharacterBuild, state: CharacterState, abilities: { [key in Ability]?: AbilityScore }, proficiency_bonus: bigint, ac: bigint, ac_breakdown: Array<[string, bigint]>, hp_max: bigint, saves: { [key in Ability]?: SaveEntry }, skills: { [key in Skill]?: SkillEntry }, passive_perception: bigint, initiative: bigint, speed_dm: { [key in string]?: bigint }, carry_capacity_g: bigint, total_weight_g: bigint, spellcasting: { [key in string]?: SpellcastingEntry }, pact: PactEntry | null, resources: { [key in string]?: ResourceEntry }, attacks: Array<AttackEntry>, attacks_per_action: number, 
+id: string, version: number, campaign_id: string | null, build: CharacterBuild, state: CharacterState, abilities: { [key in Ability]?: AbilityScore }, proficiency_bonus: bigint, ac: bigint, ac_breakdown: Array<[string, bigint]>, hp_max: bigint, saves: { [key in Ability]?: SaveEntry }, skills: { [key in Skill]?: SkillEntry }, passive_perception: bigint, initiative: bigint, speed_dm: { [key in string]?: bigint }, 
+/**
+ * Sentidos concedidos por espécie/talentos (`Grant::Sense`), com o maior alcance por
+ * id quando há mais de uma fonte (ex.: Visão no Escuro concedida duas vezes, por
+ * espécie e por talento, fica com o maior dos dois alcances).
+ */
+senses: { [key in string]?: bigint }, carry_capacity_g: bigint, total_weight_g: bigint, spellcasting: { [key in string]?: SpellcastingEntry }, pact: PactEntry | null, resources: { [key in string]?: ResourceEntry }, attacks: Array<AttackEntry>, attacks_per_action: number, 
 /**
  * Magias sempre preparadas por característica de classe/subclasse
  * (`Grant::Spell{always_prepared: true}`), como pares `(class_id, spell_id)`.

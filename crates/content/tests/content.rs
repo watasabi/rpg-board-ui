@@ -229,9 +229,7 @@ fn monge_ataque_desarmado_usa_dado_de_artes_marciais() {
 }
 
 /// Dracthyr (raça nova de D&D: World of Warcraft, ch. 2): o recurso de Voo Dracthyr (nível 5)
-/// aparece na ficha com 1 uso. (O grant `Sense` da Visão no Escuro não é lido em lugar nenhum
-/// do `derive()` hoje — gap pré-existente de todas as raças com visão no escuro, documentado em
-/// `.specs/codebase/TESTING.md`; não testado aqui por não ser um comportamento real do motor.)
+/// aparece na ficha com 1 uso.
 #[test]
 fn amostra_dracthyr() {
     let comp = load();
@@ -244,6 +242,44 @@ fn amostra_dracthyr() {
         .get("dracthyr.voo-dracthyr")
         .expect("recurso Voo Dracthyr deveria existir na ficha");
     assert_eq!(voo.max, 1);
+}
+
+/// `Grant::Sense` precisa aparecer em `CharacterSheet.senses` (Visão no Escuro do Draconato,
+/// por exemplo) — bug corrigido: antes era descartado silenciosamente no `derive()`.
+#[test]
+fn grant_sense_aparece_na_ficha() {
+    let comp = load();
+    let b = build("draconato", &[("guerreiro", 1, None)]);
+    let s = CharacterState::new(0);
+    let sheet = derive(&b, &s, &comp);
+
+    assert_eq!(
+        sheet.senses.get("visao-no-escuro").copied(),
+        Some(180),
+        "Visão no Escuro do Draconato (18 m) deveria aparecer em `senses`"
+    );
+}
+
+/// Característica de espécie com `level` acima do nível atual do personagem não pode conceder
+/// nada ainda — bug corrigido: antes o nível da característica de espécie/linhagem nunca era
+/// comparado ao nível do personagem (só characters de classe faziam essa checagem).
+#[test]
+fn caracteristica_de_especie_respeita_o_nivel() {
+    let comp = load();
+
+    let b1 = build("draconato", &[("guerreiro", 1, None)]);
+    let sheet1 = derive(&b1, &CharacterState::new(0), &comp);
+    assert!(
+        !sheet1.resources.contains_key("draconato.voo-draconico"),
+        "Voo Dracônico é nível 5: não deveria existir ainda no nível 1"
+    );
+
+    let b5 = build("draconato", &[("guerreiro", 5, None)]);
+    let sheet5 = derive(&b5, &CharacterState::new(0), &comp);
+    assert!(
+        sheet5.resources.contains_key("draconato.voo-draconico"),
+        "Voo Dracônico deveria existir no nível 5"
+    );
 }
 
 /// A escolha de perícias da classe (`skill_choice`, guardada em `build.choices`) precisa virar
@@ -303,5 +339,51 @@ fn aumento_no_valor_de_atributo_soma_no_atributo_final() {
         16,
         "esperava +2 em Força (mesmo atributo escolhido duas vezes), teve {}",
         sheet.abilities[&Ability::For].score
+    );
+}
+
+/// `ClassDef.weapon_profs`/`armor_profs`/`tool_grants` nunca eram lidos em `collect_grants()`
+/// (só `features`/`multiclass_grants` eram) — todo ataque com arma concedida por esses campos
+/// (ou seja, toda arma marcial/simples de toda classe, já que nenhuma classe real declara essa
+/// proficiência numa `Feature`) aparecia como não-proficiente, perdendo o bônus de proficiência
+/// na jogada de ataque. Bug corrigido: a primeira classe do build agora também contribui
+/// `weapon_profs`/`armor_profs`/`tool_grants` para `collect_grants()` (classes de multiclasse
+/// continuam usando só `multiclass_grants`, como já faziam).
+#[test]
+fn proficiencia_inicial_de_arma_da_classe_conta_no_ataque() {
+    use rpg_rules::character::{InventoryItem, ItemRef};
+    let comp = load();
+    let b = build("humano", &[("guerreiro", 1, None)]);
+    let mut s = CharacterState::new(0);
+    s.inventory.push(InventoryItem {
+        uid: uuid::Uuid::new_v4(),
+        item: ItemRef::Compendium {
+            id: "espada-longa".to_string(),
+        },
+        qty: 1,
+        equipped: true,
+        attuned: false,
+        charges: None,
+        notes: String::new(),
+    });
+    let sheet = derive(&b, &s, &comp);
+    let espada = sheet
+        .attacks
+        .iter()
+        .find(|a| a.name == "Espada Longa")
+        .expect("ataque com Espada Longa deveria existir");
+    assert!(
+        espada.proficient,
+        "Guerreiro é proficiente com armas marciais (Espada Longa é marcial)"
+    );
+    // For 15 (+2) + bônus de prof (+2) no nível 1, igual ao Ataque Desarmado que já funcionava.
+    let desarmado = sheet
+        .attacks
+        .iter()
+        .find(|a| a.name == "Ataque Desarmado")
+        .expect("ataque desarmado deveria existir");
+    assert_eq!(
+        espada.attack_bonus, desarmado.attack_bonus,
+        "bônus de ataque da Espada Longa (proficiente) deveria bater com o do desarmado"
     );
 }

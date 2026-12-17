@@ -142,7 +142,7 @@
 		const s = comp.species[build.species.id];
 		if (!s) return [];
 		const lin = s.lineages.find((l) => l.id === build.species.lineage);
-		return [...s.features, ...(lin?.features ?? [])];
+		return [...s.features, ...(lin?.features ?? [])].filter((f) => f.level <= level);
 	}
 
 	function allowedChoices(): ChoiceDef[] {
