@@ -2409,5 +2409,2635 @@
     "text": "Enquanto tiver a condição Incapacitado mas não a condição Inconsciente, você pode recorrer ao orgulhoso legado de Stormwind ou Stromgarde para ignorar a condição Incapacitado no seu turno. Se fizer isso, ganha 1 nível de Exaustão.",
     "grants": [],
     "choices": []
+  },
+  {
+    "id": "familiar-reconfortante",
+    "name": "Familiar Reconfortante",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior, talento Amigo Familiar"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo à sua escolha +1 (máximo 20).\n- Farol de Cura: energia positiva preenche uma Emanação de 1,5 m originada do seu familiar, enquanto ele estiver a até 36 m de você. Quando um aliado nessa Emanação rolar dados para determinar os PV recuperados por uma criatura, pode tratar um resultado de 1 ou 2 em um desses dados como 3.",
+    "grants": [],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["for", "des", "con", "int", "sab", "car"]}}
+    ]
+  },
+  {
+    "id": "resistente-a-magia",
+    "name": "Resistente à Magia",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: DES ou CON +1 (máximo 20).\n- Resiliência Mágica: você tem Resistência a um dos tipos de dano a seguir, escolhido ao obter este talento: Necrótico, Psíquico, Radiante ou Trovejante.\n- Resistente à Magia: quando falhar em uma salvaguarda contra uma magia ou efeito mágico, pode rolar 1d6 e somar o resultado ao total da salvaguarda, o que pode transformar a falha em sucesso. Pode usar este benefício um número de vezes igual ao seu Bônus de Proficiência e recupera todos os usos ao terminar um Descanso Longo.",
+    "grants": [],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["des", "con"]}},
+      {"id": "tipo-dano-resistencia", "label": "Tipo de dano (Resiliência Mágica)", "count": "1", "options": {"kind": "ids", "ids_kind": "tipo-dano", "ids": ["necrotico", "psiquico", "radiante", "trovejante"]}}
+    ]
+  },
+  {
+    "id": "subterfugio-magico",
+    "name": "Subterfúgio Mágico",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior, Característica de Conjuração ou Magia de Pacto"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: INT, SAB ou CAR +1 (máximo 20).\n- Magias Ocultadoras: depois de conjurar uma magia com tempo de conjuração de Ação usando um espaço de magia, pode realizar as ações Disparada e Esconder como Ação Bônus. Pode usar este benefício um número de vezes igual ao modificador do atributo aumentado por este talento e recupera todos os usos ao terminar um Descanso Longo.\n- Conjuração Furtiva: se estiver Invisível pela ação Esconder, conjurar uma magia com componente Verbal ou fazer uma jogada de ataque com magia não encerra essa condição em você se terminar o turno atrás de Cobertura de Três Quartos ou Cobertura Total.",
+    "grants": [],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}
+    ]
+  },
+  {
+    "id": "adepto-da-transmutacao",
+    "name": "Adepto da Transmutação",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior, Característica de Conjuração ou Magia de Pacto"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: INT, SAB ou CAR +1 (máximo 20).\n- Magias Adicionais: quando tiver espaços de magia de um círculo indicado na tabela abaixo, passa a ter sempre preparadas as magias listadas para esse círculo e para os inferiores.\n- Aumento Mágico: no seu turno, ao conjurar uma magia da Escola de Transmutação usando um espaço de magia, seu Deslocamento aumenta em 1,5 m para cada círculo do espaço gasto. O aumento dura até o fim do turno.\n\n| Círculo do Espaço | Magia |\n| --- | --- |\n| 1 | {{spell:salto}} |\n| 2 | {{spell:escalada-de-aranha}} |\n| 3 | {{spell:lentidao}} |\n| 4 | {{spell:polimorfia}} |\n| 5 | {{spell:animar-objetos}} |",
+    "grants": [],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}
+    ]
+  },
+  {
+    "id": "familiar-belicoso",
+    "name": "Familiar Belicoso",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior, talento Amigo Familiar"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo à sua escolha +1 (máximo 20).\n- Familiar de Batalha: você sempre tem a magia Familiar de Batalha preparada. Pode conjurá-la uma vez sem espaço de magia, recuperando essa possibilidade ao terminar um Descanso Longo, ou com qualquer espaço de magia do círculo adequado. O atributo de conjuração dela é o escolhido para o benefício de companheiro fiel do talento Amigo Familiar.\n- Interceptar Ataque: quando uma criatura a até 1,5 m do seu familiar for atingida por uma jogada de ataque, o familiar pode usar a sua Reação para somar à CA da criatura, contra esse ataque, um bônus igual ao seu Bônus de Proficiência, o que pode fazer o ataque errar.",
+    "grants": [],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["for", "des", "con", "int", "sab", "car"]}}
+    ]
+  },
+  {
+    "id": "conjuracao-clara",
+    "name": "Conjuração Clara",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: INT +1 (máximo 20).\n- Conjuração Clara: ao obter um Acerto Crítico com a jogada de ataque de uma magia, pode usar a sua Reação para conjurar um truque com tempo de conjuração de Ação.\n- Adepto de Força: ao rolar dano de uma magia sua que cause dano de Força, pode tratar qualquer 1 em um dado de dano como 2.",
+    "grants": [],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["int"]}}
+    ]
+  },
+  {
+    "id": "brigao-evasivo",
+    "name": "Brigão Evasivo",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior, DES e SAB 13"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: DES ou SAB +1 (máximo 20).\n- Esquiva Reativa: quando sofrer dano, pode usar a sua Reação para realizar a ação Esquivar.",
+    "grants": [],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["des", "sab"]}}
+    ]
+  },
+  {
+    "id": "nevoa-envolvente",
+    "name": "Névoa Envolvente",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior, DES e SAB 13"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: DES ou SAB +1 (máximo 20).\n- Névoa Envolvente: quando você conjura uma magia ou usa uma característica para restaurar Pontos de Vida a uma criatura, ela fica envolta em uma névoa curativa. Role um dos dados da magia ou característica que a curou e anote o resultado como o valor de Casulo de Vida da criatura.\n- Se a criatura for atingida por uma jogada de ataque antes do início do próximo turno dela, você pode usar a sua Reação para reduzir em um valor igual ao Casulo de Vida o dano que ela sofrer desse ataque. Depois disso, a névoa se dissipa.\n- No início do próximo turno da criatura, se a névoa ainda estiver presente, a criatura recebe Pontos de Vida Temporários iguais ao valor de Casulo de Vida.",
+    "grants": [],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["des", "sab"]}}
+    ]
+  },
+  {
+    "id": "dedos-de-gelo",
+    "name": "Dedos de Gelo",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: INT +1 (máximo 20).\n- Domínio do Frio: as magias que você conjura ignoram Resistência a dano Gélido.\n- Mordida Gélida: quando você causar dano Gélido a uma criatura com a condição Contido, ela sofre dano Gélido extra. Para determinar esse dano, role um número de d4 igual ao seu Bônus de Proficiência e some os resultados.",
+    "grants": [],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["int"]}}
+    ]
+  },
+  {
+    "id": "punhos-da-furia",
+    "name": "Punhos da Fúria",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior, DES e SAB 13"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: DES ou SAB +1 (máximo 20).\n- Golpes Limpos: ao rolar dano de um ataque feito com Ataque Desarmado ou com uma arma que tenha a propriedade Leve, pode tratar qualquer 1 em um dado de dano como 2.\n- Combinação de Golpes: ao causar dano a uma criatura com Ataque Desarmado, recebe +1 na jogada de dano para cada vez que já tenha atingido essa criatura com um ataque corpo a corpo neste turno.",
+    "grants": [],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["des", "sab"]}}
+    ]
+  },
+  {
+    "id": "sequencia-ardente",
+    "name": "Sequência Ardente",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: INT +1 (máximo 20).\n- Domínio do Fogo: as magias que você conjura ignoram Resistência a dano Ígneo.\n- Ignição: quando uma magia sua causar dano Ígneo a uma criatura, ela começa a queimar. Quando você causar dano Ígneo a uma criatura que já esteja queimando, as chamas se intensificam e o dano de queimadura aumenta em 1d4.",
+    "grants": [],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["int"]}}
+    ]
+  },
+  {
+    "id": "adepto-da-inscricao",
+    "name": "Adepto da Inscrição",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior, proficiência com Suprimentos de Calígrafo, Ferramentas de Cartógrafo ou Suprimentos de Pintor"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: INT, SAB ou CAR +1 (máximo 20).\n- Magia de Inscrição: você aprende a magia {{spell:escrita-ilusoria}} e sempre a tem preparada. Pode conjurá-la uma vez sem espaço de magia, recuperando essa possibilidade ao terminar um Descanso Longo, ou com qualquer espaço de magia do círculo adequado. Pode usar recursos de herbalismo de valor adequado no lugar do componente Material dessa magia. O atributo de conjuração dela é o aumentado por este talento.\n- Inscrição Avançada: ao atingir níveis mais altos de proficiência em inscrição, você aprende as magias da tabela abaixo e pode conjurá-las do mesmo modo.\n\n| Proficiência | Magia |\n| --- | --- |\n| Experiente (+3) | {{spell:glifo-de-protecao}} |\n| Artífice (+5) | {{spell:simbolo}} |",
+    "grants": [
+      {"kind": "spell", "spell_id": "escrita-ilusoria", "always_prepared": true}
+    ],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}
+    ]
+  },
+  {
+    "id": "cambaleio-e-balanco",
+    "name": "Cambaleio e Balanço",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior, DES e SAB 13"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: DES ou SAB +1 (máximo 20).\n- Adiar Dano: quando sofrer dano, reduza o dano sofrido pelo seu modificador de DES (mínimo 1). Em seguida, adicione um d6 à sua reserva de Reação Retardada. No fim do seu turno, remova todos os dados dessa reserva e os role. Você sofre dano de Força igual ao total rolado.\n- Purificar: como Ação Bônus, pode remover da sua reserva de Reação Retardada uma quantidade de dados igual ao seu modificador de SAB.",
+    "grants": [],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["des", "sab"]}}
+    ]
+  },
+  {
+    "id": "sede-de-sangue",
+    "name": "Sede de Sangue",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR, DES ou CON +1 (máximo 20).\n- Recuperação Poderosa: ao rolar um Dado de Vida para recuperar Pontos de Vida, pode tratar qualquer resultado de 1 ou 2 como 3.\n- Festim Sanguíneo: uma vez por turno, ao atingir com uma jogada de ataque uma criatura com metade ou menos dos seus PV máximos, que não seja Construto nem Morto-Vivo, pode gastar um Dado de Vida, rolá-lo e recuperar uma quantidade de PV igual ao resultado somado ao seu modificador de CON. Pode usar este benefício um número de vezes igual ao seu Bônus de Proficiência e recupera todos os usos ao terminar um Descanso Longo.",
+    "grants": [],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["for", "des", "con"]}}
+    ]
+  },
+  {
+    "id": "bombardeiro",
+    "name": "Bombardeiro",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: DES +1 (máximo 20).\n- Arremessador Longo: quando usar a ação Atacar para arremessar um frasco ou ampola, pode escolher como alvo um objeto ou criatura que você possa ver a até 12 m de você.\n- Tiros Longos: atacar a longo alcance não impõe Desvantagem às suas jogadas de ataque com armas de Arremesso.",
+    "grants": [],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["des"]}}
+    ]
+  },
+  {
+    "id": "nevoas-pegajosas",
+    "name": "Névoas Pegajosas",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: INT, SAB ou CAR +1 (máximo 20).\n- Surgir, Névoa: você sempre tem a magia {{spell:nevoa-obscurecente}} preparada. Pode conjurá-la sem espaço de magia, mas só pode fazer isso de novo após terminar um Descanso Longo. Também pode conjurá-la com espaços de magia do círculo adequado. O atributo de conjuração dela é o aumentado por este talento.\n- Névoa Agarrante: sempre que conjurar {{spell:nevoa-obscurecente}}, chamas não mágicas na Esfera da magia são apagadas, e as criaturas que não sejam você ou seus aliados têm o Deslocamento reduzido em 1,5 m enquanto estiverem na Esfera.",
+    "grants": [
+      {"kind": "spell", "spell_id": "nevoa-obscurecente", "always_prepared": true}
+    ],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}
+    ]
+  },
+  {
+    "id": "dor-deliciosa",
+    "name": "Dor Deliciosa",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo à sua escolha +1 (máximo 20).\n- Carne Endurecida: imediatamente depois de sofrer dano Contundente, Perfurante ou Cortante, pode usar a sua Reação para ganhar Resistência a esses tipos de dano até o início do seu próximo turno. Depois de usar este benefício, só pode usá-lo de novo após terminar um Descanso Curto ou Longo.",
+    "grants": [],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["for", "des", "con", "int", "sab", "car"]}}
+    ]
+  },
+  {
+    "id": "portador-da-luz",
+    "name": "Portador da Luz",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: INT, SAB ou CAR +1 (máximo 20).\n- Magia Sagrada: você aprende o truque {{spell:luz}} e pode conjurá-lo sem componentes Materiais. Se já conhecer esse truque, aprende outro truque de Clérigo à sua escolha. O atributo de conjuração dele é o aumentado por este talento.\n- Luminância Solar: ao conjurar {{spell:luz}}, pode fazer com que a luz da magia seja luz solar. Depois de usar este benefício, só pode usá-lo de novo após terminar um Descanso Longo.\n- Cura Solar: como Ação Bônus, enquanto estiver sob a luz do sol, pode gastar um dos seus Dados de Vida, rolá-lo e recuperar uma quantidade de PV igual ao resultado. Depois de usar este benefício, só pode usá-lo de novo após terminar um Descanso Curto ou Longo.",
+    "grants": [
+      {"kind": "spell", "spell_id": "luz", "always_prepared": true}
+    ],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}
+    ]
+  },
+  {
+    "id": "mordidas-apaixonadas",
+    "name": "Mordidas Apaixonadas",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo à sua escolha +1 (máximo 20).\n- Dor Encantadora: depois de causar dano a uma criatura com uma arma corpo a corpo ou com Ataque Desarmado, pode usar uma Ação Bônus para deixá-la Enfeitiçada até o início do seu próximo turno ou até que você ou um aliado cause dano a ela. Pode usar este benefício uma vez por Descanso Curto ou Longo.",
+    "grants": [],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["for", "des", "con", "int", "sab", "car"]}}
+    ]
+  },
+  {
+    "id": "putrefacao",
+    "name": "Putrefação",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo à sua escolha +1 (máximo 20).\n- Necrose: quando uma jogada de dano sua causar dano Necrótico, uma criatura atingida por esse dano fica Envenenada até o início do seu próximo turno. Pode usar este benefício uma vez por Descanso Curto ou Longo.",
+    "grants": [],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["for", "des", "con", "int", "sab", "car"]}}
+    ]
+  },
+  {
+    "id": "repreensao",
+    "name": "Repreensão",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo à sua escolha +1 (máximo 20).\n- Golpe Radiante: quando uma jogada de dano sua causar dano Radiante, uma criatura Enorme ou menor atingida por esse dano fica Caída. Pode usar este benefício uma vez por Descanso Curto ou Longo.",
+    "grants": [],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["for", "des", "con", "int", "sab", "car"]}}
+    ]
+  },
+  {
+    "id": "combatente-mutavel",
+    "name": "Combatente Mutável",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior, característica Maestria em Arma"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR ou DES +1 (máximo 20).\n- Golpe Dominó: ao acertar com uma arma e ativar a propriedade de maestria Empurrão para empurrar uma criatura Grande ou menor, as criaturas colidem. Cada uma faz uma salvaguarda de Destreza com CD 8 + modificador do atributo aumentado por este talento + Bônus de Proficiência. Em uma falha, sofre 1d10 de dano Contundente.\n- Salto Furtivo: ao dar um salto em distância de pelo menos 3 m e cair a até 1,5 m de dois ou mais inimigos, as jogadas de ataque contra você têm Desvantagem até o início do seu próximo turno.",
+    "grants": [],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["for", "des"]}}
+    ]
+  },
+  {
+    "id": "combatente-tatico",
+    "name": "Combatente Tático",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior e FOR ou DES 13"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: FOR ou DES +1 (máximo 20).\n- Golpe Amortecedor: ao acertar com uma arma, ganhe Pontos de Vida Temporários iguais ao total dos dados de dano da arma rolados. Pode usar este benefício uma vez por rolagem de Iniciativa ou por Descanso Curto ou Longo.\n- Instintos Aprimorados: quando falhar em um teste de atributo, pode rolar 1d6 e somar o resultado ao teste. Pode usar este benefício uma vez por rolagem de Iniciativa ou por Descanso Curto ou Longo.",
+    "grants": [],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["for", "des"]}}
+    ]
+  },
+  {
+    "id": "atracao-traicoeira",
+    "name": "Atração Traiçoeira",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: INT, SAB ou CAR +1 (máximo 20).\n- Presença Encantadora: você sempre tem a magia {{spell:enfeiticar-pessoa}} preparada. Pode conjurá-la sem espaço de magia uma vez por Descanso Longo, ou com um espaço de magia. O atributo de conjuração dela é o aumentado por este talento.\n- Traição Inevitável: você tem Vantagem nas jogadas de ataque contra criaturas Enfeitiçadas.",
+    "grants": [
+      {"kind": "spell", "spell_id": "enfeiticar-pessoa", "always_prepared": true}
+    ],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}
+    ]
+  },
+  {
+    "id": "tocado-pelo-vampiro",
+    "name": "Tocado pelo Vampiro",
+    "category": "general",
+    "prereq": {"min_level": 4, "abilities": {"reqs": []}, "feature": null, "text": "Nível 4 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: INT, SAB ou CAR +1 (máximo 20).\n- Magia Vampírica: escolha uma magia de 1º círculo das Escolas de Encantamento ou Ilusão. Você sempre tem essa magia e {{spell:escalada-de-aranha}} preparadas. Pode conjurar cada uma delas sem espaço de magia uma vez por Descanso Longo, sendo que {{spell:escalada-de-aranha}} só pode ser conjurada assim em você mesmo. Também pode conjurá-las com espaços de magia. O atributo de conjuração delas é o aumentado por este talento.",
+    "grants": [
+      {"kind": "spell", "spell_id": "escalada-de-aranha", "always_prepared": true}
+    ],
+    "choices": [
+      {"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}
+    ]
+  },
+  {
+    "id": "guerreiro-arcano",
+    "name": "Guerreiro Arcano",
+    "category": "fighting_style",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": "Característica de Estilo de Luta"},
+    "repeatable": false,
+    "text": "- Você aprende dois truques de Mago à sua escolha. Mão Mágica e Raio de Gelo são recomendados. Inteligência, Sabedoria ou Carisma é o seu atributo de conjuração para esses truques (escolhido ao selecionar este talento).\n- Sempre que ganhar um nível, você pode substituir um desses truques por outro truque de Mago.",
+    "grants": [],
+    "choices": [{"id": "truques-de-mago", "label": "Truques de Mago", "count": "2", "options": {"kind": "spells", "list_class": "mago", "max_level": 0, "cantrips": true}}]
+  },
+  {
+    "id": "combate-em-grupo",
+    "name": "Combate em Grupo",
+    "category": "fighting_style",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": "Característica de Estilo de Luta"},
+    "repeatable": false,
+    "text": "- Ao fazer um ataque corpo a corpo com uma arma ou Ataque Desarmado contra uma criatura, você recebe +1 na jogada de dano se pelo menos um aliado estiver a 1,5 m da criatura e o aliado não estiver Incapacitado. Se pelo menos um aliado a 1,5 m da criatura também tiver este talento e não estiver Incapacitado, o bônus aumenta para +2.",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "combate-caido",
+    "name": "Combate Caído",
+    "category": "fighting_style",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": "Característica de Estilo de Luta"},
+    "repeatable": false,
+    "text": "- Enquanto estiver Caído, você não tem Desvantagem por causa da condição Caído nas jogadas de ataque, e a condição Caído não concede Vantagem às jogadas de ataque contra você.",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "dadiva-de-siberys",
+    "name": "Dádiva de Siberys",
+    "category": "epic_boon",
+    "prereq": {"min_level": 19, "abilities": {"reqs": []}, "feature": null, "text": "Nível 19 ou superior; campanha de Eberron"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo +1 (máximo 30).\n- Magia Aberrante: escolha uma magia de círculo até 8 da lista de Feiticeiro ou uma magia da tabela de Magias de Marca de Siberys. Você sempre a tem preparada e pode conjurá-la uma vez sem espaço de magia nem componentes, recuperando essa possibilidade ao terminar um Descanso Curto ou Longo. Também pode conjurá-la com espaços de magia do círculo apropriado. Inteligência, Sabedoria ou Carisma é o atributo de conjuração dessa magia (escolhido ao obter o talento).\n- Magias de Marca de Siberys (marca sugerida): Formas Animais (Manuseio), Controlar o Clima (Tempestade), Demiplano (Criação), Banquete dos Heróis (Hospitalidade), Labirinto (Proteção), Mente em Branco (Sentinela), Mudança de Plano (Passagem), Imagem Projetada (Sombra), Regeneração (Cura), Símbolo (Escrita), Teletransporte (Busca), Visão Verdadeira (Detecção).",
+    "grants": [],
+    "choices": [{"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["for", "des", "con", "int", "sab", "car"]}}]
+  },
+  {
+    "id": "dadiva-da-radiancia-exquisita",
+    "name": "Dádiva da Radiância Exquisita",
+    "category": "epic_boon",
+    "prereq": {"min_level": 19, "abilities": {"reqs": []}, "feature": null, "text": "Nível 19 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo +1 (máximo 30).\n- Repouso Eterno: criaturas que você reduzir a 0 PV não podem se tornar Mortos-Vivos.\n- Radiância Poderosa: ao fazer uma rolagem de dano que cause dano Radiante, você pode usar o maior número possível em cada dado de dano. Depois de usar esse benefício, só pode usá-lo novamente ao terminar um Descanso Longo.",
+    "grants": [],
+    "choices": [{"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["for", "des", "con", "int", "sab", "car"]}}]
+  },
+  {
+    "id": "dadiva-das-formas-fluidas",
+    "name": "Dádiva das Formas Fluidas",
+    "category": "epic_boon",
+    "prereq": {"min_level": 19, "abilities": {"reqs": []}, "feature": null, "text": "Nível 19 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: Inteligência, Sabedoria ou Carisma +1 (máximo 30).\n- Transformação Fluida: use uma Ação Mágica para se transformar em uma Fera, Humanoide ou Monstruosidade com ND até 10. Ao se transformar, você ganha PV temporários iguais aos PV da forma. A transformação dura 1 hora e termina antes se não restarem PV temporários ou se você usar uma Ação Mágica para voltar à forma verdadeira. As estatísticas de jogo são substituídas pelas da forma escolhida, mas você mantém tipo de criatura, alinhamento, personalidade, valores de Inteligência, Sabedoria e Carisma, PV, Dados de Vida, proficiências e capacidade de comunicação. Se tiver Conjuração ou Magia de Pacto, você também a mantém. Ao se transformar, decida se o equipamento cai no chão ou muda de tamanho e forma para caber na nova forma. Depois de usar esse benefício, só pode usá-lo novamente ao terminar um Descanso Longo.\n- Transformação Resistente: quando ganhar PV temporários ao se transformar, aumente esse valor em 20.",
+    "grants": [],
+    "choices": [{"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}]
+  },
+  {
+    "id": "dadiva-do-favor-da-fortuna",
+    "name": "Dádiva do Favor da Fortuna",
+    "category": "epic_boon",
+    "prereq": {"min_level": 19, "abilities": {"reqs": []}, "feature": null, "text": "Nível 19 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo +1 (máximo 30).\n- Nova Jogada de Salvaguarda: quando falhar em uma salvaguarda, você pode rolá-la novamente e deve usar a nova rolagem. Depois de usar esse benefício, só pode usá-lo novamente até o início do seu próximo turno.",
+    "grants": [],
+    "choices": [{"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["for", "des", "con", "int", "sab", "car"]}}]
+  },
+  {
+    "id": "dadiva-do-dominio-do-veneno",
+    "name": "Dádiva do Domínio do Veneno",
+    "category": "epic_boon",
+    "prereq": {"min_level": 19, "abilities": {"reqs": []}, "feature": null, "text": "Nível 19 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo +1 (máximo 30).\n- Antitóxico: você tem Imunidade a dano Venenoso e à condição Envenenado.\n- Veneno Perfeito: uma vez por turno, ao rolar dados para determinar o dano Venenoso que uma criatura sofre por causa do seu ataque, magia ou característica, você pode usar o maior número possível em cada dado.",
+    "grants": [
+      {"kind": "passive", "effect": {"id": "dadiva-do-dominio-do-veneno", "name": "Dádiva do Domínio do Veneno", "changes": [{"target": "immune.venenoso", "op": "grant", "value": "", "when": null}, {"target": "immune.cond.envenenado", "op": "grant", "value": "", "when": null}], "notes": null}}
+    ],
+    "choices": [{"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["for", "des", "con", "int", "sab", "car"]}}]
+  },
+  {
+    "id": "dadiva-da-folia",
+    "name": "Dádiva da Folia",
+    "category": "epic_boon",
+    "prereq": {"min_level": 19, "abilities": {"reqs": []}, "feature": null, "text": "Nível 19 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: Inteligência, Sabedoria ou Carisma +1 (máximo 30).\n- Dança Inspirada: você sempre tem a magia Dança Irresistível de Otto preparada. Pode conjurá-la uma vez sem espaço de magia, recuperando essa possibilidade ao terminar um Descanso Longo. Também pode conjurá-la com espaços de magia do círculo apropriado. Ao conjurá-la, ela não exige componentes, e sofrer dano não interrompe a sua Concentração nela.\n- Cantar: enquanto uma criatura que falhou na salvaguarda contra sua Dança Irresistível de Otto estiver Enfeitiçada por essa magia, ela não pode conjurar magias com componente Verbal e canta absurdos encantadores, se puder cantar.",
+    "grants": [
+      {"kind": "spell", "spell_id": "danca-irresistivel-de-otto", "always_prepared": true}
+    ],
+    "choices": [{"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}]
+  },
+  {
+    "id": "dadiva-do-terror",
+    "name": "Dádiva do Terror",
+    "category": "epic_boon",
+    "prereq": {"min_level": 19, "abilities": {"reqs": []}, "feature": null, "text": "Nível 19 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: Carisma +1 (máximo 30).\n- Destemido: você tem Imunidade à condição Amedrontado.\n- Fujam, Tolos!: quando uma criatura Amedrontada começa o turno a até 18 m de você, você pode usar uma Reação para aterrorizá-la, desde que você possa vê-la e ela não esteja atrás de Cobertura Total. Nesse caso, a criatura deve ser bem-sucedida em uma salvaguarda de Sabedoria (CD 8 + seu modificador de Carisma + seu Bônus de Proficiência) ou gastar o turno se afastando de você pelo meio mais rápido disponível. Depois de usar esse benefício, só pode usá-lo novamente ao terminar um Descanso Curto ou Longo.\n- Intimidador: você ganha proficiência em Intimidação, se ainda não a tiver. Também ganha Especialização em Intimidação.",
+    "grants": [
+      {"kind": "passive", "effect": {"id": "dadiva-do-terror", "name": "Dádiva do Terror", "changes": [{"target": "immune.cond.amedrontado", "op": "grant", "value": "", "when": null}], "notes": null}},
+      {"kind": "skill_prof", "skill": "intimidacao"},
+      {"kind": "expertise", "skill": "intimidacao"}
+    ],
+    "choices": [{"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["car"]}}]
+  },
+  {
+    "id": "dadiva-do-sol-brilhante",
+    "name": "Dádiva do Sol Brilhante",
+    "category": "epic_boon",
+    "prereq": {"min_level": 19, "abilities": {"reqs": []}, "feature": null, "text": "Nível 19 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: Constituição, Sabedoria ou Carisma +1 (máximo 30).\n- Presença do Dia: como Ação Bônus, você irradia uma Emanação de Luz Brilhante de 9 m que é luz solar. Se qualquer parte da área da Emanação se sobrepuser a uma área de Escuridão criada por uma magia, essa magia é dissipada. A Emanação dura até você dispensá-la (sem ação), morrer ou ficar Incapacitado.\n- Luz Fortificante: enquanto sua Presença do Dia estiver ativa, no início de cada um dos seus turnos, você e aliados que você possa ver na Presença do Dia ganham 10 PV temporários.",
+    "grants": [],
+    "choices": [{"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["con", "sab", "car"]}}]
+  },
+  {
+    "id": "dadiva-da-tempestade-furiosa",
+    "name": "Dádiva da Tempestade Furiosa",
+    "category": "epic_boon",
+    "prereq": {"min_level": 19, "abilities": {"reqs": []}, "feature": null, "text": "Nível 19 ou superior, Característica de Conjuração ou Magia de Pacto"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: Inteligência, Sabedoria ou Carisma +1 (máximo 30).\n- Olho da Tempestade: você tem Resistência a dano Elétrico e Trovejante. Enquanto estiver Sangrando (com PV até a metade do máximo), você tem Imunidade a dano Elétrico e Trovejante.\n- Força da Tempestade: criaturas têm Desvantagem em salvaguardas contra suas magias que causam dano Elétrico ou Trovejante.",
+    "grants": [
+      {"kind": "passive", "effect": {"id": "dadiva-da-tempestade-furiosa", "name": "Dádiva da Tempestade Furiosa", "changes": [{"target": "resist.eletrico", "op": "grant", "value": "", "when": null}, {"target": "resist.trovejante", "op": "grant", "value": "", "when": null}], "notes": null}}
+    ],
+    "choices": [{"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}]
+  },
+  {
+    "id": "dadiva-do-bebedor-de-almas",
+    "name": "Dádiva do Bebedor de Almas",
+    "category": "epic_boon",
+    "prereq": {"min_level": 19, "abilities": {"reqs": []}, "feature": null, "text": "Nível 19 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo +1 (máximo 30).\n- Resistência Sepulcral: você tem Resistência a dano Gélido e Necrótico.\n- Sifão de Vida: quando uma criatura a até 36 m de você é reduzida a 0 PV, você pode usar uma Reação para recuperar 50 PV. Depois de usar esse benefício, só pode usá-lo novamente ao terminar um Descanso Curto ou Longo.",
+    "grants": [
+      {"kind": "passive", "effect": {"id": "dadiva-do-bebedor-de-almas", "name": "Dádiva do Bebedor de Almas", "changes": [{"target": "resist.gelido", "op": "grant", "value": "", "when": null}, {"target": "resist.necrotico", "op": "grant", "value": "", "when": null}], "notes": null}}
+    ],
+    "choices": [{"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["for", "des", "con", "int", "sab", "car"]}}]
+  },
+  {
+    "id": "dadiva-do-poder-magico-eruptivo",
+    "name": "Dádiva do Poder Mágico Eruptivo",
+    "category": "epic_boon",
+    "prereq": {"min_level": 19, "abilities": {"reqs": []}, "feature": null, "text": "Nível 19 ou superior, Característica de Conjuração ou Magia de Pacto"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: Inteligência, Sabedoria ou Carisma +1 (máximo 30).\n- Sobrecarga de Magia: ao conjurar uma magia que causa dano com um espaço de magia, você pode fazer sua energia mágica eclodir. Você pode tratar qualquer 1 ou 2 em um dado de dano rolado para a magia como 3, e as criaturas que sofreram dano dela também ficam Caídas. Depois de usar esse benefício, só pode usá-lo novamente ao rolar Iniciativa ou terminar um Descanso Curto ou Longo.",
+    "grants": [],
+    "choices": [{"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}]
+  },
+  {
+    "id": "dadiva-da-maestria-em-escola-de-magia",
+    "name": "Dádiva da Maestria em Escola de Magia",
+    "category": "epic_boon",
+    "prereq": {"min_level": 19, "abilities": {"reqs": []}, "feature": null, "text": "Nível 19 ou superior, Característica de Conjuração ou Magia de Pacto"},
+    "repeatable": true,
+    "text": "- Aumento no Valor de Atributo: Inteligência, Sabedoria ou Carisma +1 (máximo 30).\n- Escola Dominada: escolha uma das oito escolas de magia (Abjuração, Conjuração, Adivinhação, Encantamento, Evocação, Ilusão, Necromancia ou Transmutação). Essa escolha concede os seguintes benefícios:\n- Conjuração Rotineira: escolha uma magia de 1º círculo da escolha dessa escola que esteja na lista de magias da sua classe. Você a tem sempre preparada e pode conjurá-la sem espaço de magia nem componentes.\n- Arcano Característico: escolha uma magia de círculo até 7 dessa escola. Você a tem sempre preparada. Pode conjurá-la uma vez sem espaço de magia, recuperando essa possibilidade ao terminar um Descanso Longo. Você também pode conjurar essas magias preparadas com espaços de magia do círculo apropriado.\n- Repetível: você pode obter este talento mais de uma vez, mas deve escolher uma escola de magia diferente a cada vez.",
+    "grants": [],
+    "choices": [{"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}]
+  },
+  {
+    "id": "dadiva-da-mente-de-ferro",
+    "name": "Dádiva da Mente de Ferro",
+    "category": "epic_boon",
+    "prereq": {"min_level": 19, "abilities": {"reqs": []}, "feature": null, "text": "Nível 19 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo +1 (máximo 30).\n- Foco Inabalável: ao manter Concentração em um efeito, você só perde a Concentração se conjurar outra magia ou ativar outro efeito que exija Concentração, se tiver a condição Petrificado ou Inconsciente, ou se morrer.",
+    "grants": [],
+    "choices": [{"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["for", "des", "con", "int", "sab", "car"]}}]
+  },
+  {
+    "id": "dadiva-da-aurora-flamejante",
+    "name": "Dádiva da Aurora Flamejante",
+    "category": "epic_boon",
+    "prereq": {"min_level": 19, "abilities": {"reqs": []}, "feature": null, "text": "Nível 19 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo +1 (máximo 30).\n- Amado do Sol: você tem Imunidade a dano Radiante.\n- Golpe Flamejante: ao acertar uma criatura com um ataque com arma, o dano pode ser Radiante ou o tipo de dano normal da arma (à sua escolha).\n- Explosão de Luz Solar: uma vez por turno, ao acertar uma criatura com um ataque que cause dano Radiante, você pode emitir Luz Brilhante em um raio de 9 m a partir de você e Luz Fraca por mais 9 m, até o início do seu próximo turno. Essa luz é luz solar.",
+    "grants": [
+      {"kind": "passive", "effect": {"id": "dadiva-da-aurora-flamejante", "name": "Dádiva da Aurora Flamejante", "changes": [{"target": "immune.radiante", "op": "grant", "value": "", "when": null}], "notes": null}}
+    ],
+    "choices": [{"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["for", "des", "con", "int", "sab", "car"]}}]
+  },
+  {
+    "id": "dadiva-das-sombras-ameacadoras",
+    "name": "Dádiva das Sombras Ameaçadoras",
+    "category": "epic_boon",
+    "prereq": {"min_level": 19, "abilities": {"reqs": []}, "feature": null, "text": "Nível 19 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: um atributo +1 (máximo 30).\n- Alcance Sombrio: ao realizar a ação Atacar, seu alcance para ataques corpo a corpo com arma aumenta em 3 m até o fim do seu turno.\n- Silhueta Dançante: você pode realizar a ação Esquivar como Ação Bônus.",
+    "grants": [],
+    "choices": [{"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["for", "des", "con", "int", "sab", "car"]}}]
+  },
+  {
+    "id": "dadiva-da-fuga-nebulosa",
+    "name": "Dádiva da Fuga Nebulosa",
+    "category": "epic_boon",
+    "prereq": {"min_level": 19, "abilities": {"reqs": []}, "feature": null, "text": "Nível 19 ou superior"},
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: Inteligência, Sabedoria ou Carisma +1 (máximo 30).\n- Forma Gasosa: se você cair para 0 PV sem morrer instantaneamente, pode cair para 1 PV e conjurar Forma Gasosa sem gastar espaço de magia e sem usar ação. Ao conjurá-la dessa forma, você só pode ter a si mesmo como alvo, seu Deslocamento de Voo é de 6 m e você recupera 10 PV no início de cada um dos seus turnos enquanto a magia durar. O atributo de conjuração da magia é o atributo aumentado por este talento. Depois de usar esse benefício, só pode usá-lo novamente ao terminar um Descanso Longo.",
+    "grants": [],
+    "choices": [{"id": "aumento-atributo", "label": "Aumento no Valor de Atributo", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}]
+  },
+  {
+    "id": "magia-da-enclave",
+    "name": "Magia da Enclave",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, talento Recruta da Enclave Esmeralda"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Inteligência, Sabedoria ou Carisma em 1, até o máximo de 20.\n- Amigo dos Animais: você tem Vantagem em testes de atributo ao usar a ação Influenciar com Bestas.\n- Dois Corações, Uma Mente: você sempre tem _Sentido Feral_ preparada. Pode conjurá-la uma vez sem espaço de magia e recupera essa capacidade ao terminar um Descanso Longo. Quando conjurada assim, não exige Concentração. Também pode conjurá-la com qualquer espaço de magia do círculo adequado. O atributo de conjuração dela é o aumentado por este talento.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "conjurador-gelido",
+    "name": "Conjurador Gélido",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Inteligência, Sabedoria ou Carisma em 1, até o máximo de 20.\n- Truque: você aprende _Raio de Gelo_. Se já conhecer essa magia, pode escolher outro truque da lista de Mago. A conjuração usa o atributo aumentado por este talento.\n- Congelamento: uma vez por turno, quando você acerta uma jogada de ataque que causa dano Gélido, o alvo subtrai 1d4 da próxima salvaguarda que fizer antes do fim do seu próximo turno.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "marcado-pelo-dragao",
+    "name": "Marcado pelo Dragão",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, talento Iniciado do Culto do Dragão"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Constituição ou Carisma em 1, até o máximo de 20.\n- Resistência de Dragão: ao ganhar este talento, escolha Ácido, Elétrico, Gélido, Ígneo ou Venenoso. Você tem Resistência a esse tipo de dano.\n- Poder Aterrorizante: quando causa dano como parte da ação Atacar ou de uma ação de Magia, pode usar como Ação Bônus, neste turno, o benefício Terror do Dragão do talento Iniciado do Culto do Dragão.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["con", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "trapaceiro-das-fadas",
+    "name": "Trapaceiro das Fadas",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Destreza ou Carisma em 1, até o máximo de 20.\n- Passo Feérico: quando usa a ação Desengajar no seu turno, Terreno Difícil não custa Deslocamento extra até o fim desse turno.\n- Golpe Desconcertante: quando acerta uma criatura com uma jogada de ataque, pode tentar desconcertá-la. O alvo deve ser bem-sucedido numa salvaguarda de Sabedoria com CD 8 + modificador do atributo aumentado por este talento + Bônus de Proficiência; em falha, tem Desvantagem em salvaguardas até o fim do seu próximo turno.\n- Você pode usar Golpe Desconcertante um número de vezes igual ao seu Bônus de Proficiência, recuperando todos os usos ao terminar um Descanso Longo.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["des", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "magia-do-genio",
+    "name": "Magia do Gênio",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Inteligência, Sabedoria ou Carisma em 1, até o máximo de 20.\n- Magia do Desejo: como ação de Magia, conjure uma magia de Feiticeiro de 1º círculo cujo tempo de conjuração seja Ação. Pode fazer isso uma vez por Descanso Longo.\n- Ao chegar ao nível 11 de personagem, pode conjurar a magia usando um espaço de 2º círculo. Ao chegar ao nível 17, usando um espaço de 3º círculo.\n- O atributo de conjuração da magia é o aumentado por este talento.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "trabalho-em-equipe-harpista",
+    "name": "Trabalho em Equipe Harpista",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, talento Agente Harpista"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Destreza ou Carisma em 1, até o máximo de 20.\n- Palavras Murchantes: quando usa a ação Ajudar para auxiliar o ataque de um aliado contra um inimigo, esse inimigo tem Desvantagem na primeira salvaguarda que fizer antes do início do seu próximo turno.\n- Determinação Inspiradora: quando você é bem-sucedido numa salvaguarda para encerrar Amedrontado ou Paralisado em você, pode escolher um aliado que você possa ver a até 9 m e que tenha a mesma condição. Essa condição termina imediatamente para esse aliado.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["des", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "determinacao-nobre",
+    "name": "Determinação Nobre",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, talento Agente da Aliança dos Lordes"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Força ou Carisma em 1, até o máximo de 20.\n- Porta-Estandarte: como Ação Bônus, escolha até três criaturas a até 18 m que possam ver você. Cada uma pode usar uma Reação para se levantar, encerrando a condição Caído, desde que seu Deslocamento não seja 0.\n- Reforçadas: por 1 minuto, ou até você ficar Incapacitado, as criaturas escolhidas não podem ser possuídas nem ficar Enfeitiçadas ou Amedrontadas. Se já estiverem nessas condições, têm Vantagem em novas salvaguardas contra o efeito.\n- Use Porta-Estandarte uma vez por Descanso Longo.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["for", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "tocado-pelo-mythal",
+    "name": "Tocado pelo Mythal",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Inteligência, Sabedoria ou Carisma em 1, até o máximo de 20.\n- Proteção do Mythal: quando uma jogada de ataque de magia acerta você, ou quando você falha numa salvaguarda contra magia, pode usar uma Reação para rolar 1d20 na tabela abaixo. Se o efeito exigir salvaguarda, a CD é 8 + modificador do atributo aumentado por este talento + Bônus de Proficiência.\n- Você pode usar Proteção do Mythal um número de vezes igual ao seu Bônus de Proficiência, recuperando todos os usos ao terminar um Descanso Longo.\n\n| d20 | Efeito |\n|---|---|\n| 1-2 | Você e cada criatura a até 4,5 m de você fazem salvaguarda de Destreza e sofrem dano de Força igual a 1d8 × círculo da magia desencadeante, ou metade em sucesso. |\n| 3-7 | Você e o conjurador da magia desencadeante formam um vínculo telepático por 1 hora. |\n| 8-10 | A gravidade se inverte num Cilindro de 4,5 m de raio e 18 m de altura centrado em você, por 1 minuto, como na magia Inverter Gravidade. |\n| 11-13 | Você e o conjurador da magia desencadeante fazem salvaguarda de Constituição; em falha, a criatura fica Atordoada até o fim do próprio próximo turno. |\n| 14-17 | Você ganha +2 na CA por 1 minuto, podendo transformar a magia desencadeante numa falha se for uma jogada de ataque de magia. |\n| 18-19 | Um objeto inflamável, sem dono e não mágico, a até 3 m do conjurador da magia desencadeante, e que não esteja sendo usado nem carregado por outra criatura, pega fogo, sofre 1d4 de dano Ígneo e fica em chamas. |\n| 20 | A magia se dissipa sem efeito; a ação, Ação Bônus ou Reação usada para conjurá-la é desperdiçada. Se ela foi conjurada com espaço de magia, o espaço não é gasto. |",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "marca-da-deteccao",
+    "name": "Marca da Detecção",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Eberron, não possuir outro talento de Marca Dracônica"
+    },
+    "repeatable": false,
+    "text": "- Intuição Dedutiva: você tem 1d4 de Intuição. Ao fazer um teste de Investigação (INT) ou de Intuição (SAB), pode rolar o d4 e somar ao resultado.\n- Magia Detectada: _Detectar Magia_ e _Detectar Veneno e Doença_ estão sempre preparadas. Você pode conjurar cada uma gratuitamente uma vez por Descanso Longo, além de usar espaços de magia. No nível 3, também _Ver o Invisível_.\n- Atributo de conjuração: INT, SAB ou CAR, escolhido ao pegar o talento.\n- Magias da Marca: 1º círculo _Detectar o Bem e o Mal_, _Identificar_; 2º _Detectar Pensamentos_, _Encontrar Armadilhas_; 3º _Clarividência_, _Não Detecção_; 4º _Olho Arcano_, _Adivinhação_; 5º _Lendas e Histórias_.",
+    "grants": [
+      {
+        "kind": "spell",
+        "spell_id": "detectar-magia",
+        "always_prepared": true
+      },
+      {
+        "kind": "spell",
+        "spell_id": "detectar-veneno-e-doenca",
+        "always_prepared": true
+      }
+    ],
+    "choices": [
+      {
+        "id": "habilidade-conjuracao",
+        "label": "Atributo de conjuração",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "marca-maior-da-deteccao",
+    "name": "Marca Maior da Detecção",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Marca da Detecção"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: +1 em um atributo à escolha (máximo 20).\n- Intuição Aprimorada: o dado de Intuição passa a ser 1d6.\n- Detecção Compartilhada: ao conjurar _Ver o Invisível_ gratuitamente, pode afetar mais uma criatura a 9 m pela duração.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["for", "des", "con", "int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "marca-da-localizacao",
+    "name": "Marca da Localização",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Eberron, não possuir outro talento de Marca Dracônica"
+    },
+    "repeatable": false,
+    "text": "- Intuição de Caçador: você tem 1d4 de Intuição. Ao fazer um teste de Percepção (SAB) ou de Sobrevivência (SAB), pode rolar o d4 e somar ao resultado.\n- Magia do Localizador: _Marca do Predador_ está sempre preparada. No nível 3, também _Localizar Objeto_.\n- Magias da Marca: 1º círculo _Fogo das Fadas_, _Passos Largos_; 2º _Localizar Animais ou Plantas_, _Espinho Mental_; 3º _Clarividência_, _Falar com Plantas_; 4º _Adivinhação_, _Localizar Criatura_; 5º _Comunhão com a Natureza_.",
+    "grants": [
+      {
+        "kind": "spell",
+        "spell_id": "marca-do-predador",
+        "always_prepared": true
+      }
+    ],
+    "choices": []
+  },
+  {
+    "id": "marca-maior-da-localizacao",
+    "name": "Marca Maior da Localização",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Marca da Localização"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: +1 em um atributo à escolha (máximo 20).\n- Intuição Aprimorada: o dado de Intuição passa a ser 1d6.\n- Localização Aprimorada: ao conjurar _Marca do Predador_ gratuitamente, o alcance dobra e o alvo pode perder o benefício de estar Invisível.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["for", "des", "con", "int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "marca-do-manuseio",
+    "name": "Marca do Manuseio",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Eberron, não possuir outro talento de Marca Dracônica"
+    },
+    "repeatable": false,
+    "text": "- Intuição Selvagem: você tem 1d4 de Intuição. Ao fazer um teste de Natureza (INT) ou de Lidar com Animais (SAB), pode rolar o d4 e somar ao resultado.\n- Conexão Primal: _Amizade Animal_ e _Falar com Animais_ estão sempre preparadas. Você pode conjurar cada uma gratuitamente uma vez por Descanso Longo, além de usar espaços de magia.\n- Conexões Monstruosas: no nível 3, pode usar essas magias em uma Monstruosidade cujo Inteligência seja 3 ou menos.\n- Magias da Marca: 1º círculo _Comando_, _Convocar Familiar_; 2º _Sentido Feral_, _Acalmar Emoções_.",
+    "grants": [
+      {
+        "kind": "spell",
+        "spell_id": "amizade-animal",
+        "always_prepared": true
+      },
+      {
+        "kind": "spell",
+        "spell_id": "falar-com-animais",
+        "always_prepared": true
+      }
+    ],
+    "choices": []
+  },
+  {
+    "id": "marca-maior-do-manuseio",
+    "name": "Marca Maior do Manuseio",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Marca do Manuseio"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: +1 em um atributo à escolha (máximo 20).\n- Intuição Aprimorada: o dado de Intuição passa a ser 1d6.\n- Manuseio Aprimorado: quando montado e você acerta um alvo a 1,5 m, pode usar a Reação para a montaria se mover ou atacar.\n- Dominar Animal: ação Magia; uma Fera ou Monstruosidade a 9 m faz salvaguarda de SAB, CD 8 + mod. de SAB + BP. Se falhar, fica Amedrontada até o início do seu próximo turno. Usos: BP por Descanso Longo.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["for", "des", "con", "int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "marca-da-cura",
+    "name": "Marca da Cura",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Eberron, não possuir outro talento de Marca Dracônica"
+    },
+    "repeatable": false,
+    "text": "- Intuição Médica: você tem 1d4 de Intuição. Ao fazer um teste de Medicina (SAB) ou de Kit de Herbalismo, pode rolar o d4 e somar ao resultado.\n- Toque Curativo: _Curar Ferimentos_ está sempre preparada. Você pode conjurá-la gratuitamente uma vez por Descanso Longo, além de usar espaços de magia. No nível 3, também _Restauração Menor_.\n- Magias da Marca: 1º círculo _Vida Falsa_, _Palavra Curativa_; 2º _Vigor Arcano_, _Oração de Cura_; 3º _Aura de Vitalidade_, _Palavra Curativa em Massa_; 4º _Aura de Vida_, _Aura de Pureza_; 5º _Restauração Maior_.",
+    "grants": [
+      {
+        "kind": "spell",
+        "spell_id": "curar-ferimentos",
+        "always_prepared": true
+      }
+    ],
+    "choices": []
+  },
+  {
+    "id": "marca-maior-da-cura",
+    "name": "Marca Maior da Cura",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Marca da Cura"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: +1 em um atributo à escolha (máximo 20).\n- Intuição Aprimorada: o dado de Intuição passa a ser 1d6.\n- Cura Aprimorada: pode conjurar _Curar Ferimentos_ gratuitamente um número de vezes igual ao seu BP por Descanso Longo.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["for", "des", "con", "int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "marca-da-hospitalidade",
+    "name": "Marca da Hospitalidade",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Eberron, não possuir outro talento de Marca Dracônica"
+    },
+    "repeatable": false,
+    "text": "- Intuição Hospitaleira: você tem 1d4 de Intuição. Ao fazer um teste de Persuasão (CAR) ou de Utensílios de Cozinheiro ou de Cervejeiro, pode rolar o d4 e somar ao resultado.\n- Magia do Anfitrião: _Purificar Alimentos e Bebidas_ e _Servo Invisível_ estão sempre preparadas. Você pode conjurar cada uma gratuitamente uma vez por Descanso Longo, além de usar espaços de magia. No nível 3, também _Acalmar Emoções_.\n- Magias da Marca: 1º círculo _Bom Fruto_, _Sono_; 2º _Auxílio_, _Aprimorar Atributo_; 3º _Criar Comida e Água_, _Pequeno Refúgio de Leomund_; 4º _Aura de Pureza_, _Santuário Particular de Mordenkainen_; 5º _Consagrar_.",
+    "grants": [
+      {
+        "kind": "spell",
+        "spell_id": "purificar-alimentos-e-bebidas",
+        "always_prepared": true
+      },
+      {
+        "kind": "spell",
+        "spell_id": "servo-invisivel",
+        "always_prepared": true
+      }
+    ],
+    "choices": []
+  },
+  {
+    "id": "marca-maior-da-hospitalidade",
+    "name": "Marca Maior da Hospitalidade",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Marca da Hospitalidade"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: +1 em um atributo à escolha (máximo 20).\n- Intuição Aprimorada: o dado de Intuição passa a ser 1d6.\n- Hospitalidade Inspirada: ao conjurar _Purificar Alimentos e Bebidas_, cada criatura a 9 m reduz em 1 seu nível de Exaustão e ganha PV temporários iguais ao BP + o mod. de INT, SAB ou CAR escolhido ao pegar o talento. Uma vez por Descanso Longo.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["for", "des", "con", "int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "marca-da-fabricacao",
+    "name": "Marca da Fabricação",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Eberron, não possuir outro talento de Marca Dracônica"
+    },
+    "repeatable": false,
+    "text": "- Intuição de Artífice: você tem 1d4 de Intuição. Ao fazer um teste de Arcanismo (INT) ou de Ferramentas de Artesão, pode rolar o d4 e somar ao resultado.\n- Artífice Mágico: conhece _Consertar_. _Arma Mágica_ está sempre preparada e pode ser conjurada gratuitamente uma vez por Descanso Longo, além de usar espaços de magia.\n- Magias da Marca: 1º círculo _Identificar_, _Disco Flutuante de Tenser_; 2º _Chama Contínua_, _Arma Espiritual_; 3º _Conjurar Rajada_, _Arma Elemental_; 4º _Fabricar_, _Moldar Rochas_; 5º _Criação_.",
+    "grants": [
+      {
+        "kind": "spell",
+        "spell_id": "arma-magica",
+        "always_prepared": true
+      }
+    ],
+    "choices": []
+  },
+  {
+    "id": "marca-maior-da-fabricacao",
+    "name": "Marca Maior da Fabricação",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Marca da Fabricação"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: +1 em um atributo à escolha (máximo 20).\n- Intuição Aprimorada: o dado de Intuição passa a ser 1d6.\n- Fabricação Aprimorada: _Arma Mágica_, conjurada gratuitamente, usa a versão de 3º círculo.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["for", "des", "con", "int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "marca-da-passagem",
+    "name": "Marca da Passagem",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Eberron, não possuir outro talento de Marca Dracônica"
+    },
+    "repeatable": false,
+    "text": "- Velocidade do Mensageiro: seu Deslocamento aumenta em 1,5 m.\n- Intuição Motora: você tem 1d4 de Intuição. Ao fazer um teste de Atletismo (FOR) ou de Acrobacia (DES), pode rolar o d4 e somar ao resultado.\n- Magia de Passagem: _Passo Nebuloso_ está sempre preparada e pode ser conjurada gratuitamente uma vez por Descanso Longo, além de usar espaços de magia.\n- Magias da Marca: 1º círculo _Retirada Acelerada_, _Salto_; 2º _Convocar Montaria_, _Passo sem Rastro_; 3º _Piscar_, _Montaria Fantasmagórica_; 4º _Porta Dimensional_, _Liberdade de Movimento_.",
+    "grants": [
+      {
+        "kind": "passive",
+        "effect": {
+          "id": "marca-da-passagem.velocidade-do-mensageiro",
+          "name": "Velocidade do Mensageiro",
+          "changes": [
+            {
+              "target": "speed.walk",
+              "op": "add",
+              "value": "15",
+              "when": null
+            }
+          ],
+          "notes": null
+        }
+      },
+      {
+        "kind": "spell",
+        "spell_id": "passo-nebuloso",
+        "always_prepared": true
+      }
+    ],
+    "choices": []
+  },
+  {
+    "id": "marca-maior-da-passagem",
+    "name": "Marca Maior da Passagem",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Marca da Passagem"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: +1 em um atributo à escolha (máximo 20).\n- Intuição Aprimorada: o dado de Intuição passa a ser 1d6.\n- Passo Nebuloso Aprimorado: ao conjurar _Passo Nebuloso_ gratuitamente, pode levar até duas criaturas voluntárias a 9 m; cada uma pode se teleportar 9 m como Reação.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["for", "des", "con", "int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "marca-da-escrita",
+    "name": "Marca da Escrita",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Eberron, não possuir outro talento de Marca Dracônica"
+    },
+    "repeatable": false,
+    "text": "- Escriba Talentoso: você tem 1d4 de Intuição. Ao fazer um teste de História (INT) ou de Suprimentos de Caligrafia, pode rolar o d4 e somar ao resultado.\n- Insight do Escriba: conhece _Mensagem_. _Compreender Idiomas_ está sempre preparada e pode ser conjurada gratuitamente uma vez por Descanso Longo, além de usar espaços de magia. No nível 3, também _Boca Encantada_.\n- Magias da Marca: 1º círculo _Comando_, _Escrita Ilusória_; 2º _Mensageiro Animal_, _Silêncio_; 3º _Envio_, _Línguas_; 4º _Olho Arcano_, _Confusão_.",
+    "grants": [
+      {
+        "kind": "spell",
+        "spell_id": "mensagem",
+        "always_prepared": false
+      },
+      {
+        "kind": "spell",
+        "spell_id": "compreender-idiomas",
+        "always_prepared": true
+      }
+    ],
+    "choices": []
+  },
+  {
+    "id": "marca-maior-da-escrita",
+    "name": "Marca Maior da Escrita",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Marca da Escrita"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: +1 em um atributo à escolha (máximo 20).\n- Intuição Aprimorada: o dado de Intuição passa a ser 1d6.\n- Compreender Idiomas Modificada: pode afetar até três criaturas voluntárias a 9 m e concede telepatia de 1,6 km. Uma vez por Descanso Longo.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["for", "des", "con", "int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "marca-da-sentinela",
+    "name": "Marca da Sentinela",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Eberron, não possuir outro talento de Marca Dracônica"
+    },
+    "repeatable": false,
+    "text": "- Intuição de Sentinela: você tem 1d4 de Intuição. Ao fazer um teste de Intuição (SAB) ou de Percepção (SAB), pode rolar o d4 e somar ao resultado.\n- Escudo do Guardião: _Escudo Arcano_ está sempre preparada e pode ser conjurada gratuitamente uma vez por Descanso Longo, além de usar espaços de magia.\n- Guardião Vigilante: como Reação, quando uma criatura visível a 1,5 m é atingida por um ataque, você troca de lugar com ela e recebe o ataque no lugar. Usos: BP por Descanso Longo.\n- Magias da Marca: 1º círculo _Duelo Compelido_, _Escudo da Fé_; 2º _Vínculo de Proteção_, _Zona da Verdade_; 3º _Contramágica_, _Proteção contra Energia_; 4º _Proteção contra a Morte_, _Guardião da Fé_; 5º _Mão de Bigby_.",
+    "grants": [
+      {
+        "kind": "spell",
+        "spell_id": "escudo-arcano",
+        "always_prepared": true
+      }
+    ],
+    "choices": []
+  },
+  {
+    "id": "marca-maior-da-sentinela",
+    "name": "Marca Maior da Sentinela",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Marca da Sentinela"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: +1 em um atributo à escolha (máximo 20).\n- Intuição Aprimorada: o dado de Intuição passa a ser 1d6.\n- Guardião Vigilante Aprimorado: a Reação do Guardião Vigilante pode incluir um ataque com arma ou um Ataque Desarmado.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["for", "des", "con", "int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "marca-da-sombra",
+    "name": "Marca da Sombra",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Eberron, não possuir outro talento de Marca Dracônica"
+    },
+    "repeatable": false,
+    "text": "- Intuição Astuta: você tem 1d4 de Intuição. Ao fazer um teste de Furtividade (DES) ou de Atuação (CAR), pode rolar o d4 e somar ao resultado.\n- Moldar Sombras: conhece _Ilusão Menor_. _Invisibilidade_ está sempre preparada e pode ser conjurada gratuitamente uma vez por Descanso Longo, além de usar espaços de magia.\n- Magias da Marca: 1º círculo _Disfarçar-se_, _Imagem Silenciosa_; 2º _Escuridão_, _Passo sem Rastro_; 3º _Clarividência_, _Imagem Maior_; 4º _Invisibilidade Maior_, _Terreno Alucinatório_; 5º _Enganar_.",
+    "grants": [
+      {
+        "kind": "spell",
+        "spell_id": "ilusao-menor",
+        "always_prepared": false
+      },
+      {
+        "kind": "spell",
+        "spell_id": "invisibilidade",
+        "always_prepared": true
+      }
+    ],
+    "choices": []
+  },
+  {
+    "id": "marca-maior-da-sombra",
+    "name": "Marca Maior da Sombra",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Marca da Sombra"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: +1 em um atributo à escolha (máximo 20).\n- Intuição Aprimorada: o dado de Intuição passa a ser 1d6.\n- Moldar Sombras Aprimorado: _Invisibilidade_, conjurada gratuitamente, usa a versão de 3º círculo.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["for", "des", "con", "int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "marca-da-tempestade",
+    "name": "Marca da Tempestade",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Eberron, não possuir outro talento de Marca Dracônica"
+    },
+    "repeatable": false,
+    "text": "- Intuição do Navegador: você tem 1d4 de Intuição. Ao fazer um teste de Acrobacia (DES) ou de Ferramentas de Navegador, pode rolar o d4 e somar ao resultado.\n- Dádiva da Tempestade: você tem resistência a dano Elétrico.\n- Magia da Tempestade: conhece _Trovão_. No nível 3, _Rajada de Vento_ fica sempre preparada e pode ser conjurada gratuitamente uma vez por Descanso Longo.\n- Magias da Marca: 1º círculo _Queda Suave_, _Névoa Obscurecente_; 2º _Levitação_, _Rajada de Estilhaços_; 3º _Tempestade de Gelo_, _Muralha de Vento_; 4º _Convocar Elementais Menores_, _Controlar Água_; 5º _Invocar Elemental_.",
+    "grants": [
+      {
+        "kind": "passive",
+        "effect": {
+          "id": "marca-da-tempestade.dadiva-da-tempestade",
+          "name": "Dádiva da Tempestade",
+          "changes": [
+            {
+              "target": "resist.eletrico",
+              "op": "grant",
+              "value": "",
+              "when": null
+            }
+          ],
+          "notes": null
+        }
+      },
+      {
+        "kind": "spell",
+        "spell_id": "trovao",
+        "always_prepared": false
+      }
+    ],
+    "choices": []
+  },
+  {
+    "id": "marca-maior-da-tempestade",
+    "name": "Marca Maior da Tempestade",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Marca da Tempestade"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: +1 em um atributo à escolha (máximo 20).\n- Intuição Aprimorada: o dado de Intuição passa a ser 1d6.\n- Rajada de Vento Aprimorada: ao conjurar _Rajada de Vento_ gratuitamente, a criatura afetada também recebe Deslocamento de voo de 18 m pela duração.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["for", "des", "con", "int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "marca-da-protecao",
+    "name": "Marca da Proteção",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Eberron, não possuir outro talento de Marca Dracônica"
+    },
+    "repeatable": false,
+    "text": "- Intuição do Guardião: você tem 1d4 de Intuição. Ao fazer um teste de Investigação (INT) ou de Ferramentas de Ladrão, pode rolar o d4 e somar ao resultado.\n- Selos e Guardas: _Alarme_ e _Armadura Arcana_ estão sempre preparadas e podem ser conjuradas gratuitamente uma vez por Descanso Longo, além de usar espaços de magia. No nível 3, também _Tranca Arcana_.\n- Magias da Marca: 1º círculo _Armadura de Agathys_, _Santuário_; 2º _Arrombar_, _Aura Mágica de Nystul_; 3º _Glifo de Proteção_, _Círculo Mágico_.",
+    "grants": [
+      {
+        "kind": "spell",
+        "spell_id": "alarme",
+        "always_prepared": true
+      },
+      {
+        "kind": "spell",
+        "spell_id": "armadura-arcana",
+        "always_prepared": true
+      }
+    ],
+    "choices": []
+  },
+  {
+    "id": "marca-maior-da-protecao",
+    "name": "Marca Maior da Proteção",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Marca da Proteção"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: +1 em um atributo à escolha (máximo 20).\n- Intuição Aprimorada: o dado de Intuição passa a ser 1d6.\n- Proteção Reativa: como Reação, quando uma criatura a 9 m (ou você) é alvo de um ataque, impõe Desvantagem a essa jogada de ataque. Usos: BP por Descanso Longo.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["for", "des", "con", "int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "marca-draconica-aberrante",
+    "name": "Marca Dracônica Aberrante",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Eberron, não possuir outro talento de Marca Dracônica"
+    },
+    "repeatable": false,
+    "text": "- Fortitude Aberrante: como Reação, quando falha em uma salvaguarda de Constituição, rola 1d4 e soma ao resultado. Uma vez por Descanso Longo.\n- Magia Aberrante: escolha um truque e uma magia de 1º círculo da lista de Feiticeiro. Ambos ficam sempre preparados. A magia de 1º círculo pode ser conjurada gratuitamente uma vez por Descanso Curto ou Longo, além de usar espaços de magia. O atributo de conjuração é a Constituição.\n- Surto Aberrante: ao conjurar a magia de 1º círculo, gaste um Dado de Vida. Se o resultado for par, você ganha PV temporários; se for ímpar, uma criatura a 9 m sofre dano Energético (ou você, se não houver alvo).",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "marca-maior-aberrante",
+    "name": "Marca Maior Aberrante",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Marca Dracônica Aberrante"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: +1 em um atributo à escolha (máximo 20).\n- Fortitude Aberrante Aprimorada: o dado passa a ser 1d6 e você recupera Fortitude Aberrante em qualquer Descanso Curto ou Longo.\n- Marca da Inspiração: ao conjurar um truque, role 1 ou 2 Dados de Vida não gastos. Você ganha PV temporários iguais ao total + mod. de CON, e uma criatura a 9 m sofre dano Energético igual ao total. Usos: BP por Descanso Longo.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["for", "des", "con", "int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "marca-draconica-potente",
+    "name": "Marca Dracônica Potente",
+    "category": "dragonmark",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, qualquer talento de Marca Dracônica"
+    },
+    "repeatable": false,
+    "text": "- Conjuração Potente: +1 no atributo de conjuração usado pelo talento de Marca Dracônica que você possui (máximo 20).\n- Magias Sempre Preparadas: as magias da Marca que você possui e que estão sempre preparadas continuam preparadas.\n- Espaço Extra: a cada Descanso Curto ou Longo, ganha um espaço de magia extra de círculo igual a metade do círculo da magia, arredondada para cima (máximo 5). Só pode ser usado para conjurar magias da Marca sempre preparadas.",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "resiliencia-da-ordem",
+    "name": "Resiliência da Ordem",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, talento Iniciante do Gauntlet"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Força, Sabedoria ou Carisma em 1, até o máximo de 20.\n- Ressurgir: quando está Caído, pode se levantar gastando apenas 1,5 m de Deslocamento.\n- Mais Fortes Juntos: se estiver a até 1,5 m de um aliado que não esteja Incapacitado, você e esse aliado têm Vantagem em salvaguardas de Força. Não pode usar este benefício enquanto estiver Incapacitado.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["for", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "comandante-do-dragao-purpura",
+    "name": "Comandante do Dragão Púrpura",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, talento Recruta do Dragão Púrpura ou Proficiência com Armas Marciais"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Força ou Destreza em 1, até o máximo de 20.\n- Encorajar Aliado: como Ação Bônus, encoraje um aliado que você possa ver a até 9 m. Ele ganha Pontos de Vida Temporários iguais a 2d6 + modificador do atributo aumentado por este talento. Você pode usar esta Ação Bônus um número de vezes igual ao seu Bônus de Proficiência, recuperando todos os usos ao terminar um Descanso Longo.\n- Última Resistência: você tem Vantagem em jogadas de ataque enquanto estiver com metade ou menos dos seus Pontos de Vida máximos.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["for", "des"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "adepto-do-fogo-arcano",
+    "name": "Adepto do Fogo Arcano",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior; talento Centelha do Fogo Arcano ou característica Conjuração ou Magia de Pacto"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Inteligência, Sabedoria ou Carisma em 1, até o máximo de 20.\n- Fogo Arcano Alimentado: uma vez por turno, quando uma magia que você conjura causa dano Radiante, pode gastar até 2 Dados de Vida, rolá-los e somar o total a uma rolagem de dano da magia.\n- Fogo Arcano Ardente: quando faz uma rolagem de dano que causa dano Radiante, ela ignora Resistência a dano Radiante.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "justica-de-rua",
+    "name": "Justiça de Rua",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Força ou Destreza em 1, até o máximo de 20.\n- Chave de Cabeça: seus aliados têm Vantagem em jogadas de ataque contra uma criatura Agarrada por você.\n- Nó Firme: quando usa Corrente, Algemas ou Corda para prender uma criatura, adicione seu Bônus de Proficiência à CD para escapar ou romper a Corrente, as Algemas ou a Corda.\n- Conversa Dura: a atitude Hostil de uma criatura não impõe Desvantagem nos seus testes de Carisma (Intimidação) para influenciá-la.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["for", "des"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "taticas-dos-zhentarim",
+    "name": "Táticas dos Zhentarim",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, talento Brigão dos Zhentarim"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Destreza ou Carisma em 1, até o máximo de 20.\n- Revidar: logo após uma criatura a até 1,5 m de você acertar um ataque corpo a corpo em você, pode fazer um Ataque de Oportunidade contra essa criatura.\n- Mercenário Versátil: ao terminar um Descanso Longo, escolha uma perícia em que você tenha proficiência. Você tem Especialização nessa perícia até terminar seu próximo Descanso Longo.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["des", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "adepto-de-abjuracao",
+    "name": "Adepto de Abjuração",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior; característica Conjuração ou Magia de Pacto"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Inteligência, Sabedoria ou Carisma em 1, até o máximo de 20.\n- Magias Adicionais: quando tem espaços de magia de um círculo da tabela abaixo, passa a ter sempre preparadas as magias desse círculo e dos inferiores.\n\n| Círculo do Espaço | Magia |\n|---|---|\n| 1 | Escudo |\n| 2 | Restauração Menor |\n| 3 | Proteção Contra Energia |\n| 4 | Banimento |\n| 5 | Curar Ferimentos em Massa |\n\n- Guarda Protetora: ao conjurar uma magia de Abjuração usando um espaço de magia, você ou uma criatura que possa ver a até 9 m ganha Pontos de Vida Temporários iguais ao dobro do círculo do espaço gasto.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "adepto-de-conjuracao",
+    "name": "Adepto de Conjuração",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior; característica Conjuração ou Magia de Pacto"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Inteligência, Sabedoria ou Carisma em 1, até o máximo de 20.\n- Magias Adicionais: quando tem espaços de magia de um círculo da tabela abaixo, passa a ter sempre preparadas as magias desse círculo e dos inferiores.\n\n| Círculo do Espaço | Magia |\n|---|---|\n| 1 | Emaranhar |\n| 2 | Passo Nebuloso |\n| 3 | Invocar Animais |\n| 4 | Porta Dimensional |\n| 5 | Invocar Elemental |\n\n- Conjuração Persistente: enquanto mantém Concentração numa magia de Conjuração, você recebe um bônus nas salvaguardas de Constituição para manter essa Concentração, igual ao modificador do atributo aumentado por este talento.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "adepto-de-adivinhacao",
+    "name": "Adepto de Adivinhação",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior; característica Conjuração ou Magia de Pacto"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Inteligência, Sabedoria ou Carisma em 1, até o máximo de 20.\n- Magias Adicionais: quando tem espaços de magia de um círculo da tabela abaixo, passa a ter sempre preparadas as magias desse círculo e dos inferiores.\n\n| Círculo do Espaço | Magia |\n|---|---|\n| 1 | Detectar o Bem e o Mal |\n| 2 | Espinho Mental |\n| 3 | Clarividência |\n| 4 | Adivinhação |\n| 5 | Vidência |\n\n- Intervenção Premonitória: quando uma criatura que você pode ver a até 18 m faz um teste de d20, pode usar sua Reação para dar a essa criatura Vantagem ou Desvantagem nessa rolagem, à sua escolha. Depois de usar, só pode fazê-lo novamente ao terminar um Descanso Longo, ou ao conjurar uma magia de Adivinhação usando um espaço de magia.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "adepto-de-encantamento",
+    "name": "Adepto de Encantamento",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior; característica Conjuração ou Magia de Pacto"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Inteligência, Sabedoria ou Carisma em 1, até o máximo de 20.\n- Magias Adicionais: quando tem espaços de magia de um círculo da tabela abaixo, passa a ter sempre preparadas as magias desse círculo e dos inferiores.\n\n| Círculo do Espaço | Magia |\n|---|---|\n| 1 | Sussurros Dissonantes |\n| 2 | Enfeitiçar |\n| 3 | Imobilizar Pessoa |\n| 4 | Dominar Fera |\n| 5 | Modificar Memória |\n\n- Encantamentos Sutis: ao conjurar uma magia de Encantamento usando um espaço de magia, pode conjurá-la sem componentes Verbais, Somáticos ou Materiais, exceto componentes Materiais consumidos pela magia ou que tenham custo especificado nela.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "adepto-de-evocacao",
+    "name": "Adepto de Evocação",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior; característica Conjuração ou Magia de Pacto"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Inteligência, Sabedoria ou Carisma em 1, até o máximo de 20.\n- Magias Adicionais: quando tem espaços de magia de um círculo da tabela abaixo, passa a ter sempre preparadas as magias desse círculo e dos inferiores.\n\n| Círculo do Espaço | Magia |\n|---|---|\n| 1 | Orbe Cromático |\n| 2 | Estilhaçar |\n| 3 | Bola de Fogo |\n| 4 | Esfera Vitriólica |\n| 5 | Muralha de Energia |\n\n- Evocação Alimentada: uma vez por turno, quando conjura uma magia de Evocação e causa dano, pode rolar até 2 dos seus Dados de Vida não gastos e somar o total a uma das rolagens de dano da magia. Esses Dados de Vida são então gastos.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "adepto-de-ilusao",
+    "name": "Adepto de Ilusão",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior; característica Conjuração ou Magia de Pacto"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Inteligência, Sabedoria ou Carisma em 1, até o máximo de 20.\n- Magias Adicionais: quando tem espaços de magia de um círculo da tabela abaixo, passa a ter sempre preparadas as magias desse círculo e dos inferiores.\n\n| Círculo do Espaço | Magia |\n|---|---|\n| 1 | Imagem Silenciosa |\n| 2 | Força Fantasmagórica |\n| 3 | Imagem Maior |\n| 4 | Terreno Alucinatório |\n| 5 | Aparência |\n\n- Ilusões Magistrais: ao conjurar uma magia de Ilusão usando um espaço de magia, pode conjurá-la sem componentes Verbais, Somáticos ou Materiais, exceto componentes Materiais consumidos pela magia ou que tenham custo especificado nela. Além disso, criaturas têm Desvantagem em testes de Inteligência (Investigação) feitos para discernir a verdadeira natureza das ilusões criadas por suas magias.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "adepto-de-necromancia",
+    "name": "Adepto de Necromancia",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior; característica Conjuração ou Magia de Pacto"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Inteligência, Sabedoria ou Carisma em 1, até o máximo de 20.\n- Magias Adicionais: quando tem espaços de magia de um círculo da tabela abaixo, passa a ter sempre preparadas as magias desse círculo e dos inferiores.\n\n| Círculo do Espaço | Magia |\n|---|---|\n| 1 | Infligir Ferimentos |\n| 2 | Raio do Enfraquecimento |\n| 3 | Toque Vampírico |\n| 4 | Definhar |\n| 5 | Reviver os Mortos |\n\n- Manipulação da Vida: ao conjurar uma magia de Necromancia usando um espaço de magia, pode imediatamente rolar até 2 dos seus Dados de Vida não gastos. Você recupera Pontos de Vida iguais ao total rolado somado ao círculo do espaço gasto. Esses Dados de Vida são então gastos.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "familiar-elemental",
+    "name": "Familiar Elemental",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, talento Amigo Familiar"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente em 1 um atributo à sua escolha, até o máximo de 20.\n- Energia Elemental: ao conjurar Convocar Familiar, escolha Ácido, Elétrico, Gélido, Ígneo ou Trovejante. Seu familiar fica imbuído dessa energia até você conjurar Convocar Familiar de novo, ganhando os benefícios abaixo.\n- Resistência Elemental: seu familiar tem Resistência ao tipo de dano escolhido.\n- Pulso de Energia: como Ação Bônus, comande seu familiar a liberar uma explosão de energia elemental. Ele deve estar a até 36 m de você e usar uma Reação para liberar a explosão. Cada criatura numa Emanação de 1,5 m originada do familiar faz salvaguarda de Destreza com CD 8 + seu modificador de atributo de conjuração para Convocar Familiar + seu Bônus de Proficiência. Em falha, a criatura sofre 2d4 de dano do tipo escolhido e, se for Média ou menor, fica Caída. Em sucesso, sofre metade do dano.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["for", "des", "con", "int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "familiar-extraplanar",
+    "name": "Familiar Extraplanar",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, talento Amigo Familiar"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente em 1 um atributo à sua escolha, até o máximo de 20.\n- Poder Extraplanar: ao conjurar Convocar Familiar, pode imbuir seu familiar de poder extraplanar até conjurar Convocar Familiar de novo. Enquanto imbuído, o familiar ganha os benefícios abaixo.\n- Resistência à Energia: escolha dano Necrótico, Venenoso, Psíquico, Radiante ou Trovejante. Seu familiar tem Resistência ao tipo escolhido.\n- Caminhar Através: seu familiar pode mover-se através de outras criaturas e objetos como se fossem Terreno Difícil. Se terminar seu turno dentro de um objeto, é deslocado para o último espaço desocupado em que esteve.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["for", "des", "con", "int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "conhecedor-de-magia",
+    "name": "Conhecedor de Magia",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, talento Iniciado em Magia"
+    },
+    "repeatable": false,
+    "text": "- Aumento no Valor de Atributo: aumente Inteligência, Sabedoria ou Carisma em 1, até o máximo de 20.\n- Magias Adicionais: escolha uma magia de 1º círculo e uma de 2º círculo da mesma lista que você escolheu para os truques do talento Iniciado em Magia. Você sempre as tem preparadas. Pode conjurar cada uma uma vez sem espaço de magia, recuperando essa capacidade ao terminar um Descanso Longo. Também pode conjurá-las com qualquer espaço de magia adequado. O atributo de conjuração dessas magias é o mesmo escolhido para as magias do Iniciado em Magia.\n- Troca de Magia: sempre que ganha um novo nível, pode substituir uma das magias escolhidas por este talento por outra do mesmo círculo da lista escolhida.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {
+          "kind": "abilities",
+          "abilities": ["int", "sab", "car"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "olhar-atento",
+    "name": "Olhar Atento",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Olhar Atento:** ao realizar a ação Buscar ou Estudar, você pode conceder a si mesmo Vantagem em qualquer teste de atributo feito como parte dessa ação. Pode usar esta característica um número de vezes igual ao seu BP e recupera todos os usos gastos ao concluir um Descanso Longo. Se o teste falhar, o uso não é gasto.",
+    "grants": [{"kind": "resource", "def": {"id": "olhar-atento", "name": "Olhar Atento", "max": "@prof", "recovery": {"short": null, "long": "all"}}}],
+    "choices": []
+  },
+  {
+    "id": "sobrevivente",
+    "name": "Sobrevivente",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Hipervigilância:** sempre que rolar Iniciativa, você pode rejogar o d20 se o número obtido for 9 ou menos. Deve usar a nova jogada.\n- **Autocontrole:** ao falhar em uma salvaguarda para evitar ou encerrar a condição Amedrontado ou Enfeitiçado, você pode usar uma Reação para somar seu BP à jogada, possivelmente transformando a falha em sucesso. Depois de usar esta Reação, só pode fazê-lo novamente ao concluir um Descanso Longo.",
+    "grants": [{"kind": "resource", "def": {"id": "sobrevivente", "name": "Autocontrole", "max": "1", "recovery": {"short": null, "long": "all"}}}],
+    "choices": []
+  },
+  {
+    "id": "iniciado-do-culto-do-dragao",
+    "name": "Iniciado do Culto do Dragão",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Língua do Dragão:** você conhece o Dracônico. Se já conhecer o Dracônico ao selecionar este talento, aprende um idioma à sua escolha das tabelas de idiomas do Livro do Jogador ou do capítulo 2 deste livro.\n- **Terror do Dragão:** você pode usar uma ação de Magia para incutir terror em uma criatura que possa ver a até 9 m de você. O alvo deve ser bem-sucedido em uma salvaguarda de Sabedoria (CD 8 + seu modificador de Sabedoria + BP) ou ficará com a condição Amedrontado até o fim do seu próximo turno. Se o alvo passar na salvaguarda, ou quando o efeito terminar para ele, fica imune a este efeito por 24 horas.\n- **Inspirado pelo Medo:** quando você causar a condição Amedrontado em uma criatura e for a fonte do medo, pode ganhar Inspiração Heroica se não tiver. Depois de usar este benefício, só pode fazê-lo novamente ao concluir um Descanso Curto ou Longo.",
+    "grants": [{"kind": "language", "id": "draconico"}, {"kind": "resource", "def": {"id": "iniciado-do-culto-do-dragao", "name": "Inspirado pelo Medo", "max": "1", "recovery": {"short": "all", "long": "all"}}}],
+    "choices": []
+  },
+  {
+    "id": "iniciante-da-enclave-esmeralda",
+    "name": "Iniciante da Enclave Esmeralda",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Falar com Animais:** você sempre tem a magia Falar com Animais preparada e pode conjurá-la com qualquer espaço de magia que tiver. Inteligência, Sabedoria ou Carisma é seu atributo de conjuração para esta magia (escolha ao selecionar este talento). Quando conjurá-la como Ritual, sua duração é de 8 horas.\n- **Trabalho em Equipe:** ao realizar a ação Ajudar, você pode trocar de lugar com um aliado disposto a até 1,5 m de você como parte dessa mesma ação. Esse movimento não provoca Ataques de Oportunidade. Não pode usar este benefício se o aliado tiver a condição Incapacitado.",
+    "grants": [{"kind": "spell", "spell_id": "falar-com-animais", "always_prepared": true}],
+    "choices": [{"id": "atributo-de-conjuracao", "label": "Atributo de conjuração", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}]
+  },
+  {
+    "id": "agente-dos-harpistas",
+    "name": "Agente dos Harpistas",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Gíria dos Ladrões:** você conhece a Gíria dos Ladrões.\n- **Treino com Instrumento:** você ganha proficiência com um Instrumento Musical à sua escolha.\n- **Melodia Distrativa:** ao realizar a ação Ajudar para auxiliar a jogada de ataque de um aliado, o inimigo que você está distraindo pode estar a até 9 m de você, em vez de a até 1,5 m, desde que ele possa ver ou ouvir você.",
+    "grants": [{"kind": "language", "id": "giria-dos-ladroes"}, {"kind": "tool_prof", "id": "instrumento-musical"}],
+    "choices": []
+  },
+  {
+    "id": "agente-da-alianca-dos-lordes",
+    "name": "Agente da Aliança dos Lordes",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Ataque Inspirador:** uma vez por turno, ao causar um Acerto Crítico em uma criatura, você pode escolher um aliado a até 9 m de você que possa vê-lo ou ouvi-lo e que não tenha Inspiração Heroica. Esse aliado ganha Inspiração Heroica.\n- **Honra Reafirmada:** quando um inimigo que você pode ver causar dano a um aliado seu a até 1,5 m de você, você tem Vantagem na sua próxima jogada de ataque contra esse inimigo antes do fim do seu próximo turno.",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "recruta-do-dragao-purpura",
+    "name": "Recruta do Dragão Púrpura",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Súplica:** você ganha proficiência em uma das seguintes perícias à sua escolha: Intuição, Atuação ou Persuasão.\n- **Grito de Guerra:** ao rolar Iniciativa e não ter a condição Incapacitado, você pode escolher um número de criaturas igual ao seu BP que possa ver a até 9 m de você. Essas criaturas ganham Inspiração Heroica. Depois de usar este benefício, só pode fazê-lo novamente ao concluir um Descanso Longo.",
+    "grants": [{"kind": "resource", "def": {"id": "recruta-do-dragao-purpura", "name": "Grito de Guerra", "max": "1", "recovery": {"short": null, "long": "all"}}}],
+    "choices": [{"id": "pericia", "label": "Perícia", "count": "1", "options": {"kind": "skills", "skills": ["intuicao", "atuacao", "persuasao"]}}]
+  },
+  {
+    "id": "centelha-spellfire",
+    "name": "Centelha Spellfire",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Absorção Mágica:** uma vez por turno, ao sofrer dano de uma magia ou efeito mágico, você reduz o dano total sofrido em 1d4. Não pode usar este benefício se tiver a condição Incapacitado.\n- **Chama Spellfire:** você aprende o truque Chama Sagrada. Inteligência, Sabedoria ou Carisma é seu atributo de conjuração para esta magia (escolha ao selecionar este talento). Também pode conjurar este truque como Ação Bônus um número de vezes igual ao seu BP, e recupera todos os usos gastos ao concluir um Descanso Longo.",
+    "grants": [{"kind": "spell", "spell_id": "chama-sagrada", "always_prepared": true}, {"kind": "resource", "def": {"id": "centelha-spellfire", "name": "Chama Spellfire", "max": "@prof", "recovery": {"short": null, "long": "all"}}}],
+    "choices": [{"id": "atributo-de-conjuracao", "label": "Atributo de conjuração", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}]
+  },
+  {
+    "id": "novato-do-gauntlet",
+    "name": "Novato do Gauntlet",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Firmes Juntos:** quando um aliado a até 1,5 m de você sofrer um efeito que o empurraria ou puxaria, você pode usar uma Reação para impedir que esse aliado seja empurrado ou puxado. Para receber este benefício, o aliado não pode ter a condição Incapacitado.\n- **Vigilante:** ao realizar a ação Preparar, a próxima jogada de ataque feita contra você tem Desvantagem antes do início do seu próximo turno.",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "rufiao-dos-zhentarim",
+    "name": "Rufião dos Zhentarim",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Explorar Abertura:** ao rolar dano para um Ataque de Oportunidade, você pode rolar os dados de dano duas vezes e usar qualquer uma das rolagens contra o alvo.\n- **Família Primeiro:** se tiver Inspiração Heroica ao rolar Iniciativa, você pode gastá-la para conceder a si mesmo e a seus aliados Vantagem nessa jogada de Iniciativa.",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "artista-arcano",
+    "name": "Artista Arcano",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Truque:** você aprende o truque Ilusão Menor. Inteligência, Sabedoria ou Carisma é seu atributo de conjuração para esta magia (escolha ao selecionar este talento).\n- **Magia Inspiradora:** ao conjurar uma magia da Escola de Ilusão, você pode escolher um aliado a até 9 m de você que possa vê-lo. Esse aliado ganha Inspiração Heroica. Depois de usar este benefício, só pode fazê-lo novamente ao concluir um Descanso Longo.",
+    "grants": [{"kind": "spell", "spell_id": "ilusao-menor", "always_prepared": true}, {"kind": "resource", "def": {"id": "artista-arcano", "name": "Magia Inspiradora", "max": "1", "recovery": {"short": null, "long": "all"}}}],
+    "choices": [{"id": "atributo-de-conjuracao", "label": "Atributo de conjuração", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}]
+  },
+  {
+    "id": "eloquencia-arcana",
+    "name": "Eloquência Arcana",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Truque:** você aprende o truque Zombaria Perversa. Inteligência, Sabedoria ou Carisma é seu atributo de conjuração para esta magia (escolha ao selecionar este talento).\n- **Falastrão:** ao fazer um teste de Carisma (Enganação, Intimidação ou Persuasão), você pode rolar 1d4 e somar o resultado ao teste de atributo.",
+    "grants": [{"kind": "spell", "spell_id": "zombaria-perversa", "always_prepared": true}],
+    "choices": [{"id": "atributo-de-conjuracao", "label": "Atributo de conjuração", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}]
+  },
+  {
+    "id": "infiltrador-arcano",
+    "name": "Infiltrador Arcano",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Truque:** você aprende o truque Amigos. Inteligência, Sabedoria ou Carisma é seu atributo de conjuração para esta magia (escolha ao selecionar este talento).\n- **Desvio Astuto:** você pode realizar a ação Esquivar como Ação Bônus. Pode usar este benefício um número de vezes igual ao seu BP e recupera todos os usos gastos ao concluir um Descanso Longo.",
+    "grants": [{"kind": "spell", "spell_id": "amigos", "always_prepared": true}, {"kind": "resource", "def": {"id": "infiltrador-arcano", "name": "Desvio Astuto", "max": "@prof", "recovery": {"short": null, "long": "all"}}}],
+    "choices": [{"id": "atributo-de-conjuracao", "label": "Atributo de conjuração", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}]
+  },
+  {
+    "id": "pressagios-arcanos",
+    "name": "Presságios Arcanos",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Truque:** você aprende o truque Orientação. Inteligência, Sabedoria ou Carisma é seu atributo de conjuração para esta magia (escolha ao selecionar este talento).\n- **Premonição Útil:** quando você ou uma criatura que pode ver a até 9 m de você falhar em uma salvaguarda, pode usar uma Reação para rolar 1d4 e somar o resultado à salvaguarda, possivelmente transformando a falha em sucesso. Pode usar este benefício um número de vezes igual ao seu BP e recupera todos os usos gastos ao concluir um Descanso Longo.",
+    "grants": [{"kind": "spell", "spell_id": "orientacao", "always_prepared": true}, {"kind": "resource", "def": {"id": "pressagios-arcanos", "name": "Premonição Útil", "max": "@prof", "recovery": {"short": null, "long": "all"}}}],
+    "choices": [{"id": "atributo-de-conjuracao", "label": "Atributo de conjuração", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}]
+  },
+  {
+    "id": "sobrecarga-arcana",
+    "name": "Sobrecarga Arcana",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Truque:** você aprende o truque Raio de Fogo. Inteligência, Sabedoria ou Carisma é seu atributo de conjuração para esta magia (escolha ao selecionar este talento).\n- **Surto de Poder:** ao conjurar uma magia de Evocação que cause dano, você pode somar seu BP a uma rolagem de dano dessa magia. Depois de usar este benefício, só pode fazê-lo novamente ao concluir um Descanso Longo.",
+    "grants": [{"kind": "spell", "spell_id": "raio-de-fogo", "always_prepared": true}, {"kind": "resource", "def": {"id": "sobrecarga-arcana", "name": "Surto de Poder", "max": "1", "recovery": {"short": null, "long": "all"}}}],
+    "choices": [{"id": "atributo-de-conjuracao", "label": "Atributo de conjuração", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}]
+  },
+  {
+    "id": "salvaguarda-arcana",
+    "name": "Salvaguarda Arcana",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Truque:** você aprende o truque Resistência. Inteligência, Sabedoria ou Carisma é seu atributo de conjuração para esta magia (escolha ao selecionar este talento).\n- **Resistência Rápida:** você pode conjurar o truque Resistência como Ação Bônus. Pode fazê-lo um número de vezes igual ao seu BP e recupera todos os usos gastos ao concluir um Descanso Longo.\n- **Auxílio Protetor:** ao realizar a ação Ajudar para auxiliar o teste de atributo de um aliado, esse aliado ganha PV temporários iguais ao seu BP.",
+    "grants": [{"kind": "spell", "spell_id": "resistencia", "always_prepared": true}, {"kind": "resource", "def": {"id": "salvaguarda-arcana", "name": "Resistência Rápida", "max": "@prof", "recovery": {"short": null, "long": "all"}}}],
+    "choices": [{"id": "atributo-de-conjuracao", "label": "Atributo de conjuração", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}]
+  },
+  {
+    "id": "agente-funerario-arcano",
+    "name": "Agente Funerário Arcano",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Truque:** você aprende um truque de Clérigo ou Mago à sua escolha. O truque deve ser da Escola de Necromancia. Inteligência, Sabedoria ou Carisma é seu atributo de conjuração para esta magia (escolha ao selecionar este talento).\n- **Conhecimento dos Mortos:** ao fazer um teste de Inteligência (História) ou Sabedoria (Medicina), você pode rolar 1d4 e somar o resultado ao teste de atributo.\n- **Compreensão da Morte:** ao realizar a ação Ajudar para estabilizar uma criatura com 0 PV, você ganha Inspiração Heroica. Depois de usar este benefício, só pode fazê-lo novamente ao concluir um Descanso Longo.",
+    "grants": [{"kind": "resource", "def": {"id": "agente-funerario-arcano", "name": "Compreensão da Morte", "max": "1", "recovery": {"short": null, "long": "all"}}}],
+    "choices": [{"id": "truque-de-necromancia", "label": "Truque de Necromancia", "count": "1", "options": {"kind": "spells", "list_class": "clerigo", "max_level": 0, "cantrips": true}}, {"id": "atributo-de-conjuracao", "label": "Atributo de conjuração", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}]
+  },
+  {
+    "id": "amigo-do-familiar",
+    "name": "Amigo do Familiar",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Companheiro Fiel:** você sempre tem a magia Convocar Familiar preparada. Inteligência, Sabedoria ou Carisma é seu atributo de conjuração para esta magia (escolha ao selecionar este talento). Pode conjurá-la uma vez sem espaço de magia nem componentes Materiais, e recupera essa capacidade ao concluir um Descanso Longo. Também pode conjurá-la com qualquer espaço de magia que tiver.\n- **Familiar Fortificado:** ao conjurar Convocar Familiar, os PV máximos e atuais do seu familiar aumentam em um valor igual ao dobro do seu nível de personagem.\n- **Amigo Prestativo:** ao fazer um teste de atributo usando uma perícia em que você tem proficiência, enquanto seu familiar estiver a até 1,5 m de você, você tem Vantagem no teste. Pode usar este benefício um número de vezes igual ao seu BP e recupera todos os usos gastos ao concluir um Descanso Longo.",
+    "grants": [{"kind": "spell", "spell_id": "convocar-familiar", "always_prepared": true}, {"kind": "resource", "def": {"id": "amigo-do-familiar", "name": "Companheiro Fiel", "max": "1", "recovery": {"short": null, "long": "all"}}}],
+    "choices": [{"id": "atributo-de-conjuracao", "label": "Atributo de conjuração", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}]
+  },
+  {
+    "id": "saltador-de-portais",
+    "name": "Saltador de Portais",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Resiliência de Outro Mundo:** você tem Resistência a um dos seguintes tipos de dano, à sua escolha ao selecionar este talento: Necrótico, Psíquico ou Radiante.\n- **Passo do Portal:** você pode gastar 4,5 m de deslocamento para se teleportar para um espaço desocupado que possa ver a até 4,5 m de você. Pode usar este benefício um número de vezes igual ao seu BP, mas apenas uma vez por turno, e recupera todos os usos gastos ao concluir um Descanso Longo.",
+    "grants": [{"kind": "resource", "def": {"id": "saltador-de-portais", "name": "Passo do Portal", "max": "@prof", "recovery": {"short": null, "long": "all"}}}],
+    "choices": [{"id": "resistencia", "label": "Resistência", "count": "1", "options": {"kind": "ids", "ids_kind": "tipo-dano", "ids": ["necrotico", "psiquico", "radiante"]}}]
+  },
+  {
+    "id": "anatomia-transmutada",
+    "name": "Anatomia Transmutada",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Passo Alongado:** seu Deslocamento aumenta em 1,5 m.\n- **Anatomia Resiliente:** você tem Vantagem em salvaguardas contra efeitos que o forçariam a se transformar contra a sua vontade. Além disso, ao falhar em uma salvaguarda de Constituição, você pode usar uma Reação para rolar 1d4 e somar o resultado à salvaguarda, possivelmente transformando a falha em sucesso. Pode usar este benefício um número de vezes igual ao seu BP e recupera todos os usos gastos ao concluir um Descanso Longo.",
+    "grants": [{"kind": "passive", "effect": {"id": "anatomia-transmutada", "name": "Passo Alongado", "changes": [{"target": "speed.walk", "op": "add", "value": "15", "when": null}], "notes": null}}, {"kind": "resource", "def": {"id": "anatomia-transmutada", "name": "Anatomia Resiliente", "max": "@prof", "recovery": {"short": null, "long": "all"}}}],
+    "choices": []
+  },
+  {
+    "id": "filho-do-sol",
+    "name": "Filho do Sol",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Olhos de Eirdu:** você e aliados a até 3 m de você têm Vantagem em salvaguardas feitas para evitar ou encerrar a condição Cego.\n- **Fogo das Fadas:** você aprende a magia Fogo das Fadas. Inteligência, Sabedoria ou Carisma é seu atributo de conjuração para esta magia (escolha ao selecionar este talento). Pode conjurá-la uma vez sem espaço de magia, e recupera essa capacidade ao concluir um Descanso Longo. Também pode conjurá-la com qualquer espaço de magia que tiver. Ao conjurá-la sem espaço de magia por meio deste benefício, sofrer dano não pode quebrar sua Concentração na magia.",
+    "grants": [{"kind": "spell", "spell_id": "fogo-das-fadas", "always_prepared": true}, {"kind": "resource", "def": {"id": "filho-do-sol", "name": "Fogo das Fadas", "max": "1", "recovery": {"short": null, "long": "all"}}}],
+    "choices": [{"id": "atributo-de-conjuracao", "label": "Atributo de conjuração", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}]
+  },
+  {
+    "id": "amaldicoador-de-shadowmoor",
+    "name": "Amaldiçoador de Shadowmoor",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Maldição:** você sempre tem a magia Rogar Maldição preparada. Inteligência, Sabedoria ou Carisma é seu atributo de conjuração para esta magia (escolha ao selecionar este talento). Pode conjurá-la uma vez sem espaço de magia, e recupera essa capacidade ao concluir um Descanso Longo. Também pode conjurá-la com qualquer espaço de magia que tiver.\n- **Magia da Maldição:** quando uma criatura amaldiçoada por você com Rogar Maldição acertar você com uma jogada de ataque, a criatura sofre dano Psíquico igual ao seu BP. Uma criatura sofre este dano apenas uma vez por turno.",
+    "grants": [{"kind": "spell", "spell_id": "rogar-maldicao", "always_prepared": true}, {"kind": "resource", "def": {"id": "amaldicoador-de-shadowmoor", "name": "Maldição", "max": "1", "recovery": {"short": null, "long": "all"}}}],
+    "choices": [{"id": "atributo-de-conjuracao", "label": "Atributo de conjuração", "count": "1", "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}}]
+  },
+  {
+    "id": "foliao-incansavel",
+    "name": "Folião Incansável",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Inspiração Compartilhada:** quando um aliado que você pode ver a até 18 m de você gastar Inspiração Heroica, você pode ganhar Inspiração Heroica se não tiver. Pode usar este benefício um número de vezes igual ao seu BP e recupera todos os usos gastos ao concluir um Descanso Curto ou Longo.",
+    "grants": [{"kind": "resource", "def": {"id": "foliao-incansavel", "name": "Inspiração Compartilhada", "max": "@prof", "recovery": {"short": "all", "long": "all"}}}],
+    "choices": []
+  },
+  {
+    "id": "cacador-de-vampiros",
+    "name": "Caçador de Vampiros",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Fuga Hábil:** você tem Vantagem em testes para escapar de contenções não mágicas ou da condição Agarrado.\n- **Proteção Vital:** ao sofrer dano Necrótico, você pode usar uma Reação para mitigar esse dano. Role um número de d6 igual ao seu BP e some os resultados. Reduza o dano Necrótico sofrido por esse total. Depois de usar este benefício, só pode fazê-lo novamente ao concluir um Descanso Curto ou Longo.",
+    "grants": [{"kind": "resource", "def": {"id": "cacador-de-vampiros", "name": "Proteção Vital", "max": "1", "recovery": {"short": "all", "long": "all"}}}],
+    "choices": []
+  },
+  {
+    "id": "brinquedo-do-vampiro",
+    "name": "Brinquedo do Vampiro",
+    "category": "origin",
+    "prereq": {"min_level": null, "abilities": {"reqs": []}, "feature": null, "text": null},
+    "repeatable": false,
+    "text": "- **Decantação:** ao concluir um Descanso Longo, você pode criar uma Poção de Cura ou um Antídoto, desde que tenha um frasco ou ampola vazio. Esses líquidos evaporam quando você concluir outro Descanso Longo.\n- **Retirada Oportuna:** você pode usar uma Ação Bônus para realizar a ação Disparada ou Desengajar. Pode usar este benefício um número de vezes igual ao seu BP e recupera todos os usos gastos ao concluir um Descanso Longo.\n- **Conexão Vampírica:** o Mestre determina o destino do seu antigo mestre vampiro. Enquanto vocês dois estiverem no mesmo plano de existência, o vampiro pode se comunicar com você telepaticamente, e você pode optar por permitir que ele perceba por meio dos seus sentidos.",
+    "grants": [{"kind": "resource", "def": {"id": "brinquedo-do-vampiro", "name": "Retirada Oportuna", "max": "@prof", "recovery": {"short": null, "long": "all"}}}],
+    "choices": []
+  },
+  {
+    "id": "pacto-feerico",
+    "name": "Pacto Feérico",
+    "category": "planar_pact",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Não pode ter outro talento de Pacto Planar"
+    },
+    "repeatable": false,
+    "text": "- **Vínculo Feérico**: você conhece o idioma Silvestre. Se já o conhecer ao selecionar este talento, aprende um idioma à sua escolha das tabelas do Livro do Jogador. Você ganha proficiência em Natureza.\n- **Truques Feéricos**: você conhece o truque Arte Druídica e mais um truque de Adivinhação ou Encantamento à sua escolha. Inteligência, Sabedoria ou Carisma é o atributo de conjuração desses truques (escolhido ao selecionar o talento).\n- **Palavras Melosas**: quando falha num teste de Carisma (Enganação ou Persuasão), você pode rolar o teste novamente e deve usar o novo resultado. Depois que esse benefício transforma uma falha em sucesso, só pode usá-lo de novo após um Descanso Longo.",
+    "grants": [
+      {"kind": "language", "id": "silvestre"},
+      {"kind": "skill_prof", "skill": "natureza"},
+      {"kind": "spell", "spell_id": "arte-druidica", "always_prepared": true}
+    ],
+    "choices": [
+      {
+        "id": "atributo-conjuracao",
+        "label": "Atributo de conjuração",
+        "count": "1",
+        "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}
+      }
+    ]
+  },
+  {
+    "id": "pacto-infernal",
+    "name": "Pacto Infernal",
+    "category": "planar_pact",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Não pode ter outro talento de Pacto Planar"
+    },
+    "repeatable": false,
+    "text": "- **Resistência Infernal**: você tem resistência a dano Ígneo ou a dano Venenoso, à sua escolha.\n- **Visão Infernal**: você ganha Visão no Escuro com alcance de 9 m. Essa visão não é impedida por escuridão mágica.\n- **Língua de Prata**: você ganha proficiência em Enganação.",
+    "grants": [
+      {"kind": "sense", "id": "visao-no-escuro", "dm": 90},
+      {"kind": "skill_prof", "skill": "enganacao"}
+    ],
+    "choices": []
+  },
+  {
+    "id": "pacto-das-sombras",
+    "name": "Pacto das Sombras",
+    "category": "planar_pact",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Não pode ter outro talento de Pacto Planar"
+    },
+    "repeatable": false,
+    "text": "- **Visão no Escuro**: você ganha Visão no Escuro com alcance de 18 m. Se já tiver Visão no Escuro, o alcance aumenta em 9 m.\n- **Sangue das Sombras**: sempre que rolar um dado para determinar os PV recuperados, enquanto estiver totalmente em Penumbra ou Escuridão, pode rolar o dado novamente se o resultado for 1. Deve usar a nova rolagem.\n- **Manto das Sombras**: como Ação Bônus, você irradia uma Emanação de Penumbra de 1,5 m ao seu redor por 1 minuto. A emanação termina antes se você a dispensar (sem ação) ou se ficar Incapacitado. Depois de usar este benefício, só pode usá-lo de novo após um Descanso Curto ou Longo.",
+    "grants": [
+      {"kind": "sense", "id": "visao-no-escuro", "dm": 180}
+    ],
+    "choices": []
+  },
+  {
+    "id": "pacto-dos-planos-superiores",
+    "name": "Pacto dos Planos Superiores",
+    "category": "planar_pact",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Não pode ter outro talento de Pacto Planar"
+    },
+    "repeatable": false,
+    "text": "- **Conhecimento Celestial**: você ganha proficiência em Religião.\n- **Resistência Celestial**: você tem resistência a dano Radiante.\n- **Detectar o Bem e o Mal**: você tem a magia Detectar o Bem e o Mal sempre preparada. Pode conjurá-la uma vez sem gastar espaço de magia e recupera essa possibilidade ao terminar um Descanso Curto ou Longo. Também pode conjurá-la com qualquer espaço de magia disponível de círculo apropriado. Inteligência, Sabedoria ou Carisma é o atributo de conjuração desta magia (escolhido ao selecionar o talento).",
+    "grants": [
+      {"kind": "skill_prof", "skill": "religiao"},
+      {"kind": "spell", "spell_id": "detectar-o-bem-e-o-mal", "always_prepared": true}
+    ],
+    "choices": [
+      {
+        "id": "atributo-conjuracao",
+        "label": "Atributo de conjuração",
+        "count": "1",
+        "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}
+      }
+    ]
+  },
+  {
+    "id": "diplomata-do-elisio",
+    "name": "Diplomata do Elísio",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Pacto dos Planos Superiores"
+    },
+    "repeatable": false,
+    "text": "- **Aumento no Valor de Atributo**: aumente Inteligência, Sabedoria ou Carisma em 1, até o máximo de 20.\n- **Comunicador Celestial**: você aprende dois idiomas adicionais à sua escolha, das tabelas do Livro do Jogador.\n- **Calma Divina**: a atitude Hostil de uma criatura em relação a você não impõe Desvantagem nos seus testes de Carisma (Persuasão) para influenciá-la.\n- **Retirada Rápida**: quando um inimigo termina o turno a 1,5 m de você, pode usar a Reação para se mover até metade do seu Deslocamento sem provocar Ataques de Oportunidade.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}
+      }
+    ]
+  },
+  {
+    "id": "sentinela-feerica",
+    "name": "Sentinela Feérica",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Pacto Feérico"
+    },
+    "repeatable": false,
+    "text": "- **Aumento no Valor de Atributo**: aumente Inteligência, Sabedoria ou Carisma em 1, até o máximo de 20.\n- **Alvo Desvanecente**: quando um inimigo erra você com uma jogada de ataque, pode usar a Reação para ficar Invisível até o início do seu próximo turno ou até logo depois de fazer uma jogada de ataque, causar dano ou conjurar uma magia. Depois de usar este benefício, só pode usá-lo de novo após um Descanso Longo.\n- **Deslocamento Feérico**: quando usa a ação Disparada, pode abrir mão do movimento extra para se teletransportar para um espaço desocupado que você veja a uma distância igual à metade do seu Deslocamento.\n- **Raízes da Natureza**: você tem a magia Emaranhar sempre preparada. Pode conjurá-la uma vez sem gastar espaço de magia e recupera essa possibilidade ao terminar um Descanso Longo. Também pode conjurá-la com qualquer espaço de magia disponível. Ao atingir o nível 5 de personagem, também tem a magia Crescimento de Plantas sempre preparada e pode conjurá-la do mesmo modo.",
+    "grants": [
+      {"kind": "spell", "spell_id": "emaranhar", "always_prepared": true}
+    ],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}
+      }
+    ]
+  },
+  {
+    "id": "tormentador-feerico",
+    "name": "Tormentador Feérico",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Pacto Feérico"
+    },
+    "repeatable": false,
+    "text": "- **Aumento no Valor de Atributo**: aumente Inteligência, Sabedoria ou Carisma em 1, até o máximo de 20.\n- **Distorção Feérica do Tempo**: como Ação Bônus, escolha até três criaturas que você veja a até 18 m de você. Cada alvo faz uma salvaguarda de Sabedoria (CD 8 + modificador do atributo aumentado por este talento + bônus de proficiência). Se falhar, seu Deslocamento é reduzido em 3 m e ele sofre penalidade de −2 na CA até o fim do seu próximo turno. Depois de usar este benefício, só pode usá-lo de novo após um Descanso Longo.\n- **Maldição da Bruxa**: você tem a magia Maldição sempre preparada. Pode conjurá-la uma vez sem gastar espaço de magia e recupera essa possibilidade ao terminar um Descanso Longo. Também pode conjurá-la com qualquer espaço de magia disponível. Ao atingir o nível 5 de personagem, também tem a magia Rogar Maldição sempre preparada e pode conjurá-la do mesmo modo. O atributo de conjuração é o atributo aumentado por este talento.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}
+      }
+    ]
+  },
+  {
+    "id": "baluarte-infernal",
+    "name": "Baluarte Infernal",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Pacto Infernal"
+    },
+    "repeatable": false,
+    "text": "- **Aumento no Valor de Atributo**: aumente Constituição ou Carisma em 1, até o máximo de 20.\n- **Pele Diabólica**: enquanto não usa armadura nem Escudo, sua CA base é igual a 10 + seu modificador de Destreza + o modificador do atributo aumentado por este talento.\n- **Proteção Infernal**: você tem a magia Armadura de Agathys sempre preparada. Pode conjurá-la uma vez sem gastar espaço de magia e recupera essa possibilidade ao terminar um Descanso Longo. Quando conjurada assim, usa a versão de 2º círculo e causa dano Ígneo em vez de Gélido. Também pode conjurá-la com qualquer espaço de magia de círculo apropriado. Carisma é o atributo de conjuração desta magia.\n- **Surto Vingativo**: sempre que uma criatura que você vê a até 18 m de você obriga você a fazer uma salvaguarda e você tem sucesso, pode usar a Reação para causar 1d10 de dano Ígneo a essa criatura. Pode usar este benefício um número de vezes igual ao seu bônus de proficiência, e recupera todos os usos ao terminar um Descanso Longo.",
+    "grants": [
+      {"kind": "spell", "spell_id": "armadura-de-agathys", "always_prepared": true}
+    ],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {"kind": "abilities", "abilities": ["con", "car"]}
+      }
+    ]
+  },
+  {
+    "id": "dragao-infernal",
+    "name": "Dragão Infernal",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Pacto Infernal"
+    },
+    "repeatable": false,
+    "text": "- **Aumento no Valor de Atributo**: aumente Constituição ou Carisma em 1, até o máximo de 20.\n- **Presença Diabólica**: como Ação de Magia, você manifesta uma aura de medo numa Emanação de 9 m originada em você. Cada criatura de sua escolha nessa área faz uma salvaguarda de Carisma (CD 8 + modificador do atributo aumentado por este talento + bônus de proficiência). Se falhar, fica Amedrontada até o fim do seu próximo turno. Se tiver sucesso, não é afetada e fica imune a esta habilidade por 24 horas.\n- **Favor Diabólico**: você pode invocar seu patrono infernal para ajudar. Quando faz um Teste de d20, pode somar +2 à rolagem. Depois de usar este benefício, só pode usá-lo de novo após um Descanso Longo.\n- **Potência Diabólica**: você tem a magia Arma Mágica sempre preparada. Pode conjurá-la uma vez sem gastar espaço de magia e recupera essa possibilidade ao terminar um Descanso Longo. Quando conjurada assim, a duração passa a ser 8 horas. Também pode conjurá-la com qualquer espaço de magia disponível de círculo apropriado. Carisma é o atributo de conjuração desta magia.",
+    "grants": [
+      {"kind": "spell", "spell_id": "arma-magica", "always_prepared": true}
+    ],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {"kind": "abilities", "abilities": ["con", "car"]}
+      }
+    ]
+  },
+  {
+    "id": "armadilheiro-das-sombras",
+    "name": "Armadilheiro das Sombras",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Pacto das Sombras"
+    },
+    "repeatable": false,
+    "text": "- **Aumento no Valor de Atributo**: aumente Força ou Sabedoria em 1, até o máximo de 20.\n- **Manto Perigoso**: você tem Vantagem em jogadas de ataque contra criaturas dentro da Emanação do seu Manto das Sombras.\n- **Abraço Pesaroso**: no início do turno de uma criatura Imobilizada por você, ela deve ser bem-sucedida numa salvaguarda de Sabedoria (CD 8 + modificador do atributo aumentado por este talento + bônus de proficiência) ou sofre dano Psíquico igual a 1d4 + o modificador desse atributo.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {"kind": "abilities", "abilities": ["for", "sab"]}
+      }
+    ]
+  },
+  {
+    "id": "tecelao-das-sombras",
+    "name": "Tecelão das Sombras",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Pacto das Sombras"
+    },
+    "repeatable": false,
+    "text": "- **Aumento no Valor de Atributo**: aumente Inteligência, Sabedoria ou Carisma em 1, até o máximo de 20.\n- **Criar Sombra**: você tem a magia Escuridão sempre preparada. Pode conjurá-la uma vez sem gastar espaço de magia e recupera essa possibilidade ao terminar um Descanso Longo. Também pode conjurá-la com qualquer espaço de magia disponível de círculo apropriado. O atributo de conjuração é o atributo aumentado por este talento.\n- **Manipular Sombra**: como Ação Bônus, você pode aumentar ou diminuir em 1,5 m o raio de uma Escuridão que tenha conjurado (mínimo 1,5 m, máximo 7,5 m) ou mover a área de Escuridão para um espaço a até 18 m de você.",
+    "grants": [
+      {"kind": "spell", "spell_id": "escuridao", "always_prepared": true}
+    ],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}
+      }
+    ]
+  },
+  {
+    "id": "guerreiro-ysgardiano",
+    "name": "Guerreiro Ysgardiano",
+    "category": "general",
+    "prereq": {
+      "min_level": 4,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Nível 4 ou superior, Pacto dos Planos Superiores"
+    },
+    "repeatable": false,
+    "text": "- **Aumento no Valor de Atributo**: aumente Força, Destreza ou Constituição em 1, até o máximo de 20.\n- **Espírito Ysgardiano**: quando fica Sangrando (com PV iguais ou abaixo da metade do máximo), você tem Vantagem na próxima jogada de ataque que fizer antes do fim do seu próximo turno. Se acertar com essa jogada, pode causar dano extra ao alvo igual ao seu bônus de proficiência, do mesmo tipo do ataque. Depois de usar este benefício, só pode usá-lo de novo após um Descanso Curto ou Longo.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "aumento-atributo",
+        "label": "Aumento no Valor de Atributo",
+        "count": "1",
+        "options": {"kind": "abilities", "abilities": ["for", "des", "con"]}
+      }
+    ]
+  },
+  {
+    "id": "anatomia-aberrante",
+    "name": "Anatomia Aberrante",
+    "category": "dark_gift",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Ravenloft"
+    },
+    "repeatable": false,
+    "text": "- **Respiração Suspensa**: você consegue prender a respiração por 1 hora.\n- **Percepção Extrassensorial**: você tem proficiência em Percepção, se ainda não a tiver, e ganha Especialização nessa perícia. Além disso, tem Visão às Cegas com alcance de 4,5 m.\n- **Carne Distorcida**: imediatamente após fazer um Teste de d20 e tirar 1 no d20, você faz uma salvaguarda de Constituição (CD 13 + bônus de proficiência). Se falhar, fica Atordoado até o fim do seu próximo turno.",
+    "grants": [
+      {"kind": "skill_prof", "skill": "percepcao"},
+      {"kind": "expertise", "skill": "percepcao"},
+      {"kind": "sense", "id": "visao-as-cegas", "dm": 45}
+    ],
+    "choices": []
+  },
+  {
+    "id": "alma-ecoante",
+    "name": "Alma Ecoante",
+    "category": "dark_gift",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Ravenloft"
+    },
+    "repeatable": false,
+    "text": "- **Proeza Canalizada**: você tem proficiência em duas perícias à sua escolha. Além disso, escolha uma perícia em que você tenha proficiência: você ganha Especialização nela. Ao terminar um Descanso Longo, pode trocar a escolha feita para este benefício.\n- **Línguas Inerentes**: você conhece um idioma adicional à sua escolha, das tabelas do Livro do Jogador.\n- **Ecos Intrusivos**: imediatamente após fazer um Teste de d20 e tirar 1 no d20, memórias e sensações da outra vida da sua alma ameaçam dominá-lo. Faça uma salvaguarda de Constituição (CD 13 + bônus de proficiência). Se falhar, fica Incapacitado até o fim do seu próximo turno. Enquanto estiver Incapacitado desta forma, seu Deslocamento é reduzido à metade.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "proeza-canalizada",
+        "label": "Proeza Canalizada (duas perícias)",
+        "count": "2",
+        "options": {"kind": "any_skill"}
+      },
+      {
+        "id": "especializacao",
+        "label": "Especialização (perícia com proficiência)",
+        "count": "1",
+        "options": {"kind": "expertise_from_proficient"}
+      }
+    ]
+  },
+  {
+    "id": "sussurros-reunidos",
+    "name": "Sussurros Reunidos",
+    "category": "dark_gift",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Ravenloft"
+    },
+    "repeatable": false,
+    "text": "- **Sussurros Espirituais**: você aprende a magia Mensagem e pode conjurá-la sem componentes materiais. Além disso, tem a magia Augúrio sempre preparada. Pode conjurá-la sem gastar espaço de magia nem componentes, mas precisa terminar um Descanso Longo antes de conjurá-la desse modo de novo. Também pode conjurá-la com qualquer espaço de magia disponível. Inteligência, Sabedoria ou Carisma é o atributo de conjuração destes benefícios (escolhido ao selecionar o talento).\n- **Grito Sobrenatural**: quando é atingido por uma jogada de ataque, pode usar a Reação para canalizar os espíritos assombrados num grito protetor. Você pode somar seu bônus de proficiência à sua CA contra esse ataque, podendo fazê-lo errar. Pode usar este benefício um número de vezes igual ao seu bônus de proficiência, e recupera todos os usos ao terminar um Descanso Longo.\n- **Vozes do Além**: imediatamente após fazer um Teste de d20 e tirar 1 no d20, os sussurros assombrados sobem a um volume pavoroso. Faça uma salvaguarda de Sabedoria (CD 13 + bônus de proficiência). Se falhar, fica Surdo até o fim do seu próximo turno. Enquanto estiver Surdo, tem Desvantagem em testes de atributo e jogadas de ataque.",
+    "grants": [
+      {"kind": "spell", "spell_id": "mensagem", "always_prepared": true},
+      {"kind": "spell", "spell_id": "augurio", "always_prepared": true}
+    ],
+    "choices": [
+      {
+        "id": "atributo-conjuracao",
+        "label": "Atributo de conjuração",
+        "count": "1",
+        "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}
+      }
+    ]
+  },
+  {
+    "id": "sombra-viva",
+    "name": "Sombra Viva",
+    "category": "dark_gift",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Ravenloft"
+    },
+    "repeatable": false,
+    "text": "- **Sombra Preensora**: você aprende a magia Mãos Mágicas e pode conjurá-la sem componentes. Inteligência, Sabedoria ou Carisma é o atributo de conjuração desta magia (escolhido ao selecionar o talento).\n- **Golpe Alongado**: quando faz uma jogada de ataque corpo a corpo como parte da ação Atacar ou da ação Magia no seu turno, pode aumentar em 3 m o alcance desse ataque, como se sua sombra se estendesse para ajudá-lo. Pode usar este benefício um número de vezes igual ao seu bônus de proficiência, e recupera todos os usos ao terminar um Descanso Longo.\n- **Vontade Sinistra**: imediatamente após fazer um Teste de d20 e tirar 1 no d20, sua sombra tenta impor sua vontade. Faça uma salvaguarda de Sabedoria (CD 13 + bônus de proficiência). Se falhar, fica Incapacitado até o início do seu próximo turno, quando deve rolar na Tabela de Vontade da Sombra para determinar o que faz nesse turno.\n- **Tabela de Vontade da Sombra** (1d8): 1 — você não faz ação nem Ação Bônus e usa todo o seu movimento para se mover; role 1d4 para a direção (1 norte, 2 leste, 3 sul, 4 oeste). 2–6 — você não se move nem usa Ação Bônus e faz a ação Atacar contra uma criatura aleatória ao seu alcance; se nenhuma estiver ao alcance, não faz nada. 7–8 — você fica Caído e seu turno termina.",
+    "grants": [
+      {"kind": "spell", "spell_id": "maos-magicas", "always_prepared": true}
+    ],
+    "choices": [
+      {
+        "id": "atributo-conjuracao",
+        "label": "Atributo de conjuração",
+        "count": "1",
+        "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}
+      }
+    ]
+  },
+  {
+    "id": "andarilho-da-nevoa",
+    "name": "Andarilho da Névoa",
+    "category": "dark_gift",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Ravenloft"
+    },
+    "repeatable": false,
+    "text": "- **Viajante de Domínios**: quando entra na Névoa com a intenção de alcançar um domínio específico, você é tratado como se possuísse um talismã da Névoa vinculado a esse domínio. Para usar este benefício, deve conhecer o nome do domínio escolhido, mas não precisa ter visitado essa terra antes. Este traço não permite ultrapassar fronteiras de domínio fechadas pela vontade de um Senhor das Trevas.\n- **Caminhada na Névoa**: quando sofre dano ou falha numa salvaguarda para evitar ou encerrar as condições Imobilizado ou Contido, pode usar a Reação e se teletransportar até 4,5 m para um espaço desocupado que você veja. Pode usar este benefício um número de vezes igual ao seu bônus de proficiência, e recupera todos os usos ao terminar um Descanso Longo.\n- **Raízes Envenenadas**: quando termina um Descanso Longo, o mundo ao seu redor num raio de 16 km se torna um sifão que drena sua vitalidade. Sempre que terminar um Descanso Curto nessa área, faça uma salvaguarda de Constituição (CD 13 + bônus de proficiência). Se falhar, você não recebe nenhum benefício desse descanso.",
+    "grants": [],
+    "choices": []
+  },
+  {
+    "id": "segunda-pele",
+    "name": "Segunda Pele",
+    "category": "dark_gift",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Ravenloft"
+    },
+    "repeatable": false,
+    "text": "- **Forma Alternativa**: você tem a magia Alterar-se sempre preparada. Pode conjurá-la sem gastar espaço de magia nem componentes, mas precisa terminar um Descanso Longo antes de conjurá-la desse modo de novo. Também pode conjurá-la com espaços de magia disponíveis de círculo apropriado. Inteligência, Sabedoria ou Carisma é o atributo de conjuração desta magia (escolhido ao selecionar o talento). Quando conjurada sem espaço de magia por este benefício, não exige Concentração.\n- **Mudança Involuntária**: certas circunstâncias podem desencadear sua transformação involuntariamente. Ao selecionar este talento, role na Tabela de Catalisadores de Mudança para determinar o que dispara sua mudança. Depois de vivenciar o catalisador, no início do seu próximo turno, faça uma salvaguarda de Carisma (CD 13 + bônus de proficiência). Se falhar, usa imediatamente Forma Alternativa para conjurar Alterar-se sem espaço de magia. Se já tiver usado esse benefício, fica Atordoado até o início do seu próximo turno.\n- **Tabela de Catalisadores de Mudança** (1d6): 1 — ver uma determinada fase da lua; 2 — sentir o cheiro de um certo tipo de flor; 3 — ouvir sinos de templo tocando; 4 — ouvir uma melodia específica; 5 — tocar prata pura com a pele nua; 6 — ver alguém que se parece com uma pessoa específica.",
+    "grants": [
+      {"kind": "spell", "spell_id": "alterar-se", "always_prepared": true}
+    ],
+    "choices": [
+      {
+        "id": "atributo-conjuracao",
+        "label": "Atributo de conjuração",
+        "count": "1",
+        "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}
+      }
+    ]
+  },
+  {
+    "id": "ser-simbiotico",
+    "name": "Ser Simbiótico",
+    "category": "dark_gift",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Ravenloft"
+    },
+    "repeatable": false,
+    "text": "- **Existência Entrelaçada**: o simbionte não pode ser alvo de efeitos. Se você morrer, o simbionte também morre. Se você for trazido de volta à vida, o simbionte também revive.\n- **Segunda Mente**: você ganha proficiência em uma das seguintes perícias à sua escolha: Arcanismo, Enganação, História, Intimidação, Intuição, Investigação, Natureza, Religião, Percepção ou Persuasão. Também conhece um idioma adicional à sua escolha, das tabelas do Livro do Jogador.\n- **Simbiose Sustentada**: quando falha numa salvaguarda, pode usar a Reação e gastar um dos seus Dados de Vida. Role o dado e some o resultado à salvaguarda, possivelmente transformando a falha em sucesso. Pode usar este benefício um número de vezes igual ao seu bônus de proficiência, e recupera todos os usos ao terminar um Descanso Longo.\n- **Agenda Simbiótica**: imediatamente após fazer um Teste de d20 e tirar 1 no d20, seu simbionte tenta assumir o controle. Faça uma salvaguarda de Carisma (CD 13 + bônus de proficiência). Se falhar, fica Enfeitiçado por 1d12 horas. Enquanto estiver Enfeitiçado, deve tentar seguir os comandos do simbionte e promover seus objetivos, conforme determinado pelo Mestre. Sempre que sofrer dano, pode repetir essa salvaguarda, encerrando o efeito se tiver sucesso. No critério do Mestre, você pode fazer essa salvaguarda sempre que agir contra a agenda do simbionte.",
+    "grants": [],
+    "choices": [
+      {
+        "id": "segunda-mente-pericia",
+        "label": "Segunda Mente (perícia)",
+        "count": "1",
+        "options": {"kind": "skills", "skills": ["arcanismo", "enganacao", "historia", "intimidacao", "intuicao", "investigacao", "natureza", "religiao", "percepcao", "persuasao"]}
+      }
+    ]
+  },
+  {
+    "id": "toque-da-morte",
+    "name": "Toque da Morte",
+    "category": "dark_gift",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Ravenloft"
+    },
+    "repeatable": false,
+    "text": "- **Toque da Morte**: você aprende a magia Toque Necrótico e pode conjurá-la sem componentes. O dano Necrótico causado por esta magia ignora Resistência. Inteligência, Sabedoria ou Carisma é o atributo de conjuração desta magia (escolhido ao selecionar o talento).\n- **Puxão da Sepultura**: você tem Desvantagem em salvaguardas contra a morte.",
+    "grants": [
+      {"kind": "spell", "spell_id": "toque-necrotico", "always_prepared": true}
+    ],
+    "choices": [
+      {
+        "id": "atributo-conjuracao",
+        "label": "Atributo de conjuração",
+        "count": "1",
+        "options": {"kind": "abilities", "abilities": ["int", "sab", "car"]}
+      }
+    ]
+  },
+  {
+    "id": "vigias",
+    "name": "Vigias",
+    "category": "dark_gift",
+    "prereq": {
+      "min_level": null,
+      "abilities": {
+        "reqs": []
+      },
+      "feature": null,
+      "text": "Campanha Ravenloft"
+    },
+    "repeatable": false,
+    "text": "- **Olhos Emprestados**: você tem as magias Sentido Feral e Falar com Animais sempre preparadas. Pode conjurar cada uma sem gastar espaço de magia, mas precisa terminar um Descanso Longo antes de conjurá-la desse modo de novo. Também pode conjurar essas magias com espaços de magia disponíveis de círculo apropriado.\n- **Suspeita Aguçada**: sempre que faz a ação Procurar, pode rolar 1d4 e somar o resultado a qualquer teste de atributo feito como parte dessa ação.\n- **Vigias Incessantes**: você tem Desvantagem em salvaguardas contra a magia Vidência.\n- **Paranoia**: imediatamente após fazer um Teste de d20 e tirar 1 no d20, a paranoia ameaça dominá-lo. Faça uma salvaguarda de Sabedoria (CD 13 + bônus de proficiência). Se falhar, você tem Desvantagem em Testes de d20 por 1 minuto. Pode repetir a salvaguarda ao fim de cada um dos seus turnos, encerrando o efeito se tiver sucesso.",
+    "grants": [
+      {"kind": "spell", "spell_id": "sentido-feral", "always_prepared": true},
+      {"kind": "spell", "spell_id": "falar-com-animais", "always_prepared": true}
+    ],
+    "choices": []
   }
 ]
