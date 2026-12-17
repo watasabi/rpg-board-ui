@@ -19536,5 +19536,1097 @@
     "heal": null,
     "effect": null,
     "page": 343
+  },
+  {
+    "id": "armadilha-explosiva",
+    "name": "Armadilha Explosiva",
+    "level": 5,
+    "school": "Evocação",
+    "classes": [
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": false,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Uma armadilha invisível e intangível surge no chão, em um ponto à sua escolha dentro do alcance. Na primeira vez que uma criatura chegar a até 1,5 metro da armadilha, ela explode em uma rajada de fogo que preenche uma Esfera de 6 metros de raio centrada na armadilha. A magia termina, e cada criatura dentro da Esfera faz uma salvaguarda de Destreza. Em caso de falha, a criatura sofre 8d6 de dano Ígneo e, se for Enorme ou menor, é empurrada 6 metros em linha reta para longe do local da armadilha.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "des",
+    "damage": {
+      "dice": "8d6",
+      "dtype": "igneo",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "armadilha-congelante",
+    "name": "Armadilha Congelante",
+    "level": 1,
+    "school": "Evocação",
+    "classes": [
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": false,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Uma armadilha invisível e intangível surge no chão, em um ponto à sua escolha dentro do alcance. Na primeira vez que uma criatura chegar a até 1,5 metro da armadilha, ela explode em uma rajada gélida, a magia termina, e a criatura que a acionou faz uma salvaguarda de Constituição. Em caso de falha, o alvo fica Contido por 1 minuto. A condição Contido causada pela armadilha termina se a criatura sofrer qualquer dano.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "con",
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "picada-de-serpente",
+    "name": "Picada de Serpente",
+    "level": 3,
+    "school": "Necromancia",
+    "classes": [
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus, tomada logo após acertar uma criatura com uma arma",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "1 minuto",
+      "concentration": false,
+      "rounds": 10
+    },
+    "text": "O alvo sofre 4d6 de dano Venenoso extra do ataque e fica Envenenado até a magia terminar. Ao fim de cada um dos turnos dele, o alvo Envenenado faz uma salvaguarda de Constituição. Em caso de falha, ele sofre 2d6 de dano Venenoso. Em caso de sucesso, a magia termina.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "con",
+    "damage": {
+      "dice": "4d6",
+      "dtype": "venenoso",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "ritual": false,
+    "cantrip_upgrade": null,
+    "higher_levels": null,
+    "attack": null,
+    "save": null,
+    "damage": {
+      "dice": "1d8",
+      "dtype": "radiante",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0,
+    "id": "consagracao",
+    "name": "Consagração",
+    "level": 2,
+    "school": "Evocação",
+    "classes": [
+      "paladino"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Você consagra a área em uma Emanação de 4,5 metros de raio originada em você. Criaturas à sua escolha que começarem o turno na Emanação sofrem 1d8 pontos de dano Radiante. A Emanação é Terreno Difícil para Ínferos e Mortos-Vivos."
+  },
+  {
+    "ritual": false,
+    "cantrip_upgrade": null,
+    "higher_levels": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": {
+      "dice": "8d4",
+      "per_slot": null
+    },
+    "effect": null,
+    "page": 0,
+    "id": "oracao-guiada",
+    "name": "Oração Guiada",
+    "level": 3,
+    "school": "Evocação",
+    "classes": [
+      "paladino"
+    ],
+    "casting_time": {
+      "text": "Reação, que você realiza quando fica Ensanguentado ou sofre dano enquanto está Ensanguentado",
+      "kind": "reaction",
+      "amount": 0
+    },
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você recupera uma quantidade de PV igual a 8d4 + seu modificador de atributo de conjuração. Até o fim do seu próximo turno, você tem Vantagem na próxima jogada de ataque que fizer."
+  },
+  {
+    "ritual": false,
+    "cantrip_upgrade": null,
+    "higher_levels": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": {
+      "id": "escudo-divino",
+      "name": "Escudo Divino",
+      "changes": [
+        {
+          "target": "immune.acido",
+          "op": "grant",
+          "value": "",
+          "when": null
+        },
+        {
+          "target": "immune.contundente",
+          "op": "grant",
+          "value": "",
+          "when": null
+        },
+        {
+          "target": "immune.cortante",
+          "op": "grant",
+          "value": "",
+          "when": null
+        },
+        {
+          "target": "immune.eletrico",
+          "op": "grant",
+          "value": "",
+          "when": null
+        },
+        {
+          "target": "immune.energetico",
+          "op": "grant",
+          "value": "",
+          "when": null
+        },
+        {
+          "target": "immune.gelido",
+          "op": "grant",
+          "value": "",
+          "when": null
+        },
+        {
+          "target": "immune.igneo",
+          "op": "grant",
+          "value": "",
+          "when": null
+        },
+        {
+          "target": "immune.necrotico",
+          "op": "grant",
+          "value": "",
+          "when": null
+        },
+        {
+          "target": "immune.perfurante",
+          "op": "grant",
+          "value": "",
+          "when": null
+        },
+        {
+          "target": "immune.psiquico",
+          "op": "grant",
+          "value": "",
+          "when": null
+        },
+        {
+          "target": "immune.radiante",
+          "op": "grant",
+          "value": "",
+          "when": null
+        },
+        {
+          "target": "immune.trovejante",
+          "op": "grant",
+          "value": "",
+          "when": null
+        },
+        {
+          "target": "immune.venenoso",
+          "op": "grant",
+          "value": "",
+          "when": null
+        }
+      ],
+      "notes": "Seu Deslocamento não pode ser reduzido e nenhum efeito pode movê-lo contra a sua vontade."
+    },
+    "page": 0,
+    "id": "escudo-divino",
+    "name": "Escudo Divino",
+    "level": 4,
+    "school": "Abjuração",
+    "classes": [
+      "paladino"
+    ],
+    "casting_time": {
+      "text": "Reação, que você realiza quando sofre dano",
+      "kind": "reaction",
+      "amount": 0
+    },
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "1 rodada",
+      "concentration": false,
+      "rounds": 1
+    },
+    "text": "Até o início do seu próximo turno, você tem Imunidade a todo dano, inclusive o dano que acionou esta magia. Enquanto a magia durar, seu Deslocamento não pode ser reduzido e nenhum efeito pode movê-lo contra a sua vontade."
+  },
+  {
+    "ritual": false,
+    "cantrip_upgrade": null,
+    "higher_levels": "O dano e a cura aumentam em 1d6 para cada círculo de espaço de magia acima do 4º.",
+    "attack": null,
+    "save": "con",
+    "damage": {
+      "dice": "5d6",
+      "dtype": "radiante",
+      "per_slot": "1d6",
+      "cantrip_scaling": false
+    },
+    "heal": {
+      "dice": "3d6",
+      "per_slot": "1d6"
+    },
+    "effect": null,
+    "page": 0,
+    "id": "nova-sagrada",
+    "name": "Nova Sagrada",
+    "level": 4,
+    "school": "Evocação",
+    "classes": [
+      "clerigo"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você emana luz sagrada em uma Emanação de 9 metros de raio originada em você. Criaturas à sua escolha na área realizam uma salvaguarda de Constituição, sofrendo 5d6 pontos de dano Radiante se falharem, ou metade desse dano em caso de sucesso. As demais criaturas na Emanação recuperam 3d6 PV."
+  },
+  {
+    "ritual": false,
+    "cantrip_upgrade": null,
+    "higher_levels": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": {
+      "id": "apoteose",
+      "name": "Apoteose",
+      "changes": [
+        {
+          "target": "speed.fly",
+          "op": "max",
+          "value": "270",
+          "when": null
+        },
+        {
+          "target": "resist.contundente",
+          "op": "grant",
+          "value": "",
+          "when": null
+        },
+        {
+          "target": "resist.cortante",
+          "op": "grant",
+          "value": "",
+          "when": null
+        },
+        {
+          "target": "resist.perfurante",
+          "op": "grant",
+          "value": "",
+          "when": null
+        },
+        {
+          "target": "resist.radiante",
+          "op": "grant",
+          "value": "",
+          "when": null
+        }
+      ],
+      "notes": "Poder Sagrado: magias que restauram PV ou causam dano Radiante são conjuradas como se usassem um espaço 2 círculos acima (máximo 9º)."
+    },
+    "page": 0,
+    "id": "apoteose",
+    "name": "Apoteose",
+    "level": 9,
+    "school": "Transmutação",
+    "classes": [
+      "clerigo"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "1 minuto",
+      "concentration": false,
+      "rounds": 10
+    },
+    "text": "Você se transforma em uma forma angelical e espectral que concede os seguintes benefícios. Asas Angelicais: você tem Deslocamento de Voo de 27 metros. Forma Espectral: você tem Resistência a dano Contundente, Cortante, Perfurante e Radiante. Poder Sagrado: sempre que conjurar uma magia com um espaço que restaure PV de uma ou mais criaturas ou cause dano Radiante, determine os efeitos da magia como se tivesse usado um espaço de círculo 2 níveis acima do espaço usado (máximo 9º)."
+  },
+  {
+    "ritual": false,
+    "cantrip_upgrade": null,
+    "higher_levels": null,
+    "attack": null,
+    "save": "des",
+    "damage": {
+      "dice": "2d8",
+      "dtype": "igneo",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0,
+    "id": "mao-de-guldan",
+    "name": "Mão de Gul'dan",
+    "level": 3,
+    "school": "Conjuração",
+    "classes": [
+      "bruxo"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "range": {
+      "text": "36 metros",
+      "dm": 360
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Uma Esfera de 6 metros de raio surge em um ponto à sua escolha no alcance da magia. Cada criatura na área realiza uma salvaguarda de Destreza, sofrendo 2d8 pontos de dano Ígneo e 2d8 pontos de dano Necrótico se falhar, ou metade desse dano em caso de sucesso. Enquanto a magia durar, uma criatura que entra na Esfera ou termina o turno nela realiza uma salvaguarda de Destreza, sofrendo 1d8 pontos de dano Ígneo e 1d8 pontos de dano Necrótico se falhar, ou metade em caso de sucesso (uma vez por turno)."
+  },
+  {
+    "ritual": false,
+    "cantrip_upgrade": null,
+    "higher_levels": "O dano Ígneo aumenta em 1d8 para cada círculo de espaço de magia acima do 3º.",
+    "attack": null,
+    "save": "des",
+    "damage": {
+      "dice": "3d8",
+      "dtype": "igneo",
+      "per_slot": "1d8",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0,
+    "id": "chuva-de-fogo",
+    "name": "Chuva de Fogo",
+    "level": 3,
+    "school": "Evocação",
+    "classes": [
+      "bruxo"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "range": {
+      "text": "36 metros",
+      "dm": 360
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Fogo infernal cai em um Cilindro de 6 metros de raio e 12 metros de altura centrado em um ponto no alcance da magia. Cada criatura no Cilindro realiza uma salvaguarda de Destreza, sofrendo 3d8 pontos de dano Ígneo se falhar, ou metade desse dano em caso de sucesso. Uma criatura também realiza esta salvaguarda quando o Cilindro se move sobre ela, quando entra na área ou quando termina o turno nela, mas só uma vez por turno. Enquanto a magia durar, você pode usar uma Ação Mágica nos seus turnos seguintes para mover o Cilindro até 18 metros. Você tem Vantagem nas jogadas de ataque com magia contra criaturas no Cilindro e causa 1d6 pontos de dano Necrótico extra ao acertar o alvo."
+  },
+  {
+    "ritual": false,
+    "cantrip_upgrade": null,
+    "higher_levels": "O dano aumenta em 1d6 para cada círculo de espaço de magia acima do 1º.",
+    "attack": null,
+    "save": "con",
+    "damage": {
+      "dice": "2d6",
+      "dtype": "gelido",
+      "per_slot": "1d6",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0,
+    "id": "nova-de-gelo",
+    "name": "Nova de Gelo",
+    "level": 1,
+    "school": "Evocação",
+    "classes": [
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você emana um frio cortante em uma Emanação de 4,5 metros de raio originada em você. Cada criatura na área realiza uma salvaguarda de Constituição. Se falhar, sofre 2d6 pontos de dano Gélido e fica Contida até o fim do seu próximo turno. Se tiver sucesso, sofre metade desse dano e não fica Contida."
+  },
+  {
+    "ritual": false,
+    "cantrip_upgrade": null,
+    "higher_levels": null,
+    "attack": null,
+    "save": "sab",
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0,
+    "id": "polimorfia-em-massa",
+    "name": "Polimorfia em Massa",
+    "level": 9,
+    "school": "Transmutação",
+    "classes": [
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "um casulo de lagarta",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "Concentração, até 1 hora",
+      "concentration": true,
+      "rounds": 600
+    },
+    "text": "Uma Emanação de 9 metros de raio se origina em você. Cada criatura na área realiza uma salvaguarda de Sabedoria; se falhar, ela se transforma em uma Besta de Nível de Desafio 0, à sua escolha (uma Cabra, por exemplo). Criaturas que não sejam Bestas, Gigantes, Humanoides ou Monstruosidades têm sucesso automaticamente. Cada alvo recebe PV temporários iguais aos PV da Besta; quando esses PV temporários acabam, a transformação termina. Enquanto estiver transformado, o alvo não pode falar nem conjurar magias."
+  },
+  {
+    "ritual": false,
+    "cantrip_upgrade": null,
+    "higher_levels": "Você cria um estilhaço adicional para cada círculo de espaço de magia acima do 3º.",
+    "attack": "ranged",
+    "save": null,
+    "damage": {
+      "dice": "3d6",
+      "dtype": "gelido",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0,
+    "id": "rajada-de-estilhacos",
+    "name": "Rajada de Estilhaços",
+    "level": 3,
+    "school": "Evocação",
+    "classes": [
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "range": {
+      "text": "36 metros",
+      "dm": 360
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você cria três estilhaços de gelo e os arremessa em um ou mais alvos no alcance da magia. Para cada estilhaço, faça uma jogada de ataque à distância com magia. Em caso de acerto, o alvo sofre 3d6 pontos de dano Gélido. Se um estilhaço causar um Acerto Crítico, o alvo também fica Contido até o fim do seu próximo turno."
+  },
+  {
+    "ritual": false,
+    "cantrip_upgrade": null,
+    "higher_levels": null,
+    "attack": null,
+    "save": null,
+    "damage": {
+      "dice": "3d8",
+      "dtype": "igneo",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": {
+      "id": "combustao",
+      "name": "Combustão",
+      "changes": [
+        {
+          "target": "immune.igneo",
+          "op": "grant",
+          "value": "",
+          "when": null
+        },
+        {
+          "target": "attack.spell.adv",
+          "op": "grant",
+          "value": "",
+          "when": null
+        }
+      ],
+      "notes": "Luz Plena em raio de 6 metros e Penumbra por mais 3 metros."
+    },
+    "page": 0,
+    "id": "combustao",
+    "name": "Combustão",
+    "level": 6,
+    "school": "Evocação",
+    "classes": [
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "1 minuto",
+      "concentration": false,
+      "rounds": 10
+    },
+    "text": "Você se envolve em chamas durante a duração da magia. Você emite Luz Plena em um raio de 6 metros e Penumbra por mais 3 metros. As chamas concedem Imunidade a dano Ígneo. Enquanto durarem, você tem Vantagem nas jogadas de ataque com magia. No fim de cada um dos seus turnos, cada criatura à sua escolha em uma Emanação de 1,5 metro originada em você sofre 3d8 pontos de dano Ígneo."
+  },
+  {
+    "id": "ira",
+    "name": "Ira",
+    "level": 0,
+    "school": "Evocação",
+    "classes": [
+      "druida"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você arremessa uma esfera de energia em um alvo a até 18 metros. Faça uma jogada de ataque de magia à distância contra o alvo. Se acertar, o alvo sofre 1d8 de dano Elétrico e seu Deslocamento é reduzido em 3 metros até o fim do seu próximo turno.",
+    "higher_levels": null,
+    "cantrip_upgrade": "O dano aumenta em 1d8 quando você atinge os níveis 5 (2d8), 11 (3d8) e 17 (4d8).",
+    "attack": "ranged",
+    "save": null,
+    "damage": {
+      "dice": "1d8",
+      "dtype": "eletrico",
+      "per_slot": null,
+      "cantrip_scaling": true
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "espreita-selvagem",
+    "name": "Espreita Selvagem",
+    "level": 2,
+    "school": "Transmutação",
+    "classes": [
+      "druida"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "1 minuto",
+      "concentration": false,
+      "rounds": 10
+    },
+    "text": "Você se transforma como se tivesse usado Forma Selvagem, mas sem gastar um uso dela. Você tem a condição Invisível até o fim da magia. A magia termina antes se você fizer uma jogada de ataque, causar dano, conjurar uma magia ou voltar à sua forma natural.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "fogo-lunar",
+    "name": "Fogo Lunar",
+    "level": 1,
+    "school": "Evocação",
+    "classes": [
+      "druida"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "1 rodada",
+      "concentration": false,
+      "rounds": 1
+    },
+    "text": "Um feixe de luz lunar queima uma criatura que você possa ver a até 18 metros. O alvo faz uma salvaguarda de Destreza. Se falhar, sofre 2d8 de dano Radiante, emite Meia-luz em um raio de 3 metros e não pode se beneficiar da condição Invisível até o fim do próximo turno dele. No fim do próximo turno dele, sofre 1d8 de dano Radiante extra e a magia termina. Se for bem-sucedido, sofre apenas metade do dano inicial.",
+    "higher_levels": "Tanto o dano inicial quanto o posterior aumentam em 1d8 para cada círculo de espaço de magia acima de 1.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "des",
+    "damage": {
+      "dice": "2d8",
+      "dtype": "radiante",
+      "per_slot": "1d8",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "recrescimento",
+    "name": "Recrescimento",
+    "level": 3,
+    "school": "Abjuração",
+    "classes": [
+      "druida"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "36 metros",
+      "dm": 360
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Uma criatura que você possa ver a até 36 metros recupera 3d8 Pontos de Vida. Pela duração, o alvo recupera 1d8 Pontos de Vida no início de cada um dos seus turnos. A magia termina antecipadamente quando ela tiver recuperado pelo menos 24 Pontos de Vida.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": {
+      "dice": "3d8",
+      "per_slot": null
+    },
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "rugido-de-ursoc",
+    "name": "Rugido de Ursoc",
+    "level": 2,
+    "school": "Transmutação",
+    "classes": [
+      "druida"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "1 rodada",
+      "concentration": false,
+      "rounds": 1
+    },
+    "text": "Você se transforma como se tivesse usado Forma Selvagem, mas sem gastar um uso dela. Até o início do seu próximo turno, qualquer criatura que comece o turno a até 1,5 metro de você tem Desvantagem nas jogadas de ataque contra qualquer criatura que não seja você.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "chuva-de-estrelas",
+    "name": "Chuva de Estrelas",
+    "level": 4,
+    "school": "Evocação",
+    "classes": [
+      "druida"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "36 metros",
+      "dm": 360
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "uma pitada de poeira estelar",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "1 rodada",
+      "concentration": false,
+      "rounds": 1
+    },
+    "text": "Você faz estrelas cadentes caírem sobre criaturas em um Cilindro de 9 metros de raio e 12 metros de altura a até 36 metros de você. Cada criatura no Cilindro faz uma salvaguarda de Destreza, sofrendo 7d8 de dano Radiante se falhar, ou metade desse dano se for bem-sucedida. Até o início do seu próximo turno, uma criatura que entrar no Cilindro pela primeira vez em um turno ou terminar o turno nele sofre dano Radiante igual ao seu nível de Druida. Uma criatura sofre esse dano apenas uma vez por turno.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "des",
+    "damage": {
+      "dice": "7d8",
+      "dtype": "radiante",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "inervar",
+    "name": "Inervar",
+    "level": 5,
+    "school": "Transmutação",
+    "classes": [
+      "druida"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "9 metros",
+      "dm": 90
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Uma criatura à sua escolha a até 9 metros ganha um espaço de magia de 4º círculo. O espaço desaparece depois de ser gasto ou quando a criatura terminar um Descanso Longo. Ela pode usar esse espaço para conjurar qualquer magia que tenha preparada. Além disso, você recupera um uso gasto de Forma Selvagem.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "tranquilidade",
+    "name": "Tranquilidade",
+    "level": 6,
+    "school": "Abjuração",
+    "classes": [
+      "druida"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "A força da natureza flui ao seu redor em uma Emanação de 18 metros pela duração. Criaturas à sua escolha na Emanação têm Resistência a dano Contundente, Cortante e Perfurante. Como uma ação Bônus, você pode fazer com que cada aliado na Emanação recupere Pontos de Vida iguais a 2d8 mais seu modificador de atributo de conjuração.",
+    "higher_levels": "Criaturas recuperam 1d8 Pontos de Vida adicionais para cada círculo de espaço de magia acima de 6.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": {
+      "dice": "2d8",
+      "per_slot": "1d8"
+    },
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "arvore-da-vida",
+    "name": "Árvore da Vida",
+    "level": 8,
+    "school": "Transmutação",
+    "classes": [
+      "druida"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "1 minuto",
+      "concentration": false,
+      "rounds": 10
+    },
+    "text": "Você se transforma em uma forma de Árvore da Vida, semelhante a um ente. Nessa forma, você ganha os seguintes benefícios.\n\n**Forma de Árvore.** Você se torna Grande. Seu Deslocamento passa a ser 3 metros, não pode ser reduzido, e Terreno Difícil não custa movimento extra.\n\n**Casca Rígida.** Você ganha +2 de bônus na CA e 10 Pontos de Vida temporários.\n\n**Imunidade a Condições.** Você ganha Imunidade às condições Paralisado e Contido. Você não pode ser transformado contra a sua vontade.\n\n**Fonte de Vida.** Quando uma magia com espaço de magia que você conjurar restaurar Pontos de Vida a uma criatura, ela recupera 1d8 Pontos de Vida adicionais no turno em que você conjurou a magia.\n\n**Magias Aprimoradas.** A CD de salvaguarda das suas magias de Druida aumenta em 1, e você tem Vantagem nas jogadas de ataque das magias de Druida que conjurar.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
   }
 ]

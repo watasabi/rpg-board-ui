@@ -110,22 +110,22 @@ fn contagens() {
     // catálogo resumido em docs/regras/magias/catalogo.md), mais 41 magias
     // novas de D&D: World of Warcraft (Cavaleiro da Morte, Caçador de
     // Demônios, Evocador, Nightborne/Elfo do Vazio).
-    assert_eq!(comp.spells.len(), 444, "magias");
+    assert_eq!(comp.spells.len(), 467, "magias");
     let mut by_level: std::collections::BTreeMap<u8, usize> = Default::default();
     for spell in comp.spells.values() {
         *by_level.entry(spell.level).or_insert(0) += 1;
     }
     let expected: [(u8, usize); 10] = [
-        (0, 35),
-        (1, 81),
-        (2, 71),
-        (3, 61),
-        (4, 51),
-        (5, 54),
-        (6, 35),
+        (0, 36),
+        (1, 84),
+        (2, 74),
+        (3, 67),
+        (4, 54),
+        (5, 56),
+        (6, 37),
         (7, 22),
-        (8, 18),
-        (9, 16),
+        (8, 19),
+        (9, 18),
     ];
     for (level, count) in expected {
         assert_eq!(
