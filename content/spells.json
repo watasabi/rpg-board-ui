@@ -20628,5 +20628,2983 @@
     "heal": null,
     "effect": null,
     "page": 0
-  }
+  },
+  {
+    "id": "invocar-dinossauro",
+    "name": "Invocar Dinossauro",
+    "level": 6,
+    "school": "Conjuração",
+    "classes": [
+      "druida"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "27 metros",
+      "dm": 270
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "uma escama polida de dinossauro no valor de 600 PO ou mais",
+        "cost_pc": 60000,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "Concentração, até 1 hora",
+      "concentration": true,
+      "rounds": 600
+    },
+    "text": "Você invoca um Espírito de Dinossauro, escolhendo entre Anquilossauro, Tricerátops ou Tiranossauro. O Espírito aparece em um espaço desocupado a até 27 metros de você e age como seu aliado durante a duração. No seu turno, você pode usar uma Ação Bônus para dar a ele uma ordem simples.\n\nEstatísticas do Espírito: CA 11 + círculo da magia (+2 no Anquilossauro); PV 60 + 10 por círculo acima de 6; Deslocamento 12 metros; For 21 (+5), Des 10 (+0), Con 15 (+2), Int 4 (-3), Sab 12 (+1), Car 9 (-1). Testes de resistência de Força e Constituição usam o círculo da magia como bônus adicional. Resistente: o Espírito recebe um bônus em salvaguardas de Força e Constituição igual à metade do círculo da magia, arredondada para baixo.\n\nAções do Espírito: Multiataque (o número de ataques é igual à metade do círculo da magia, arredondada para baixo). Mordida (somente Tiranossauro): 2d10 + 5 mais o círculo da magia de dano Perfurante, e a criatura fica Contida. Chifrada (somente Tricerátops): 1d10 + 5 mais o círculo da magia de dano Perfurante; se o Espírito avançar pelo menos 6 metros antes do ataque, causa +1d10 de dano Perfurante e a criatura fica Caída. Pancada (Anquilossauro): 1d10 + 5 mais o círculo da magia de dano Contundente. Cerco (somente Anquilossauro): o Espírito causa dano dobrado a objetos.",
+    "higher_levels": "O Espírito de Dinossauro recebe 10 Pontos de Vida adicionais para cada círculo de espaço de magia acima de 6.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "aura-de-evasao",
+    "name": "Aura de Evasão",
+    "level": 7,
+    "school": "Abjuração",
+    "classes": [
+      "feiticeiro",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Uma emanação de 9 metros cerca você durante a duração. Você e as criaturas aliadas que estiverem dentro dela têm Vantagem em salvaguardas de Destreza.\n\nSe uma criatura na aura tiver sucesso em uma salvaguarda de Destreza contra um efeito que causa metade do dano em caso de sucesso, ela não sofre dano. Se falhar, sofre apenas metade do dano.\n\nCriaturas Incapacitadas não recebem este benefício.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "consciencia-fraturada",
+    "name": "Consciência Fraturada",
+    "level": 7,
+    "school": "Adivinhação",
+    "classes": [
+      "bardo",
+      "feiticeiro",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "36 metros",
+      "dm": 360
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Escolha uma criatura visível no alcance. O alvo faz uma salvaguarda de Inteligência. Se falhar, sofre 12d10 de dano Psíquico e tem Desvantagem em Testes de d20 durante a duração. Se tiver sucesso, sofre metade do dano e a magia termina.\n\nEnquanto a magia durar, no fim de cada turno do alvo ele repete a salvaguarda de Inteligência. Em um sucesso, a magia termina.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "int",
+    "damage": {
+      "dice": "12d10",
+      "dtype": "psiquico",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "palavra-de-poder-dor",
+    "name": "Palavra de Poder: Dor",
+    "level": 7,
+    "school": "Encantamento",
+    "classes": [
+      "bardo",
+      "feiticeiro",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "1 minuto",
+      "concentration": false,
+      "rounds": 10
+    },
+    "text": "Você profere uma palavra de poder que causa dor intensa. Escolha uma criatura visível no alcance. O alvo sofre 6d8 de dano de Força. Se ele tiver 100 Pontos de Vida ou menos, fica Enfeitiçado durante a duração.\n\nEnquanto estiver Enfeitiçado, a Velocidade do alvo é reduzida a 3 metros e ele tem Desvantagem em Testes de d20, exceto salvaguardas de Constituição.\n\nSempre que o alvo conjurar uma magia durante a duração, ele faz uma salvaguarda de Constituição. Em uma falha, a magia é dissipada e a ação, a ação bônus ou a reação usadas são desperdiçadas; o espaço de magia não é gasto.\n\nNo fim de cada turno do alvo, ele faz uma salvaguarda de Constituição. Em um sucesso, a magia termina.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "reescrever-o-destino",
+    "name": "Reescrever o Destino",
+    "level": 7,
+    "school": "Adivinhação",
+    "classes": [
+      "bardo",
+      "clerigo",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Reação, quando uma criatura visível a 18 metros de você falha em um Teste de d20",
+      "kind": "reaction",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": false,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "A criatura que falhou no teste rola o d20 novamente com Vantagem e deve usar o novo resultado. Se o novo teste for bem-sucedido, a criatura também ganha 6d10 Pontos de Vida Temporários.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "transfixar",
+    "name": "Transfixar",
+    "level": 7,
+    "school": "Encantamento",
+    "classes": [
+      "bardo",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Escolha uma criatura visível a até 18 metros de você. O alvo faz uma salvaguarda de Carisma. Se falhar, fica Enfeitiçado durante a duração.\n\nEnquanto estiver Enfeitiçado, o alvo fica Incapacitado. Se estiver a mais de 1,5 metro de você, deve se mover até ficar a 1,5 metro de você, pelo caminho mais direto. Ao final de seu turno a 1,5 metro de você, sofre 4d8 de dano Psíquico.\n\nEnquanto se move até você, o alvo não provoca Ataques de Oportunidade. Antes de entrar em terreno que causa dano, ele repete a salvaguarda de Carisma.\n\nNos turnos seguintes, você pode usar sua Ação Mágica para mirar outra criatura. Essa criatura não pode ser aquela que passou na salvaguarda.",
+    "higher_levels": "O dano Psíquico aumenta em 1d8 para cada círculo de espaço de magia acima de 7.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "car",
+    "damage": {
+      "dice": "4d8",
+      "dtype": "psiquico",
+      "per_slot": "1d8",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "espelhos-hipnoticos",
+    "name": "Espelhos Hipnóticos",
+    "level": 8,
+    "school": "Ilusão",
+    "classes": [
+      "bardo",
+      "feiticeiro",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "27 metros",
+      "dm": 270
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "um fragmento de espelho",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Até três criaturas visíveis no alcance fazem uma salvaguarda de Inteligência. Uma criatura que falhar sofre 7d6 de dano Psíquico e fica Atordoada durante a duração. Uma criatura que tiver sucesso sofre metade do dano e não fica Atordoada.\n\nEnquanto estiver Atordoada, a Velocidade da criatura é reduzida à metade. No fim de cada turno dela, ela repete a salvaguarda de Inteligência e a magia termina para ela em caso de sucesso.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "int",
+    "damage": {
+      "dice": "7d6",
+      "dtype": "psiquico",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "dragao-ilusorio",
+    "name": "Dragão Ilusório",
+    "level": 8,
+    "school": "Ilusão",
+    "classes": [
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "36 metros",
+      "dm": 360
+    },
+    "components": {
+      "v": false,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Você cria um dragão sombrio Enorme em um espaço desocupado visível a até 36 metros de você. A criatura é ilusória e é imune a todo dano e a todas as condições. Quando a magia é conjurada, escolha um tipo de dano: Ácido, Gélido, Ígneo, Elétrico, Necrótico ou Venenoso.\n\nCriaturas que virem o dragão fazem uma salvaguarda de Sabedoria. Em uma falha, largam o que estiverem segurando e ficam Amedrontadas. Uma criatura Amedrontada que terminar seu turno sem linha de visão para o dragão repete a salvaguarda.\n\nAção Bônus: você move o dragão até 18 metros. Ao final desse movimento, ele exala energia em um Cone de 18 metros. As criaturas nessa área fazem uma salvaguarda de Inteligência, sofrendo 6d6 de dano do tipo escolhido em uma falha, ou metade do dano em um sucesso.\n\nDiscernir a ilusão: uma criatura pode usar uma Ação para estudar o dragão com um Teste de Investigação (Inteligência) contra a CD da magia. Se perceber a ilusão, tem Vantagem em salvaguardas contra ela.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "corpo-de-ferro",
+    "name": "Corpo de Ferro",
+    "level": 8,
+    "school": "Transmutação",
+    "classes": [
+      "feiticeiro",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Toque",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "pó de diamante no valor de 250 PO ou mais, que a magia consome",
+        "cost_pc": 25000,
+        "consumed": true
+      }
+    },
+    "duration": {
+      "text": "Concentração, até 1 hora",
+      "concentration": true,
+      "rounds": 600
+    },
+    "text": "Você toca uma criatura voluntária, que se torna resistente a dano Contundente, Ígneo, Perfurante e Cortante, e imune a dano Venenoso e às condições Paralisado, Petrificado e Envenenado. Enquanto a magia durar, o nível de Exaustão do alvo não pode aumentar.\n\nSe o alvo estiver Paralisado, Petrificado ou Envenenado quando você conjurar a magia, essas condições terminam.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "anel-de-relampagos",
+    "name": "Anel de Relâmpagos",
+    "level": 8,
+    "school": "Evocação",
+    "classes": [
+      "druida",
+      "feiticeiro",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "um pouco de pelo e um anel de vidro",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "Concentração, até 10 minutos",
+      "concentration": true,
+      "rounds": 100
+    },
+    "text": "Uma emanação de 3 metros surge ao seu redor durante a duração. Sempre que uma criatura entrar na emanação ou terminar seu turno nela, ela faz uma salvaguarda de Constituição. Em uma falha, sofre 3d6 de dano Elétrico e 3d6 de dano Trovejante e fica Surda por 1 minuto. Em um sucesso, sofre metade do dano e não fica Surda.\n\nAção Mágica: você cria uma Linha de 18 metros de comprimento e 1,5 metro de largura, saindo de você. As criaturas nessa linha fazem uma salvaguarda de Destreza, sofrendo 6d6 de dano Elétrico em uma falha, ou metade do dano em um sucesso.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "des",
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "momento-de-premonicao",
+    "name": "Momento de Premonição",
+    "level": 8,
+    "school": "Adivinhação",
+    "classes": [
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Reação, quando você falha em um Teste de d20 ou é atingido por um ataque",
+      "kind": "reaction",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você transforma o d20 de um teste que falhou em um 20 natural, ou um ataque que o atingiu em um 1 natural. Esta magia pode ser usada depois de conhecer o resultado do d20, mas antes de seu efeito ser aplicado.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "detonar",
+    "name": "Detonar",
+    "level": 9,
+    "school": "Evocação",
+    "classes": [
+      "feiticeiro",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "150 metros",
+      "dm": 1500
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "um pedaço de isca",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Escolha uma criatura visível no alcance. O alvo faz uma salvaguarda de Constituição e sofre 10d10 de dano Ígneo em uma falha, ou metade do dano em um sucesso.\n\nEm seguida, o alvo explode em uma Emanação de 18 metros centrada nele (o alvo não é afetado pela explosão). As criaturas na área fazem uma salvaguarda de Destreza e sofrem 10d10 de dano Ígneo em uma falha, ou metade do dano em um sucesso. Uma criatura que tenha caído a 0 Pontos de Vida pela primeira parte da magia tem Desvantagem nessa salvaguarda.\n\nObjetos na área que não estejam sendo usados nem carregados também sofrem dano e podem pegar fogo.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "con",
+    "damage": {
+      "dice": "10d10",
+      "dtype": "igneo",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "retrospecto",
+    "name": "Retrospecto",
+    "level": 9,
+    "school": "Adivinhação",
+    "classes": [
+      "mago"
+    ],
+    "casting_time": {
+      "text": "10 minutos",
+      "kind": "minutes",
+      "amount": 10
+    },
+    "ritual": false,
+    "range": {
+      "text": "150 metros",
+      "dm": 1500
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "uma ampulheta minúscula no valor de 500 PO ou mais, que a magia consome",
+        "cost_pc": 50000,
+        "consumed": true
+      }
+    },
+    "duration": {
+      "text": "Concentração, até 1 hora",
+      "concentration": true,
+      "rounds": 600
+    },
+    "text": "Você vê visões dos últimos 10 anos em um local dentro do alcance da magia. As visões passam em velocidade de cerca de 1 dia por segundo. Durante a duração, você pode desacelerar, pausar, voltar ou acelerar as visões à sua vontade.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "invulnerabilidade",
+    "name": "Invulnerabilidade",
+    "level": 9,
+    "school": "Abjuração",
+    "classes": [
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "um pedaço de adamantina no valor de 500 PO ou mais, que a magia consome",
+        "cost_pc": 50000,
+        "consumed": true
+      }
+    },
+    "duration": {
+      "text": "Concentração, até 10 minutos",
+      "concentration": true,
+      "rounds": 100
+    },
+    "text": "Você fica imune a todo dano durante a duração da magia.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "visao-dos-eons-decorrentes",
+    "name": "Visão dos Éons Decorrentes",
+    "level": 9,
+    "school": "Ilusão",
+    "classes": [
+      "bardo",
+      "feiticeiro",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "36 metros",
+      "dm": 360
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "1 minuto",
+      "concentration": false,
+      "rounds": 10
+    },
+    "text": "Escolha uma criatura visível no alcance. O alvo faz uma salvaguarda de Inteligência. Se falhar, sofre 10d12 de dano Psíquico e fica Paralisado durante a duração.\n\nEnquanto estiver Paralisado, o alvo repete a salvaguarda de Inteligência no fim de cada turno dele. Em uma falha, recebe 1 nível de Exaustão. Em um sucesso, a magia termina.\n\nUma criatura a até 1,5 metro do alvo pode usar uma Ação para sacudi-lo e encerrar a magia.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "int",
+    "damage": {
+      "dice": "10d12",
+      "dtype": "psiquico",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "lamento-da-banshee",
+    "name": "Lamento da Banshee",
+    "level": 9,
+    "school": "Necromancia",
+    "classes": [
+      "feiticeiro",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você emite um lamento sobrenatural que afeta até 10 criaturas visíveis no alcance que possam ouvi-lo. Uma criatura com 50 Pontos de Vida ou menos morre imediatamente.\n\nUma criatura com mais de 50 Pontos de Vida faz uma salvaguarda de Constituição. Em uma falha, sofre 12d10 de dano Psíquico e fica Surda por 1 hora. Em um sucesso, sofre metade do dano e não fica Surda.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "con",
+    "damage": {
+      "dice": "12d10",
+      "dtype": "psiquico",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+{
+    "id": "familiar-de-batalha",
+    "name": "Familiar de Batalha",
+    "level": 2,
+    "school": "Invocação",
+    "classes": [
+      "druida",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "3 metros",
+      "dm": 30
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "um diamante no valor de 25 PO ou mais",
+        "cost_pc": 2500,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "1 hora",
+      "concentration": false,
+      "rounds": 600
+    },
+    "text": "Você conjura um familiar imbuído de poder mágico. O familiar surge em um espaço desocupado no alcance da magia. Ele se assemelha a um animal à sua escolha, mas é um Celestial, Feérico ou Ínfero (à sua escolha) e usa o bloco de estatísticas do Familiar de Batalha. Ao conjurar a magia, escolha a forma Brutamontes, Voador ou Furtivo; essa escolha define alguns detalhes do bloco.\n\n**Combate.** O familiar é seu aliado e dos seus aliados. Ele rola a própria Iniciativa e age no próprio turno.\n\n**Desaparecimento do Familiar.** O familiar desaparece quando a magia termina, se cair para 0 Pontos de Vida ou se você morrer. Ao desaparecer, deixa no próprio espaço tudo o que vestia ou carregava. Se conjurar esta magia de novo, escolha se invoca o familiar que desapareceu ou outro.\n\n**Familiar de Batalha.** Médio Celestial, Feérico ou Ínfero (à sua escolha); Neutro. Classe de Armadura 11 + círculo da magia + 2 (somente Brutamontes). Iniciativa +3 (13). Pontos de Vida 30 (somente Brutamontes) ou 20 (somente Voador ou Furtivo) + 5 por círculo acima do 2º. Deslocamento 12 metros, Voo 9 metros (pairar); somente Voador: Natação 9 metros. Atributos: FOR 16 (+3), DES 16 (+3), CON 12 (+1), INT 8 (-1), SAB 13 (+1), CAR 10 (+0). Imunidades: Amedrontado, Enfeitiçado. Sentidos: Percepção Passiva 11. Idiomas: entende os idiomas que você conhece.\n\n**Voo Rápido** (somente Voador). O familiar não provoca Ataques de Oportunidade quando voa para fora do alcance de um inimigo.\n\n**Talentoso.** Some metade do círculo da magia (arredondada para baixo) a qualquer teste de atributo ou salvaguarda feito pelo familiar.\n\n**Multiataque.** O familiar faz um número de ataques Dilaceração igual à metade do círculo da magia (arredondada para baixo). Pode substituir um desses ataques por Espreitar, se disponível.\n\n**Dilaceração.** Jogada de Ataque corpo a corpo: bônus igual ao modificador de ataque da sua magia; alcance 1,5 metro. Acerto: 1d8 + 3 + círculo da magia de dano de Força.\n\n**Espreitar** (somente Furtivo). O familiar se move até metade do seu Deslocamento sem provocar Ataques de Oportunidade. Ao final desse movimento, pode realizar a ação Esconder-se.\n\nSe você já tiver um familiar da magia Convocar Familiar, em vez de invocar outro você o fortalece: ele passa a usar o bloco do Familiar de Batalha, mantendo tipo de criatura, alinhamento e Dados de Vida, e ganha Pontos de Vida temporários iguais aos Pontos de Vida do familiar de batalha.",
+    "higher_levels": "Use o círculo do espaço de magia como o círculo do bloco de estatísticas do familiar.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+{
+    "id": "melodia-disruptiva",
+    "name": "Melodia Disruptiva",
+    "level": 2,
+    "school": "Abjuração",
+    "classes": [
+      "bardo",
+      "feiticeiro",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "36 metros",
+      "dm": 360
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Uma melodia perturbadora preenche momentaneamente uma Esfera de 6 metros de raio centrada em um ponto à sua escolha no alcance da magia. Cada criatura na Esfera faz uma salvaguarda de Constituição. Em uma falha, o alvo perde a Concentração em qualquer magia que esteja mantendo e, pela duração da magia, tem Desvantagem nas salvaguardas de Constituição para manter a Concentração.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "con",
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+{
+    "id": "campo-de-duelo",
+    "name": "Campo de Duelo",
+    "level": 2,
+    "school": "Abjuração",
+    "classes": [
+      "artificeiro",
+      "bardo",
+      "clerigo",
+      "druida",
+      "guardiao",
+      "paladino",
+      "feiticeiro",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "10 minutos",
+      "kind": "minutes",
+      "amount": 10
+    },
+    "ritual": true,
+    "range": {
+      "text": "Toque",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "uma bandeira de seda no valor de 100 PO ou mais",
+        "cost_pc": 10000,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "1 hora",
+      "concentration": false,
+      "rounds": 600
+    },
+    "text": "Você cria um campo de duelo mágico delimitado por um círculo brilhante gravado com runas, em uma Esfera de 4,5 metros de raio centrada em um ponto do chão que você toca.\n\nAo criar o campo, designe duas criaturas voluntárias dentro da Esfera como alvos. A magia termina antes se uma criatura que não seja um dos alvos entrar na Esfera.\n\nSe um alvo cair para 0 Pontos de Vida dentro do campo, ele fica Estável e é teletransportado para o espaço desocupado mais próximo fora do campo. Se um alvo sofrer um efeito que o mataria instantaneamente sem causar dano dentro do campo, ele não morre: fica com 0 Pontos de Vida e na condição Inconsciente, fica Estável e é teletransportado para fora do campo.\n\nQuando resta apenas um alvo no campo, runas iguais às do chão brilham brevemente ao redor da cabeça dele, como uma coroa.",
+    "higher_levels": "Você pode escolher como alvo uma criatura voluntária adicional para cada círculo de espaço de magia acima do 2º.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+{
+    "id": "passos-incertos",
+    "name": "Passos Incertos",
+    "level": 2,
+    "school": "Ilusão",
+    "classes": [
+      "artificeiro",
+      "bardo",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "36 metros",
+      "dm": 360
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "uma lente distorcida",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Você cria obstáculos ilusórios, como pedras ou espinhos, para confundir até três criaturas que você possa ver no alcance da magia e prejudicar a capacidade delas de se mover. Cada alvo faz uma salvaguarda de Inteligência. Em uma falha, o Deslocamento do alvo cai pela metade e ele não pode usar a ação Disparada. Um alvo prejudicado repete a salvaguarda no fim de cada um dos seus turnos e encerra o efeito sobre si mesmo em caso de sucesso.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "int",
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+{
+    "id": "murchar-e-florescer",
+    "name": "Murchar e Florescer",
+    "level": 2,
+    "school": "Necromancia",
+    "classes": [
+      "druida",
+      "feiticeiro",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "uma vinha murcha torcida em formato de laço",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você invoca vida e morte em uma Esfera de 3 metros de raio centrada em um ponto no alcance da magia. Cada criatura de sua escolha nessa área faz uma salvaguarda de Constituição, sofrendo 3d6 de dano Necrótico em uma falha ou metade desse dano em um sucesso. Plantas não-criaturas nessa área, como árvores e arbustos, murcham.\n\nAlém disso, uma criatura de sua escolha nessa área pode rolar um dos seus Dados de Vida não gastos e recuperar uma quantidade de Pontos de Vida igual ao resultado mais o seu modificador de atributo de conjuração. Esse dado é então gasto.",
+    "higher_levels": "O dano aumenta em 1d6 para cada círculo de espaço de magia acima do 2º. O número de Dados de Vida que podem ser rolados e gastos aumenta em um para cada círculo acima do 2º. Você soma seu modificador de atributo de conjuração aos Pontos de Vida recuperados apenas uma vez, independentemente de quantos dados forem rolados e gastos.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "con",
+    "damage": {
+      "dice": "3d6",
+      "dtype": "necrotico",
+      "per_slot": "1d6",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+{
+    "id": "cochilo",
+    "name": "Cochilo",
+    "level": 3,
+    "school": "Encantamento",
+    "classes": [
+      "artificeiro",
+      "bardo",
+      "feiticeiro",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "9 metros",
+      "dm": 90
+    },
+    "components": {
+      "v": false,
+      "s": true,
+      "m": {
+        "text": "uma pitada de areia",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "10 minutos",
+      "concentration": false,
+      "rounds": 100
+    },
+    "text": "Você faz um gesto calmante, e até três criaturas voluntárias de sua escolha que você possa ver no alcance da magia ficam na condição Inconsciente pela duração da magia. A magia termina para um alvo se ele sofrer dano ou se outra criatura usar uma ação para sacudi-lo e acordá-lo. Se um alvo permanecer Inconsciente por toda a duração por causa desta magia, ele recebe os benefícios de completar um Descanso Curto e não pode ser afetado por esta magia de novo até completar um Descanso Longo.",
+    "higher_levels": "Você pode escolher como alvo uma criatura voluntária adicional para cada círculo de espaço de magia acima do 3º.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+{
+    "id": "infligir-duvida",
+    "name": "Infligir Dúvida",
+    "level": 3,
+    "school": "Encantamento",
+    "classes": [
+      "bardo",
+      "feiticeiro",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "36 metros",
+      "dm": 360
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Você provoca autodúvida em uma criatura que possa ver no alcance da magia. O alvo deve ser bem-sucedido em uma salvaguarda de Sabedoria ou terá Desvantagem em Testes de d20 pela duração da magia. No fim de cada um dos turnos do alvo, ele repete a salvaguarda e encerra o efeito sobre si mesmo em caso de sucesso.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "sab",
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+{
+    "id": "distancia-distorcida",
+    "name": "Distância Distorcida",
+    "level": 4,
+    "school": "Ilusão",
+    "classes": [
+      "artificeiro",
+      "bardo",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "36 metros",
+      "dm": 360
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 10 minutos",
+      "concentration": true,
+      "rounds": 100
+    },
+    "text": "Você cria uma dilatação espacial ilusória que preenche uma Esfera de 18 metros de raio centrada em um ponto no alcance da magia. Para cada criatura que você possa ver na Esfera, escolha um dos efeitos a seguir:\n\n**Alongamento Vertiginoso.** A criatura faz uma salvaguarda de Inteligência. Em uma falha, sofre 2d10 de dano Psíquico, e a Esfera se torna Terreno Difícil para ela até o fim do turno dela.\n\n**Espaço Encurtado.** O Deslocamento da criatura aumenta em 6 metros até o fim do próximo turno dela.\n\nEnquanto a magia durar, sempre que uma criatura entrar na Esfera ou terminar seu turno nela, você pode escolher para ela um destes efeitos. Uma criatura só pode ser afetada por esta magia uma vez por turno.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+{
+    "id": "explosao-putrida",
+    "name": "Explosão Pútrida",
+    "level": 4,
+    "school": "Necromancia",
+    "classes": [
+      "druida",
+      "feiticeiro",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "1 minuto",
+      "concentration": false,
+      "rounds": 10
+    },
+    "text": "Uma Linha de miasma de 18 metros de comprimento e 3 metros de largura sai de você na direção escolhida. Cada criatura na Linha faz uma salvaguarda de Constituição. Em uma falha, o alvo sofre 4d10 de dano Necrótico e fica na condição Envenenado pela duração da magia.\n\nUma criatura Envenenada por esta magia sofre 2d10 de dano de Veneno no início de cada um dos seus turnos. No fim de cada um dos turnos dela, a criatura envenenada repete a salvaguarda e encerra o efeito sobre si mesma em caso de sucesso.",
+    "higher_levels": "O dano inicial aumenta em 1d10 para cada círculo de espaço de magia acima do 4º.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "con",
+    "damage": {
+      "dice": "4d10",
+      "dtype": "necrotico",
+      "per_slot": "1d10",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+{
+    "id": "zona-de-amizade",
+    "name": "Zona de Amizade",
+    "level": 4,
+    "school": "Encantamento",
+    "classes": [
+      "bardo",
+      "bruxo"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "10 minutos",
+      "concentration": false,
+      "rounds": 100
+    },
+    "text": "Uma zona mágica de amizade irradia de você em uma Emanação de 18 metros pela duração da magia. Quando você faz um teste de atributo para influenciar uma criatura nessa área, pode tratar uma rolagem de d20 de 9 ou menos como um 10.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+{
+    "id": "enervacao",
+    "name": "Enervação",
+    "level": 5,
+    "school": "Necromancia",
+    "classes": [
+      "feiticeiro",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Um tentáculo de escuridão tinta se estende de você para drenar a vida de uma criatura que você possa ver no alcance da magia. O alvo faz uma salvaguarda de Destreza. Em uma falha, sofre 6d8 de dano Necrótico. Em cada um dos seus turnos seguintes, você pode usar uma ação Bônus para causar automaticamente 2d8 de dano Necrótico ao alvo. A magia termina se o alvo sair do alcance da magia ou se tiver Cobertura Total em relação a você.\n\nEm um sucesso, o alvo sofre apenas metade do dano inicial, e a magia termina.\n\nSempre que esta magia causar dano a um alvo, você recupera Pontos de Vida iguais à metade do dano Necrótico causado.",
+    "higher_levels": "O dano inicial aumenta em 1d8 para cada círculo de espaço de magia acima do 5º.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "des",
+    "damage": {
+      "dice": "6d8",
+      "dtype": "necrotico",
+      "per_slot": "1d8",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+{
+    "id": "solo-sepulcral",
+    "name": "Solo Sepulcral",
+    "level": 5,
+    "school": "Necromancia",
+    "classes": [
+      "clerigo",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "36 metros",
+      "dm": 360
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "um punhado de terra de sepultura",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Mãos esqueléticas irrompem de uma área no chão dentro do alcance da magia. A área é formada por até quatro quadrados de 3 metros, que você dispõe como quiser. Cada quadrado deve ser contíguo a pelo menos outro quadrado. Essa área é Terreno Difícil para os seus inimigos.\n\nQualquer inimigo na área quando as mãos surgirem faz uma salvaguarda de Força. Em uma falha, a criatura sofre 6d6 de dano Necrótico e, até o fim do próximo turno dela, subtrai 1d6 de todas as suas jogadas de dano. Um inimigo também faz essa salvaguarda se entrar na área ou terminar o turno nela. Uma criatura faz essa salvaguarda apenas uma vez por turno.",
+    "higher_levels": "O dano aumenta em 1d6 para cada círculo de espaço de magia acima do 5º.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "for",
+    "damage": {
+      "dice": "6d6",
+      "dtype": "necrotico",
+      "per_slot": "1d6",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+{
+    "id": "lucubracao-de-mordenkainen",
+    "name": "Lucubração de Mordenkainen",
+    "level": 5,
+    "school": "Adivinhação",
+    "classes": [
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você recupera até dois espaços de magia gastos de círculo 2º ou inferior.",
+    "higher_levels": "O círculo máximo dos espaços recuperados aumenta para o 3º (se conjurada com um espaço de 6º ou 7º círculo) ou para o 4º (se conjurada com um espaço de 8º círculo ou superior).",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+{
+    "id": "inundacao-de-energia-negativa",
+    "name": "Inundação de Energia Negativa",
+    "level": 5,
+    "school": "Necromancia",
+    "classes": [
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": {
+        "text": "um osso quebrado e um quadrado de seda preta",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você canaliza energia negativa sobre uma criatura que possa ver no alcance da magia. Se o alvo não for um Morto-Vivo, ele faz uma salvaguarda de Constituição e sofre 3d10 + 25 de dano Necrótico em uma falha, ou metade desse dano em um sucesso. Um Humanoide morto por esta magia se levanta no início do seu próximo turno como um Zumbi sob suas ordens verbais por 24 horas; depois disso, age de acordo com a sua natureza. Se o alvo for um Morto-Vivo, ele recebe 3d10 Pontos de Vida temporários.",
+    "higher_levels": "O dano aumenta em 1d10 para cada círculo de espaço de magia acima do 5º.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "con",
+    "damage": {
+      "dice": "3d10+25",
+      "dtype": "necrotico",
+      "per_slot": "1d10",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+{
+    "id": "lanterna-espiritual",
+    "name": "Lanterna Espiritual",
+    "level": 5,
+    "school": "Necromancia",
+    "classes": [
+      "artificeiro",
+      "clerigo",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "uma lanterna negra",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "10 minutos",
+      "concentration": false,
+      "rounds": 100
+    },
+    "text": "Você empunha uma lanterna negra que emite luz fraca em um raio de 18 metros pela duração da magia. Sempre que um inimigo morre dentro dessa luz, um fragmento de alma entra na lanterna. A lanterna comporta uma quantidade de fragmentos igual ao seu modificador de atributo de conjuração.\n\nCom uma ação Bônus, você gasta um fragmento para usar um dos efeitos a seguir:\n\n**Drenar Vida.** Uma criatura a até 18 metros faz uma salvaguarda de Constituição e sofre 4d8 + seu modificador de atributo de conjuração de dano Necrótico em uma falha, ou metade desse dano em um sucesso.\n\n**Reparar Morto-Vivo.** Um Morto-Vivo a até 18 metros recupera 4d8 + seu modificador de atributo de conjuração Pontos de Vida.\n\n**Proteger Aliado.** Escolha uma criatura. Outras criaturas têm Desvantagem em jogadas de ataque contra ela até o início do seu próximo turno.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+{
+    "id": "invocar-planta",
+    "name": "Invocar Planta",
+    "level": 5,
+    "school": "Invocação",
+    "classes": [
+      "druida",
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "27 metros",
+      "dm": 270
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "ervas no valor de 500 PO ou mais",
+        "cost_pc": 50000,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "Concentração, até 1 hora",
+      "concentration": true,
+      "rounds": 600
+    },
+    "text": "Você invoca um Espírito Vegetal (Planta Grande) do tipo Fungo, Árvore ou Trepadeira (à sua escolha), que surge em um espaço desocupado no alcance da magia. O Espírito usa o bloco de estatísticas abaixo, com as diferenças indicadas por tipo.\n\n**Espírito Vegetal.** Grande Planta; Neutro. Classe de Armadura 11 + círculo da magia + 2 (somente Árvore). Iniciativa igual à sua; ele age logo após você no turno. Pontos de Vida 50 + 10 por círculo acima do 5º. Deslocamento 12 metros (somente Trepadeira: Escalada 12 metros). FOR 17 (+3), DES 13 (+1), CON 14 (+2), INT 10 (+0), SAB 13 (+1), CAR 10 (+0). Sentidos: Percepção Passiva 11. Idiomas: entende os idiomas que você conhece.\n\n**Multiataque.** O Espírito faz um número de ataques igual à metade do círculo da magia (arredondada para baixo).\n\n**Pancada** (somente Árvore e Trepadeira). Jogada de Ataque corpo a corpo, alcance 1,5 metro. Acerto: 1d10 + 3 + círculo da magia de dano Contundente.\n\n**Esporos** (somente Fungo). Jogada de Ataque à distância. Acerto: 1d4 + círculo da magia de dano de Veneno, e o alvo fica Envenenado até o fim do próximo turno do Espírito. Se o alvo já estiver Envenenado, sofre 3d4 de dano de Veneno adicional.\n\n**Esquivar Rápido** (somente Trepadeira). Ação Bônus: o Espírito usa a ação Disparada ou Desengajar.\n\n**Monstro de Cerco** (somente Árvore). O Espírito causa dano dobrado a objetos.",
+    "higher_levels": "Use o círculo do espaço de magia como o círculo do bloco de estatísticas do Espírito Vegetal.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+{
+    "id": "ondas-de-exaustao",
+    "name": "Ondas de Exaustão",
+    "level": 5,
+    "school": "Necromancia",
+    "classes": [
+      "feiticeiro",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "um pedaço de carne seca",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Você emite uma Emanação de 18 metros de Cone mágico. Cada criatura nessa área faz uma salvaguarda de Constituição. Em uma falha, a criatura recebe 1 nível de Exaustão (sem poder ultrapassar o nível 4). A Exaustão recebida por esta magia é removida quando ela termina.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "zumbido-de-abelha",
+    "name": "Zumbido de Abelha",
+    "level": 1,
+    "school": "Conjuração",
+    "classes": [
+      "druida",
+      "guardiao",
+      "feiticeiro",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "36 metros",
+      "dm": 360
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "um pouco de mel",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Você invoca uma abelha espectral barulhenta. Escolha uma criatura que você possa ver no alcance da magia. A abelha paira ao redor do alvo, distraindo-o com um zumbido alto. Pela duração, o alvo tem Desvantagem em testes de Sabedoria (Percepção), testes de Destreza (Furtividade) e salvaguardas de Constituição feitas para manter a Concentração. Além disso, o alvo não pode se beneficiar da condição Invisível.\n\nA abelha se move junto com o alvo, pairando a até 1 metro dele enquanto o alvo estiver a até 36 metros de você. A abelha desaparece quando a magia termina ou se o alvo sair do alcance.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "interesse-fingido",
+    "name": "Interesse Fingido",
+    "level": 1,
+    "school": "Ilusão",
+    "classes": [
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "1 hora",
+      "concentration": false,
+      "rounds": 600
+    },
+    "text": "Esta magia é uma favorita de aprendizes e estudantes. Pela duração, você parece totalmente concentrado e prestando atenção atenta. Por trás da ilusão, você pode estar cochilando, pensando em outras coisas ou simplesmente deixando a mente vagar.\n\nUma criatura que realize a ação Procurar para avaliar o seu estado de espírito pode perceber que o seu interesse é fingido com um teste de Sabedoria (Intuição) bem-sucedido contra a CD da sua magia. Se uma criatura discernir a ilusão, ela verá o seu verdadeiro comportamento.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "ritmo-insidioso",
+    "name": "Ritmo Insidioso",
+    "level": 1,
+    "school": "Encantamento",
+    "classes": [
+      "bardo"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "36 metros",
+      "dm": 360
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Você faz uma criatura da sua escolha que possa ver no alcance da magia ouvir uma melodia assombrosa e contagiante que se repete continuamente em sua mente. O alvo deve ser bem-sucedido em uma salvaguarda de Sabedoria ou terá Desvantagem em testes de Inteligência e em salvaguardas de Constituição feitas para manter a Concentração. No final de cada um dos turnos dele, o alvo repete a salvaguarda, encerrando a magia sobre si em caso de sucesso.",
+    "higher_levels": "Você pode escolher como alvo uma criatura adicional para cada círculo de espaço de magia acima do 1º.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "sab",
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "roupa-rapida",
+    "name": "Roupa Rápida",
+    "level": 1,
+    "school": "Transmutação",
+    "classes": [
+      "artificeiro",
+      "bardo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Toque",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "um conjunto de roupas",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "24 horas",
+      "concentration": false,
+      "rounds": 14400
+    },
+    "text": "Você altera a aparência de um conjunto de roupas não mágicas que não esteja sendo vestido por outra criatura. Você determina a cor, o estilo, a decoração e a forma das roupas, embora não possa criar roupas que valham mais de 15 PO. Por exemplo, você pode transformar um manto esfarrapado em roupas finas, ou vice-versa. Ao fim da duração da magia, as roupas alteradas voltam à forma original.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "invocar-ferramentas",
+    "name": "Invocar Ferramentas",
+    "level": 2,
+    "school": "Conjuração",
+    "classes": [
+      "artificeiro",
+      "bardo",
+      "guardiao",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "9 metros",
+      "dm": 90
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "8 horas",
+      "concentration": false,
+      "rounds": 4800
+    },
+    "text": "Esta magia cria um conjunto de Ferramentas de Artesão à sua escolha. Você tem proficiência com essas ferramentas. Ao fim da duração da magia, as ferramentas desaparecem, mas quaisquer itens criados ou transformados por elas permanecem. A magia termina antes do tempo se você a conjurar novamente ou se as ferramentas estiverem a mais de 3 metros de você.",
+    "higher_levels": "Se conjurada com um espaço de magia de 3º círculo, você trabalha com a eficiência de dois personagens ao determinar o tempo necessário para fabricar itens não mágicos com as ferramentas.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "juramento-de-dedinho",
+    "name": "Juramento de Dedinho",
+    "level": 2,
+    "school": "Abjuração",
+    "classes": [
+      "bardo",
+      "paladino",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Toque",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "24 horas",
+      "concentration": false,
+      "rounds": 14400
+    },
+    "text": "Você toca uma criatura e faz uma promessa de no máximo 25 palavras que jura cumprir. Pela duração da magia, se você quebrar a promessa conscientemente, o alvo saberá imediatamente da sua quebra se estiver a até 1,6 km de distância, e você começará a queimar, sofrendo 1 de dano Ígneo no início de cada um dos seus turnos em vez do dano normal de queimadura.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "orbe-ardente",
+    "name": "Orbe Ardente",
+    "level": 2,
+    "school": "Evocação",
+    "classes": [
+      "clerigo",
+      "paladino"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": false,
+      "s": true,
+      "m": {
+        "text": "flocos metálicos e uma pitada de fósforo",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você cria e arremessa um orbe de energia pulsante contra uma criatura no alcance. Faça um ataque de magia à distância contra o alvo. Em um acerto, o alvo sofre 3d4 de dano Radiante. Acertando ou errando, o orbe explode em um clarão de luz. O alvo e cada criatura a até 3 metros dele fazem uma salvaguarda de Constituição. Em caso de falha, a criatura fica com a condição Cego até o fim do seu próximo turno.",
+    "higher_levels": "O dano aumenta em 1d4 para cada círculo de espaço de magia acima do 2º.",
+    "cantrip_upgrade": null,
+    "attack": "ranged",
+    "save": "con",
+    "damage": {
+      "dice": "3d4",
+      "dtype": "radiante",
+      "per_slot": "1d4",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "casco-de-tartaruga",
+    "name": "Casco de Tartaruga",
+    "level": 2,
+    "school": "Abjuração",
+    "classes": [
+      "artificeiro",
+      "druida",
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Toque",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Você toca uma criatura disposta. Até o fim da magia, a pele do alvo endurece como casco de tartaruga enquanto ele permanecer no lugar, e o alvo ganha um bônus de +3 na CA. Se o alvo se mover usando a sua Ação, a sua Ação Bônus, a sua Reação ou o seu deslocamento, o bônus passa a ser +1 até o início do próximo turno dele.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": {
+      "id": "casco-de-tartaruga",
+      "name": "Casco de Tartaruga",
+      "changes": [
+        {
+          "target": "ac.bonus",
+          "op": "add",
+          "value": "3",
+          "when": null
+        }
+      ],
+      "notes": "Se o alvo se mover usando a Ação, a Ação Bônus, a Reação ou o deslocamento, o bônus passa a ser +1 até o início do próximo turno dele."
+    },
+    "page": 0
+  },
+  {
+    "id": "reforco-da-morte",
+    "name": "Reforço da Morte",
+    "level": 3,
+    "school": "Necromancia",
+    "classes": [
+      "clerigo",
+      "druida",
+      "feiticeiro",
+      "bruxo"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Toque",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "2 PP, que a magia consome",
+        "cost_pc": 20,
+        "consumed": true
+      }
+    },
+    "duration": {
+      "text": "10 minutos",
+      "concentration": false,
+      "rounds": 100
+    },
+    "text": "Você toca o cadáver de uma criatura que não seja Construto nem Morto-vivo e que tenha morrido no último minuto, para extrair a vida que ainda persiste nela. Você ganha 15 PV temporários; a magia termina antes do tempo se você não tiver mais PV temporários.\n\nPela duração, você ganha os seguintes benefícios.\n\n**Deslocamento.** O seu Deslocamento aumenta em 4,5 metros.\n\n**Resolução Reforçada.** Você tem Vantagem em salvaguardas de Força, Destreza e Constituição.\n\n**Ataques Reforçados.** Uma vez por rodada, quando você acerta uma criatura com uma jogada de ataque, o alvo sofre 2d6 de dano Necrótico extra.",
+    "higher_levels": "Para cada círculo de espaço de magia acima do 3º, os PV temporários ganhos aumentam em 5 e o dano dos Ataques Reforçados aumenta em 1d6.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": {
+      "id": "reforco-da-morte",
+      "name": "Reforço da Morte",
+      "changes": [
+        {
+          "target": "speed.walk",
+          "op": "add",
+          "value": "45",
+          "when": null
+        },
+        {
+          "target": "save.for.adv",
+          "op": "grant",
+          "value": "",
+          "when": null
+        },
+        {
+          "target": "save.des.adv",
+          "op": "grant",
+          "value": "",
+          "when": null
+        },
+        {
+          "target": "save.con.adv",
+          "op": "grant",
+          "value": "",
+          "when": null
+        }
+      ],
+      "notes": "Ataques Reforçados: uma vez por rodada, quando você acerta uma criatura com uma jogada de ataque, o alvo sofre 2d6 de dano Necrótico extra."
+    },
+    "page": 0
+  },
+  {
+    "id": "nevoeiro-gelido",
+    "name": "Névoa Gélida",
+    "level": 3,
+    "school": "Conjuração",
+    "classes": [
+      "clerigo",
+      "druida",
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 10 minutos",
+      "concentration": true,
+      "rounds": 100
+    },
+    "text": "Uma onda de névoa gélida irradia de você em uma Emanação de 6 metros pela duração da magia. Ao conjurar a magia, você pode designar uma ou mais criaturas. Você e as criaturas designadas podem enxergar normalmente dentro da Emanação. A Emanação fica Muito Obscurecida para todas as outras criaturas.\n\nAlém disso, todas as criaturas dentro da Emanação têm Resistência a dano Ígneo.",
+    "higher_levels": "A Emanação aumenta em 3 metros para cada círculo de espaço de magia acima do 3º.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "varas-em-cobras",
+    "name": "Varas em Cobras",
+    "level": 4,
+    "school": "Transmutação",
+    "classes": [
+      "clerigo",
+      "druida",
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "27 metros",
+      "dm": 270
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "um pequeno pedaço de casca e várias escamas de cobra",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Você pode escolher até quatro gravetos não mágicos, de no máximo o tamanho de um bordão (ou peças de madeira semelhantes não mágicas, como tochas ou lanças) que você possa ver no alcance, para que se transformem em cobras. Criaturas que estejam segurando um objeto alvo podem fazer uma salvaguarda de Carisma, impedindo a transformação do alvo em caso de sucesso. Cada alvo transformado usa o bloco de estatísticas da Cobra Venenosa.\n\nCada uma dessas cobras é Amistosa para você e seus aliados. No combate, ela compartilha a sua iniciativa e age imediatamente depois de você. Enquanto a magia durar, você pode usar uma Ação Bônus para comandar mentalmente qualquer criatura criada por esta magia que esteja a até 150 metros de você (se controlar várias, pode comandar todas ao mesmo tempo com o mesmo comando). Se você não der comandos, a criatura usa a ação Esquivar e se move apenas para evitar dano. Quando a criatura chega a 0 PV, ela volta à forma de objeto, e qualquer dano restante é transferido para essa forma.",
+    "higher_levels": "Você pode afetar dois objetos adicionais para cada círculo de espaço de magia acima do 4º.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "lamentavel-belaborment-de-leomund",
+    "name": "Lamentável Discurso de Leomund",
+    "level": 6,
+    "school": "Encantamento",
+    "classes": [
+      "bardo",
+      "feiticeiro",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "9 metros",
+      "dm": 90
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "1 minuto",
+      "concentration": false,
+      "rounds": 10
+    },
+    "text": "Você proclama uma declaração perspicaz ou inflamada, como uma opinião sobre a política de uma cidade próxima. Cada criatura em uma Esfera de 3 metros de raio centrada em um ponto escolhido por você no alcance deve ser bem-sucedida em uma salvaguarda de Inteligência ou ficará com a condição Enfeitiçado até o fim da magia. Qualquer criatura que não compartilhe um idioma com você ou que tenha valor de Inteligência inferior a 3 é bem-sucedida automaticamente.\n\nEnquanto estiver Enfeitiçado, o alvo deve gastar o seu turno discutindo ou argumentando a favor ou contra a sua declaração. Pela duração, o alvo tem Deslocamento 0 e fica com as condições Cego e Surdo em relação a todos, exceto você e os outros alvos afetados por esta magia. No final de cada um dos turnos do alvo, ele repete a salvaguarda, encerrando a magia sobre si em caso de sucesso.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "int",
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "inundacao-astral",
+    "name": "Inundação Astral",
+    "level": 3,
+    "school": "Evocação",
+    "classes": [
+      "bardo",
+      "clerigo",
+      "feiticeiro",
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "uma mistura de água e prata em pó",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você canaliza energia do Mar Astral para liberar uma torrente de magia a partir de si. Escolha Gélido ou Radiante como o tipo de energia canalizada. Cada criatura em um Cone de 9 metros originado de você faz uma salvaguarda de Destreza. Em caso de falha, o alvo sofre 4d10 de dano do tipo escolhido e sofre um efeito adicional determinado pelo tipo de dano:\n\n**Dano Gélido.** O alvo tem Desvantagem no próximo teste de d20 que fizer até o fim do seu próximo turno.\n\n**Dano Radiante.** O alvo fica com a condição Cego até o fim do seu próximo turno.\n\nEm caso de sucesso, o alvo sofre apenas metade do dano.",
+    "higher_levels": "O dano aumenta em 1d10 para cada círculo de espaço de magia acima do 3º.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "des",
+    "damage": {
+      "dice": "4d10",
+      "dtype": "gelido",
+      "per_slot": "1d10",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "estrela-sombria",
+    "name": "Estrela Sombria",
+    "level": 7,
+    "school": "Necromancia",
+    "classes": [
+      "bruxo",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "36 metros",
+      "dm": 360
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "um fragmento de meteoro",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você convoca um fragmento de uma estrela sombria e o lança contra uma criatura que possa ver no alcance. Faça um ataque de magia à distância contra o alvo. Em um acerto, o alvo sofre 6d12 de dano Necrótico. Acertando ou errando, o alvo sofre 3d12 de dano Necrótico no fim do seu próximo turno, e você recupera PV iguais a esse dano.",
+    "higher_levels": "O dano (tanto o inicial quanto o posterior) aumenta em 1d12 para cada círculo de espaço de magia acima do 7º.",
+    "cantrip_upgrade": null,
+    "attack": "ranged",
+    "save": null,
+    "damage": {
+      "dice": "6d12",
+      "dtype": "necrotico",
+      "per_slot": "1d12",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+{
+  "id": "clarao-de-chamas-arcanas",
+  "name": "Clarão de Chamas Arcanas",
+  "level": 1,
+  "school": "Evocação",
+  "classes": [
+    "feiticeiro",
+    "mago"
+  ],
+  "casting_time": {
+    "text": "Ação",
+    "kind": "action",
+    "amount": 0
+  },
+  "ritual": false,
+  "range": {
+    "text": "18 metros",
+    "dm": 180
+  },
+  "components": {
+    "v": true,
+    "s": true,
+    "m": null
+  },
+  "duration": {
+    "text": "Instantânea",
+    "concentration": false,
+    "rounds": null
+  },
+  "text": "Você dispara um clarão de energia arcana em chamas contra uma criatura ao seu alcance. Faça um ataque de magia à distância. Em um acerto, o alvo sofre 2d10 de dano Radiante. Meia Cobertura e Três-Quartos de Cobertura não se aplicam a esta jogada de ataque.",
+  "higher_levels": "Ao usar um Espaço de Magia de Círculo Superior, você cria um clarão adicional para cada círculo acima do 1º. Cada clarão exige uma jogada de ataque separada e pode atingir a mesma criatura ou alvos diferentes.",
+  "cantrip_upgrade": null,
+  "attack": "ranged",
+  "save": null,
+  "damage": {
+    "dice": "2d10",
+    "dtype": "radiante",
+    "per_slot": null,
+    "cantrip_scaling": false
+  },
+  "heal": null,
+  "effect": null,
+  "page": 0
+},
+{
+  "id": "wardaway",
+  "name": "Wardaway",
+  "level": 1,
+  "school": "Abjuração",
+  "classes": [
+    "bardo",
+    "clerigo",
+    "mago",
+    "paladino"
+  ],
+  "casting_time": {
+    "text": "Ação",
+    "kind": "action",
+    "amount": 0
+  },
+  "ritual": false,
+  "range": {
+    "text": "18 metros",
+    "dm": 180
+  },
+  "components": {
+    "v": true,
+    "s": true,
+    "m": {
+      "text": "uma pequena mão de argila",
+      "cost_pc": null,
+      "consumed": false
+    }
+  },
+  "duration": {
+    "text": "Instantânea",
+    "concentration": false,
+    "rounds": null
+  },
+  "text": "Você cria uma pequena mão de argila que tenta prender uma criatura ao alcance. O alvo realiza uma salvaguarda de Constituição. Constructos e Mortos-Vivos são bem-sucedidos automaticamente. Se falhar, o alvo sofre 2d4 de dano de Força, seu Deslocamento cai pela metade até o início do seu próximo turno e, nesse período, ele pode usar apenas Ação ou Ação Bônus, não ambas. Se for bem-sucedido, sofre metade do dano apenas.",
+  "higher_levels": "O dano aumenta em 2d4 para cada círculo acima do 1º ao usar um Espaço de Magia de Círculo Superior.",
+  "cantrip_upgrade": null,
+  "attack": null,
+  "save": "con",
+  "damage": {
+    "dice": "2d4",
+    "dtype": "energetico",
+    "per_slot": "2d4",
+    "cantrip_scaling": false
+  },
+  "heal": null,
+  "effect": null,
+  "page": 0
+},
+{
+  "id": "armadura-da-morte",
+  "name": "Armadura da Morte",
+  "level": 2,
+  "school": "Necromancia",
+  "classes": [
+    "feiticeiro",
+    "mago"
+  ],
+  "casting_time": {
+    "text": "Ação",
+    "kind": "action",
+    "amount": 0
+  },
+  "ritual": false,
+  "range": {
+    "text": "Toque",
+    "dm": null
+  },
+  "components": {
+    "v": true,
+    "s": true,
+    "m": {
+      "text": "um ônix de pelo menos 50 PO, que é consumido",
+      "cost_pc": 5000,
+      "consumed": true
+    }
+  },
+  "duration": {
+    "text": "1 hora",
+    "concentration": false,
+    "rounds": 600
+  },
+  "text": "Você toca uma criatura voluntária e a envolve em uma armadura sombria. Enquanto a magia durar, o alvo tem Vantagem em salvaguardas contra morte. Além disso, uma vez por turno, uma criatura a até 1,5 metro do alvo que o acertar com um ataque corpo a corpo sofre 2d4 de dano Necrótico.",
+  "higher_levels": null,
+  "cantrip_upgrade": null,
+  "attack": null,
+  "save": null,
+  "damage": null,
+  "heal": null,
+  "effect": null,
+  "page": 0
+},
+{
+  "id": "homunculos-prestativos-de-deryan",
+  "name": "Homúnculos Prestativos de Deryan",
+  "level": 2,
+  "school": "Conjuração",
+  "classes": [
+    "clerigo",
+    "mago"
+  ],
+  "casting_time": {
+    "text": "Ação ou Ritual",
+    "kind": "action",
+    "amount": 0
+  },
+  "ritual": true,
+  "range": {
+    "text": "Pessoal",
+    "dm": null
+  },
+  "components": {
+    "v": true,
+    "s": true,
+    "m": {
+      "text": "gemas em pó de pelo menos 100 PO, que são consumidas",
+      "cost_pc": 10000,
+      "consumed": true
+    }
+  },
+  "duration": {
+    "text": "8 horas",
+    "concentration": false,
+    "rounds": 4800
+  },
+  "text": "Você invoca espíritos de homúnculos prestativos, que são intangíveis e invulneráveis. Os espíritos são proficientes em Arcanismo e nas Ferramentas de Artesão que você possui. Ao criar um item com Ferramentas de Artesão, os espíritos atuam como um único assistente e reduzem o tempo de criação pela metade.",
+  "higher_levels": null,
+  "cantrip_upgrade": null,
+  "attack": null,
+  "save": null,
+  "damage": null,
+  "heal": null,
+  "effect": null,
+  "page": 0
+},
+{
+  "id": "evasao-de-elminster",
+  "name": "Evasão de Elminster",
+  "level": 2,
+  "school": "Abjuração",
+  "classes": [
+    "mago"
+  ],
+  "casting_time": {
+    "text": "Ação Bônus",
+    "kind": "bonus",
+    "amount": 0
+  },
+  "ritual": false,
+  "range": {
+    "text": "Pessoal",
+    "dm": null
+  },
+  "components": {
+    "v": true,
+    "s": true,
+    "m": null
+  },
+  "duration": {
+    "text": "Concentração, até 10 minutos",
+    "concentration": true,
+    "rounds": 100
+  },
+  "text": "Você cria uma defesa mágica que dificulta os efeitos contra você. Enquanto a magia durar, você tem Vantagem em salvaguardas contra magias e efeitos mágicos. Quando for bem-sucedido em uma salvaguarda que reduziria o dano pela metade, você não sofre dano em vez disso.",
+  "higher_levels": null,
+  "cantrip_upgrade": null,
+  "attack": null,
+  "save": null,
+  "damage": null,
+  "heal": null,
+  "effect": null,
+  "page": 0
+},
+{
+  "id": "escudo-cacofonico",
+  "name": "Escudo Cacofônico",
+  "level": 3,
+  "school": "Evocação",
+  "classes": [
+    "bardo",
+    "feiticeiro",
+    "mago"
+  ],
+  "casting_time": {
+    "text": "Ação",
+    "kind": "action",
+    "amount": 0
+  },
+  "ritual": false,
+  "range": {
+    "text": "Pessoal",
+    "dm": null
+  },
+  "components": {
+    "v": true,
+    "s": true,
+    "m": null
+  },
+  "duration": {
+    "text": "Concentração, até 10 minutos",
+    "concentration": true,
+    "rounds": 100
+  },
+  "text": "Você cria uma Emanação de 3 metros ao seu redor que vibra com um som destrutivo. Uma criatura que entra nessa área, começa ou termina o turno nela realiza uma salvaguarda de Constituição (uma vez por turno). Se falhar, sofre 3d6 de dano Trovejante e fica Surda até o início do seu próximo turno; se for bem-sucedida, sofre metade do dano apenas. Você tem Resistência a dano Trovejante, e jogadas de ataque à distância contra você têm Desvantagem. Você pode escolher criaturas que não são afetadas pela magia.",
+  "higher_levels": "O dano aumenta em 1d6 para cada círculo acima do 3º ao usar um Espaço de Magia de Círculo Superior.",
+  "cantrip_upgrade": null,
+  "attack": null,
+  "save": "con",
+  "damage": {
+    "dice": "3d6",
+    "dtype": "trovejante",
+    "per_slot": "1d6",
+    "cantrip_scaling": false
+  },
+  "heal": null,
+  "effect": null,
+  "page": 0
+},
+{
+  "id": "invocar-construtos",
+  "name": "Invocar Construtos",
+  "level": 3,
+  "school": "Conjuração",
+  "classes": [
+    "mago"
+  ],
+  "casting_time": {
+    "text": "Ação",
+    "kind": "action",
+    "amount": 0
+  },
+  "ritual": false,
+  "range": {
+    "text": "18 metros",
+    "dm": 180
+  },
+  "components": {
+    "v": true,
+    "s": true,
+    "m": {
+      "text": "uma engrenagem de latão",
+      "cost_pc": null,
+      "consumed": false
+    }
+  },
+  "duration": {
+    "text": "Concentração, até 10 minutos",
+    "concentration": true,
+    "rounds": 100
+  },
+  "text": "Você invoca um grupo de espíritos de construtos de tamanho Médio, como modrons, que são intangíveis. Ao conjurar a magia e depois, como Ação Mágica no seu turno, escolha uma criatura ou objeto a até 1,5 metro dos espíritos e aplique um dos efeitos: Força Mecânica, em que o alvo realiza uma salvaguarda de Destreza e, se falhar, sofre 3d6 de dano de Força (metade se for bem-sucedido); ou Guarda Ordenada, em que o alvo recebe PV temporários iguais a 1d6 + seu modificador de conjuração. Ao mover os espíritos no seu turno, você pode mover cada um deles até 9 metros.",
+  "higher_levels": "O dano e os PV temporários aumentam em 1d6 para cada círculo acima do 3º ao usar um Espaço de Magia de Círculo Superior.",
+  "cantrip_upgrade": null,
+  "attack": null,
+  "save": "des",
+  "damage": {
+    "dice": "3d6",
+    "dtype": "energetico",
+    "per_slot": "1d6",
+    "cantrip_scaling": false
+  },
+  "heal": null,
+  "effect": null,
+  "page": 0
+},
+{
+  "id": "lanca-de-prata-de-laeral",
+  "name": "Lança de Prata de Laeral",
+  "level": 3,
+  "school": "Evocação",
+  "classes": [
+    "clerigo",
+    "feiticeiro",
+    "mago"
+  ],
+  "casting_time": {
+    "text": "Ação",
+    "kind": "action",
+    "amount": 0
+  },
+  "ritual": false,
+  "range": {
+    "text": "Pessoal",
+    "dm": null
+  },
+  "components": {
+    "v": true,
+    "s": true,
+    "m": {
+      "text": "um alfinete de prata de pelo menos 250 PO",
+      "cost_pc": 25000,
+      "consumed": false
+    }
+  },
+  "duration": {
+    "text": "Instantânea",
+    "concentration": false,
+    "rounds": null
+  },
+  "text": "Uma linha de luz prateada de 36 metros de comprimento e 1,5 metro de largura se estende a partir de você. Escolha as criaturas que estão na linha; cada uma realiza uma salvaguarda de Força. Se falhar, sofre 3d10 de dano de Força e fica Caída. Se for bem-sucedida, sofre metade do dano apenas.",
+  "higher_levels": "O dano aumenta em 1d10 para cada círculo acima do 3º ao usar um Espaço de Magia de Círculo Superior.",
+  "cantrip_upgrade": null,
+  "attack": null,
+  "save": "for",
+  "damage": {
+    "dice": "3d10",
+    "dtype": "energetico",
+    "per_slot": "1d10",
+    "cantrip_scaling": false
+  },
+  "heal": null,
+  "effect": null,
+  "page": 0
+},
+{
+  "id": "viper-de-sylune",
+  "name": "Víbora de Sylune",
+  "level": 3,
+  "school": "Conjuração",
+  "classes": [
+    "druida",
+    "mago"
+  ],
+  "casting_time": {
+    "text": "Ação Bônus",
+    "kind": "bonus",
+    "amount": 0
+  },
+  "ritual": false,
+  "range": {
+    "text": "Pessoal",
+    "dm": null
+  },
+  "components": {
+    "v": true,
+    "s": true,
+    "m": {
+      "text": "um dente de serpente",
+      "cost_pc": null,
+      "consumed": false
+    }
+  },
+  "duration": {
+    "text": "1 hora",
+    "concentration": false,
+    "rounds": 600
+  },
+  "text": "Você se transforma em uma víbora espiritual por até 1 hora. Você ganha 15 PV temporários, que a magia perde antes do fim se não restarem PV temporários. Você ganha Velocidade de Escalada igual ao seu Deslocamento. Além disso, como Ação Mágica, você faz um ataque de magia à distância contra uma criatura a até 15 metros: em um acerto, o alvo sofre 1d6 de dano de Força e fica Envenenado até o início do seu próximo turno. Enquanto estiver Envenenada por essa Mordida Venenosa, a criatura fica Incapacitada.",
+  "higher_levels": "Ao usar um Espaço de Magia de Círculo Superior, você ganha 5 PV temporários adicionais e o dano da Mordida Venenosa aumenta em 1d6 para cada círculo acima do 3º.",
+  "cantrip_upgrade": null,
+  "attack": "ranged",
+  "save": null,
+  "damage": {
+    "dice": "1d6",
+    "dtype": "energetico",
+    "per_slot": "1d6",
+    "cantrip_scaling": false
+  },
+  "heal": null,
+  "effect": null,
+  "page": 0
+},
+{
+  "id": "contragolpe",
+  "name": "Contragolpe",
+  "level": 4,
+  "school": "Abjuração",
+  "classes": [
+    "bardo",
+    "bruxo",
+    "feiticeiro",
+    "mago"
+  ],
+  "casting_time": {
+    "text": "Reação",
+    "kind": "reaction",
+    "amount": 0
+  },
+  "ritual": false,
+  "range": {
+    "text": "18 metros",
+    "dm": 180
+  },
+  "components": {
+    "v": true,
+    "s": false,
+    "m": null
+  },
+  "duration": {
+    "text": "Instantânea",
+    "concentration": false,
+    "rounds": null
+  },
+  "text": "Quando você sofre dano, pode usar esta Reação para reduzir o dano em 4d6 + seu modificador de conjuração. Se o dano veio de uma criatura a até 18 metros de você, você também pode forçá-la a realizar uma salvaguarda de Constituição: se falhar, ela sofre 4d6 de dano de Força, ou metade desse dano se for bem-sucedida.",
+  "higher_levels": "A redução de dano e o dano de Força aumentam em 1d6 para cada círculo acima do 4º ao usar um Espaço de Magia de Círculo Superior.",
+  "cantrip_upgrade": null,
+  "attack": null,
+  "save": "con",
+  "damage": {
+    "dice": "4d6",
+    "dtype": "energetico",
+    "per_slot": "1d6",
+    "cantrip_scaling": false
+  },
+  "heal": null,
+  "effect": null,
+  "page": 0
+},
+{
+  "id": "mare-sombria",
+  "name": "Maré Sombria",
+  "level": 4,
+  "school": "Conjuração",
+  "classes": [
+    "bardo",
+    "bruxo",
+    "clerigo"
+  ],
+  "casting_time": {
+    "text": "Ação",
+    "kind": "action",
+    "amount": 0
+  },
+  "ritual": false,
+  "range": {
+    "text": "36 metros",
+    "dm": 360
+  },
+  "components": {
+    "v": true,
+    "s": true,
+    "m": {
+      "text": "fuligem e uma enguia seca",
+      "cost_pc": null,
+      "consumed": false
+    }
+  },
+  "duration": {
+    "text": "Concentração, até 1 minuto",
+    "concentration": true,
+    "rounds": 10
+  },
+  "text": "Uma Esfera de 6 metros de raio de névoa tinta, que é Escuridão mágica, surge em um ponto a até 36 metros. Cada criatura na Esfera quando ela surge realiza uma salvaguarda de Sabedoria. Se falhar, sofre 5d6 de dano Psíquico e subtrai 1d6 das suas jogadas de salvaguarda até o fim do seu próximo turno; se for bem-sucedida, sofre metade do dano apenas. Uma criatura também realiza essa salvaguarda quando a Esfera se move para o seu espaço, ou quando ela entra ou termina o turno dentro da Esfera (uma vez por turno). No início de cada um dos seus turnos, a Esfera se afasta 3 metros de você.\n\nConjuração em Círculo: exige no mínimo cinco conjuradores secundários e, além dos componentes usuais, três pérolas negras, que a magia consome. O alcance passa a 1 milha, e a duração passa a ser até ser dissipada. Cada conjurador secundário deve gastar um espaço de 3º círculo ou superior.",
+  "higher_levels": null,
+  "cantrip_upgrade": null,
+  "attack": null,
+  "save": "sab",
+  "damage": {
+    "dice": "5d6",
+    "dtype": "psiquico",
+    "per_slot": null,
+    "cantrip_scaling": false
+  },
+  "heal": null,
+  "effect": null,
+  "page": 0
+},
+{
+  "id": "tempestade-de-fogo-arcano",
+  "name": "Tempestade de Fogo Arcano",
+  "level": 4,
+  "school": "Evocação",
+  "classes": [
+    "feiticeiro",
+    "mago"
+  ],
+  "casting_time": {
+    "text": "Ação",
+    "kind": "action",
+    "amount": 0
+  },
+  "ritual": false,
+  "range": {
+    "text": "18 metros",
+    "dm": 180
+  },
+  "components": {
+    "v": true,
+    "s": true,
+    "m": null
+  },
+  "duration": {
+    "text": "Concentração, até 1 minuto",
+    "concentration": true,
+    "rounds": 10
+  },
+  "text": "Um pilar de fogo arcano surge como um Cilindro de 6 metros de raio e 6 metros de altura centrado em um ponto a até 18 metros. A área do Cilindro é de Luz Plena. Cada criatura nele quando ele surge realiza uma salvaguarda de Constituição, sofrendo 4d10 de dano Radiante se falhar ou metade desse dano se for bem-sucedida. Uma criatura também realiza essa salvaguarda quando entra na área pela primeira vez, ou quando termina o turno nela (uma vez por turno).\n\nAlém disso, sempre que uma criatura no Cilindro conjura uma magia, ela realiza uma salvaguarda de Constituição. Se falhar, a magia se dissipa sem efeito, e a Ação, Ação Bônus ou Reação usada para conjurá-la é desperdiçada. Se a magia foi conjurada com um espaço de magia, o espaço não é gasto. Ao conjurar a magia, você pode escolher criaturas que não são afetadas por ela.\n\nConjuração em Círculo: além dos componentes usuais, você deve fornecer uma safira estrela azul de pelo menos 25.000 PO, que a magia consome. O alcance passa a 1 milha, e a magia deixa de exigir Concentração. Cada conjurador secundário deve gastar um espaço de 3º círculo ou superior. A área e a duração dependem do número de conjuradores secundários: 1 a 3: Cilindro de raio e altura de 12 metros, com duração de 1 hora; 4 a 6: Cilindro de raio e altura de 18 metros, com duração de 8 horas; 7 ou mais: Cilindro de raio e altura de 30 metros, com duração de 24 horas. A magia termina antes se algum conjurador participante contribuir para outra conjuração de Tempestade de Fogo Arcano em Círculo.",
+  "higher_levels": "O dano aumenta em 1d10 para cada círculo acima do 4º ao usar um Espaço de Magia de Círculo Superior.",
+  "cantrip_upgrade": null,
+  "attack": null,
+  "save": "con",
+  "damage": {
+    "dice": "4d10",
+    "dtype": "radiante",
+    "per_slot": "1d10",
+    "cantrip_scaling": false
+  },
+  "heal": null,
+  "effect": null,
+  "page": 0
+},
+{
+  "id": "manto-lunar-de-alustriel",
+  "name": "Manto Lunar de Alustriel",
+  "level": 5,
+  "school": "Abjuração",
+  "classes": [
+    "bardo",
+    "druida",
+    "guardiao",
+    "mago"
+  ],
+  "casting_time": {
+    "text": "Ação",
+    "kind": "action",
+    "amount": 0
+  },
+  "ritual": false,
+  "range": {
+    "text": "Pessoal",
+    "dm": null
+  },
+  "components": {
+    "v": true,
+    "s": true,
+    "m": {
+      "text": "uma pedra-lua de pelo menos 50 PO",
+      "cost_pc": 5000,
+      "consumed": false
+    }
+  },
+  "duration": {
+    "text": "Concentração, até 1 minuto",
+    "concentration": true,
+    "rounds": 10
+  },
+  "text": "Uma Emanação de 6 metros de Luz Fraca surge de você. Você e seus aliados na área têm Meia Cobertura e Resistência a dano Frio, Elétrico e Radiante.\n\nVocê pode encerrar a magia antes do fim com uma das opções: Libertação, como Reação, quando uma criatura na área falha em uma salvaguarda para evitar ou encerrar Amedrontada, Agarrada ou Contida, ela é bem-sucedida em vez disso; ou Alívio, como Ação Mágica, para que você ou um aliado na área recupere PV igual a 4d10 + seu modificador de conjuração.",
+  "higher_levels": null,
+  "cantrip_upgrade": null,
+  "attack": null,
+  "save": null,
+  "damage": null,
+  "heal": null,
+  "effect": null,
+  "page": 0
+},
+{
+  "id": "impregnacao-elemental-de-songal",
+  "name": "Impregnação Elemental de Songal",
+  "level": 5,
+  "school": "Transmutação",
+  "classes": [
+    "druida",
+    "feiticeiro",
+    "mago"
+  ],
+  "casting_time": {
+    "text": "Ação",
+    "kind": "action",
+    "amount": 0
+  },
+  "ritual": false,
+  "range": {
+    "text": "Pessoal",
+    "dm": null
+  },
+  "components": {
+    "v": true,
+    "s": true,
+    "m": {
+      "text": "uma pérola de pelo menos 100 PO",
+      "cost_pc": 10000,
+      "consumed": false
+    }
+  },
+  "duration": {
+    "text": "Concentração, até 1 minuto",
+    "concentration": true,
+    "rounds": 10
+  },
+  "text": "Você se imbui com o poder elemental dos gênios. Enquanto a magia durar, você tem os seguintes benefícios.\n\nImunidade Elemental: ao conjurar a magia, escolha Ácido, Gélido, Ígneo, Elétrico ou Trovejante. Você tem Resistência ao tipo de dano escolhido.\n\nPulso Elemental: ao conjurar a magia e no início de cada um dos seus turnos seguintes, você libera uma rajada de energia elemental em uma Emanação de 4,5 metros originada em você. Cada criatura escolhida na área realiza uma salvaguarda de Destreza. Se falhar, sofre 2d6 de dano do tipo escolhido (Ácido, Gélido, Ígneo, Elétrico ou Trovejante) e fica Caída; se for bem-sucedida, sofre metade do dano apenas.\n\nVoo: você ganha Deslocamento de Voo de 9 metros e pode pairar.\n\nConjuração em Círculo: o tempo de conjuração passa a 1 minuto e a duração passa a Concentração, até 10 minutos. Para cada conjurador secundário que participa da conjuração, você pode escolher uma criatura adicional, até no máximo nove criaturas adicionais. Cada conjurador secundário deve gastar um espaço de 2º círculo ou superior.",
+  "higher_levels": null,
+  "cantrip_upgrade": null,
+  "attack": null,
+  "save": null,
+  "damage": null,
+  "heal": null,
+  "effect": null,
+  "page": 0
+},
+{
+  "id": "canto-funebre",
+  "name": "Canto Fúnebre",
+  "level": 6,
+  "school": "Encantamento",
+  "classes": [
+    "bardo",
+    "clerigo"
+  ],
+  "casting_time": {
+    "text": "Ação",
+    "kind": "action",
+    "amount": 0
+  },
+  "ritual": false,
+  "range": {
+    "text": "Pessoal",
+    "dm": null
+  },
+  "components": {
+    "v": true,
+    "s": false,
+    "m": null
+  },
+  "duration": {
+    "text": "Concentração, até 1 minuto",
+    "concentration": true,
+    "rounds": 10
+  },
+  "text": "Você entoa um lamento que cria uma Emanação de 18 metros ao seu redor. Você pode escolher criaturas que não são afetadas. Criaturas na área não podem recuperar PV. Uma criatura realiza uma salvaguarda de Constituição quando a Emanação entra no espaço dela, e também quando ela entra ou termina o turno dentro da área (uma vez por turno). Se falhar, sofre 3d10 de dano Necrótico e fica Caída; além disso, recebe 1 nível de Exaustão. Se for bem-sucedida, sofre metade do dano e seu Deslocamento cai pela metade. Enquanto uma criatura tiver níveis de Exaustão causados por esta magia, um Descanso Longo não restaura seus PV nem reduz a Exaustão dela.\n\nConjuração em Círculo: exige no mínimo dois conjuradores secundários, e a duração passa a Concentração, até 10 minutos. Cada conjurador secundário deve gastar um espaço de 4º círculo ou superior.",
+  "higher_levels": null,
+  "cantrip_upgrade": null,
+  "attack": null,
+  "save": "con",
+  "damage": {
+    "dice": "3d10",
+    "dtype": "necrotico",
+    "per_slot": null,
+    "cantrip_scaling": false
+  },
+  "heal": null,
+  "effect": null,
+  "page": 0
+},
+{
+  "id": "esferas-resplandecentes-de-elminster",
+  "name": "Esferas Resplandecentes de Elminster",
+  "level": 6,
+  "school": "Evocação",
+  "classes": [
+    "druida",
+    "feiticeiro",
+    "mago"
+  ],
+  "casting_time": {
+    "text": "Ação",
+    "kind": "action",
+    "amount": 0
+  },
+  "ritual": false,
+  "range": {
+    "text": "Pessoal",
+    "dm": null
+  },
+  "components": {
+    "v": true,
+    "s": true,
+    "m": {
+      "text": "uma opala de pelo menos 1.000 PO",
+      "cost_pc": 100000,
+      "consumed": false
+    }
+  },
+  "duration": {
+    "text": "1 hora",
+    "concentration": false,
+    "rounds": 600
+  },
+  "text": "Seis esferas cromáticas orbitam ao seu redor pela duração da magia.\n\nAbsorver Energia: como Reação, quando você sofre dano de Ácido, Gélido, Ígneo, Elétrico ou Trovejante, pode gastar uma esfera e ganhar Resistência a esse tipo de dano até o início do seu próximo turno.\n\nRajada de Energia: como Ação Bônus, faça um ataque de magia à distância contra uma criatura a até 36 metros. Em um acerto, o alvo sofre 3d6 de dano do tipo escolhido entre Ácido, Gélido, Ígneo, Elétrico ou Trovejante. A esfera é gasta, acerte ou não o ataque.\n\nA magia termina antes do fim se não restarem esferas.",
+  "higher_levels": "Ao usar um Espaço de Magia de Círculo Superior, você cria uma esfera adicional para cada círculo acima do 6º.",
+  "cantrip_upgrade": null,
+  "attack": null,
+  "save": null,
+  "damage": null,
+  "heal": null,
+  "effect": null,
+  "page": 0
+},
+{
+  "id": "sinestodoweomer-de-simbul",
+  "name": "Sinestodoweomer de Simbul",
+  "level": 7,
+  "school": "Transmutação",
+  "classes": [
+    "feiticeiro",
+    "mago"
+  ],
+  "casting_time": {
+    "text": "Ação",
+    "kind": "action",
+    "amount": 0
+  },
+  "ritual": false,
+  "range": {
+    "text": "Toque",
+    "dm": null
+  },
+  "components": {
+    "v": true,
+    "s": true,
+    "m": null
+  },
+  "duration": {
+    "text": "1 hora",
+    "concentration": false,
+    "rounds": 600
+  },
+  "text": "Você toca uma criatura voluntária, que passa a se beneficiar de uma energia restauradora. Sempre que o alvo conjurar uma magia gastando um espaço de magia, ele pode rolar Dados de Vida não gastos em número igual ao círculo do espaço usado e recuperar PV igual ao total das rolagens mais o seu modificador de conjuração. Os Dados de Vida rolados são gastos.",
+  "higher_levels": null,
+  "cantrip_upgrade": null,
+  "attack": null,
+  "save": null,
+  "damage": null,
+  "heal": null,
+  "effect": null,
+  "page": 0
+},
+{
+  "id": "estrela-sagrada-de-mystra",
+  "name": "Estrela Sagrada de Mystra",
+  "level": 8,
+  "school": "Evocação",
+  "classes": [
+    "clerigo",
+    "mago"
+  ],
+  "casting_time": {
+    "text": "Ação Bônus",
+    "kind": "bonus",
+    "amount": 0
+  },
+  "ritual": false,
+  "range": {
+    "text": "Pessoal",
+    "dm": null
+  },
+  "components": {
+    "v": true,
+    "s": true,
+    "m": null
+  },
+  "duration": {
+    "text": "Concentração, até 1 minuto",
+    "concentration": true,
+    "rounds": 10
+  },
+  "text": "Uma estrela de luz sagrada surge sobre você, emitindo Luz Plena em um raio de 1,5 metro e Meia-luz por mais 1,5 metro. Ao conjurar a magia e como Ação Bônus nas rodadas seguintes, faça um ataque de magia à distância contra uma criatura a até 36 metros. Em um acerto, o alvo sofre 4d10 + seu modificador de conjuração de dano de Força ou Radiante, à sua escolha. Enquanto a estrela estiver presente, você tem Três-Quartos de Cobertura.\n\nDesvio, como Reação: quando uma magia de 7º círculo ou inferior, que tem apenas você como alvo e não afeta uma área, é conjurada contra você, o conjurador realiza uma salvaguarda contra a CD de magia dele. Se falhar, a magia é desviada de volta para ele.",
+  "higher_levels": null,
+  "cantrip_upgrade": null,
+  "attack": "ranged",
+  "save": null,
+  "damage": null,
+  "heal": null,
+  "effect": null,
+  "page": 0
+},
+{
+  "id": "lamina-do-desastre",
+  "name": "Lâmina do Desastre",
+  "level": 9,
+  "school": "Conjuração",
+  "classes": [
+    "bruxo",
+    "feiticeiro",
+    "mago"
+  ],
+  "casting_time": {
+    "text": "Ação Bônus",
+    "kind": "bonus",
+    "amount": 0
+  },
+  "ritual": false,
+  "range": {
+    "text": "18 metros",
+    "dm": 180
+  },
+  "components": {
+    "v": true,
+    "s": true,
+    "m": null
+  },
+  "duration": {
+    "text": "Concentração, até 1 minuto",
+    "concentration": true,
+    "rounds": 10
+  },
+  "text": "Uma lâmina de fenda planar de 1 metro surge em um ponto a até 18 metros. Imediatamente, a lâmina faz até dois ataques de magia corpo a corpo contra criaturas ou objetos a até 1,5 metro dela. Em um acerto, o alvo sofre 10d6 de dano de Força. Um resultado de 18 ou mais no d20 é um acerto crítico.\n\nEm cada um dos seus turnos seguintes, você pode usar a Ação Bônus para mover a fenda até 18 metros e repetir os dois ataques. A lâmina atravessa barreiras, incluindo o Muro de Força.",
+  "higher_levels": null,
+  "cantrip_upgrade": null,
+  "attack": "melee",
+  "save": null,
+  "damage": {
+    "dice": "10d6",
+    "dtype": "energetico",
+    "per_slot": null,
+    "cantrip_scaling": false
+  },
+  "heal": null,
+  "effect": null,
+  "page": 0
+},
+{
+  "id": "homunculo-servo",
+  "name": "Homúnculo Servo",
+  "level": 2,
+  "school": "Conjuração",
+  "classes": [
+    "artificeiro"
+  ],
+  "casting_time": {
+    "text": "1 hora ou Ritual",
+    "kind": "hours",
+    "amount": 1
+  },
+  "ritual": true,
+  "range": {
+    "text": "3 metros",
+    "dm": 30
+  },
+  "components": {
+    "v": true,
+    "s": true,
+    "m": {
+      "text": "uma gema de pelo menos 100 PO",
+      "cost_pc": 10000,
+      "consumed": false
+    }
+  },
+  "duration": {
+    "text": "Instantânea",
+    "concentration": false,
+    "rounds": null
+  },
+  "text": "Você invoca um homúnculo especial em um espaço desocupado a até 3 metros. Ele usa o bloco de estatísticas do Homúnculo Servo. Se você já tiver um homúnculo desta magia, ele é substituído pelo novo. Você define a aparência dele, como um pássaro mecânico, frascos alados ou caldeirões animados em miniatura.\n\nEm combate, o homúnculo é aliado seu e dos seus aliados. Ele compartilha a sua Iniciativa, mas age logo depois de você. Obedece aos seus comandos sem exigir Ação sua; se você não der nenhum, ele usa a ação Esquivar e se move para evitar perigos.\n\nHomúnculo Servo: Constructo Miúdo, Neutro. CA 13; PV 5 + 5 por círculo da magia; Deslocamento de 6 metros e Voo de 9 metros. Evasão. Ligação Mágica: soma o círculo da magia a qualquer teste de atributo ou salvaguarda que ele fizer. Ataque de Força: ataque de magia corpo a corpo ou à distância, 1d6 + círculo da magia de dano de Força. Reação, Canalizar Magia: quando você conjura uma magia de alcance Toque enquanto o homúnculo está a até 36 metros de você, ele entrega a magia pelo toque.",
+  "higher_levels": "Ao usar um Espaço de Magia de Círculo Superior, use o círculo do espaço como círculo da magia no bloco de estatísticas do homúnculo.",
+  "cantrip_upgrade": null,
+  "attack": null,
+  "save": null,
+  "damage": null,
+  "heal": null,
+  "effect": null,
+  "page": 0
+}
 ]

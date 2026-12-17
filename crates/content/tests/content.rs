@@ -65,14 +65,18 @@ fn contagens() {
     );
     assert_eq!(
         comp.species.len(),
-        21,
-        "espécies (10 do PHB + 11 de D&D: World of Warcraft: Dracthyr, Draenei, Earthen, Forsaken, Goblin, Haranir, Pandaren, Tauren, Troll, Vulpera, Worgen)"
+        37,
+        "espécies (10 do PHB + 11 de D&D: World of Warcraft + 16 de Eberron/Ravenloft/Lorwyn/Exótico, \
+         de dnd2024.wikidot.com: Changeling, Kalashtar, Khoravar, Shifter, Warforged, Boggart, Fada, \
+         Flamekin, Changeling de Lorwyn, Rimekin, Dhampir, Hexblood, Lupin, Reborn, Bariaur, Duskling)"
     );
     assert_eq!(comp.backgrounds.len(), 16, "antecedentes");
     assert_eq!(
         comp.feats.len(),
-        78,
-        "talentos (75 do PHB + 3 de D&D: World of Warcraft: Herança Arathi, Filho do Mar, Vontade de Sobreviver)"
+        218,
+        "talentos (75 do PHB + 3 de D&D: World of Warcraft + 140 de Eberron/Faerûn/Ravenloft/Arcana \
+         Unleashed/Exótico, de dnd2024.wikidot.com: inclui as 3 categorias novas Marca Dracônica, \
+         Pacto Planar e Dádiva Sombria)"
     );
     assert_eq!(comp.conditions.len(), 15, "condições");
 
@@ -110,22 +114,22 @@ fn contagens() {
     // catálogo resumido em docs/regras/magias/catalogo.md), mais 41 magias
     // novas de D&D: World of Warcraft (Cavaleiro da Morte, Caçador de
     // Demônios, Evocador, Nightborne/Elfo do Vazio).
-    assert_eq!(comp.spells.len(), 467, "magias");
+    assert_eq!(comp.spells.len(), 534, "magias");
     let mut by_level: std::collections::BTreeMap<u8, usize> = Default::default();
     for spell in comp.spells.values() {
         *by_level.entry(spell.level).or_insert(0) += 1;
     }
     let expected: [(u8, usize); 10] = [
         (0, 36),
-        (1, 84),
-        (2, 74),
-        (3, 67),
-        (4, 54),
-        (5, 56),
-        (6, 37),
-        (7, 22),
-        (8, 19),
-        (9, 18),
+        (1, 90),
+        (2, 87),
+        (3, 76),
+        (4, 61),
+        (5, 65),
+        (6, 41),
+        (7, 29),
+        (8, 25),
+        (9, 24),
     ];
     for (level, count) in expected {
         assert_eq!(

@@ -3342,5 +3342,1517 @@
         "choices": []
       }
     ]
+  },
+  {
+    "id": "dhampir",
+    "name": "Dhampir",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio",
+      "pequeno"
+    ],
+    "speed_dm": 105,
+    "lineages": [],
+    "features": [
+      {
+        "id": "dhampir.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Você tem Visão no Escuro com alcance de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "dhampir.escalada-aracnidea",
+        "name": "Escalada Aracnídea",
+        "level": 1,
+        "text": "Você tem Deslocamento de Escalada igual ao seu Deslocamento. Ao atingir o nível 3 de personagem, pode se mover para cima, para baixo e ao longo de superfícies verticais e tetos, deixando as mãos livres.",
+        "grants": [
+          {
+            "kind": "passive",
+            "effect": {
+              "id": "dhampir.escalada-aracnidea",
+              "name": "Escalada Aracnídea",
+              "changes": [
+                {
+                  "target": "speed.climb",
+                  "op": "add",
+                  "value": "@speed.walk.base"
+                }
+              ],
+              "notes": null
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "dhampir.vestigio-da-morte-viva",
+        "name": "Vestígio da Morte-Viva",
+        "level": 1,
+        "text": "Você tem Resistência a dano Necrótico.",
+        "grants": [
+          {
+            "kind": "passive",
+            "effect": {
+              "id": "dhampir.vestigio-da-morte-viva",
+              "name": "Vestígio da Morte-Viva",
+              "changes": [
+                {
+                  "target": "resist.necrotico",
+                  "op": "grant",
+                  "value": ""
+                }
+              ],
+              "notes": null
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "dhampir.mordida-vampirica",
+        "name": "Mordida Vampírica",
+        "level": 1,
+        "text": "Ao usar seu Ataque Desarmado e causar dano, você pode morder com as presas. Em vez do dano normal do Ataque Desarmado, causa dano Perfurante igual a 1d4 + seu modificador de Constituição.\n\nAo causar esse dano a uma criatura que não seja Construto nem Morto-vivo, você pode se fortalecer de uma das formas a seguir:\n\n- **Drenar:** você recupera PV igual ao dano Perfurante causado.\n- **Fortalecer:** você recebe um bônus na próxima jogada de ataque ou de atributo que fizer no próximo minuto, igual ao dano Perfurante causado.\n\nUsos: BP · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "dhampir.mordida-vampirica",
+              "name": "Mordida Vampírica",
+              "max": "@prof",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "hexblood",
+    "name": "Hexblood",
+    "creature_type": "Feérico",
+    "sizes": [
+      "medio",
+      "pequeno"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "hexblood.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Você tem Visão no Escuro com alcance de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "hexblood.fetiche-sinistro",
+        "name": "Fetiche Sinistro",
+        "level": 1,
+        "text": "Ação Bônus: crie um fetiche mágico removendo de forma inofensiva um fio de cabelo, desprendendo uma unha ou por outro método semelhante. Enquanto o fetiche existir, você tem os benefícios a seguir.\n\n- **Mensagem Distante:** Ação de Magia: envie uma mensagem telepática de até 25 palavras a uma criatura que esteja com o fetiche, desde que você esteja a até 16 km dela.\n- **Visão Remota:** se estiver a até 16 km do fetiche, pode usar uma Ação de Magia para estender seus sentidos por meio dele por 1 minuto, até ficar com a condição Incapacitado ou encerrar esse estado (sem ação). Durante esse estado, você vê e ouve pelo fetiche como se estivesse no lugar dele. Ao fim do estado, o fetiche é destruído sem dano.\n\nO fetiche dura até você terminar um Descanso Longo, a menos que seja destruído antes. Depois de criar um fetiche, só pode criar outro ao terminar um Descanso Longo.\n\nUsos: 1 · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "hexblood.fetiche-sinistro",
+              "name": "Fetiche Sinistro",
+              "max": "1",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "hexblood.magia-hex",
+        "name": "Magia Hex",
+        "level": 1,
+        "text": "Você sempre tem a magia Disfarçar-se preparada e a magia Maldição preparada. Pode conjurar cada uma delas uma vez sem gastar espaço de magia, recuperando essa possibilidade ao terminar um Descanso Longo. Também pode conjurá-las gastando espaços de magia do círculo apropriado.\n\nInteligência, Sabedoria ou Carisma é o seu atributo de conjuração para as magias conjuradas por esta característica (escolha ao selecionar a espécie).",
+        "grants": [
+          {
+            "kind": "spell",
+            "spell_id": "disfarcar-se",
+            "always_prepared": true
+          }
+        ],
+        "choices": [
+          {
+            "id": "hexblood.magia-hex",
+            "label": "Atributo de conjuração (Magia Hex)",
+            "count": "1",
+            "options": {
+              "kind": "abilities",
+              "abilities": [
+                "int",
+                "sab",
+                "car"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lupin",
+    "name": "Lupin",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio",
+      "pequeno"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "lupin.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Você tem Visão no Escuro com alcance de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "lupin.ataque-feroz",
+        "name": "Ataque Feroz",
+        "level": 1,
+        "text": "Seus Ataques Desarmados causam dano Cortante em vez de dano Contundente. Além disso, ao acertar uma criatura com um Ataque Desarmado como parte da ação Atacar no seu turno, você pode usar as opções Causar Dano e Empurrar. Só pode usar esse benefício uma vez por turno.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "lupin.uivo",
+        "name": "Uivo",
+        "level": 1,
+        "text": "Ação Bônus: solte um uivo sobrenatural. Cada criatura à sua escolha a até 4,5 m de você deve ser bem-sucedida em uma salvaguarda de Sabedoria (CD 8 + seu modificador de Constituição + seu Bônus de Proficiência) ou terá Desvantagem em jogadas de ataque e em salvaguardas até o início do seu próximo turno.\n\nUsos: BP · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "lupin.uivo",
+              "name": "Uivo",
+              "max": "@prof",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "lupin.instintos-de-lobisomem",
+        "name": "Instintos de Lobisomem",
+        "level": 1,
+        "text": "Você tem proficiência em Percepção, Furtividade ou Sobrevivência, à escolha.",
+        "grants": [],
+        "choices": [
+          {
+            "id": "lupin.instintos-de-lobisomem",
+            "label": "Perícia (Instintos de Lobisomem)",
+            "count": "1",
+            "options": {
+              "kind": "skills",
+              "skills": [
+                "percepcao",
+                "furtividade",
+                "sobrevivencia"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reborn",
+    "name": "Reborn",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio",
+      "pequeno"
+    ],
+    "speed_dm": 90,
+    "lineages": [
+      {
+        "id": "reborn.gelido",
+        "name": "Gélido",
+        "features": [
+          {
+            "id": "reborn.gelido.resistencia",
+            "name": "Resistência Estranha (Gélido)",
+            "level": 1,
+            "text": "Você tem Resistência a dano Gélido.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "reborn.gelido.resistencia",
+                  "name": "Resistência Estranha (Gélido)",
+                  "changes": [
+                    {
+                      "target": "resist.gelido",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "reborn.necrotico",
+        "name": "Necrótico",
+        "features": [
+          {
+            "id": "reborn.necrotico.resistencia",
+            "name": "Resistência Estranha (Necrótico)",
+            "level": 1,
+            "text": "Você tem Resistência a dano Necrótico.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "reborn.necrotico.resistencia",
+                  "name": "Resistência Estranha (Necrótico)",
+                  "changes": [
+                    {
+                      "target": "resist.necrotico",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      },
+      {
+        "id": "reborn.venenoso",
+        "name": "Venenoso",
+        "features": [
+          {
+            "id": "reborn.venenoso.resistencia",
+            "name": "Resistência Estranha (Venenoso)",
+            "level": 1,
+            "text": "Você tem Resistência a dano Venenoso.",
+            "grants": [
+              {
+                "kind": "passive",
+                "effect": {
+                  "id": "reborn.venenoso.resistencia",
+                  "name": "Resistência Estranha (Venenoso)",
+                  "changes": [
+                    {
+                      "target": "resist.venenoso",
+                      "op": "grant",
+                      "value": ""
+                    }
+                  ],
+                  "notes": null
+                }
+              }
+            ],
+            "choices": []
+          }
+        ]
+      }
+    ],
+    "features": [
+      {
+        "id": "reborn.morte-evitada",
+        "name": "Morte Evitada",
+        "level": 1,
+        "text": "Você tem Vantagem em salvaguardas contra morte.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "reborn.eterno",
+        "name": "Eterno",
+        "level": 1,
+        "text": "Você não ganha níveis de Exaustão por desidratação, desnutrição ou sufocamento. Não precisa dormir, e magias não podem fazê-lo dormir. Pode terminar um Descanso Longo em 4 horas, se passar essas horas em estado inativo e imóvel, mantendo a consciência.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "reborn.conhecimento-de-vida-passada",
+        "name": "Conhecimento de Vida Passada",
+        "level": 1,
+        "text": "Você tem proficiência em uma perícia à escolha.\n\nAlém disso, pode espiar o passado para ajudar no presente: quando falhar em um teste de atributo, pode rolar 1d6 e somar o resultado ao d20, possivelmente transformando a falha em sucesso.\n\nUsos: BP · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "reborn.conhecimento-de-vida-passada",
+              "name": "Conhecimento de Vida Passada",
+              "max": "@prof",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "reborn.conhecimento-de-vida-passada",
+            "label": "Perícia (Conhecimento de Vida Passada)",
+            "count": "1",
+            "options": {
+              "kind": "any_skill"
+            }
+          }
+        ]
+      },
+      {
+        "id": "reborn.resistencia-estranha",
+        "name": "Resistência Estranha",
+        "level": 1,
+        "text": "Você tem Resistência a um dos tipos de dano a seguir, à sua escolha (linhagem): Gélido, Necrótico ou Venenoso.",
+        "grants": [],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "bariaur",
+    "name": "Bariaur",
+    "creature_type": "Celestial",
+    "sizes": [
+      "medio"
+    ],
+    "speed_dm": 105,
+    "lineages": [],
+    "features": [
+      {
+        "id": "bariaur.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Você tem Visão no Escuro com alcance de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "bariaur.investida-carneira",
+        "name": "Investida Carneira",
+        "level": 1,
+        "text": "Ao se mover pelo menos 3 m em linha reta na direção de uma criatura e acertá-la com um Ataque Desarmado como parte da ação Atacar no seu turno, você pode usar as opções Causar Dano e Empurrar. Só pode usar esse benefício uma vez por turno.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "bariaur.postura-firme",
+        "name": "Postura Firme",
+        "level": 1,
+        "text": "Você tem Vantagem em salvaguardas para evitar a condição Caído.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "bariaur.instintos-de-andarilho",
+        "name": "Instintos de Andarilho",
+        "level": 1,
+        "text": "Você tem proficiência em Lidar com Animais, Arcanismo, Natureza ou Sobrevivência, à escolha.",
+        "grants": [],
+        "choices": [
+          {
+            "id": "bariaur.instintos-de-andarilho",
+            "label": "Perícia (Instintos de Andarilho)",
+            "count": "1",
+            "options": {
+              "kind": "skills",
+              "skills": [
+                "lidar-com-animais",
+                "arcanismo",
+                "natureza",
+                "sobrevivencia"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "duskling",
+    "name": "Duskling",
+    "creature_type": "Feérico",
+    "sizes": [
+      "medio"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "duskling.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Você tem Visão no Escuro com alcance de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "duskling.salto-aprimorado",
+        "name": "Salto Aprimorado",
+        "level": 1,
+        "text": "A distância que você pode saltar com Salto em Altura com corrida aumenta em 60 cm, e com Salto em Distância com corrida aumenta em 3 m.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "duskling.magia-interior",
+        "name": "Magia Interior",
+        "level": 1,
+        "text": "Ao terminar um Descanso Longo, escolha um dos benefícios a seguir, que dura até você escolher outro.\n\nComo Ação Bônus, você pode trocar de benefício um número de vezes igual ao seu Bônus de Proficiência; essas trocas são recuperadas ao terminar um Descanso Longo.\n\n- **Ardor:** você tem Vantagem em testes de Carisma e em salvaguardas para evitar ou encerrar a condição Amedrontado.\n- **Mobilidade:** seu Deslocamento aumenta em 3 m, e escalar e nadar não custam movimento extra.\n- **Vigor:** você ganha PV Temporários igual ao seu Bônus de Proficiência e tem Vantagem em testes de Força (Atletismo) e Destreza (Acrobacia).\n\nUsos: BP · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "duskling.magia-interior",
+              "name": "Magia Interior",
+              "max": "@prof",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "duskling.magia-interior",
+            "label": "Benefício de Magia Interior",
+            "count": "1",
+            "options": {
+              "kind": "ids",
+              "ids_kind": "magia-interior",
+              "ids": [
+                "ardor",
+                "mobilidade",
+                "vigor"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boggart",
+    "name": "Boggart",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "pequeno"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "boggart.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "boggart.ancestralidade-feerica",
+        "name": "Ancestralidade Feérica",
+        "level": 1,
+        "text": "Você tem Vantagem em salvaguardas para evitar ou encerrar a condição Enfeitiçado.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "boggart.furia-dos-pequenos",
+        "name": "Fúria dos Pequenos",
+        "level": 1,
+        "text": "Uma vez por turno, ao acertar uma criatura maior que você com um ataque, pode causar dano extra igual ao seu Bônus de Proficiência. Usos: igual ao seu Bônus de Proficiência · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "boggart.furia-dos-pequenos",
+              "name": "Fúria dos Pequenos",
+              "max": "@prof",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "boggart.escapada-agil",
+        "name": "Escapada Ágil",
+        "level": 1,
+        "text": "Em cada um dos seus turnos, pode usar a Ação Bônus para realizar a ação Desengajar ou Esconder-se.",
+        "grants": [],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "faerie",
+    "name": "Fada",
+    "creature_type": "Fada",
+    "sizes": [
+      "pequeno"
+    ],
+    "speed_dm": 90,
+    "lineages": [
+      {
+        "id": "faerie.lorwyn",
+        "name": "Lorwyn",
+        "features": []
+      },
+      {
+        "id": "faerie.sombramoor",
+        "name": "Sombramoor",
+        "features": [
+          {
+            "id": "faerie.sombramoor.visao-no-escuro",
+            "name": "Visão no Escuro",
+            "level": 1,
+            "text": "Visão no escuro de 36 m.",
+            "grants": [
+              {
+                "kind": "sense",
+                "id": "visao-no-escuro",
+                "dm": 360
+              }
+            ],
+            "choices": []
+          }
+        ]
+      }
+    ],
+    "features": [
+      {
+        "id": "faerie.magia-feerica",
+        "name": "Magia Feérica",
+        "level": 1,
+        "text": "Você conhece o truque Druidismo. Atributo de conjuração das magias desta espécie: Inteligência, Sabedoria ou Carisma, escolhido ao selecionar a espécie.",
+        "grants": [],
+        "choices": [
+          {
+            "id": "faerie.magia-feerica",
+            "label": "Atributo de conjuração (Magia Feérica)",
+            "count": "1",
+            "options": {
+              "kind": "abilities",
+              "abilities": [
+                "int",
+                "sab",
+                "car"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "faerie.fogo-das-fadas",
+        "name": "Fogo das Fadas",
+        "level": 3,
+        "text": "Você conhece a magia Fogo das Fadas. Conjurável 1× sem espaço de magia por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "spell",
+            "spell_id": "fogo-das-fadas",
+            "always_prepared": true
+          },
+          {
+            "kind": "resource",
+            "def": {
+              "id": "faerie.fogo-das-fadas",
+              "name": "Fogo das Fadas",
+              "max": "1",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "faerie.aumentar-reduzir",
+        "name": "Aumentar/Reduzir",
+        "level": 5,
+        "text": "Você conhece a magia Aumentar/Reduzir. Conjurável 1× sem espaço de magia por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "spell",
+            "spell_id": "aumentar-reduzir",
+            "always_prepared": true
+          },
+          {
+            "kind": "resource",
+            "def": {
+              "id": "faerie.aumentar-reduzir",
+              "name": "Aumentar/Reduzir",
+              "max": "1",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "faerie.voo",
+        "name": "Voo",
+        "level": 1,
+        "text": "Você tem Deslocamento de Voo igual ao seu Deslocamento, mas não pode usá-lo enquanto estiver vestindo armadura Média ou Pesada.",
+        "grants": [],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "changeling-de-lorwyn",
+    "name": "Changeling de Lorwyn",
+    "creature_type": "Fada",
+    "sizes": [
+      "medio",
+      "pequeno"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "changeling-de-lorwyn.mudanca-de-forma",
+        "name": "Mudança de Forma",
+        "level": 1,
+        "text": "Com uma Ação, você pode mudar sua forma para uma forma Humanoide ou para uma forma de Fera. Suas estatísticas de jogo não mudam, exceto pela aparência e pelo tamanho. Na forma Humanoide, pode vestir roupas e armaduras feitas para Humanoides do seu tamanho.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "changeling-de-lorwyn.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 36 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 360
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "changeling-de-lorwyn.imitador-encantador",
+        "name": "Imitador Encantador",
+        "level": 1,
+        "text": "Você tem proficiência na perícia Enganação ou Atuação, à sua escolha.",
+        "grants": [],
+        "choices": [
+          {
+            "id": "changeling-de-lorwyn.imitador-encantador",
+            "label": "Perícia (Imitador Encantador)",
+            "count": "1",
+            "options": {
+              "kind": "skills",
+              "skills": [
+                "enganacao",
+                "atuacao"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "changeling-de-lorwyn.movimento-imprevisivel",
+        "name": "Movimento Imprevisível",
+        "level": 1,
+        "text": "Ao rolar Iniciativa, pode se mover imediatamente até metade do seu Deslocamento, a menos que tenha Desvantagem na jogada de Iniciativa.",
+        "grants": [],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "flamekin",
+    "name": "Flamekin",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio",
+      "pequeno"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "flamekin.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "flamekin.resistencia-ao-fogo",
+        "name": "Resistência ao Fogo",
+        "level": 1,
+        "text": "Resistência a dano Ígneo.",
+        "grants": [
+          {
+            "kind": "passive",
+            "effect": {
+              "id": "flamekin.resistencia-ao-fogo",
+              "name": "Resistência ao Fogo",
+              "changes": [
+                {
+                  "target": "resist.igneo",
+                  "op": "grant",
+                  "value": ""
+                }
+              ],
+              "notes": null
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "flamekin.alcance-as-chamas",
+        "name": "Alcance às Chamas",
+        "level": 1,
+        "text": "Você conhece o truque Criar Chamas. Atributo de conjuração: escolha Inteligência, Sabedoria ou Carisma ao selecionar a espécie.",
+        "grants": [
+          {
+            "kind": "spell",
+            "spell_id": "criar-chamas",
+            "always_prepared": true
+          }
+        ],
+        "choices": [
+          {
+            "id": "flamekin.alcance-as-chamas",
+            "label": "Atributo de conjuração (Alcance às Chamas)",
+            "count": "1",
+            "options": {
+              "kind": "abilities",
+              "abilities": [
+                "int",
+                "sab",
+                "car"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "flamekin.maos-flamejantes",
+        "name": "Mãos Flamejantes",
+        "level": 3,
+        "text": "Você conhece a magia Mãos Flamejantes. Conjurável 1× sem espaço de magia por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "spell",
+            "spell_id": "maos-flamejantes",
+            "always_prepared": true
+          },
+          {
+            "kind": "resource",
+            "def": {
+              "id": "flamekin.maos-flamejantes",
+              "name": "Mãos Flamejantes",
+              "max": "1",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "flamekin.lamina-flamejante",
+        "name": "Lâmina Flamejante",
+        "level": 5,
+        "text": "Você conhece a magia Lâmina Flamejante, que pode ser conjurada sem componente material. Conjurável 1× sem espaço de magia por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "spell",
+            "spell_id": "lamina-flamejante",
+            "always_prepared": true
+          },
+          {
+            "kind": "resource",
+            "def": {
+              "id": "flamekin.lamina-flamejante",
+              "name": "Lâmina Flamejante",
+              "max": "1",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "rimekin",
+    "name": "Rimekin",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio",
+      "pequeno"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "rimekin.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "rimekin.resistencia-ao-frio",
+        "name": "Resistência ao Frio",
+        "level": 1,
+        "text": "Resistência a dano Gélido.",
+        "grants": [
+          {
+            "kind": "passive",
+            "effect": {
+              "id": "rimekin.resistencia-ao-frio",
+              "name": "Resistência ao Frio",
+              "changes": [
+                {
+                  "target": "resist.gelido",
+                  "op": "grant",
+                  "value": ""
+                }
+              ],
+              "notes": null
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "rimekin.magia-de-fogo-gelido",
+        "name": "Magia de Fogo Gélido",
+        "level": 1,
+        "text": "Você conhece o truque Raio de Gelo. Atributo de conjuração: escolha Inteligência, Sabedoria ou Carisma ao selecionar a espécie.",
+        "grants": [
+          {
+            "kind": "spell",
+            "spell_id": "raio-de-gelo",
+            "always_prepared": true
+          }
+        ],
+        "choices": [
+          {
+            "id": "rimekin.magia-de-fogo-gelido",
+            "label": "Atributo de conjuração (Magia de Fogo Gélido)",
+            "count": "1",
+            "options": {
+              "kind": "abilities",
+              "abilities": [
+                "int",
+                "sab",
+                "car"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "rimekin.faca-de-gelo",
+        "name": "Faca de Gelo",
+        "level": 3,
+        "text": "Você conhece a magia Faca de Gelo. Conjurável 1× sem espaço de magia por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "spell",
+            "spell_id": "faca-de-gelo",
+            "always_prepared": true
+          },
+          {
+            "kind": "resource",
+            "def": {
+              "id": "rimekin.faca-de-gelo",
+              "name": "Faca de Gelo",
+              "max": "1",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "rimekin.lamina-flamejante",
+        "name": "Lâmina Flamejante",
+        "level": 5,
+        "text": "Você conhece a magia Lâmina Flamejante. Ao conjurá-la com este traço, o dano é Gélido em vez de Ígneo. Conjurável 1× sem espaço de magia por Descanso Longo, ou com espaço de magia. Usos: 1 · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "spell",
+            "spell_id": "lamina-flamejante",
+            "always_prepared": true
+          },
+          {
+            "kind": "resource",
+            "def": {
+              "id": "rimekin.lamina-flamejante",
+              "name": "Lâmina Flamejante",
+              "max": "1",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          }
+        ],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "changeling",
+    "name": "Changeling",
+    "creature_type": "Feérico",
+    "sizes": [
+      "medio",
+      "pequeno"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "changeling.instintos",
+        "name": "Instintos de Changeling",
+        "level": 1,
+        "text": "Você tem proficiência em duas das seguintes perícias à sua escolha: Enganação, Intuição, Intimidação, Atuação ou Persuasão.",
+        "grants": [],
+        "choices": [
+          {
+            "id": "changeling.instintos",
+            "label": "Perícias de Instintos de Changeling",
+            "count": "2",
+            "options": {
+              "kind": "skills",
+              "skills": [
+                "enganacao",
+                "intuicao",
+                "intimidacao",
+                "atuacao",
+                "persuasao"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "changeling.mudanca-de-forma",
+        "name": "Mudança de Forma",
+        "level": 1,
+        "text": "Ação: você pode alterar sua aparência e sua voz. Como parte dessa ação, pode mudar seu tamanho entre Médio e Pequeno. Enquanto estiver transformado, você tem Vantagem em testes de Carisma. Reverta à sua aparência normal com uma Ação. Mudar de forma não altera suas estatísticas de jogo.",
+        "grants": [
+          {
+            "kind": "toggle",
+            "effect": {
+              "id": "changeling.mudanca-de-forma",
+              "name": "Mudança de Forma",
+              "changes": [
+                {
+                  "target": "check.car.adv",
+                  "op": "grant",
+                  "value": "",
+                  "when": null
+                }
+              ],
+              "notes": "Ative e reverta com uma Ação. A Vantagem em testes de Carisma vale apenas enquanto transformado."
+            },
+            "cost": null
+          }
+        ],
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "kalashtar",
+    "name": "Kalashtar",
+    "creature_type": "Aberração",
+    "sizes": [
+      "medio"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "kalashtar.mente-dupla",
+        "name": "Mente Dupla",
+        "level": 1,
+        "text": "Você tem Vantagem em salvaguardas de Sabedoria e de Carisma.",
+        "grants": [
+          {
+            "kind": "passive",
+            "effect": {
+              "id": "kalashtar.mente-dupla",
+              "name": "Mente Dupla",
+              "changes": [
+                {
+                  "target": "save.sab.adv",
+                  "op": "grant",
+                  "value": "",
+                  "when": null
+                },
+                {
+                  "target": "save.car.adv",
+                  "op": "grant",
+                  "value": "",
+                  "when": null
+                }
+              ]
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "kalashtar.disciplina-mental",
+        "name": "Disciplina Mental",
+        "level": 1,
+        "text": "Resistência a dano Psíquico.",
+        "grants": [
+          {
+            "kind": "passive",
+            "effect": {
+              "id": "kalashtar.disciplina-mental",
+              "name": "Disciplina Mental",
+              "changes": [
+                {
+                  "target": "resist.psiquico",
+                  "op": "grant",
+                  "value": "",
+                  "when": null
+                }
+              ]
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "kalashtar.vinculo-mental",
+        "name": "Vínculo Mental",
+        "level": 1,
+        "text": "Você tem telepatia com alcance em metros igual a 3 m × seu nível. Ao usar esse traço para falar telepaticamente com uma criatura, pode usar uma Ação Mágica para conceder a ela a capacidade de falar telepaticamente com você por 1 hora, ou até você usar outra Ação Mágica para encerrar esse efeito.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "kalashtar.desligado-dos-sonhos",
+        "name": "Desligado dos Sonhos",
+        "level": 1,
+        "text": "Você não pode ser alvo da magia {{spell:sonho|Sonho}}. Além disso, ao terminar um Descanso Longo, você ganha proficiência em uma perícia à sua escolha. Essa proficiência dura até você terminar outro Descanso Longo.",
+        "grants": [],
+        "choices": [
+          {
+            "id": "kalashtar.desligado-dos-sonhos",
+            "label": "Perícia de Desligado dos Sonhos",
+            "count": "1",
+            "options": {
+              "kind": "any_skill"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "khoravar",
+    "name": "Khoravar",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio",
+      "pequeno"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "khoravar.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "khoravar.ancestralidade-feerica",
+        "name": "Ancestralidade Feérica",
+        "level": 1,
+        "text": "Você tem Vantagem em salvaguardas contra a condição {{cond:enfeiticado|Enfeitiçado}}.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "khoravar.dadiva-feerica",
+        "name": "Dádiva Feérica",
+        "level": 1,
+        "text": "Você conhece o truque Amizade. Seu atributo de conjuração é Inteligência, Sabedoria ou Carisma, à sua escolha ao selecionar a espécie. Em cada Descanso Longo, pode trocar esse truque por um truque de Clérigo, Druida ou Mago à sua escolha.",
+        "grants": [],
+        "choices": [
+          {
+            "id": "khoravar.dadiva-feerica",
+            "label": "Atributo de Dádiva Feérica",
+            "count": "1",
+            "options": {
+              "kind": "abilities",
+              "abilities": [
+                "int",
+                "sab",
+                "car"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "khoravar.resistencia-letargica",
+        "name": "Resistência Letárgica",
+        "level": 1,
+        "text": "Uma vez a cada 1d4 Descansos Longos, quando você falhar em uma salvaguarda contra a condição {{cond:inconsciente|Inconsciente}}, pode ser bem-sucedido nela.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "khoravar.versatilidade-de-pericia",
+        "name": "Versatilidade de Perícia",
+        "level": 1,
+        "text": "Você ganha proficiência em uma perícia à sua escolha. Em cada Descanso Longo, pode trocar essa proficiência por outra perícia.",
+        "grants": [],
+        "choices": [
+          {
+            "id": "khoravar.versatilidade-de-pericia",
+            "label": "Perícia de Versatilidade de Perícia",
+            "count": "1",
+            "options": {
+              "kind": "any_skill"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shifter",
+    "name": "Shifter",
+    "creature_type": "Humanoide",
+    "sizes": [
+      "medio",
+      "pequeno"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "shifter.instintos-bestiais",
+        "name": "Instintos Bestiais",
+        "level": 1,
+        "text": "Você tem proficiência em uma das seguintes perícias à sua escolha: Acrobacia, Atletismo, Intimidação ou Sobrevivência.",
+        "grants": [],
+        "choices": [
+          {
+            "id": "shifter.instintos-bestiais",
+            "label": "Perícia de Instintos Bestiais",
+            "count": "1",
+            "options": {
+              "kind": "skills",
+              "skills": [
+                "acrobacia",
+                "atletismo",
+                "intimidacao",
+                "sobrevivencia"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "shifter.visao-no-escuro",
+        "name": "Visão no Escuro",
+        "level": 1,
+        "text": "Visão no escuro de 18 m.",
+        "grants": [
+          {
+            "kind": "sense",
+            "id": "visao-no-escuro",
+            "dm": 180
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "shifter.mudanca",
+        "name": "Mudança",
+        "level": 1,
+        "text": "Ação Bônus: transforme-se numa forma mais bestial por 1 minuto (ou até reverter como Ação Bônus). Ao entrar nela, ganha PV temporários iguais a 2× seu Bônus de Proficiência. Usos: Bônus de Proficiência · Recupera: Descanso Longo.",
+        "grants": [
+          {
+            "kind": "resource",
+            "def": {
+              "id": "shifter.mudanca",
+              "name": "Mudança",
+              "max": "@prof",
+              "recovery": {
+                "long": "all"
+              }
+            }
+          },
+          {
+            "kind": "toggle",
+            "effect": {
+              "id": "shifter.mudanca",
+              "name": "Mudança",
+              "changes": [],
+              "notes": "PV temporários ao entrar na forma e os efeitos do Estilo de Mudança escolhido não são automatizados; aplique manualmente ao ativar."
+            },
+            "cost": [
+              "shifter.mudanca",
+              1
+            ]
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "shifter.estilo-de-mudanca",
+        "name": "Estilo de Mudança",
+        "level": 1,
+        "text": "Escolha um estilo de Mudança ao selecionar a espécie:\n- **Pele-Bestial**: ao entrar na forma, ganha PV temporários extras iguais a 1d6. Enquanto transformado, +1 na CA.\n- **Dentes Longos**: enquanto transformado, pode usar Ataque Desarmado com as presas para causar dano Perfurante igual a 1d6 + seu modificador de Força.\n- **Passada Veloz**: enquanto transformado, seu Deslocamento aumenta em 3 m. Pode usar Reação para se mover 3 m quando uma criatura termina seu turno a até 1,5 m de você, sem provocar Ataques de Oportunidade.\n- **Caçada Selvagem**: enquanto transformado, tem Vantagem em testes de Sabedoria. Criaturas a até 9 m não têm Vantagem em jogadas de ataque contra você, a menos que você esteja Incapacitado.",
+        "grants": [],
+        "choices": [
+          {
+            "id": "shifter.estilo-de-mudanca",
+            "label": "Estilo de Mudança",
+            "count": "1",
+            "options": {
+              "kind": "ids",
+              "ids_kind": "shifter-estilo",
+              "ids": [
+                "pele-bestial",
+                "dentes-longos",
+                "passada-veloz",
+                "cacada-selvagem"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "warforged",
+    "name": "Warforged",
+    "creature_type": "Construto",
+    "sizes": [
+      "medio",
+      "pequeno"
+    ],
+    "speed_dm": 90,
+    "lineages": [],
+    "features": [
+      {
+        "id": "warforged.resiliencia-de-construto",
+        "name": "Resiliência de Construto",
+        "level": 1,
+        "text": "Você tem Resistência a dano Venenoso e Vantagem em salvaguardas contra a condição {{cond:envenenado|Envenenado}}.",
+        "grants": [
+          {
+            "kind": "passive",
+            "effect": {
+              "id": "warforged.resiliencia-de-construto",
+              "name": "Resiliência de Construto",
+              "changes": [
+                {
+                  "target": "resist.venenoso",
+                  "op": "grant",
+                  "value": "",
+                  "when": null
+                }
+              ]
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "warforged.protecao-integrada",
+        "name": "Proteção Integrada",
+        "level": 1,
+        "text": "Sua CA aumenta em 1. Enquanto estiver vivo, você não pode ser forçado a remover a armadura que está vestindo.",
+        "grants": [
+          {
+            "kind": "passive",
+            "effect": {
+              "id": "warforged.protecao-integrada",
+              "name": "Proteção Integrada",
+              "changes": [
+                {
+                  "target": "ac.bonus",
+                  "op": "add",
+                  "value": "1",
+                  "when": null
+                }
+              ]
+            }
+          }
+        ],
+        "choices": []
+      },
+      {
+        "id": "warforged.descanso-de-sentinela",
+        "name": "Descanso de Sentinela",
+        "level": 1,
+        "text": "Você não precisa dormir. Em vez disso, pode completar um Descanso Longo com 6 horas de estado inativo, sem dormir.",
+        "grants": [],
+        "choices": []
+      },
+      {
+        "id": "warforged.design-especializado",
+        "name": "Design Especializado",
+        "level": 1,
+        "text": "Você tem proficiência em uma perícia e em uma ferramenta à sua escolha.",
+        "grants": [],
+        "choices": [
+          {
+            "id": "warforged.design-especializado.pericia",
+            "label": "Perícia de Design Especializado",
+            "count": "1",
+            "options": {
+              "kind": "any_skill"
+            }
+          },
+          {
+            "id": "warforged.design-especializado.ferramenta",
+            "label": "Ferramenta de Design Especializado",
+            "count": "1",
+            "options": {
+              "kind": "tools",
+              "ids": [
+                "ferramentas-de-carpinteiro",
+                "ferramentas-de-cartografo",
+                "ferramentas-de-coureiro",
+                "ferramentas-de-entalhador",
+                "ferramentas-de-ferreiro",
+                "ferramentas-de-funileiro",
+                "ferramentas-de-joalheiro",
+                "ferramentas-de-oleiro",
+                "ferramentas-de-pedreiro",
+                "ferramentas-de-sapateiro",
+                "ferramentas-de-tecelao",
+                "ferramentas-de-vidreiro",
+                "ferramentas-de-ladrao",
+                "ferramentas-de-navegador",
+                "instrumento-musical",
+                "kit-de-disfarce",
+                "kit-de-falsificacao",
+                "kit-de-herbalismo",
+                "kit-de-jogos",
+                "kit-de-veneno",
+                "suprimentos-de-alquimista",
+                "suprimentos-de-caligrafo",
+                "suprimentos-de-cervejeiro",
+                "suprimentos-de-pintor",
+                "utensilios-de-cozinheiro"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "warforged.incansavel",
+        "name": "Incansável",
+        "level": 1,
+        "text": "Você não recebe Exaustão por desidratação, inanição ou sufocamento.",
+        "grants": [],
+        "choices": []
+      }
+    ]
   }
 ]
