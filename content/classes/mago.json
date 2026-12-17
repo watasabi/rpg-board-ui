@@ -931,6 +931,569 @@
           "choices": []
         }
       ]
+    },
+    {
+      "id": "mago.bladesinger",
+      "name": "Cantor de Lâminas (Bladesinger)",
+      "summary": "Une esgrima e magia numa dança de lâmina cantante.",
+      "text": "Cantores de Lâmina dominam uma tradição de magia que mistura esgrima e dança. Em combate, usam manobras elegantes que afastam o perigo e canalizam a magia em ataques devastadores e numa defesa astuta. Muitos que testemunham um Cantor de Lâmina em ação lembram do espetáculo como uma das experiências mais belas da vida: uma dança gloriosa acompanhada por uma lâmina cantante. Características nos níveis 3, 6, 10 e 14.",
+      "features": [
+        {
+          "id": "mago.bladesinger.cancao-de-lamina",
+          "name": "Canção de Lâmina",
+          "level": 3,
+          "text": "Ação Bônus: invoque a magia élfica Canção de Lâmina, desde que não esteja usando armadura nem Escudo. A Canção dura 1 minuto e termina antes se você ficar Incapacitado, vestir armadura ou Escudo, ou usar as duas mãos para atacar com uma arma. Você pode dispensá-la a qualquer momento, sem ação.\n\nEnquanto a Canção estiver ativa, você ganha:\n\n**Agilidade.** Bônus na CA igual ao seu modificador de Inteligência (mínimo +1), Deslocamento +3 m e Vantagem em testes de Destreza (Acrobacia).\n\n**Desenvoltura com Lâmina.** Ao atacar com uma arma com que tenha proficiência, pode usar Inteligência em vez de Força ou Destreza nas jogadas de ataque e de dano.\n\n**Foco.** Ao fazer uma salvaguarda de Constituição para manter a Concentração, pode somar seu modificador de Inteligência ao total.\n\nVocê pode invocar a Canção um número de vezes igual ao seu modificador de Inteligência (mínimo 1 vez) e recupera todos os usos ao terminar um Descanso Longo. Também recupera um uso gasto ao usar Recuperação Arcana.\n\nUsos: max(1, mod. Int) · Recupera: Descanso Longo",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "mago.bladesinger.cancao-de-lamina",
+                "name": "Canção de Lâmina",
+                "max": "max(1,@abl.int.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            },
+            {
+              "kind": "toggle",
+              "effect": {
+                "id": "mago.bladesinger.cancao-de-lamina.efeito",
+                "name": "Canção de Lâmina",
+                "changes": [
+                  {
+                    "target": "ac.bonus",
+                    "op": "add",
+                    "value": "max(1,@abl.int.mod)",
+                    "when": null
+                  },
+                  {
+                    "target": "speed.walk",
+                    "op": "add",
+                    "value": "30",
+                    "when": null
+                  },
+                  {
+                    "target": "skill.acrobacia.adv",
+                    "op": "grant",
+                    "value": "",
+                    "when": null
+                  }
+                ],
+                "notes": "Desenvoltura com Lâmina (Int no ataque e dano com armas em que tem proficiência) e Foco (+mod. Int em salvaguardas de Constituição para manter Concentração)."
+              },
+              "cost": [
+                "mago.bladesinger.cancao-de-lamina",
+                1
+              ]
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.bladesinger.treinamento-em-guerra-e-cancao",
+          "name": "Treinamento em Guerra e Canção",
+          "level": 3,
+          "text": "Você ganha proficiência com todas as armas Corpo a Corpo Marciais que não tenham a propriedade Duas Mãos ou Pesada. Pode usar uma arma Corpo a Corpo com que tenha proficiência como Foco de Conjuração para suas magias de Mago.\n\nAlém disso, ganha proficiência em uma perícia à sua escolha entre Acrobacia, Atletismo, Atuação ou Persuasão.",
+          "grants": [],
+          "choices": [
+            {
+              "id": "mago.bladesinger.treinamento-em-guerra-e-cancao.escolha",
+              "label": "Perícia",
+              "count": "1",
+              "options": {
+                "kind": "skills",
+                "skills": [
+                  "acrobacia",
+                  "atletismo",
+                  "atuacao",
+                  "persuasao"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "mago.bladesinger.ataque-extra",
+          "name": "Ataque Extra",
+          "level": 6,
+          "text": "Você pode atacar duas vezes, em vez de uma, sempre que usar a ação Atacar no seu turno. Além disso, pode conjurar um dos seus truques de Mago cujo tempo de conjuração seja Ação em vez de um desses ataques.",
+          "grants": [
+            {
+              "kind": "attacks_per_action",
+              "count": 2
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.bladesinger.cancao-de-defesa",
+          "name": "Canção de Defesa",
+          "level": 10,
+          "text": "Quando sofrer dano enquanto sua Canção de Lâmina estiver ativa, você pode usar uma Reação para gastar um espaço de magia e reduzir o dano sofrido em um valor igual a 5 vezes o círculo do espaço gasto.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "mago.bladesinger.cancao-de-vitoria",
+          "name": "Canção de Vitória",
+          "level": 14,
+          "text": "Depois de conjurar uma magia com tempo de conjuração de Ação, você pode fazer um ataque com arma como Ação Bônus.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "mago.conjurador",
+      "name": "Conjurador",
+      "summary": "Atravessa o espaço e invoca criaturas do nada.",
+      "text": "Conjuradores dominam magias que movem criaturas instantaneamente pelo espaço e que invocam criaturas do ar rarefeito. Características nos níveis 3, 6, 10 e 14.",
+      "features": [
+        {
+          "id": "mago.conjurador.transposicao-benigna",
+          "name": "Transposição Benigna",
+          "level": 3,
+          "text": "Ação Bônus: teleporte-se até 9 m para um espaço desocupado que você possa ver. Ou troque de lugar com uma criatura Média ou menor, disposta a isso, que esteja dentro do alcance de 9 m e que você possa ver.\n\nVocê pode usar esta característica um número de vezes igual ao seu modificador de Inteligência (mínimo de 1 vez) e recupera todos os usos ao terminar um Descanso Longo.\n\nUsos: max(1, mod. Int) · Recupera: Descanso Longo",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "mago.conjurador.transposicao-benigna",
+                "name": "Transposição Benigna",
+                "max": "max(1,@abl.int.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.conjurador.sabio-da-conjuracao",
+          "name": "Sábio da Conjuração",
+          "level": 3,
+          "text": "Escolha 2 magias de Conjuração de até 2º círculo e adicione-as ao seu livro de magias sem custo. Sempre que ganhar acesso a um novo círculo de espaço de magia nesta classe, pode adicionar sem custo uma magia de Conjuração do círculo para o qual tenha espaço.",
+          "grants": [],
+          "choices": [
+            {
+              "id": "mago.conjurador.sabio-da-conjuracao.escolha",
+              "label": "Magias de Conjuração",
+              "count": "2",
+              "options": {
+                "kind": "spells",
+                "list_class": "mago",
+                "max_level": 2,
+                "cantrips": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "mago.conjurador.transposicao-a-distancia",
+          "name": "Transposição à Distância",
+          "level": 6,
+          "text": "O alcance da sua Transposição Benigna aumenta para 18 m. Além disso, você pode gastar um espaço de magia de 3º círculo ou superior, sem ação, para restaurar um uso gasto de Transposição Benigna.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "mago.conjurador.invocacoes-duraveis",
+          "name": "Invocações Duráveis",
+          "level": 6,
+          "text": "Uma criatura invocada ou criada por uma magia de Conjuração com espaço de magia ganha Pontos de Vida temporários iguais a duas vezes o seu nível de Mago. Enquanto tiver PV temporários, a criatura tem Resistência a todos os tipos de dano, exceto Energético, Necrótico, Psíquico e Radiante.",
+          "grants": [
+            {
+              "kind": "passive",
+              "effect": {
+                "id": "mago.conjurador.invocacoes-duraveis.efeito",
+                "name": "Invocações Duráveis",
+                "changes": [],
+                "notes": "Criaturas invocadas ou criadas por magias de Conjuração com espaço ganham PV temporários = 2 × nível de Mago. Enquanto tiverem PV temporários, têm Resistência a todos os tipos de dano, exceto Energético, Necrótico, Psíquico e Radiante."
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.conjurador.conjuracao-focada",
+          "name": "Conjuração Focada",
+          "level": 10,
+          "text": "Dano não faz você perder a Concentração em magias de Conjuração.",
+          "grants": [
+            {
+              "kind": "passive",
+              "effect": {
+                "id": "mago.conjurador.conjuracao-focada.efeito",
+                "name": "Conjuração Focada",
+                "changes": [],
+                "notes": "Dano não faz você perder a Concentração em magias de Conjuração."
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.conjurador.invocacoes-fragmentadas",
+          "name": "Invocações Fragmentadas",
+          "level": 14,
+          "text": "Ao conjurar uma magia de Conjuração que invoca um espírito com bloco de estatísticas (como Invocar Aberração), você pode invocar 2 criaturas em vez de 1. Os PV máximos e atuais de cada uma são reduzidos pela metade. Se você perder a Concentração, ambas desaparecem. Você só pode usar esta característica de novo após terminar um Descanso Longo, ou gastando um espaço de magia de 5º círculo ou superior, sem ação.\n\nUsos: 1 · Recupera: Descanso Longo",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "mago.conjurador.invocacoes-fragmentadas",
+                "name": "Invocações Fragmentadas",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "mago.encantador",
+      "name": "Encantador",
+      "summary": "Nubla mentes e cativa outras criaturas.",
+      "text": "Encantadores nublam ou cativam mentes. Alguns usam suas habilidades para promover a paz e suavizar a crueldade; outros usam sua magia de influência mental para fins egoístas. Características nos níveis 3, 6, 10 e 14.",
+      "features": [
+        {
+          "id": "mago.encantador.conversa-encantadora",
+          "name": "Conversa Encantadora",
+          "level": 3,
+          "text": "Você ganha proficiência em uma das perícias a seguir, à sua escolha: Enganação, Intimidação ou Persuasão.\n\nAlém disso, ao fazer um teste de atributo com a perícia escolhida, você soma seu modificador de Inteligência ao teste (mínimo +1).",
+          "grants": [],
+          "choices": [
+            {
+              "id": "mago.encantador.conversa-encantadora.escolha",
+              "label": "Perícia",
+              "count": "1",
+              "options": {
+                "kind": "skills",
+                "skills": [
+                  "enganacao",
+                  "intimidacao",
+                  "persuasao"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "mago.encantador.sabio-do-encantamento",
+          "name": "Sábio do Encantamento",
+          "level": 3,
+          "text": "Escolha 2 magias de Encantamento de até 2º círculo e adicione-as ao seu livro de magias sem custo. Sempre que ganhar acesso a um novo círculo de espaço de magia nesta classe, pode adicionar sem custo uma magia de Encantamento do círculo para o qual tenha espaço.",
+          "grants": [],
+          "choices": [
+            {
+              "id": "mago.encantador.sabio-do-encantamento.escolha",
+              "label": "Magias de Encantamento",
+              "count": "2",
+              "options": {
+                "kind": "spells",
+                "list_class": "mago",
+                "max_level": 2,
+                "cantrips": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "mago.encantador.presenca-hipnotica",
+          "name": "Presença Hipnótica",
+          "level": 3,
+          "text": "Ação Mágica: escolha uma criatura que você possa ver a até 3 m de você. Se o alvo puder ver ou ouvir você, ele deve passar numa salvaguarda de Sabedoria contra a CD da sua magia ou ficar Enfeitiçado por 1 minuto, ou até que esteja a mais de 3 m de você, não possa ver nem ouvir você, ou sofra dano. Enquanto estiver Enfeitiçado, o alvo fica Incapacitado e tem Deslocamento 0.\n\nVocê pode usar esta característica um número de vezes igual ao seu modificador de Inteligência (mínimo de 1 vez) e recupera todos os usos ao terminar um Descanso Longo.\n\nUsos: max(1, mod. Int) · Recupera: Descanso Longo",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "mago.encantador.presenca-hipnotica",
+                "name": "Presença Hipnótica",
+                "max": "max(1,@abl.int.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.encantador.encantamento-dividido",
+          "name": "Encantamento Dividido",
+          "level": 6,
+          "text": "Ao usar um espaço de magia para conjurar uma magia de Encantamento que, com espaço maior, pode atingir um alvo adicional (como Enfeitiçar Pessoa), você pode aumentar em 1 o círculo efetivo da magia.\n\nVocê pode usar esta característica um número de vezes igual ao seu modificador de Inteligência (mínimo de 1 vez) e recupera todos os usos ao terminar um Descanso Longo.\n\nUsos: max(1, mod. Int) · Recupera: Descanso Longo",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "mago.encantador.encantamento-dividido",
+                "name": "Encantamento Dividido",
+                "max": "max(1,@abl.int.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.encantador.encanto-instintivo",
+          "name": "Encanto Instintivo",
+          "level": 10,
+          "text": "Quando uma criatura a até 9 m de você que você possa ver atinge você com uma jogada de ataque, você pode usar uma Reação para forçar o atacante a fazer uma salvaguarda de Sabedoria contra a CD da sua magia. Se falhar, o ataque erra e, se houver outra criatura, além do atacante, no alcance do ataque, o atacante ataca essa criatura com a mesma jogada de ataque. Se houver várias criaturas no alcance, você escolhe qual.\n\nDepois de usar esta Reação, só pode fazê-lo de novo após terminar um Descanso Longo. Também pode restaurar o uso conjurando uma magia de Encantamento com espaço de magia.\n\nUsos: 1 · Recupera: Descanso Longo",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "mago.encantador.encanto-instintivo",
+                "name": "Encanto Instintivo",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.encantador.alterar-memorias",
+          "name": "Alterar Memórias",
+          "level": 14,
+          "text": "Você pode fazer uma criatura não perceber sua influência mágica. Ao conjurar uma magia de Encantamento com espaço que imponha a condição Enfeitiçado, pode escolher um alvo dela que continue sem perceber que está Enfeitiçado por você.\n\nAlém disso, uma vez antes de a magia terminar, você pode usar uma Ação Mágica para forçar o alvo escolhido a fazer uma salvaguarda de Inteligência contra a CD da sua magia. Se falhar, você pode fazer a criatura perder um número de horas de suas memórias igual a 1 + seu modificador de Inteligência (mínimo de 1 hora). Você pode fazê-la esquecer um tempo menor, e o tempo não pode exceder a duração da sua magia de Encantamento.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "mago.necromante",
+      "name": "Necromante",
+      "summary": "Manipula a energia que anima os seres e comanda mortos-vivos.",
+      "text": "Necromantes exploram as forças da vida, da morte e da não-morte. Aprendem a manipular a energia que anima todas as criaturas e extraem poder crescente dos segredos proibidos do seu livro de magias. Muitos os veem como ameaçadores ou vilões, mas nem todos os necromantes são malignos. Características nos níveis 3, 6, 10 e 14.",
+      "features": [
+        {
+          "id": "mago.necromante.sabio-da-necromancia",
+          "name": "Sábio da Necromancia",
+          "level": 3,
+          "text": "Escolha 2 magias de Necromancia de até 2º círculo e adicione-as ao seu livro de magias sem custo. Sempre que ganhar acesso a um novo círculo de espaço de magia nesta classe, pode adicionar sem custo uma magia de Necromancia do círculo para o qual tenha espaço.",
+          "grants": [],
+          "choices": [
+            {
+              "id": "mago.necromante.sabio-da-necromancia.escolha",
+              "label": "Magias de Necromancia",
+              "count": "2",
+              "options": {
+                "kind": "spells",
+                "list_class": "mago",
+                "max_level": 2,
+                "cantrips": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "mago.necromante.livro-de-necromancia",
+          "name": "Livro de Necromancia",
+          "level": 3,
+          "text": "Os segredos necromânticos do seu livro de magias lhe concedem poderes adicionais.\n\n**Resistência Necrótica.** Você tem Resistência a dano Necrótico.\n\n**Familiar Morto-vivo.** A magia Convocar Familiar aparece no seu livro de magias. Ao conjurá-la, escolha uma das formas normais do familiar ou uma das formas especiais a seguir: Esqueleto ou Zumbi (veja o Apêndice B do Livro do Jogador para o bloco de estatísticas do familiar). Ao escolher uma forma normal, pode escolher Morto-vivo como tipo de criatura. Além disso, quando usar a ação Atacar, pode abrir mão de um dos seus próprios ataques para que seu familiar faça um ataque com a sua Reação.\n\n**Vitalidade Morta-viva.** Ao conjurar uma magia de Necromancia com espaço, pode escolher um morto-vivo que você possa ver a até 18 m de você para recuperar PV iguais ao círculo do espaço gasto somado ao seu nível de Mago.",
+          "grants": [
+            {
+              "kind": "passive",
+              "effect": {
+                "id": "mago.necromante.livro-de-necromancia.efeito",
+                "name": "Resistência Necrótica",
+                "changes": [
+                  {
+                    "target": "resist.necrotico",
+                    "op": "grant",
+                    "value": "",
+                    "when": null
+                  }
+                ],
+                "notes": "Familiar Morto-vivo (Convocar Familiar no livro; formas Esqueleto ou Zumbi) e Vitalidade Morta-viva (ao conjurar Necromancia com espaço, recupera PV iguais ao círculo do espaço + nível de Mago em um morto-vivo a até 18 m)."
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.necromante.poder-funesto",
+          "name": "Poder Funesto",
+          "level": 6,
+          "text": "Enquanto segura seu livro de magias, você ganha:\n\n**Resiliência Funesta.** Ao usar Recuperação Arcana, seu nível de Exaustão, se houver, diminui em 1.\n\n**Necrose Avassaladora.** O dano das suas magias de Mago e das características de Mago ignora Resistência a dano Necrótico.",
+          "grants": [
+            {
+              "kind": "passive",
+              "effect": {
+                "id": "mago.necromante.poder-funesto.efeito",
+                "name": "Poder Funesto",
+                "changes": [],
+                "notes": "Enquanto segura o livro de magias: ao usar Recuperação Arcana, diminui 1 nível de Exaustão; o dano das magias e características de Mago ignora Resistência a dano Necrótico."
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.necromante.servos-mortos-vivos",
+          "name": "Servos Mortos-vivos",
+          "level": 6,
+          "text": "Você sempre tem Animar Mortos preparada e pode conjurá-la sem gastar espaço de magia, mas precisa terminar um Descanso Longo antes de conjurá-la desta forma de novo. Ao começar a conjurar a magia, pode aumentar em 1 o círculo efetivo dela.\n\nEnquanto segura seu livro de magias, você também ganha:\n\n**Vigor Morto-vivo.** Ao conjurar uma magia de Necromancia que crie ou invoque um morto-vivo, o PV máximo e o PV atual desse morto-vivo aumentam em um valor igual ao seu modificador de Inteligência mais metade do seu nível de Mago (arredondado para baixo).\n\n**Golpe Murchante.** Sempre que um morto-vivo sob seu controle a até 18 m de você acertar uma criatura com uma jogada de ataque, o morto-vivo causa dano Necrótico extra igual ao seu modificador de Inteligência (mínimo de 1 de dano Necrótico).",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "animar-mortos",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.necromante.colheita-de-mortos-vivos",
+          "name": "Colheita de Mortos-vivos",
+          "level": 10,
+          "text": "Você aprendeu mais segredos sobre as nuances da vida e da morte. Logo depois de ficar Sangrando (com PV iguais ou abaixo da metade do máximo) por dano que não o reduza a 0 PV, você pode usar uma Reação para reduzir a 0 PV um morto-vivo sob seu controle que você possa ver. Em seguida, recupera PV iguais ao seu nível de Mago.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "mago.necromante.mestre-da-morte",
+          "name": "Mestre da Morte",
+          "level": 14,
+          "text": "Rituais abstrusos no seu livro de magias lhe dão domínio sobre a não-morte. Enquanto segura seu livro de magias, você ganha:\n\n**Reforçar Mortos-vivos.** Com uma Ação Bônus, escolha quantos mortos-vivos que você criou ou invocou com uma magia de Necromancia estejam a até 18 m de você. Cada um ganha PV temporários iguais ao seu nível de Mago. Depois de usar esta Ação Bônus, só pode fazê-lo de novo após terminar um Descanso Longo.\n\n**Extinguir Mortos-vivos.** Quando um morto-vivo que você possa ver é reduzido a 0 PV, você pode fazê-lo explodir com energia necrótica. Role um número de d6 igual à metade dos Dados de Vida não gastos da criatura (arredondada para cima, mínimo de 1d6) e some os resultados. Cada criatura numa Emanação de 3 m originada no morto-vivo faz uma salvaguarda de Destreza. Se falhar, sofre dano Necrótico igual ao total e não pode fazer Reações até o início do próximo turno dela. Se passar, sofre apenas metade do dano. Ao usar esta característica num morto-vivo que você não controla, deve usar uma Reação e gastar um espaço de magia de 5º círculo ou superior.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "mago.transmutador",
+      "name": "Transmutador",
+      "summary": "Transforma energia e matéria, criando pedras e mudanças mágicas.",
+      "text": "Transmutadores estudam magias que modificam energia e matéria: para eles, o mundo é eminentemente mutável. Com sua magia, tornam-se ferreiros na forja da realidade. Alguns são inventores e pregadores de peças; outros buscam o poder de criar e destruir mundos. Características nos níveis 3, 6, 10 e 14.",
+      "features": [
+        {
+          "id": "mago.transmutador.sabio-da-transmutacao",
+          "name": "Sábio da Transmutação",
+          "level": 3,
+          "text": "Escolha 2 magias de Transmutação de até 2º círculo e adicione-as ao seu livro de magias sem custo. Sempre que ganhar acesso a um novo círculo de espaço de magia nesta classe, pode adicionar sem custo uma magia de Transmutação do círculo para o qual tenha espaço.",
+          "grants": [],
+          "choices": [
+            {
+              "id": "mago.transmutador.sabio-da-transmutacao.escolha",
+              "label": "Magias de Transmutação",
+              "count": "2",
+              "options": {
+                "kind": "spells",
+                "list_class": "mago",
+                "max_level": 2,
+                "cantrips": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "mago.transmutador.pedra-do-transmutador",
+          "name": "Pedra do Transmutador",
+          "level": 3,
+          "text": "Ao terminar um Descanso Longo, você pode criar uma pedra mágica que dura até usar esta característica de novo. A pedra é um objeto Minúsculo e pode ser usada como Foco de Conjuração para suas magias de Mago. Quem estiver com a pedra ganha proficiência em salvaguardas de Constituição e um dos benefícios a seguir, que você escolhe ao criar a pedra. Você pode mudar o benefício ao conjurar uma magia de Transmutação com espaço.\n\n**Visão no Escuro.** O portador ganha Visão no Escuro com alcance de 18 m, ou aumenta em 18 m o alcance que já tiver.\n\n**Resistência.** O portador ganha Resistência a dano Ácido, Gélido, Ígneo, Elétrico, Venenoso ou Trovejante (você escolhe cada vez que escolhe este benefício).\n\n**Deslocamento.** O deslocamento do portador aumenta em 3 m.\n\nUsos: 1 · Recupera: Descanso Longo",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "mago.transmutador.pedra-do-transmutador",
+                "name": "Pedra do Transmutador",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.transmutador.alteracao-miraculosa",
+          "name": "Alteração Miraculosa",
+          "level": 3,
+          "text": "Você sempre tem a magia Alterar-se preparada e pode conjurá-la uma vez sem gastar espaço de magia. Recupera a capacidade de conjurá-la dessa forma ao terminar um Descanso Longo.\n\nEnquanto estiver sob os efeitos de Alterar-se, ganha um benefício adicional para cada uma de suas opções:\n\n**Adaptação Aquática.** Enquanto estiver submerso, pode usar Disparada como Ação Bônus.\n\n**Mudar Aparência.** Você tem Vantagem em testes de Carisma (Enganação).\n\n**Armas Naturais.** O dano do seu novo crescimento aumenta para 2d6 do tipo associado ao crescimento. Você também tem Vantagem em salvaguardas de Constituição para manter a Concentração.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "alterar-se",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.transmutador.transmutacao-potencializada",
+          "name": "Transmutação Potencializada",
+          "level": 6,
+          "text": "Ao usar um espaço de magia para conjurar uma magia de Transmutação que não faça jogada de ataque nem exija salvaguarda, como Voo ou Arma Mágica, você pode aumentar em 1 o círculo efetivo da magia.\n\nVocê pode usar esta característica um número de vezes igual ao seu modificador de Inteligência (mínimo de 1 vez) e recupera todos os usos ao terminar um Descanso Longo.\n\nUsos: max(1, mod. Int) · Recupera: Descanso Longo",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "mago.transmutador.transmutacao-potencializada",
+                "name": "Transmutação Potencializada",
+                "max": "max(1,@abl.int.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.transmutador.pedra-potente",
+          "name": "Pedra Potente",
+          "level": 10,
+          "text": "Sua Pedra do Transmutador fica mais versátil. Ao criá-la, você pode escolher até dois benefícios. Pode escolher cada opção, exceto Resistência, apenas uma vez. Se escolher Resistência duas vezes, deve escolher tipos de dano diferentes. Pode alterar um ou ambos os benefícios ao conjurar uma magia de Transmutação com espaço.\n\nAlém disso, as opções a seguir passam a fazer parte dos benefícios da Pedra do Transmutador:\n\n**Construção Poderosa.** O portador tem Vantagem em salvaguardas de Força e conta como uma categoria de tamanho maior para determinar sua capacidade de carga.\n\n**Sentido de Tremor.** O portador ganha Sentido de Tremor com alcance de 9 m.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "mago.transmutador.metamorfo",
+          "name": "Metamorfo",
+          "level": 10,
+          "text": "Você sempre tem Polimorfia preparada e pode conjurá-la uma vez sem gastar espaço de magia, recuperando essa capacidade ao terminar um Descanso Longo. Além disso, ao conjurar a magia em si mesmo, pode modificá-la para ganhar os benefícios a seguir. Depois de modificar a magia dessa forma, só pode fazê-lo de novo após terminar um Descanso Longo.\n\n**Estatísticas de Jogo.** Além dos traços especificados na magia, você mantém suas memórias e sua capacidade de se comunicar. Também mantém seus valores de Inteligência, Sabedoria e Carisma, suas proficiências, características de classe e talentos.\n\n**Transmutar Magias.** Enquanto estiver transformado, pode conjurar magias, mas apenas magias de Transmutação que não tenham componente Material com custo especificado nem sejam consumidas pela magia.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "polimorfia",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "mago.transmutador.transmutador-mestre",
+          "name": "Transmutador Mestre",
+          "level": 14,
+          "text": "Enquanto carrega sua Pedra do Transmutador, você pode usar uma Ação Mágica para consumir a reserva de magia de transmutação guardada nela e escolher um dos benefícios a seguir. Depois de usar a pedra dessa forma, ela se desfaz em pó. Você pode impedir que a pedra se desfaça gastando um espaço de magia de 7º círculo ou superior como parte da Ação Mágica.\n\n**Grande Transformação.** Você pode transmutar um objeto não mágico, de no máximo 3 m de lado ou oito cubos de 1,5 m conectados, em outro objeto não mágico de tamanho e massa semelhantes e de valor igual ou menor. Você precisa passar 10 minutos manuseando o objeto para transformá-lo.\n\n**Panaceia.** Você toca uma criatura como parte dessa Ação Mágica, e o alvo recupera PV iguais à metade do seu máximo de PV (arredondada para baixo). O alvo fica livre de todos os contágios mágicos, e as maldições que o afetam são removidas, incluindo a sintonia com um item amaldiçoado. Se o alvo estiver Envenenado ou Petrificado, essas condições terminam.\n\n**Restaurar a Vida.** Você conjura Reviver os Mortos sem gastar espaço de magia, usando a pedra no lugar dos componentes Materiais exigidos.\n\n**Restaurar a Juventude.** Você toca uma criatura disposta como parte dessa Ação Mágica. O nível de Exaustão do alvo, se houver, diminui para 0, e ele aparenta permanentemente 3d10 anos mais jovem, até um mínimo de jovem adulto.",
+          "grants": [],
+          "choices": []
+        }
+      ]
     }
   ],
   "options": [],

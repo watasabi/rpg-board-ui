@@ -1126,6 +1126,245 @@
           "choices": []
         }
       ]
+    },
+    {
+      "id": "guerreiro.arqueiro-arcano",
+      "name": "Arqueiro Arcano",
+      "summary": "Um arqueiro que tece magia nas flechas e dispara efeitos sobrenaturais a distância.",
+      "text": "Arqueiros Arcanos estudam um método élfico de tiro com arco que tece magia nos ataques para produzir efeitos sobrenaturais. Ao longo dos séculos, outros povos aprenderam a técnica e a ampliaram para armas de arremesso de todos os tipos e para aspectos da vida de aventura fora do combate.",
+      "features": [
+        {
+          "id": "guerreiro.arqueiro-arcano.saber-arcano",
+          "name": "Saber Arcano do Arqueiro",
+          "level": 3,
+          "text": "Você estuda a teoria mágica e os segredos da natureza.\n\n**Truque.** Você conhece o truque Druidagem ou o truque Prestidigitação, à sua escolha. Inteligência é seu atributo de conjuração para ele.\n\n**Perícias.** Você ganha proficiência nas perícias Arcanismo e Natureza. Se já tiver proficiência em uma dessas perícias, em vez disso ganha proficiência em outra perícia à sua escolha entre as disponíveis para Guerreiros no nível 1 (ou em duas dessas perícias, se já tiver ambas).",
+          "grants": [
+            {"kind":"skill_prof","skill":"arcanismo"},
+            {"kind":"skill_prof","skill":"natureza"}
+          ],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.arqueiro-arcano.tiro-arcano",
+          "name": "Tiro Arcano",
+          "level": 3,
+          "text": "Você aprende a liberar efeitos mágicos especiais com seus disparos.\n\n**Opções de Tiro Arcano.** Você aprende duas opções de Tiro Arcano à sua escolha, descritas na característica Opções de Tiro Arcano. Você aprende uma opção adicional ao alcançar os níveis 7, 10, 15 e 18 de Guerreiro. Sempre que aprender uma nova opção, você também pode substituir uma opção que já conhece por outra.\n\n**Usando Tiro Arcano.** Uma vez por turno, ao fazer uma jogada de ataque à distância com uma arma que tenha a propriedade Munição, você pode aplicar uma opção de Tiro Arcano a esse ataque. Você decide usar a opção quando acerta uma criatura e causa dano a ela, a menos que a opção não envolva uma jogada de ataque.\n\nVocê pode usar este recurso um número de vezes igual ao seu modificador de Inteligência (mínimo de uma vez). Você recupera todos os usos gastos ao terminar um Descanso Curto ou Longo.\n\n**Dado de Tiro Arcano.** As opções de Tiro Arcano se referem ao seu Dado de Tiro Arcano, que é um d6.\n\n**Salvaguardas.** Se uma opção de Tiro Arcano exigir salvaguarda, a CD é igual a 8 + seu modificador de Inteligência + seu bônus de proficiência.\n\n**Em Níveis Mais Altos.** Seu Dado de Tiro Arcano muda ao alcançar certos níveis de Guerreiro: passa a ser d8 no nível 10, d10 no nível 15 e d12 no nível 18.",
+          "grants": [
+            {"kind":"resource","def":{"id":"guerreiro.arqueiro-arcano.tiro-arcano","name":"Tiro Arcano","max":"max(1,@abl.int.mod)","recovery":{"short":"all","long":"all"}}}
+          ],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.arqueiro-arcano.opcoes-de-tiro-arcano",
+          "name": "Opções de Tiro Arcano",
+          "level": 3,
+          "text": "As opções de Tiro Arcano estão listadas aqui em ordem alfabética.\n\n**Tiro Banidor.** Sua munição sequestra temporariamente o alvo num semiplano inofensivo. A criatura atingida sofre dano Psíquico extra igual a uma rolagem do seu Dado de Tiro Arcano e deve ser bem-sucedida numa salvaguarda de Carisma ou será banida. Enquanto estiver banida, a criatura fica Incapacitada e com Deslocamento 0. No fim do próximo turno dela, o alvo reaparece no espaço que deixou ou, se esse espaço estiver ocupado, no espaço desocupado mais próximo.\n\n**Tiro Enfeitiçante.** Sua munição enfeitiça o alvo. A criatura atingida sofre dano Psíquico extra igual a duas rolagens do Dado de Tiro Arcano e deve ser bem-sucedida numa salvaguarda de Sabedoria ou ficará Enfeitiçada até o início do seu próximo turno, tratando você ou um dos seus aliados a até 9 m do alvo (à sua escolha) como o seu encantador. A condição Enfeitiçado termina antes se o encantador atacar o alvo, causar dano a ele ou o obrigar a fazer uma salvaguarda.\n\n**Tiro Explosivo.** Você impregna sua munição com energia mágica explosiva. Imediatamente após causar dano à criatura, o alvo e cada criatura numa Emanação de 3 m originada do alvo sofrem dano de Energético igual a duas rolagens do seu Dado de Tiro Arcano.\n\n**Tiro Enfraquecedor.** Sua munição drena a força do alvo. A criatura atingida sofre dano Necrótico extra igual a duas rolagens do Dado de Tiro Arcano. O alvo também deve ser bem-sucedido numa salvaguarda de Constituição ou ficará Envenenado até o fim do seu próximo turno. Sempre que um alvo Envenenado dessa forma acertar uma jogada de ataque, subtrai do dano total desse ataque um valor igual a uma rolagem do Dado de Tiro Arcano.\n\n**Tiro de Agarramento.** Sua munição cria espinhos que se prendem ao redor do alvo. A criatura atingida sofre dano Cortante extra igual a uma rolagem do Dado de Tiro Arcano e deve ser bem-sucedida numa salvaguarda de Força ou ficará Contida por 1 minuto ou até você usar esta opção novamente. O alvo, ou uma criatura a seu alcance, pode usar uma Ação para fazer um teste de Força (Atletismo) contra a CD de salvaguarda de Tiro Arcano; se for bem-sucedida, remove os espinhos e encerra a condição Contido no alvo.\n\n**Tiro Perfurante.** Você dá à sua munição uma qualidade etérea. Ao usar esta opção, você não faz jogada de ataque. Em vez disso, a munição dispara em uma Linha de 9 m de comprimento e 30 cm de largura, originada de você, e então desaparece. A Linha ignora cobertura, pois a munição atravessa objetos sólidos. Cada criatura na Linha faz uma salvaguarda de Destreza. Em falha, a criatura sofre o dano como se tivesse sido atingida, mais dano Perfurante extra igual a duas rolagens do Dado de Tiro Arcano. Em sucesso, sofre apenas metade desse dano.\n\n**Tiro Buscador.** Sua munição pode localizar um alvo. Ao usar esta opção, você não faz jogada de ataque. Em vez disso, escolha uma criatura que você tenha visto no último minuto. A munição voa em direção a ela, contornando cantos se necessário e ignorando Cobertura Parcial e Cobertura de Três Quartos. Se o alvo estiver dentro do alcance longo da sua arma, ele faz uma salvaguarda de Destreza. Em falha, sofre o dano como se tivesse sido atingido, mais dano Energético extra igual a duas rolagens do Dado de Tiro Arcano, e você descobre a localização atual do alvo. Em sucesso, sofre apenas metade do dano. Se o alvo estiver além do alcance longo da arma, a munição desaparece depois de percorrer a maior distância possível.\n\n**Tiro Sombrio.** Sua munição obscurece a visão do inimigo com sombras. A criatura atingida sofre dano Psíquico extra igual a uma rolagem do Dado de Tiro Arcano e deve ser bem-sucedida numa salvaguarda de Sabedoria ou ficará Cega até o fim do seu próximo turno.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.arqueiro-arcano.tiro-curvo",
+          "name": "Tiro Curvo",
+          "level": 7,
+          "text": "Você aprende a redirecionar um disparo errado para um novo alvo. Se fizer uma jogada de ataque à distância com uma arma que tenha a propriedade Munição e errar, pode usar uma Ação Bônus logo após o ataque errar para fazer o disparo ricochetear em direção a um novo alvo. O novo alvo deve ser uma criatura que você possa ver, dentro do alcance da arma e a até 18 m do alvo original do ataque. Faça uma jogada de ataque contra o novo alvo.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.arqueiro-arcano.municao-magica",
+          "name": "Munição Mágica",
+          "level": 7,
+          "text": "Você aprende a imbuir sua munição com propriedades mágicas. Como uma Ação Mágica, você pode imbuir um projétil não mágico com uma das propriedades a seguir e disparar contra uma superfície sólida que possa ver dentro do alcance da arma. Quando a munição atinge a superfície, seu efeito é ativado e a munição fica presa à superfície pela duração do efeito. Você pode remover a munição presa como uma Ação Mágica, encerrando o efeito antes. Quando o efeito termina, a munição é destruída.\n\nDepois de usar esta característica, você só pode usá-la de novo ao terminar um Descanso Curto ou Longo. Você também pode restaurar o uso desta característica gastando um uso de Segundo Fôlego (sem precisar de ação).\n\n**Munição Escurecedora.** Sombras mágicas preenchem uma Emanação de 4,5 m originada da munição por 1 minuto. Chamas não mágicas na Emanação são apagadas, e as criaturas dentro dela sofrem penalidade de −5 em testes de Sabedoria (Percepção) e na Percepção Passiva.\n\n**Munição Desbloqueadora.** Uma explosão de magia preenche uma Emanação de 4,5 m originada da munição. A munição também emite um estrondo audível a até 90 m de distância. Qualquer objeto na Emanação que esteja trancado por fechadura não mágica, preso ou barrado fica destrancado, desprendido ou desbarrado. Se o objeto tiver várias fechaduras, apenas uma delas é destrancada.\n\n**Munição de Cipó.** Um cipó de 36 m de comprimento cresce da munição. Você e outras criaturas podem então escalá-lo. O cipó murcha após 10 minutos.",
+          "grants": [
+            {"kind":"resource","def":{"id":"guerreiro.arqueiro-arcano.municao-magica","name":"Munição Mágica","max":"1","recovery":{"short":"all","long":"all"}}}
+          ],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.arqueiro-arcano.tiro-sempre-pronto",
+          "name": "Tiro Sempre Pronto",
+          "level": 10,
+          "text": "Ao rolar Iniciativa, você pode recuperar um uso gasto de Tiro Arcano.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.arqueiro-arcano.teletransporte-indomavel",
+          "name": "Teletransporte Indomável",
+          "level": 15,
+          "text": "Seu domínio mágico permite escapar de situações perigosas. Quando você usa sua característica Indomável e tem sucesso na salvaguarda, pode se teletransportar até 18 m para um espaço desocupado que possa ver.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.arqueiro-arcano.tiros-magistrais",
+          "name": "Tiros Magistrais",
+          "level": 18,
+          "text": "Você emprega agilidade na sua pontaria. Quando uma criatura que você pode ver erra um ataque contra você, pode usar uma Reação para se afastar do atacante em até metade do seu Deslocamento, sem provocar Ataques de Oportunidade. Depois, pode fazer uma jogada de ataque à distância contra o atacante como parte dessa Reação, se ele estiver dentro do alcance da arma.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "guerreiro.banneret",
+      "name": "Banneret",
+      "summary": "Um líder valoroso que reúne aliados e transforma uma milícia num bando de guerra feroz.",
+      "text": "Banneretes são paladinos da bravura e da liderança, que protegem os inocentes e reúnem companheiros de aventura em nome da justiça e da liberdade. Muitos são cavaleiros a serviço de Cormyr, das Marchas de Prata, de Damara, de Chessenta ou de outras terras de Faerûn, e vagam pelos reinos como cavaleiros andantes, levando a luta contra o mal para além das fronteiras do seu reino.\n\nUm Banneret confia no julgamento, na coragem e na fidelidade ao código de cavalaria. Sozinho, ele é um guerreiro habilidoso, mas, ao liderar um bando de aliados, pode transformar até uma milícia mal equipada numa companhia de guerra feroz.",
+      "features": [
+        {
+          "id": "guerreiro.banneret.embaixador-cavalheiresco",
+          "name": "Embaixador Cavalheiresco",
+          "level": 3,
+          "text": "Você sabe se portar com elegância, como um nobre embaixador.\n\n**Compreensão.** Você pode conjurar a magia Compreender Idiomas, mas apenas como ritual. Carisma é seu atributo de conjuração para ela.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.banneret.poliglota",
+          "name": "Poliglota",
+          "level": 3,
+          "text": "Você aprende um idioma das tabelas de idiomas do Livro do Jogador ou do capítulo 2 deste livro, à sua escolha. Quando terminar um Descanso Longo, você pode substituir um idioma aprendido por esta característica por outro idioma que tenha ouvido, visto sinalizado ou lido nas últimas 24 horas.",
+          "grants": [],
+          "choices": [
+            {"id":"guerreiro.banneret.poliglota","label":"Idioma adicional","count":"1","options":{"kind":"any_language"}}
+          ]
+        },
+        {
+          "id": "guerreiro.banneret.bem-articulado",
+          "name": "Bem Articulado",
+          "level": 3,
+          "text": "Você ganha proficiência em uma das perícias a seguir, à sua escolha: Intuição, Intimidação, Persuasão ou Atuação.",
+          "grants": [],
+          "choices": [
+            {"id":"guerreiro.banneret.bem-articulado","label":"Perícia (Bem Articulado)","count":"1","options":{"kind":"skills","skills":["intuicao","intimidacao","persuasao","atuacao"]}}
+          ]
+        },
+        {
+          "id": "guerreiro.banneret.grupo-de-recuperacao",
+          "name": "Grupo de Recuperação",
+          "level": 3,
+          "text": "Quando usar seu Segundo Fôlego para recuperar Pontos de Vida, você pode escolher aliados dentro de uma Emanação de 9 m originada de você, até um número de aliados igual ao seu modificador de Carisma (mínimo de um). Cada um desses aliados recupera Pontos de Vida igual a 1d4 mais o seu nível de Guerreiro.\n\nDepois de usar esta característica, você só pode usá-la novamente ao terminar um Descanso Curto ou Longo.",
+          "grants": [
+            {"kind":"resource","def":{"id":"guerreiro.banneret.grupo-de-recuperacao","name":"Grupo de Recuperação","max":"1","recovery":{"short":"all","long":"all"}}}
+          ],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.banneret.tatica-de-equipe",
+          "name": "Tática de Equipe",
+          "level": 7,
+          "text": "Quando usar Grupo de Recuperação, cada aliado escolhido tem Vantagem em testes de d20 até o início do seu próximo turno.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.banneret.surto-revigorante",
+          "name": "Surto Revigorante",
+          "level": 10,
+          "text": "Quando usar seu Surto de Ação, você pode escolher aliados dentro de uma Emanação de 9 m originada de você, até um número de aliados igual ao seu modificador de Carisma (mínimo de um). Cada um desses aliados pode usar imediatamente uma Reação para uma das opções a seguir.\n\n**Atacar.** O aliado faz um ataque com uma arma ou um Ataque Desarmado.\n\n**Mover-se.** O aliado se move até metade do seu Deslocamento sem provocar Ataques de Oportunidade.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.banneret.resiliencia-compartilhada",
+          "name": "Resiliência Compartilhada",
+          "level": 15,
+          "text": "Quando um aliado que você pode ver a até 18 m de você falha numa salvaguarda, você pode usar uma Reação para gastar um uso da sua característica Indomável. O aliado pode imediatamente rolar a salvaguarda novamente, somando seu nível de Guerreiro à nova rolagem; ele deve usar o novo resultado.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.banneret.comandante-inspirador",
+          "name": "Comandante Inspirador",
+          "level": 18,
+          "text": "**Reunião Fortalecida.** A área de efeito de Grupo de Recuperação e de Surto Revigorante passa a ser uma Emanação de 18 m.\n\n**Bravura Inabalável.** Você é imune às condições Enfeitiçado e Amedrontado.",
+          "grants": [
+            {"kind":"passive","effect":{"id":"guerreiro.banneret.comandante-inspirador","name":"Comandante Inspirador","changes":[{"target":"immune.cond.enfeiticado","op":"grant","value":"","when":null},{"target":"immune.cond.amedrontado","op":"grant","value":"","when":null}],"notes":"Reunião Fortalecida: a área de efeito de Grupo de Recuperação e de Surto Revigorante passa a ser uma Emanação de 18 m."}}
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "guerreiro.cavaleiro-do-pesar",
+      "name": "Cavaleiro do Pesar (Sorrow Knight)",
+      "summary": "Impregna os inimigos com o pesar e a miséria do Plano das Sombras, transformando a própria dor em arma.",
+      "text": "Cavaleiros do Pesar impregnam seus oponentes com luto e miséria vindos do plano sombrio chamado Plano das Sombras. Esses guerreiros aproveitam o desespero do próprio passado para criar uma conexão com os outros e para se proteger. A perda intensa de um cavaleiro do pesar, seja a de um amor, de uma fé ou de algo igualmente profundo, é a arma que ele empunha contra os inimigos e a motivação para garantir que ninguém sinta a mesma dor.",
+      "features": [
+        {
+          "id": "guerreiro.cavaleiro-do-pesar.abracar-a-escuridao",
+          "name": "Abraçar a Escuridão",
+          "level": 3,
+          "text": "Cavaleiros do Pesar usam a melancolia inerente ao Plano das Sombras, tenham ou não estado nesse lugar sombrio.\n\nRole um d6 ou escolha um resultado da tabela Conexão com as Sombras para definir o evento que forjou sua ligação com o Plano das Sombras.\n\n| 1d6 | O Desespero das Sombras reivindicou você depois de… |\n| --- | --- |\n| 1 | Você chegou tarde demais para salvar seu lar dos monstros que o destruíram. |\n| 2 | Você percebeu que um deus de alinhamento bom nunca pretende atender às suas preces. |\n| 3 | Você não foi forte o bastante para salvar o amor da sua vida de uma morte prematura. |\n| 4 | Uma sombra se abriu sob a sua cama quando você era criança. |\n| 5 | Você compreendeu que seus pais nunca voltariam para salvá-lo. |\n| 6 | Você caiu dentro de uma cova aberta. |",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.cavaleiro-do-pesar.golpes-de-desespero",
+          "name": "Golpes de Desespero",
+          "level": 3,
+          "text": "Cada cavaleiro do pesar carrega uma ferida emocional profunda, como uma cicatriz, pela qual canaliza o desespero contra seus inimigos. Essa miséria é alimentada por dados especiais chamados Dados de Golpe de Desespero.\n\n| Nível de Guerreiro | Tamanho do Dado | Quantidade |\n| --- | --- | --- |\n| 3 | d8 | 3 |\n| 10 | d10 | 4 |\n| 15 | d12 | 5 |\n\nUm Dado de Golpe de Desespero é gasto quando você o usa. Você recupera todos os Dados de Golpe de Desespero gastos ao terminar um Descanso Curto ou Longo.\n\nQuando acerta uma criatura com uma jogada de ataque usando uma arma, você pode gastar um Dado de Golpe de Desespero e rolá-lo. Você causa dano Psíquico extra igual ao resultado e pode também aplicar um dos efeitos a seguir. Você não pode gastar mais de um dado por ataque.\n\nSe um efeito de Golpe de Desespero exigir salvaguarda, a CD é igual a 8 + seu modificador de Sabedoria + seu bônus de proficiência.\n\n**Abandonado.** O alvo deve ser bem-sucedido numa salvaguarda de Inteligência ou ficará Surdo até o fim do seu próximo turno. Enquanto estiver Surdo, o alvo considera todas as criaturas que pode ver como inimigas até o fim do seu próximo turno.\n\n**Pavor.** O alvo tem Desvantagem na próxima salvaguarda que fizer antes do início do seu próximo turno.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.cavaleiro-do-pesar.olhar-solene",
+          "name": "Olhar Solene",
+          "level": 3,
+          "text": "Você enxerga através da escuridão ao seu redor e reconhece a escuridão nos outros.\n\n**Visão no Escuro.** Você ganha Visão no Escuro com alcance de 18 m. Se já tiver Visão no Escuro, o alcance dela aumenta em 18 m.",
+          "grants": [
+            {"kind":"sense","id":"visao-no-escuro","dm":180}
+          ],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.cavaleiro-do-pesar.inquisicao-empatica",
+          "name": "Inquisição Empática",
+          "level": 3,
+          "text": "Como uma Ação Mágica, você pode tentar vasculhar a mente de uma criatura que possa ver a até 9 m. O alvo deve ser bem-sucedido numa salvaguarda de Sabedoria (CD igual a 8 + seu modificador de Sabedoria + seu bônus de proficiência) ou você descobre uma emoção que domina a mente dele, como uma preocupação, um amor ou um ódio. Se o alvo puder ver você, ele sabe que você leu suas emoções.\n\nVocê pode usar esta característica um número de vezes igual ao seu modificador de Sabedoria (mínimo de uma vez). Você recupera todos os usos gastos ao terminar um Descanso Longo.",
+          "grants": [
+            {"kind":"resource","def":{"id":"guerreiro.cavaleiro-do-pesar.inquisicao-empatica","name":"Inquisição Empática","max":"max(1,@abl.sab.mod)","recovery":{"short":null,"long":"all"}}}
+          ],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.cavaleiro-do-pesar.aparicao-temivel",
+          "name": "Aparição Temível",
+          "level": 7,
+          "text": "Quando usar Deslocamento Tático, você pode se teletransportar para um espaço desocupado que possa ver a até 9 m de você, em vez de se mover.\n\nLogo após reaparecer, você pode assumir brevemente a aparência dos medos das criaturas, visível apenas para elas. Cada criatura à sua escolha numa Emanação de 3 m originada de você faz uma salvaguarda de Sabedoria (CD igual a 8 + seu modificador de Sabedoria + seu bônus de proficiência). Em falha, o alvo sofre dano Psíquico igual a uma rolagem do seu Dado de Golpe de Desespero e fica Amedrontado até o fim do seu próximo turno. Em sucesso, sofre apenas metade do dano.\n\nDepois de assumir essa aparência, você só pode fazê-lo de novo ao terminar um Descanso Curto ou Longo.",
+          "grants": [
+            {"kind":"resource","def":{"id":"guerreiro.cavaleiro-do-pesar.aparicao-temivel","name":"Aparição Temível","max":"1","recovery":{"short":"all","long":"all"}}}
+          ],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.cavaleiro-do-pesar.golpes-perturbadores",
+          "name": "Golpes Perturbadores",
+          "level": 10,
+          "text": "Você canaliza ainda mais o pathos das Sombras por meio das suas habilidades de combate. Os efeitos a seguir passam a fazer parte das suas opções de Golpe de Desespero.\n\n**Apático.** O alvo deve ser bem-sucedido numa salvaguarda de Sabedoria ou ficará Incapacitado até o início do seu próximo turno. Enquanto estiver Incapacitado dessa forma, o alvo só consegue responder com uma palavra quando alguém fala com ele.\n\n**Perdido.** O alvo faz uma salvaguarda de Carisma. Em falha, fica Cego e seu Deslocamento é reduzido a 0 até o fim do seu próximo turno. Em sucesso, seu Deslocamento é reduzido à metade até o fim do seu próximo turno.\n\n**Esgotado.** O alvo deve ser bem-sucedido numa salvaguarda de Constituição ou ganha 1 nível de Exaustão. Este efeito não pode elevar o nível de Exaustão do alvo acima de 2. Os níveis de Exaustão recebidos por este efeito são removidos ao fim do seu próximo turno.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.cavaleiro-do-pesar.constituicao-sombria",
+          "name": "Constituição Sombria",
+          "level": 15,
+          "text": "Você tem Resistência a dano Necrótico e Psíquico.\n\nAlém disso, quando sofre um efeito que reduz seu máximo de Pontos de Vida, você pode fazer uma salvaguarda de Constituição com CD 15. Em sucesso, seu máximo de Pontos de Vida não é reduzido. Cada vez que fizer essa salvaguarda depois da primeira, a CD aumenta em 5. Ao terminar um Descanso Curto ou Longo, a CD volta a 15.",
+          "grants": [
+            {"kind":"passive","effect":{"id":"guerreiro.cavaleiro-do-pesar.constituicao-sombria","name":"Constituição Sombria","changes":[{"target":"resist.necrotico","op":"grant","value":"","when":null},{"target":"resist.psiquico","op":"grant","value":"","when":null}],"notes":"Ao sofrer efeito que reduz o máximo de Pontos de Vida, faça salvaguarda de Constituição CD 15 (+5 a cada uso adicional até o descanso). Em sucesso, o máximo não é reduzido."}}
+          ],
+          "choices": []
+        },
+        {
+          "id": "guerreiro.cavaleiro-do-pesar.manto-de-luto",
+          "name": "Manto de Luto",
+          "level": 18,
+          "text": "Quando usa Surto de Ação, você se sintoniza com as Sombras por 1 minuto ou até ficar Incapacitado. Durante essa duração, você ganha os benefícios a seguir.\n\n**Forma de Sombra.** Quando é atingido por uma jogada de ataque, você pode usar uma Reação para se tornar momentaneamente insubstancial e reduzir a zero o dano total desse ataque contra você.\n\n**Resolução Inabalável.** Você é imune às condições Enfeitiçado e Amedrontado. Se estiver Enfeitiçado ou Amedrontado quando ativar o Manto de Luto, essa condição termina em você.",
+          "grants": [],
+          "choices": []
+        }
+      ]
     }
   ],
   "options": [

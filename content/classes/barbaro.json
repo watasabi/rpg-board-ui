@@ -770,6 +770,88 @@
           "choices": []
         }
       ]
+    },
+    {
+      "id": "barbaro.trilha-dos-elementos",
+      "name": "Trilha dos Elementos",
+      "summary": "Canaliza a Fúria em tempestades de chamas, gelo e relâmpagos, usando forças elementares como magia.",
+      "text": "Bárbaros que seguem a Trilha dos Elementos aprendem a canalizar sua Fúria numa tempestade de chamas, gelo e relâmpagos. Enquanto estão em Fúria, esses bárbaros recorrem às forças elementares da natureza para criar efeitos mágicos poderosos.",
+      "features": [
+        {
+          "id": "barbaro.trilha-dos-elementos.elementos-em-furia",
+          "name": "Elementos em Fúria",
+          "level": 3,
+          "text": "Sempre que ativar sua Fúria, você pode escolher uma das opções de Elementos em Fúria como parte dessa Ação Bônus. Enquanto sua Fúria estiver ativa, você pode usar uma Ação Bônus para usar a opção novamente ou uma opção diferente.\n\nSe uma opção de Elementos em Fúria exigir salvaguarda, a CD é igual a 8 + seu modificador de Constituição + seu bônus de proficiência.\n\n**Fúria Gélida.** Ao ativar esta opção, role uma quantidade de d8 igual ao seu bônus de Dano da Fúria e some os resultados. Você arremessa gelo congelante em uma criatura a até 9 m de você. Faça um ataque de magia corpo a corpo (se o alvo estiver a 1,5 m) ou à distância, usando Constituição como atributo de conjuração. Se acertar, o ataque causa dano Gélido igual ao total rolado e, na próxima vez que o alvo sofrer dano Ígneo antes do fim do seu próximo turno, ele sofre 1d10 de dano Ígneo extra.\n\n**Explosão de Lava.** Ao ativar esta opção, role uma quantidade de d4 igual ao seu bônus de Dano da Fúria e some os resultados. Você arremessa lava derretida em uma criatura que possa ver a até 9 m. O alvo faz uma salvaguarda de Destreza. Em falha, sofre dano Ígneo igual ao total rolado e, na próxima vez que sofrer dano Elétrico até o fim do seu próximo turno, sofre 1d8 de dano Elétrico extra. Em sucesso, sofre apenas metade do dano.\n\n**Raio.** Ao ativar esta opção, role uma quantidade de d6 igual ao seu bônus de Dano da Fúria e some os resultados. Você pode então arremessar um raio em outra criatura que possa ver a até 9 m. O alvo faz uma salvaguarda de Destreza. Em falha, sofre dano Elétrico igual ao total rolado e, na próxima vez que sofrer dano Gélido até o fim do seu próximo turno, sofre 1d6 de dano Gélido extra. Em sucesso, sofre apenas metade do dano.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "barbaro.trilha-dos-elementos.eco-dos-elementos",
+          "name": "Eco dos Elementos",
+          "level": 6,
+          "text": "Você se conecta com a tranquilidade dos elementos. Você conhece o truque Elementalismo. Além disso, pode gastar um uso de Fúria para conjurar Luz do Dia, Caminhar sobre a Água ou Muro de Vento. Sabedoria é seu atributo de conjuração para essas magias.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "barbaro.trilha-dos-elementos.vinculo-primordial",
+          "name": "Vínculo Primordial",
+          "level": 10,
+          "text": "Enquanto sua Fúria estiver ativa, você tem Resistência a dano Gélido, Ígneo e Elétrico.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "barbaro.trilha-dos-elementos.sobrecarga-elemental",
+          "name": "Sobrecarga Elemental",
+          "level": 14,
+          "text": "O poder da tempestade que você canaliza cresce e golpeia seus inimigos com mais força. Suas opções de Elementos em Fúria ganham os efeitos a seguir.\n\n**Fúria Gélida.** Tendo ou não acertado o alvo com esta opção, o alvo subtrai metade do total rolado (arredondado para baixo) do próximo dano que causar antes do início do seu próximo turno.\n\n**Explosão de Lava.** Tendo ou não o alvo falhado na salvaguarda contra esta opção, o alvo e cada inimigo a até 3 m dele começam a queimar.\n\n**Raio.** Tendo ou não o alvo falhado na salvaguarda contra esta opção, um raio salta do alvo para outro alvo à sua escolha que você possa ver a até 9 m do primeiro. O novo alvo faz uma salvaguarda de Destreza, sofrendo dano Elétrico igual ao total rolado em falha ou metade em sucesso.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "barbaro.trilha-do-guardiao-espiritual",
+      "name": "Trilha do Guardião Espiritual",
+      "summary": "Invoca espíritos guardiões que protegem aliados e ampliam seus golpes durante a Fúria.",
+      "text": "Bárbaros que seguem a Trilha do Guardião Espiritual invocam espíritos, sejam espíritos selvagens da natureza, de ancestrais falecidos ou de poder elemental puro, para orientá-los e protegê-los. Quando entram em Fúria, eles entram em contato com o reino dos espíritos e pedem ajuda para o combate.",
+      "features": [
+        {
+          "id": "barbaro.trilha-do-guardiao-espiritual.protetores-espirituais",
+          "name": "Protetores Espirituais",
+          "level": 3,
+          "text": "Sua Fúria convoca guerreiros espectrais em seu auxílio. Enquanto sua Fúria estiver ativa, quando você acertar uma criatura com uma arma ou com um Ataque Desarmado, essa criatura se torna alvo dos espíritos, que causam um dos efeitos a seguir à sua escolha.\n\n**Distrair.** Até o início do seu próximo turno, o alvo tem Desvantagem em jogadas de ataque contra alvos que não sejam você ou outro Bárbaro que tenha esta característica.\n\n**Atrapalhar.** Você pode ativar a propriedade de maestria Lentidão além de outra propriedade de maestria que esteja usando com aquela arma.\n\n**Golpear.** O alvo sofre 1d4 de dano extra, que pode ser Gélido, Ígneo ou Elétrico (à sua escolha).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "barbaro.trilha-do-guardiao-espiritual.escudo-espiritual",
+          "name": "Escudo Espiritual",
+          "level": 6,
+          "text": "Seus espíritos guardiões podem oferecer proteção sobrenatural àqueles que você defende. Enquanto sua Fúria estiver ativa, quando outra criatura que você possa ver a até 9 m de você sofrer dano, você pode usar uma Reação para reduzir esse dano. Para determinar a redução, role uma quantidade de d6 igual ao seu bônus de Dano da Fúria e some os resultados.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "barbaro.trilha-do-guardiao-espiritual.consultar-os-espiritos",
+          "name": "Consultar os Espíritos",
+          "level": 10,
+          "text": "Você ganha a capacidade de consultar seus espíritos guardiões. Ao fazer isso, conjura Augúrio ou Clarividência sem gastar espaço de magia e sem precisar de componentes materiais. Em vez de criar um sensor esférico, o uso de Clarividência invoca invisivelmente um dos seus espíritos guardiões até o local escolhido. Sabedoria é seu atributo de conjuração para essas magias.\n\nDepois de conjurar uma dessas magias dessa forma, você só pode usar esta característica novamente ao terminar um Descanso Curto ou Longo.",
+          "grants": [
+            {"kind":"resource","def":{"id":"barbaro.trilha-do-guardiao-espiritual.consultar-os-espiritos","name":"Consultar os Espíritos","max":"1","recovery":{"short":"all","long":"all"}}}
+          ],
+          "choices": []
+        },
+        {
+          "id": "barbaro.trilha-do-guardiao-espiritual.furia-dos-espiritos",
+          "name": "Fúria dos Espíritos",
+          "level": 14,
+          "text": "Seus espíritos aceleram seus ataques. Quando você faz uma jogada de ataque com uma arma Corpo a Corpo como parte da ação Atacar e rola 18 a 20 no d20, pode fazer uma jogada de ataque adicional com a mesma arma como parte dessa ação. Depois de usar esta característica, só pode fazê-lo de novo a partir do início do seu próximo turno.",
+          "grants": [],
+          "choices": []
+        }
+      ]
     }
   ],
   "options": [],

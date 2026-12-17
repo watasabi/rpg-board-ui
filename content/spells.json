@@ -4893,6 +4893,52 @@
     "page": 267
   },
   {
+    "id": "definhar",
+    "name": "Definhar",
+    "level": 4,
+    "school": "Necromancia",
+    "classes": [
+      "bruxo",
+      "druida",
+      "feiticeiro",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "9 metros",
+      "dm": 90
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você drena a umidade vital de uma criatura que você possa ver a até 9 metros de você. A criatura deve ser bem-sucedida em uma salvaguarda de Constituição ou sofrerá 8d8 de dano Necrótico; se for bem-sucedida, sofre metade do dano. Uma criatura do tipo Planta falha automaticamente nessa salvaguarda. Como alternativa, você pode escolher uma planta não mágica que não seja uma criatura, como uma árvore ou um arbusto. Nesse caso, ela murcha e morre, sem nenhum teste.",
+    "higher_levels": "Quando você usa um Espaço de Magia de círculo superior ao 4º, o dano aumenta em 1d8 para cada círculo acima do 4º.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "con",
+    "damage": {
+      "dice": "8d8",
+      "dtype": "necrotico",
+      "per_slot": "1d8",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "desejo",
     "name": "Desejo",
     "level": 9,
@@ -6371,6 +6417,49 @@
       "dice": "3d8",
       "dtype": "igneo",
       "per_slot": "1d8",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
+    "id": "erupcao-do-vazio",
+    "name": "Erupção do Vazio",
+    "level": 5,
+    "school": "Necromancia",
+    "classes": [
+      "clerigo"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "36 metros",
+      "dm": 360
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 1 minuto",
+      "concentration": true,
+      "rounds": 10
+    },
+    "text": "Energia sombria do Vazio irrompe em uma Esfera de 6 metros de raio centrada em um ponto que você possa ver a até 36 metros de você. Cada criatura na Esfera deve ser bem-sucedida em uma salvaguarda de Constituição ou sofrerá 5d6 de dano Necrótico; se for bem-sucedida, sofre metade do dano. Pela duração, você assume uma forma do Vazio. Como Ação Bônus, no seu turno, você pode arremessar um raio do Vazio em uma criatura a até 18 metros de você, com um ataque de magia à distância; se acertar, o alvo sofre dano Necrótico igual a 2d6 + seu modificador de atributo de conjuração. Enquanto estiver em Penumbra ou Escuridão, você fica sob a condição Invisível.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "con",
+    "damage": {
+      "dice": "5d6",
+      "dtype": "necrotico",
+      "per_slot": null,
       "cantrip_scaling": false
     },
     "heal": null,
@@ -8508,6 +8597,50 @@
     "page": 0
   },
   {
+    "id": "golpe-iracundo",
+    "name": "Golpe Iracundo",
+    "level": 1,
+    "school": "Necromancia",
+    "classes": [
+      "paladino",
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus, usada imediatamente após acertar uma criatura com arma Corpo a Corpo ou Ataque Desarmado",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "1 minuto",
+      "concentration": false,
+      "rounds": 10
+    },
+    "text": "O alvo sofre 1d6 de dano Necrótico extra do ataque e deve ser bem-sucedido em uma salvaguarda de Sabedoria ou fica com a condição Amedrontado até a magia terminar. No fim de cada um dos turnos do alvo Amedrontado, ele repete a salvaguarda, encerrando a magia em si mesmo em caso de sucesso.",
+    "higher_levels": "O dano aumenta em 1d6 para cada círculo de espaço de magia acima de 1.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "sab",
+    "damage": {
+      "dice": "1d6",
+      "dtype": "necrotico",
+      "per_slot": "1d6",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "golpe-runico",
     "name": "Golpe Rúnico",
     "level": 1,
@@ -8597,6 +8730,49 @@
     "page": 0
   },
   {
+    "id": "golpe-trovejante",
+    "name": "Golpe Trovejante",
+    "level": 1,
+    "school": "Evocação",
+    "classes": [
+      "paladino"
+    ],
+    "casting_time": {
+      "text": "Ação Bônus, que você usa imediatamente após acertar um alvo com uma arma Corpo a Corpo ou um Ataque Desarmado",
+      "kind": "bonus",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Seu golpe ressoa com trovão audível a até 90 metros de você, e o alvo sofre 2d6 de dano Trovejante adicional do ataque. Além disso, se o alvo for uma criatura, ela deve obter sucesso em uma salvaguarda de Força ou será empurrada 3 metros para longe de você e ficará Caída.",
+    "higher_levels": "O dano aumenta em 1d6 para cada círculo de espaço de magia acima de 1.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": {
+      "dice": "2d6",
+      "dtype": "trovejante",
+      "per_slot": "1d6",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "graxa",
     "name": "Graxa",
     "level": 1,
@@ -8638,6 +8814,49 @@
     "heal": null,
     "effect": null,
     "page": 287
+  },
+  {
+    "id": "guardiao-da-fe",
+    "name": "Guardião da Fé",
+    "level": 4,
+    "school": "Conjuração",
+    "classes": [
+      "clerigo"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "9 metros",
+      "dm": 90
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "8 horas",
+      "concentration": false,
+      "rounds": 4800
+    },
+    "text": "Um Guardião Espectral Grande aparece em um espaço desocupado que você possa ver a até 9 metros de você. O Guardião ocupa esse espaço, é invulnerável e tem uma forma adequada ao seu deus ou panteão. Uma criatura inimiga que se mova a até 3 metros do Guardião pela primeira vez em um turno, ou que comece o turno nesse alcance, deve ser bem-sucedida em uma salvaguarda de Destreza ou sofrerá 20 de dano Radiante; se for bem-sucedida, sofre metade do dano. O Guardião desaparece depois de causar 60 de dano no total.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "des",
+    "damage": {
+      "dice": "20",
+      "dtype": "radiante",
+      "per_slot": null,
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
   },
   {
     "id": "guardioes-espirituais",
@@ -8736,6 +8955,49 @@
       "notes": null
     },
     "page": 287
+  },
+  {
+    "id": "horror-psiquico",
+    "name": "Horror Psíquico",
+    "level": 4,
+    "school": "Encantamento",
+    "classes": [
+      "clerigo"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "9 metros",
+      "dm": 90
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Uma criatura a até 9 metros de você é dominada por visões mentais do Vazio e deve ser bem-sucedida em uma salvaguarda de Sabedoria. Se falhar, sofre 2d10 de dano Psíquico e fica Amedrontada por 1 minuto. Enquanto estiver Amedrontada por esta magia, a criatura também fica Atordoada até o fim do seu próximo turno. No fim de cada um dos turnos da criatura, ela repete a salvaguarda, encerrando o efeito de Amedrontada em caso de sucesso. Se for bem-sucedida na salvaguarda inicial, sofre apenas metade do dano e não fica Amedrontada.",
+    "higher_levels": "Quando você usa um Espaço de Magia de círculo superior ao 4º, o dano aumenta em 1d10 para cada círculo acima do 4º.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "sab",
+    "damage": {
+      "dice": "2d10",
+      "dtype": "psiquico",
+      "per_slot": "1d10",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
   },
   {
     "id": "identificar",
@@ -8867,6 +9129,47 @@
     "heal": null,
     "effect": null,
     "page": 288
+  },
+  {
+    "id": "imagem-espelhada",
+    "name": "Imagem Espelhada",
+    "level": 2,
+    "school": "Ilusão",
+    "classes": [
+      "bardo",
+      "bruxo",
+      "feiticeiro",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "1 minuto",
+      "concentration": false,
+      "rounds": 10
+    },
+    "text": "Três duplicatas ilusórias de você aparecem no seu espaço. Enquanto a magia durar, as duplicatas se movem com você e imitam suas ações, mudando de posição para que seja impossível rastrear qual imagem é a real. Sempre que uma criatura acertar você com uma jogada de ataque durante a duração da magia, role um d6 para cada duplicata restante. Se algum dos d6 rolar 3 ou mais, uma das duplicatas é atingida em vez de você, e a duplicata é destruída. As duplicatas ignoram todos os outros danos e efeitos. A magia termina quando as três duplicatas forem destruídas. Uma criatura não é afetada por esta magia se tiver a condição Cego, Visão Cega ou Visão Verdadeira.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
   },
   {
     "id": "imagem-maior",
@@ -9891,6 +10194,50 @@
     "heal": null,
     "effect": null,
     "page": 296
+  },
+  {
+    "id": "invocar-pragas",
+    "name": "Invocar Pragas",
+    "level": 4,
+    "school": "Invocação",
+    "classes": [
+      "druida",
+      "guardiao"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": null
+    },
+    "duration": {
+      "text": "Concentração, até 10 minutos",
+      "concentration": true,
+      "rounds": 100
+    },
+    "text": "Você invoca espíritos inquietos na forma de um enxame grande de pragas urbanas (insetos, roedores ou morcegos, à sua escolha) em um espaço desocupado que possa ver, a até 18 metros de você. O enxame ocupa o espaço e oferece Cobertura Parcial a criaturas que estejam a até 1,5 metro dele. Em seu turno, você pode mover o enxame até 4,5 metros para um espaço desocupado que possa ver. Sempre que uma criatura visível entra no espaço do enxame ou começa o turno a até 1,5 metro dele, você pode forçá-la a fazer uma salvaguarda de Destreza. Em falha, a criatura sofre 3d10 de dano Perfurante e fica Envenenada até o início do seu próximo turno; em sucesso, sofre metade do dano, sem a condição. Cada criatura só pode sofrer este efeito uma vez por turno.",
+    "higher_levels": "O dano aumenta em 1d10 para cada círculo de espaço de magia acima de 4.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "des",
+    "damage": {
+      "dice": "3d10",
+      "dtype": "perfurante",
+      "per_slot": "1d10",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
   },
   {
     "id": "invocar-saraivada",
@@ -12161,6 +12508,50 @@
     "page": 310
   },
   {
+    "id": "nao-deteccao",
+    "name": "Não Detecção",
+    "level": 3,
+    "school": "Abjuração",
+    "classes": [
+      "bardo",
+      "guardiao",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Toque",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "pó de diamante no valor de 25 PO ou mais, que a magia consome",
+        "cost_pc": 2500,
+        "consumed": true
+      }
+    },
+    "duration": {
+      "text": "8 horas",
+      "concentration": false,
+      "rounds": 4800
+    },
+    "text": "Pelo tempo de duração, você oculta de magias de Adivinhação um alvo que você toque. O alvo pode ser uma criatura voluntária, ou um lugar ou objeto que não tenha mais de 3 metros em nenhuma dimensão. O alvo não pode ser alvo de nenhuma magia de Adivinhação nem ser percebido por sensores mágicos de vidência.",
+    "higher_levels": null,
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "nevasca",
     "name": "Nevasca",
     "level": 3,
@@ -12645,6 +13036,51 @@
     "page": 312
   },
   {
+    "id": "oracao-de-reparacao",
+    "name": "Oração de Reparação",
+    "level": 3,
+    "school": "Abjuração",
+    "classes": [
+      "clerigo"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": {
+        "text": "uma pitada de prata em pó",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "1 minuto",
+      "concentration": false,
+      "rounds": 10
+    },
+    "text": "Você coloca uma proteção sagrada em uma criatura voluntária a até 18 metros. Na próxima vez que o alvo sofrer dano, a proteção é ativada e a criatura recupera PV igual a 1d8 + seu modificador de atributo de conjuração. Em seguida, a proteção passa para outro aliado a até 9 metros do alvo original, com o mesmo efeito. Se não houver aliado nesse alcance, a magia termina. A magia também termina depois de curar cinco vezes.",
+    "higher_levels": "Quando você usa um Espaço de Magia de círculo superior ao 3º, a magia cura uma vez a mais para cada círculo acima do 3º.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": {
+      "dice": "1d8",
+      "per_slot": null
+    },
+    "effect": null,
+    "page": 0
+  },
+  {
     "id": "orbe-cromatico",
     "name": "Orbe Cromático",
     "level": 1,
@@ -13117,6 +13553,49 @@
     "heal": null,
     "effect": null,
     "page": 314
+  },
+  {
+    "id": "palavra-de-sombra-dor",
+    "name": "Palavra de Sombra: Dor",
+    "level": 1,
+    "school": "Necromancia",
+    "classes": [
+      "clerigo"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "18 metros",
+      "dm": 180
+    },
+    "components": {
+      "v": true,
+      "s": false,
+      "m": null
+    },
+    "duration": {
+      "text": "1 minuto",
+      "concentration": false,
+      "rounds": 10
+    },
+    "text": "Ao pronunciar uma palavra de poder do Vazio, você causa dor agonizante em uma criatura a até 18 metros. O alvo deve ser bem-sucedido em uma salvaguarda de Sabedoria. Se falhar, sofre 1d10 de dano Psíquico, somado ao seu modificador de atributo de conjuração, e fica Amaldiçoado pela duração. Se for bem-sucedido, sofre apenas metade do dano. Enquanto estiver Amaldiçoado, o alvo sofre 1d10 de dano Psíquico no início de cada um dos seus turnos e repete a salvaguarda de Sabedoria no fim de cada um dos seus turnos, encerrando a maldição em caso de sucesso.",
+    "higher_levels": "Quando você usa um Espaço de Magia de círculo superior ao 1º, o dano inicial aumenta em 1d10 para cada círculo acima do 1º.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": "sab",
+    "damage": {
+      "dice": "1d10",
+      "dtype": "psiquico",
+      "per_slot": "1d10",
+      "cantrip_scaling": false
+    },
+    "heal": null,
+    "effect": null,
+    "page": 0
   },
   {
     "id": "palavra-sagrada",
@@ -18528,6 +19007,49 @@
     "heal": null,
     "effect": null,
     "page": 341
+  },
+  {
+    "id": "vida-falsa",
+    "name": "Vida Falsa",
+    "level": 1,
+    "school": "Necromancia",
+    "classes": [
+      "feiticeiro",
+      "mago"
+    ],
+    "casting_time": {
+      "text": "Ação",
+      "kind": "action",
+      "amount": 0
+    },
+    "ritual": false,
+    "range": {
+      "text": "Pessoal",
+      "dm": null
+    },
+    "components": {
+      "v": true,
+      "s": true,
+      "m": {
+        "text": "uma gota de álcool",
+        "cost_pc": null,
+        "consumed": false
+      }
+    },
+    "duration": {
+      "text": "Instantânea",
+      "concentration": false,
+      "rounds": null
+    },
+    "text": "Você ganha 2d4 + 4 Pontos de Vida temporários.",
+    "higher_levels": "Quando você usa um Espaço de Magia de círculo superior ao 1º, você ganha 5 Pontos de Vida temporários adicionais para cada círculo acima do 1º.",
+    "cantrip_upgrade": null,
+    "attack": null,
+    "save": null,
+    "damage": null,
+    "heal": null,
+    "effect": null,
+    "page": 0
   },
   {
     "id": "videncia",

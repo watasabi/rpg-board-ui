@@ -1,0 +1,1690 @@
+{
+  "id": "artificeiro",
+  "name": "Artífice",
+  "hit_die": 8,
+  "hp_fixed": 5,
+  "primary": {
+    "all_of": [
+      "int"
+    ]
+  },
+  "saves": [
+    "con",
+    "int"
+  ],
+  "skill_choice": {
+    "id": "artificeiro.pericias",
+    "label": "Perícias",
+    "count": "2",
+    "options": {
+      "kind": "skills",
+      "skills": [
+        "arcanismo",
+        "historia",
+        "investigacao",
+        "medicina",
+        "natureza",
+        "percepcao",
+        "prestidigitacao"
+      ]
+    }
+  },
+  "weapon_profs": [
+    {
+      "kind": "weapon_prof",
+      "id": "simples"
+    }
+  ],
+  "armor_profs": [
+    {
+      "kind": "armor_prof",
+      "id": "leve"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "media"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "escudo"
+    }
+  ],
+  "tool_grants": [
+    {
+      "kind": "tool_prof",
+      "id": "ferramentas-de-ladrao"
+    },
+    {
+      "kind": "tool_prof",
+      "id": "ferramentas-de-funileiro"
+    }
+  ],
+  "tool_choices": [
+    {
+      "id": "artificeiro.ferramenta-de-artesao",
+      "label": "Ferramenta de Artesão",
+      "count": "1",
+      "options": {
+        "kind": "tools",
+        "ids": [
+          "ferramentas-de-carpinteiro",
+          "ferramentas-de-cartografo",
+          "ferramentas-de-coureiro",
+          "ferramentas-de-entalhador",
+          "ferramentas-de-ferreiro",
+          "ferramentas-de-funileiro",
+          "ferramentas-de-joalheiro",
+          "ferramentas-de-oleiro",
+          "ferramentas-de-pedreiro",
+          "ferramentas-de-sapateiro",
+          "ferramentas-de-tecelao",
+          "ferramentas-de-vidreiro",
+          "suprimentos-de-alquimista",
+          "suprimentos-de-caligrafo",
+          "suprimentos-de-cervejeiro",
+          "suprimentos-de-pintor",
+          "utensilios-de-cozinheiro"
+        ]
+      }
+    }
+  ],
+  "starting_equipment": {
+    "a": [
+      {
+        "item_id": "couro-batido",
+        "qty": 1
+      },
+      {
+        "item_id": "adaga",
+        "qty": 1
+      },
+      {
+        "item_id": "ferramentas-de-ladrao",
+        "qty": 1
+      },
+      {
+        "item_id": "ferramentas-de-funileiro",
+        "qty": 1
+      },
+      {
+        "item_id": "kit-de-explorador-de-masmorras",
+        "qty": 1
+      }
+    ],
+    "a_gold_pc": 1600,
+    "b_gold_pc": 15000
+  },
+  "multiclass_grants": [
+    {
+      "kind": "tool_prof",
+      "id": "ferramentas-de-funileiro"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "leve"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "media"
+    },
+    {
+      "kind": "armor_prof",
+      "id": "escudo"
+    }
+  ],
+  "progression": [
+    {
+      "key": "plans-known",
+      "label": "Planos Conhecidos",
+      "kind": "int",
+      "values": [
+        "—",
+        "4",
+        "4",
+        "4",
+        "4",
+        "5",
+        "5",
+        "5",
+        "5",
+        "6",
+        "6",
+        "6",
+        "6",
+        "7",
+        "7",
+        "7",
+        "7",
+        "8",
+        "8",
+        "8"
+      ]
+    },
+    {
+      "key": "itens-magicos",
+      "label": "Itens Mágicos",
+      "kind": "int",
+      "values": [
+        "—",
+        "2",
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "5",
+        "5",
+        "5",
+        "5",
+        "6",
+        "6",
+        "6"
+      ]
+    },
+    {
+      "key": "truques",
+      "label": "Truques",
+      "kind": "int",
+      "values": [
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ]
+    },
+    {
+      "key": "preparadas",
+      "label": "Magias Preparadas",
+      "kind": "int",
+      "values": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "6",
+        "7",
+        "7",
+        "9",
+        "9",
+        "10",
+        "10",
+        "11",
+        "11",
+        "12",
+        "12",
+        "14",
+        "14",
+        "15",
+        "15"
+      ]
+    },
+    {
+      "key": "slot-1",
+      "label": "1º Círculo",
+      "kind": "int",
+      "values": [
+        "2",
+        "2",
+        "3",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4",
+        "4"
+      ]
+    },
+    {
+      "key": "slot-2",
+      "label": "2º Círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-3",
+      "label": "3º Círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-4",
+      "label": "4º Círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "2",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "key": "slot-5",
+      "label": "5º Círculo",
+      "kind": "int",
+      "values": [
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "—",
+        "1",
+        "1",
+        "2",
+        "2"
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "artificeiro.conjuracao",
+      "name": "Conjuração",
+      "level": 1,
+      "text": "Você aprendeu a canalizar energia mágica por meio de objetos. As regras gerais de conjuração estão no Livro do Jogador. Esta característica detalha como elas se aplicam às magias de Artífice, que aparecem na Lista de Magias do Artífice.\n\n**Ferramentas Necessárias.** Você produz suas magias de Artífice por meio de ferramentas. Pode usar Ferramentas de Ladrão, Ferramentas de Funileiro ou outro tipo de Ferramentas de Artesão com as quais tenha proficiência como Foco de Conjuração. Para conjurar uma magia de Artífice, é preciso ter um desses focos em mãos (isto é, a magia tem componente M).\n\n**Truques.** Você conhece dois truques de Artífice à sua escolha. Respingo Ácido e Prestidigitação são recomendados. Sempre que completar um Descanso Longo, pode substituir um dos truques desta característica por outro truque de Artífice à sua escolha. Ao atingir os níveis 10 e 14 de Artífice, aprende mais um truque de Artífice à sua escolha, conforme a coluna Truques da tabela de características.\n\n**Espaços de Magia.** A tabela de características do Artífice mostra quantos espaços de magia você tem para conjurar magias de 1º círculo ou superior. Você recupera todos os espaços gastos ao completar um Descanso Longo.\n\n**Magias Preparadas de 1º Círculo ou Superior.** Você prepara a lista de magias de 1º círculo ou superior disponíveis para conjurar com esta característica. No início, escolha duas magias de Artífice de 1º círculo. Curar Ferimentos e Graxa são recomendadas. O número de magias na lista aumenta conforme você ganha níveis de Artífice, conforme a coluna Magias Preparadas da tabela. Sempre que esse número aumentar, escolha magias adicionais de Artífice até igualar o número da tabela. As magias escolhidas devem ser de um círculo para o qual você tenha espaços de magia. Por exemplo, se você é um Artífice de nível 5, sua lista pode conter seis magias de Artífice de 1º e 2º círculos em qualquer combinação.\n\nSe outra característica de Artífice concede magias que você sempre tem preparadas, elas não contam no limite de magias preparadas desta característica, mas, de resto, contam como magias de Artífice para você.\n\n**Alterando as Magias Preparadas.** Sempre que completar um Descanso Longo, pode alterar sua lista de magias preparadas, trocando qualquer magia por outra magia de Artífice para a qual tenha espaços de magia.\n\n**Atributo de Conjuração.** Inteligência é o seu atributo de conjuração para as magias de Artífice.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "artificeiro.magia-de-funileiro",
+      "name": "Magia de Funileiro",
+      "level": 1,
+      "text": "Você conhece o truque Reparar.\n\nCom Ferramentas de Funileiro em mãos, você pode usar uma Ação de Magia para criar um item em um espaço desocupado a até 1,5 metro de você, escolhendo o item na lista a seguir. A descrição do item está no Livro do Jogador. O item dura até você completar um Descanso Longo, quando desaparece.\n\nLista de itens: Rolamentos, Basquete, Saco de Dormir, Sino, Cobertor, Polia e Cordame, Garrafa de Vidro, Balde, Espinhos Armadilhas (Calthrops), Candeia Magica... Consulte o Livro do Jogador para a lista completa: Rolamentos de Esferas, Cesto, Saco de Dormir, Sino, Cobertor, Polia com Cordas, Garrafa de Vidro, Balde, Espinhos de Ferro, Armadilha de Caça, Frasco, Gancho de Escalada, Corda, Lanterna, Pote de Óleo, Papel, Pergaminho, Pergaminho, Bolsa, Cordão, Tocha, Vara, Algemas, Redes, Sacola, Pá, Caixa de Fósforos, Tubo de Vidro, Cuia, Vela e Vara.\n\nVocê pode usar esta característica um número de vezes igual ao seu modificador de Inteligência (mínimo de uma vez), e recupera todos os usos gastos ao completar um Descanso Longo.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "artificeiro.magia-de-funileiro",
+            "name": "Magia de Funileiro",
+            "max": "max(1,@abl.int.mod)",
+            "recovery": {
+              "short": null,
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "artificeiro.replicar-item-magico",
+      "name": "Replicar Item Mágico",
+      "level": 2,
+      "text": "Você aprendeu planos arcanos que usa para fabricar itens mágicos.\n\n**Planos Conhecidos.** Ao ganhar esta característica, escolha quatro planos da tabela Planos de Itens Mágicos (Artífice de Nível 2+). Bolsa Mágica de Armazenamento (Bolsa de Contenção), Gorro de Respiração Aquática, Pedras de Envio e Varinha do Mago de Guerra são recomendados. Sempre que ganhar um nível de Artífice, pode substituir um dos planos conhecidos por um novo plano para o qual você se qualifique. Você aprende outro plano à sua escolha nos níveis indicados na coluna Planos Conhecidos da tabela. Ao escolher um plano, você o escolhe de qualquer tabela de Planos de Itens Mágicos para a qual se qualifique, com base no seu nível de Artífice.\n\n**Criando um Item.** Ao completar um Descanso Longo, se tiver Ferramentas de Funileiro em mãos, pode criar um ou dois itens mágicos diferentes. Cada item se baseia em um dos planos que você conhece para esta característica. Se o item criado exigir Sintonia, você pode se sintonizar a ele no instante em que o criar. Se decidir se sintonizar depois, deve fazê-lo pelo processo normal de Sintonia. Ao atingir os níveis indicados na coluna Itens Mágicos da tabela, o número de itens que você pode criar ao final de um Descanso Longo aumenta. Cada item criado deve se basear em um plano diferente que você conheça. Você não pode ter mais itens mágicos desta característica do que o número indicado na coluna Itens Mágicos para o seu nível. Se tentar exceder esse máximo, o item mais antigo desaparece e o novo item surge em seu lugar.\n\n**Duração.** Um item mágico criado por esta característica funciona como o item mágico normal, exceto que sua magia não é permanente: ao morrer, o item desaparece após 1d4 dias. Se você substituir um plano conhecido por um novo plano, qualquer item criado com o plano substituído desaparece imediatamente. Se um item criado por esta característica for um recipiente, como a Bolsa Mágica, e desaparecer, seu conteúdo surge inofensivamente em torno do espaço que ocupava.\n\n**Foco de Conjuração.** Você pode usar qualquer Varinha ou Arma criada por esta característica como Foco de Conjuração em lugar de um conjunto de Ferramentas de Artesão.\n\n**Planos de Itens Mágicos (Artífice de Nível 2+).** Alvo de Pesca Mágica (Pó de Alquimia não se aplica), Bolsa Mágica de Armazenamento, Gorro de Respiração Aquática, Itens Comuns não Poções, Pergaminhos ou Amaldiçoados (cada opção pode ser aprendida várias vezes, escolhendo um item diferente cada vez), Óculos da Noite, Ferramenta Multifuncional (sintonia), Disparo Repetido (sintonia), Arma de Retorno, Corda de Escalada, Pedras de Envio, Escudo +1, Varinha de Detecção de Magia, Varinha de Segredos, Varinha do Mago de Guerra +1 (sintonia) e Arma +1.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "artificeiro.subclasse",
+      "name": "Subclasse de Artífice",
+      "level": 3,
+      "text": "Você ganha uma subclasse de Artífice à sua escolha. Uma subclasse é uma especialização que concede características em certos níveis de Artífice. Pelo resto da sua carreira, você ganha cada característica da sua subclasse que seja de nível igual ou inferior ao seu nível de Artífice.\n\nSubclasses disponíveis: Alquimista, Armeiro, Artilheiro, Ferreiro de Batalha, Cartógrafo e Reanimador.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "artificeiro.aumento-de-atributo-4",
+      "name": "Aumento no Valor de Atributo",
+      "level": 4,
+      "text": "Você ganha o talento Aumento no Valor de Atributo ou outro talento à sua escolha para o qual atenda aos pré-requisitos. Você ganha esta característica novamente nos níveis 8, 12 e 16 de Artífice.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "artificeiro.aumento-de-atributo-4.escolha",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "artificeiro.funileiro-de-itens-magicos",
+      "name": "Funileiro de Itens Mágicos",
+      "level": 6,
+      "text": "Sua característica Replicar Item Mágico ganha as opções a seguir.\n\n**Carregar Item Mágico.** Como Ação Bônus, você pode tocar um item mágico a até 1,5 metro de você que tenha sido criado com Replicar Item Mágico e que use cargas. Você gasta um espaço de magia de 1º círculo ou superior e recarrega o item. O número de cargas recuperadas é igual ao círculo do espaço gasto.\n\n**Drenar Item Mágico.** Como Ação Bônus, você pode tocar um item mágico a até 1,5 metro de você que tenha sido criado com Replicar Item Mágico e fazer com que o item desapareça, convertendo sua energia mágica em um espaço de magia. O espaço é de 1º círculo se o item for Comum, ou de 2º círculo se for Incomum ou Raro. Depois de usar esta opção, você não pode usá-la de novo até completar um Descanso Longo. Qualquer espaço de magia criado por esta característica desaparece ao completar um Descanso Longo.\n\n**Transmutar Item Mágico.** Como Ação de Magia, você pode tocar um item mágico a até 1,5 metro de você que tenha sido criado com Replicar Item Mágico e transformá-lo em um item mágico diferente. O item resultante deve se basear em um plano de item mágico que você conheça. Depois de usar esta opção, você não pode usá-la de novo até completar um Descanso Longo.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "artificeiro.aumento-de-atributo-8",
+      "name": "Aumento no Valor de Atributo",
+      "level": 8,
+      "text": "Você ganha o talento Aumento no Valor de Atributo ou outro talento à sua escolha para o qual atenda aos pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "artificeiro.aumento-de-atributo-8.escolha",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "artificeiro.lampejo-de-genialidade",
+      "name": "Lampejo de Genialidade",
+      "level": 7,
+      "text": "Quando você ou uma criatura que você possa ver a até 9 metros de você falha em um teste de atributo ou em uma salvaguarda, você pode usar sua Reação para somar um bônus à jogada, possivelmente fazendo-a ter sucesso. O bônus é igual ao seu modificador de Inteligência (mínimo de +1).\n\nVocê pode usar esta Reação um número de vezes igual ao seu modificador de Inteligência (mínimo de uma vez), e recupera todos os usos gastos ao completar um Descanso Longo.",
+      "grants": [
+        {
+          "kind": "resource",
+          "def": {
+            "id": "artificeiro.lampejo-de-genialidade",
+            "name": "Lampejo de Genialidade",
+            "max": "max(1,@abl.int.mod)",
+            "recovery": {
+              "short": null,
+              "long": "all"
+            }
+          }
+        }
+      ],
+      "choices": []
+    },
+    {
+      "id": "artificeiro.aumento-de-atributo-12",
+      "name": "Aumento no Valor de Atributo",
+      "level": 12,
+      "text": "Você ganha o talento Aumento no Valor de Atributo ou outro talento à sua escolha para o qual atenda aos pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "artificeiro.aumento-de-atributo-12.escolha",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "artificeiro.adepto-de-itens-magicos",
+      "name": "Adepto de Itens Mágicos",
+      "level": 10,
+      "text": "Você agora pode se sintonizar com até quatro itens mágicos ao mesmo tempo.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "artificeiro.item-armazenador-de-magias",
+      "name": "Item Armazenador de Magias",
+      "level": 11,
+      "text": "Sempre que completar um Descanso Longo, você pode tocar uma arma Simples ou Marcial, ou um item que possa usar como Foco de Conjuração, e armazenar nele uma magia de Artífice de 1º, 2º ou 3º círculo cujo tempo de conjuração seja uma Ação e que não exija um Componente Material consumido pela magia (você não precisa tê-la preparada).\n\nEnquanto segura o objeto, uma criatura pode usar uma Ação de Magia para produzir o efeito da magia a partir dele, usando o seu modificador de atributo de conjuração. Se a magia exigir Concentração, a criatura deve manter a Concentração. Depois que uma criatura usa o objeto para produzir o efeito da magia, o objeto não pode ser usado assim de novo até o início do próximo turno dessa criatura.\n\nA magia permanece no objeto até ser usada um número de vezes igual a duas vezes o seu modificador de Inteligência (mínimo de duas vezes), ou até você usar esta característica de novo para armazenar outra magia em um objeto.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "artificeiro.tecnica-avancada",
+      "name": "Técnica Avançada",
+      "level": 14,
+      "text": "**Mestre de Itens Mágicos.** Agora você pode se sintonizar com até cinco itens mágicos ao mesmo tempo.\n\n**Genialidade Revigorada.** Ao completar um Descanso Curto, você recupera um uso gasto da característica Lampejo de Genialidade.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "artificeiro.aumento-de-atributo-16",
+      "name": "Aumento no Valor de Atributo",
+      "level": 16,
+      "text": "Você ganha o talento Aumento no Valor de Atributo ou outro talento à sua escolha para o qual atenda aos pré-requisitos.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "artificeiro.aumento-de-atributo-16.escolha",
+          "label": "Aumento no Valor de Atributo",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "general",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "artificeiro.mestre-de-itens-magicos",
+      "name": "Mestre de Itens Mágicos",
+      "level": 18,
+      "text": "Agora você pode se sintonizar com até seis itens mágicos ao mesmo tempo.",
+      "grants": [],
+      "choices": []
+    },
+    {
+      "id": "artificeiro.dadiva-epica",
+      "name": "Dádiva Épica",
+      "level": 19,
+      "text": "Você ganha um talento de Dádiva Épica ou outro talento à sua escolha para o qual atenda aos pré-requisitos. Recomenda-se a Dádiva de Resistência a Energia.",
+      "grants": [],
+      "choices": [
+        {
+          "id": "artificeiro.dadiva-epica.escolha",
+          "label": "Dádiva Épica",
+          "count": "1",
+          "options": {
+            "kind": "feats",
+            "category": "epic_boon",
+            "max_level_prereq": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "artificeiro.alma-do-artificio",
+      "name": "Alma do Artifício",
+      "level": 20,
+      "text": "Você desenvolveu uma conexão mística com seus itens mágicos, da qual pode extrair auxílio. Você ganha os benefícios a seguir.\n\n**Vencer a Morte.** Se você for reduzido a 0 Pontos de Vida sem morrer instantaneamente, pode desintegrar quantos itens mágicos Incomuns ou Raros criados pela sua característica Replicar Item Mágico quiser. Se fizer isso, seus Pontos de Vida passam a ser iguais a 20 vezes o número de itens desintegrados.\n\n**Orientação Mágica.** Ao completar um Descanso Curto, você recupera todos os usos gastos de Lampejo de Genialidade se estiver sintonizado com pelo menos um item mágico.",
+      "grants": [],
+      "choices": []
+    }
+  ],
+  "subclass_level": 3,
+  "subclasses": [
+    {
+      "id": "artificeiro.alquimista",
+      "name": "Alquimista",
+      "summary": "Combina reagentes para criar elixires que curam, fortalecem e, às vezes, causam dano.",
+      "text": "",
+      "features": [
+        {
+          "id": "artificeiro.alquimista.ferramentas-do-oficio",
+          "name": "Ferramentas do Ofício",
+          "level": 3,
+          "text": "Você ganha proficiência com Suprimentos de Alquimista e Kit de Herbalismo. Se já tiver uma dessas proficiências, ganha proficiência com outro tipo de Ferramentas de Artesão à sua escolha (ou com dois outros tipos, se tiver ambas).\n\n**Criação de Poções.** Ao fabricar uma poção pelas regras de criação do Livro do Mestre, o tempo necessário para fabricá-la é reduzido pela metade.",
+          "grants": [
+            {
+              "kind": "tool_prof",
+              "id": "suprimentos-de-alquimista"
+            },
+            {
+              "kind": "tool_prof",
+              "id": "kit-de-herbalismo"
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.alquimista.magias-sempre-preparadas-3",
+          "name": "Magias Sempre Preparadas",
+          "level": 3,
+          "text": "A partir do nível indicado na tabela de magias da Alquimista, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "palavra-curativa",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.alquimista.elixir-experimental",
+          "name": "Elixir Experimental",
+          "level": 3,
+          "text": "Sempre que completar um Descanso Longo segurando Suprimentos de Alquimista, você pode usar essas ferramentas para produzir magicamente dois elixires. Para cada elixir, role na tabela de Elixir Experimental para determinar o efeito, que é ativado quando alguém bebe o elixir. O elixir surge em um frasco, que desaparece quando o elixir é bebido ou derramado. Se algum elixir restar ao completar um Descanso Longo, o elixir e seu frasco desaparecem.\n\n**Beber um Elixir.** Como Ação Bônus, uma criatura pode beber o elixir ou administrá-lo a outra criatura a até 1,5 metro dela.\n\n**Criar Elixires Adicionais.** Como Ação de Magia segurando Suprimentos de Alquimista, você pode gastar um espaço de magia para criar outro elixir. Ao fazer isso, escolhe o efeito na tabela de Elixir Experimental em vez de rolar.\n\nAo atingir certos níveis de Artífice, você pode fazer um elixir adicional ao final de cada Descanso Longo: um total de três no nível 5, quatro no nível 9 e cinco no nível 15.\n\n**Tabela de Elixir Experimental (d6).**\n- 1 — **Cura.** O bebedor recupera Pontos de Vida iguais a 2d8 + seu modificador de Inteligência. O valor aumenta em 1d8 ao atingir os níveis 9 (3d8) e 15 (4d8).\n- 2 — **Rapidez.** O Deslocamento do bebedor aumenta em 3 metros por 1 hora. O bônus aumenta nos níveis 9 (4,5 metros) e 15 (6 metros).\n- 3 — **Resiliência.** O bebedor ganha +1 na CA por 10 minutos. A duração aumenta nos níveis 9 (1 hora) e 15 (8 horas).\n- 4 — **Audácia.** O bebedor pode rolar 1d4 e somar o resultado a cada jogada de ataque e salvaguarda que fizer pelo próximo minuto. A duração aumenta nos níveis 9 (10 minutos) e 15 (1 hora).\n- 5 — **Voo.** O bebedor ganha Deslocamento de Voo de 3 metros por 10 minutos. O Deslocamento de Voo aumenta nos níveis 9 (6 metros) e 15 (9 metros).\n- 6 — Você determina o efeito do elixir escolhendo outra linha desta tabela.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.alquimista.magias-sempre-preparadas-9",
+          "name": "Magias Sempre Preparadas",
+          "level": 9,
+          "text": "A partir do nível indicado na tabela de magias da Alquimista, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "forma-gasosa",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "palavra-curativa-em-massa",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.alquimista.sabio-alquimico",
+          "name": "Sábio Alquímico",
+          "level": 5,
+          "text": "Sempre que conjurar uma magia usando Suprimentos de Alquimista como Foco de Conjuração, você ganha um bônus em uma jogada da magia. A jogada precisa restaurar Pontos de Vida ou ser uma jogada de dano que cause dano Ácido, Ígneo ou Venenoso. O bônus é igual ao seu modificador de Inteligência (mínimo de +1).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.alquimista.reagentes-restauradores",
+          "name": "Reagentes Restauradores",
+          "level": 9,
+          "text": "Você pode conjurar Restauração Menor sem gastar um espaço de magia e sem tê-la preparada, desde que use Suprimentos de Alquimista como Foco de Conjuração. Você pode fazer isso um número de vezes igual ao seu modificador de Inteligência (mínimo de uma vez), e recupera todos os usos gastos ao completar um Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "artificeiro.alquimista.reagentes-restauradores",
+                "name": "Reagentes Restauradores",
+                "max": "max(1,@abl.int.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.alquimista.maestria-quimica",
+          "name": "Maestria Química",
+          "level": 15,
+          "text": "**Erupção Alquímica.** Quando você conjura uma magia de Artífice que causa dano Ácido, Ígneo ou Venenoso a um alvo, pode também causar 2d8 de dano Energético a esse alvo. Você só pode usar este benefício uma vez em cada um dos seus turnos.\n\n**Resistência Química.** Você ganha Resistência a dano Ácido e dano Venenoso. Também ganha Imunidade à condição Envenenado.\n\n**Caldeirão Conjurado.** Você pode conjurar Caldeirão Borbulhante de Tasha sem gastar um espaço de magia, sem tê-la preparada e sem Componentes Materiais, desde que use Suprimentos de Alquimista como Foco de Conjuração. Depois de usar esta característica, não pode usá-la de novo até completar um Descanso Longo.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.alquimista.magias-sempre-preparadas-13",
+          "name": "Magias Sempre Preparadas",
+          "level": 13,
+          "text": "A partir do nível indicado na tabela de magias da Alquimista, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "protecao-contra-a-morte",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "esfera-vitriolica",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.alquimista.magias-sempre-preparadas-5",
+          "name": "Magias Sempre Preparadas",
+          "level": 5,
+          "text": "A partir do nível indicado na tabela de magias da Alquimista, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "esfera-flamejante",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "flecha-acida-de-melf",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.alquimista.magias-sempre-preparadas-17",
+          "name": "Magias Sempre Preparadas",
+          "level": 17,
+          "text": "A partir do nível indicado na tabela de magias da Alquimista, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "reviver-os-mortos",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "artificeiro.armeiro",
+      "name": "Armeiro",
+      "summary": "Modifica sua armadura em um traje mágico que se torna extensão do próprio corpo em combate.",
+      "text": "",
+      "features": [
+        {
+          "id": "artificeiro.armeiro.ferramentas-do-oficio",
+          "name": "Ferramentas do Ofício",
+          "level": 3,
+          "text": "**Treinamento com Armadura.** Você ganha treinamento com armaduras Pesadas.\n\n**Proficiência com Ferramentas.** Você ganha proficiência com Ferramentas de Ferreiro. Se já tiver essa proficiência, ganha proficiência com outro tipo de Ferramentas de Artesão à sua escolha.\n\n**Criação de Armadura.** Ao fabricar uma armadura, mágica ou não, o tempo necessário para fabricá-la é reduzido pela metade.",
+          "grants": [
+            {
+              "kind": "armor_prof",
+              "id": "pesada"
+            },
+            {
+              "kind": "tool_prof",
+              "id": "ferramentas-de-ferreiro"
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.armeiro.magias-sempre-preparadas-3",
+          "name": "Magias Sempre Preparadas",
+          "level": 3,
+          "text": "A partir do nível indicado na tabela de magias do Armeiro, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "misseis-magicos",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "onda-trovejante",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.armeiro.armadura-arcana",
+          "name": "Armadura Arcana",
+          "level": 3,
+          "text": "Como Ação de Magia, enquanto tiver Ferramentas de Ferreiro em mãos, você pode transformar uma armadura que esteja vestindo em uma Armadura Arcana. Ela continua sendo Armadura Arcana até você vestir outra armadura ou morrer.\n\nEnquanto usa sua Armadura Arcana, você ganha os benefícios a seguir.\n\n**Sem Requisito de Força.** Se a armadura normalmente exigir Força, a Armadura Arcana não exige essa característica de você.\n\n**Vestir e Remover Rapidamente.** Você pode vestir ou remover a armadura como uma Ação Utilizar. A armadura não pode ser removida contra a sua vontade.\n\n**Foco de Conjuração.** Você pode usar a Armadura Arcana como Foco de Conjuração para suas magias de Artífice.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.armeiro.modelo-de-armadura",
+          "name": "Modelo de Armadura",
+          "level": 3,
+          "text": "Você pode personalizar sua Armadura Arcana escolhendo um dos modelos a seguir: Dreadnaught, Guardião ou Infiltrador. O modelo escolhido concede benefícios especiais enquanto você o usa. Cada modelo inclui uma arma especial. Ao atacar com essa arma, você pode usar seu modificador de Inteligência, em vez do modificador de Força ou Destreza, nas jogadas de ataque e dano. Você pode trocar o modelo da armadura ao completar um Descanso Curto ou Longo, se tiver Ferramentas de Ferreiro em mãos.\n\n**Dreadnaught.** A armadura se torna um juggernaut imponente em batalha. A arma especial é o **Demolidor de Força**, que conta como arma Simples Corpo a Corpo com a propriedade Alcance e causa 1d10 de dano Energético ao acertar. Se acertar uma criatura pelo menos um tamanho menor que o seu com o Demolidor, pode empurrar a criatura até 3 metros em linha reta para longe de você ou puxá-la até 3 metros em sua direção. Também ganha **Estatura Gigante** (ver característica própria).\n\n**Guardião.** A armadura fica na linha de frente do conflito. A arma especial é o **Pulso Trovejante**, que conta como arma Simples Corpo a Corpo e causa 1d8 de dano Trovejante ao acertar. Uma criatura atingida pelo pulso tem Desvantagem nas jogadas de ataque contra alvos que não sejam você até o início do seu próximo turno. Ao estar Sangrando, você pode usar uma Ação Bônus para ganhar Pontos de Vida Temporários iguais ao seu nível de Artífice. Você perde esses PV Temporários se remover a armadura.\n\n**Infiltrador.** A armadura é personalizada para empreendimentos mais discretos. A arma especial é o **Lançador de Relâmpago**, uma gema no peitoral que dispara raios. Conta como arma Simples à Distância com alcance normal de 27 metros e longo de 90 metros, causando 1d6 de dano Elétrico ao acertar. Uma vez em cada um dos seus turnos, ao acertar uma criatura com o lançador, pode causar 1d6 de dano Elétrico extra a esse alvo. Você também ganha Passos Potentes (Deslocamento +1,5 m) e Campo Abafador (Vantagem em testes de Destreza (Furtividade); se a armadura impuser Desvantagem nesses testes, Vantagem e Desvantagem se anulam, como de costume).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.armeiro.estatura-gigante",
+          "name": "Estatura Gigante (Dreadnaught)",
+          "level": 3,
+          "text": "Se o seu modelo de armadura for Dreadnaught, como Ação Bônus você transforma e amplia sua armadura por 1 minuto. Durante esse tempo, seu alcance aumenta em 1,5 metro e, se você for menor que Grande, torna-se Grande, junto com tudo o que estiver vestindo. Se não houver espaço para aumentar de tamanho, seu tamanho não muda. Você pode usar esta Ação Bônus um número de vezes igual ao seu modificador de Inteligência (mínimo de uma vez), e recupera todos os usos gastos ao completar um Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "artificeiro.armeiro.estatura-gigante",
+                "name": "Estatura Gigante",
+                "max": "max(1,@abl.int.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.armeiro.ataque-extra",
+          "name": "Ataque Extra",
+          "level": 5,
+          "text": "Você pode atacar duas vezes, em vez de uma, sempre que realizar a Ação Atacar no seu turno.",
+          "grants": [
+            {
+              "kind": "attacks_per_action",
+              "count": 2
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.armeiro.armeiro-aprimorado",
+          "name": "Armeiro Aprimorado",
+          "level": 9,
+          "text": "**Replicação de Armadura.** Você aprende um plano adicional para a característica Replicar Item Mágico, que deve ser da categoria Armadura. Se substituir esse plano, deve substituí-lo por outro plano de Armadura. Além disso, você pode criar um item adicional com essa característica, e o item também deve ser da categoria Armadura.\n\n**Arsenal Aprimorado.** Você ganha +1 nas jogadas de ataque e dano feitas com a arma especial do seu modelo de Armadura Arcana.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.armeiro.magias-sempre-preparadas-13",
+          "name": "Magias Sempre Preparadas",
+          "level": 13,
+          "text": "A partir do nível indicado na tabela de magias do Armeiro, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "escudo-ardente",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "invisibilidade-maior",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.armeiro.magias-sempre-preparadas-9",
+          "name": "Magias Sempre Preparadas",
+          "level": 9,
+          "text": "A partir do nível indicado na tabela de magias do Armeiro, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "padrao-hipnotico",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "relampago",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.armeiro.armadura-perfeita",
+          "name": "Armadura Perfeita",
+          "level": 15,
+          "text": "Sua Armadura Arcana ganha benefícios adicionais conforme o modelo.\n\n**Dreadnaught.** O dado de dano do Demolidor de Força aumenta para 2d6 de dano Energético. Além disso, ao usar Estatura Gigante, seu alcance aumenta em mais 3 metros, seu tamanho pode aumentar para Grande ou Enorme (à sua escolha), e você tem Vantagem em testes e salvaguardas de Força durante a duração.\n\n**Guardião.** O dado de dano do Pulso Trovejante aumenta para 1d10 de dano Trovejante. Além disso, quando uma criatura de tamanho Enorme ou menor que você possa ver termina o seu turno a até 9 metros de você, você pode usar sua Reação para forçar magicamente essa criatura a fazer uma salvaguarda de Força contra sua CD de magia. Em uma falha, você puxa a criatura até 7,5 metros diretamente em sua direção, para um espaço desocupado. Se puxar o alvo para um espaço a até 1,5 metro de você, pode fazer um ataque corpo a corpo com arma contra ele como parte dessa Reação. Você pode usar esta Reação um número de vezes igual ao seu modificador de Inteligência (mínimo de uma vez), e recupera todos os usos gastos ao completar um Descanso Longo.\n\n**Infiltrador.** O dado de dano do Lançador de Relâmpago aumenta para 2d6 de dano Elétrico. Qualquer criatura que sofra dano Elétrico do Lançador passa a brilhar com luz mágica até o início do seu próximo turno. A criatura emite Luz Fraca em raio de 1,5 metro e tem Desvantagem em jogadas de ataque contra você. Além disso, como Ação Bônus, você pode ganhar Deslocamento de Voo igual ao dobro do seu Deslocamento até o fim do turno atual. Você pode usar esta Ação Bônus um número de vezes igual ao seu modificador de Inteligência (mínimo de uma vez), e recupera todos os usos gastos ao completar um Descanso Longo.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "artificeiro.artilheiro",
+      "name": "Artilheiro",
+      "summary": "Constrói um canhão arcano que ataca e protege ao seu lado no campo de batalha.",
+      "text": "",
+      "features": [
+        {
+          "id": "artificeiro.artilheiro.ferramentas-do-oficio",
+          "name": "Ferramentas do Ofício",
+          "level": 3,
+          "text": "Você ganha proficiência com Ferramentas de Entalhador. Se já tiver essa proficiência, ganha proficiência com outro tipo de Ferramentas de Artesão à sua escolha.\n\n**Treinamento com Armas.** Você ganha proficiência com armas Marciais à Distância.\n\n**Criação de Varinhas.** Ao fabricar uma Varinha mágica, o tempo necessário para fabricá-la é reduzido pela metade.",
+          "grants": [
+            {
+              "kind": "tool_prof",
+              "id": "ferramentas-de-entalhador"
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.artilheiro.magias-sempre-preparadas-3",
+          "name": "Magias Sempre Preparadas",
+          "level": 3,
+          "text": "A partir do nível indicado na tabela de magias do Artilheiro, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "escudo-arcano",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "onda-trovejante",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.artilheiro.canhao-arcano",
+          "name": "Canhão Arcano",
+          "level": 3,
+          "text": "Usando Ferramentas de Ferreiro ou Ferramentas de Entalhador, você pode usar uma Ação de Magia para criar um Canhão Arcano Pequeno ou Mínimo em um espaço desocupado sobre uma superfície horizontal a até 1,5 metro de você. Você decide a aparência do canhão, inclusive se o carrega ou não (e, se tiver rodas ou pernas, a escolha é sua). Ele desaparece se for reduzido a 0 Pontos de Vida ou após 1 hora. Você pode dispensá-lo antes disso com uma Ação de Magia.\n\nDepois de criar um canhão, não pode criar outro até completar um Descanso Longo ou gastar um espaço de magia para criá-lo. Você pode ter apenas um canhão por vez e não pode criar um enquanto já tiver um.\n\n**Estatísticas do Canhão Arcano.** Objeto Pequeno ou Mínimo. CA 18. Pontos de Vida: 5 × seu nível de Artífice (conjurar Reparar no canhão restaura 2d6 PV). Imunidades: Venenoso, Psíquico.\n\n**Ativar Canhão (exige que você esteja a até 18 metros dele).** Como Ação Bônus, ordene que o canhão use uma das opções a seguir: Lança-chamas, Balista de Força ou Protetor. Você pode fazer o canhão se mover até 4,5 metros antes ou depois dessa opção.\n\n- **Lança-chamas.** O canhão expele fogo em um Cone de 4,5 metros. Cada criatura na área faz uma salvaguarda de Destreza contra sua CD de magia, sofrendo 2d8 de dano Ígneo se falhar, ou metade desse dano se for bem-sucedida. Objetos inflamáveis no Cone que não estejam sendo vestidos ou carregados começam a queimar.\n- **Balista de Força.** Faça um ataque de magia à distância originado do canhão contra uma criatura ou objeto a até 36 metros dele. Se acertar, o alvo sofre 2d8 de dano Energético e, se for criatura, é empurrado até 1,5 metro para longe do canhão.\n- **Protetor.** O canhão emite uma rajada de energia positiva que concede a si mesmo e a cada criatura escolhida por você a até 3 metros dele uma quantidade de Pontos de Vida Temporários igual a 1d8 + seu modificador de Inteligência (mínimo de 1).",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "artificeiro.artilheiro.canhao-arcano",
+                "name": "Canhão Arcano",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.artilheiro.magias-sempre-preparadas-5",
+          "name": "Magias Sempre Preparadas",
+          "level": 5,
+          "text": "A partir do nível indicado na tabela de magias do Artilheiro, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "raio-ardente",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.artilheiro.arma-de-fogo-arcana",
+          "name": "Arma de Fogo Arcana",
+          "level": 5,
+          "text": "Ao completar um Descanso Longo, você pode usar Ferramentas de Entalhador para gravar sigilos especiais em uma Vara, Cajado, Varinha ou arma Marcial à Distância, transformando-o na sua Arma de Fogo Arcana. Os sigilos desaparecem do objeto se você depois gravá-los em outro item; do contrário, duram indefinidamente.\n\nVocê pode usar sua Arma de Fogo Arcana como Foco de Conjuração para suas magias de Artífice. Quando conjurar uma magia de Artífice por meio dela, role 1d8 e some o resultado a uma das jogadas de dano da magia.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.artilheiro.magias-sempre-preparadas-9",
+          "name": "Magias Sempre Preparadas",
+          "level": 9,
+          "text": "A partir do nível indicado na tabela de magias do Artilheiro, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "bola-de-fogo",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "muralha-de-vento",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.artilheiro.canhao-explosivo",
+          "name": "Canhão Explosivo",
+          "level": 9,
+          "text": "Todo Canhão Arcano que você cria fica mais destrutivo.\n\n**Detonar.** Quando seu canhão sofre dano, você pode usar sua Reação para ordenar que ele detone, se você estiver a até 18 metros dele. Isso destrói o canhão e obriga cada criatura a até 6 metros dele a fazer uma salvaguarda de Destreza contra sua CD de magia, sofrendo 3d10 de dano Energético se falhar, ou metade desse dano se for bem-sucedida.\n\n**Poder de Fogo.** As jogadas de dano do canhão e o número de Pontos de Vida Temporários concedidos pelo Protetor aumentam em 1d8.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.artilheiro.magias-sempre-preparadas-13",
+          "name": "Magias Sempre Preparadas",
+          "level": 13,
+          "text": "A partir do nível indicado na tabela de magias do Artilheiro, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "tempestade-glacial",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "muralha-de-fogo",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.artilheiro.posicao-fortificada",
+          "name": "Posição Fortificada",
+          "level": 15,
+          "text": "Você é mestre em montar posições bem defendidas com seu Canhão Arcano.\n\n**Poder de Fogo Duplo.** Você pode ter dois canhões ao mesmo tempo e pode criar dois com a mesma Ação de Magia. (Se gastar um espaço de magia para criar o primeiro canhão, deve gastar outro espaço para criar o segundo.) Você pode ativar ambos com a mesma Ação Bônus, ordenando que usem a mesma opção ou opções diferentes. Não pode criar um terceiro canhão enquanto tiver dois.\n\n**Projeção de Campo Cintilante.** Você e seus aliados têm Cobertura Parcial enquanto estiverem a até 3 metros do seu Canhão Arcano.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.artilheiro.magias-sempre-preparadas-17",
+          "name": "Magias Sempre Preparadas",
+          "level": 17,
+          "text": "A partir do nível indicado na tabela de magias do Artilheiro, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "cone-de-frio",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "muralha-de-energia",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "artificeiro.ferreiro-de-batalha",
+      "name": "Ferreiro de Batalha",
+      "summary": "Protege e cura aliados ao lado de um Defensor de Aço que ele mesmo criou.",
+      "text": "",
+      "features": [
+        {
+          "id": "artificeiro.ferreiro-de-batalha.ferramentas-do-oficio",
+          "name": "Ferramentas do Ofício",
+          "level": 3,
+          "text": "Você ganha proficiência com Ferramentas de Ferreiro. Se já tiver essa proficiência, ganha proficiência com outro tipo de Ferramentas de Artesão à sua escolha.\n\n**Criação de Armas.** Ao fabricar uma arma, mágica ou não, o tempo necessário para fabricá-la é reduzido pela metade.",
+          "grants": [
+            {
+              "kind": "tool_prof",
+              "id": "ferramentas-de-ferreiro"
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.ferreiro-de-batalha.magias-sempre-preparadas-3",
+          "name": "Magias Sempre Preparadas",
+          "level": 3,
+          "text": "A partir do nível indicado na tabela de magias do Ferreiro de Batalha, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "heroismo",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "escudo-arcano",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.ferreiro-de-batalha.pronto-para-batalha",
+          "name": "Pronto para a Batalha",
+          "level": 3,
+          "text": "Seu treinamento de combate e seus experimentos com magia deram frutos de duas formas.\n\n**Empoderamento Arcano.** Ao atacar com uma arma mágica, você pode usar seu modificador de Inteligência, em vez do modificador de Força ou Destreza, nas jogadas de ataque e dano.\n\n**Conhecimento de Armas.** Você ganha proficiência com armas Marciais. Pode usar uma arma com a qual tenha proficiência como Foco de Conjuração para suas magias de Artífice.",
+          "grants": [
+            {
+              "kind": "weapon_prof",
+              "id": "marciais"
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.ferreiro-de-batalha.defensor-de-aco",
+          "name": "Defensor de Aço",
+          "level": 3,
+          "text": "Sua engenhosidade lhe deu um companheiro: um Defensor de Aço (ver a ficha de estatísticas). Você decide a aparência do defensor e se ele tem duas ou quatro pernas; essas escolhas não afetam suas estatísticas. O defensor é Amistoso para você e seus aliados e obedece a você. Ele desaparece se você morrer.\n\n**O Defensor em Combate.** Em combate, o defensor age durante o seu turno. Ele pode se mover e usar sua Reação por conta própria, mas a única Ação que executa é Esquivar, a menos que você use uma Ação Bônus para comandá-lo a realizar outra ação. Se você estiver Incapacitado, o defensor age por conta própria e não se limita a Esquivar.\n\n**Restaurar ou Substituir o Defensor.** Se o defensor tiver morrido na última hora, você pode usar uma Ação de Magia para tocá-lo e gastar um espaço de magia. O defensor retorna à vida após 1 minuto, com todos os seus Pontos de Vida restaurados. Ao completar um Descanso Longo, você pode criar um novo defensor se tiver Ferramentas de Ferreiro em mãos. Se já tiver um defensor desta característica, o primeiro desaparece.\n\n**Estatísticas do Defensor de Aço.** Construto Médio. CA 12 + seu modificador de Inteligência. PV: 5 + 5 vezes o seu nível de Artífice (o defensor tem um número de dados de vida d8 igual ao seu nível de Artífice). Deslocamento 12 metros. FOR 14 (+2), DES 12 (+1), CON 14 (+2), INT 4 (−3), SAB 10 (+0), CAR 6 (−2). Imunidades: Venenoso; Enfeitiçado, Exaustão, Envenenado. Sentidos: Visão no Escuro 18 metros, Percepção Passiva 10. Idiomas: entende os idiomas que você conhece. ND: nenhum (XP 0; BP igual ao seu Bônus de Proficiência).\n\n- **Vínculo de Aço.** Some seu Bônus de Proficiência a qualquer teste de atributo ou salvaguarda feito pelo Defensor de Aço.\n- **Golpe Empoderado com Força (ação).** Jogada de ataque corpo a corpo. Bônus igual ao seu modificador de ataque de magia, alcance 1,5 metro. Acerto: 1d8 + 2 + seu modificador de Inteligência de dano Energético.\n- **Reparar (3 por dia).** O defensor, ou um Construto ou objeto que ele possa ver a até 1,5 metro dele, recupera Pontos de Vida iguais a 2d8 + seu modificador de Inteligência.\n- **Desviar Ataque (reação).** Gatilho: uma criatura que o defensor possa ver a até 1,5 metro dele faz uma jogada de ataque contra outra criatura. Resposta: a criatura que ataca faz essa jogada com Desvantagem.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "artificeiro.ferreiro-de-batalha.reparo",
+                "name": "Reparar (Defensor de Aço)",
+                "max": "3",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.ferreiro-de-batalha.ataque-extra",
+          "name": "Ataque Extra",
+          "level": 5,
+          "text": "Você pode atacar duas vezes, em vez de uma, sempre que realizar a Ação Atacar no seu turno. Você pode abrir mão de um dos seus ataques ao realizar a Ação Atacar para comandar seu Defensor de Aço a realizar a ação Golpe Empoderado com Força.",
+          "grants": [
+            {
+              "kind": "attacks_per_action",
+              "count": 2
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.ferreiro-de-batalha.magias-sempre-preparadas-5",
+          "name": "Magias Sempre Preparadas",
+          "level": 5,
+          "text": "A partir do nível indicado na tabela de magias do Ferreiro de Batalha, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "destruicao-radiante",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "vinculo-de-protecao",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.ferreiro-de-batalha.impulso-arcano",
+          "name": "Impulso Arcano",
+          "level": 9,
+          "text": "Quando você acerta um alvo com uma jogada de ataque usando uma arma mágica, ou seu Defensor de Aço acerta um alvo, você pode canalizar energia mágica no golpe para criar um dos efeitos a seguir.\n\n**Energia Destrutiva.** O alvo sofre 2d6 de dano Energético extra.\n\n**Energia Restauradora.** Escolha uma criatura ou objeto que você possa ver a até 9 metros do alvo. A energia curativa flui para o destinatário escolhido, restaurando 2d6 Pontos de Vida a ele.\n\nVocê pode usar essa energia um número de vezes igual ao seu modificador de Inteligência (mínimo de uma vez), mas no máximo uma vez por turno. Você recupera todos os usos gastos ao completar um Descanso Longo.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "artificeiro.ferreiro-de-batalha.impulso-arcano",
+                "name": "Impulso Arcano",
+                "max": "max(1,@abl.int.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.ferreiro-de-batalha.magias-sempre-preparadas-9",
+          "name": "Magias Sempre Preparadas",
+          "level": 9,
+          "text": "A partir do nível indicado na tabela de magias do Ferreiro de Batalha, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "aura-de-vitalidade",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "invocar-barragem",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.ferreiro-de-batalha.magias-sempre-preparadas-13",
+          "name": "Magias Sempre Preparadas",
+          "level": 13,
+          "text": "A partir do nível indicado na tabela de magias do Ferreiro de Batalha, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "aura-de-pureza",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "escudo-ardente",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.ferreiro-de-batalha.defensor-aprimorado",
+          "name": "Defensor Aprimorado",
+          "level": 15,
+          "text": "Seu Impulso Arcano e seu Defensor de Aço se tornaram mais poderosos.\n\n**Impulso Aprimorado.** O dano e a cura extras do Impulso Arcano aumentam para 4d6 cada.\n\n**Defesa Aprimorada.** Sempre que seu Defensor de Aço usa Desviar Ataque, o atacante sofre dano Energético igual a 1d4 + seu modificador de Inteligência.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.ferreiro-de-batalha.magias-sempre-preparadas-17",
+          "name": "Magias Sempre Preparadas",
+          "level": 17,
+          "text": "A partir do nível indicado na tabela de magias do Ferreiro de Batalha, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "destruicao-banidora",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "curar-ferimentos-em-massa",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "artificeiro.cartografo",
+      "name": "Cartógrafo",
+      "summary": "Traça rotas e mapas mágicos que guiam, protegem e abrem portais para lugares distantes.",
+      "text": "",
+      "features": [
+        {
+          "id": "artificeiro.cartografo.ferramentas-do-oficio",
+          "name": "Ferramentas do Ofício",
+          "level": 3,
+          "text": "Você ganha proficiência com Suprimentos de Caligrafia e Ferramentas de Cartógrafo. Se já tiver uma dessas proficiências, ganha proficiência com outro tipo de Ferramentas de Artesão à sua escolha (ou com dois outros tipos, se tiver ambas).\n\n**Criação de Pergaminhos.** Ao escrever um Pergaminho de Magia pelas regras de criação do Livro do Jogador, o tempo necessário para fabricá-lo é reduzido pela metade.",
+          "grants": [
+            {
+              "kind": "tool_prof",
+              "id": "suprimentos-de-caligrafo"
+            },
+            {
+              "kind": "tool_prof",
+              "id": "ferramentas-de-cartografo"
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.cartografo.magias-sempre-preparadas-3",
+          "name": "Magias Sempre Preparadas",
+          "level": 3,
+          "text": "A partir do nível indicado na tabela de magias do Cartógrafo, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "fogo-das-fadas",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "raio-guia",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "palavra-curativa",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.cartografo.atlas-do-aventureiro",
+          "name": "Atlas do Aventureiro",
+          "level": 3,
+          "text": "Sempre que completar um Descanso Longo segurando Ferramentas de Cartógrafo, você pode usá-las para criar um conjunto de mapas mágicos tocando pelo menos duas criaturas (uma delas pode ser você), até um máximo de criaturas igual a 1 mais seu modificador de Inteligência (mínimo de duas criaturas). Cada alvo recebe um mapa mágico que se atualiza constantemente para mostrar a posição relativa de todos os portadores de mapa, mas é ilegível para qualquer outra pessoa. Os mapas duram até você morrer ou até usar esta característica de novo, quando quaisquer mapas existentes criados por ela desaparecem imediatamente.\n\nEnquanto carrega o mapa, o alvo ganha os benefícios a seguir.\n\n**Atenção.** O alvo soma 1d4 às suas jogadas de Iniciativa.\n\n**Posicionamento.** O alvo sabe a localização de todos os outros portadores de mapa que estejam no mesmo plano de existência. Ao conjurar uma magia ou criar outro efeito que exija ver o alvo, um portador de mapa pode escolher como alvo outro portador de mapa independentemente de visão ou cobertura, desde que este esteja dentro do alcance do efeito.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.cartografo.magia-de-mapeamento",
+          "name": "Magia de Mapeamento",
+          "level": 3,
+          "text": "**Cartografia Iluminada.** Você pode conjurar Fogo das Fadas sem gastar um espaço de magia, delineando as criaturas afetadas como se fossem traçadas a tinta. Pode fazer isso um número de vezes igual ao seu modificador de Inteligência (mínimo de uma vez), e recupera todos os usos gastos ao completar um Descanso Longo.\n\n**Salto Portal.** No seu turno, você pode gastar uma quantidade de movimento igual à metade do seu Deslocamento (arredondada para baixo) para se teleportar a um espaço desocupado que você possa ver a até 3 metros de você, ou a até 1,5 metro de uma criatura a até 9 metros de você que esteja segurando um dos seus mapas do Atlas do Aventureiro. Você não pode usar este benefício se o seu Deslocamento for 0.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "artificeiro.cartografo.magia-de-mapeamento",
+                "name": "Cartografia Iluminada",
+                "max": "max(1,@abl.int.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.cartografo.magias-sempre-preparadas-5",
+          "name": "Magias Sempre Preparadas",
+          "level": 5,
+          "text": "A partir do nível indicado na tabela de magias do Cartógrafo, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "localizar-objeto",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "espinho-mental",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.cartografo.precisao-guiada",
+          "name": "Precisão Guiada",
+          "level": 5,
+          "text": "Uma vez por turno, sempre que conjurar uma magia da sua Lista de Magias do Cartógrafo ou acertar, com uma jogada de ataque, uma criatura afetada pelo seu Fogo das Fadas, você pode somar seu modificador de Inteligência a uma jogada de dano da magia ou do ataque.\n\nAlém disso, sofrer dano não pode fazer você perder a Concentração em Fogo das Fadas.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.cartografo.movimento-engenhoso",
+          "name": "Movimento Engenhoso",
+          "level": 9,
+          "text": "Quando você usa seu Lampejo de Genialidade, você ou uma criatura voluntária da sua escolha que você possa ver a até 9 metros de você pode se teleportar até 9 metros para um espaço desocupado que você possa ver como parte da mesma Reação.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.cartografo.magias-sempre-preparadas-9",
+          "name": "Magias Sempre Preparadas",
+          "level": 9,
+          "text": "A partir do nível indicado na tabela de magias do Cartógrafo, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "convocar-relampagos",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "clarividencia",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.cartografo.magias-sempre-preparadas-13",
+          "name": "Magias Sempre Preparadas",
+          "level": 13,
+          "text": "A partir do nível indicado na tabela de magias do Cartógrafo, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "banimento",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "localizar-criatura",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.cartografo.atlas-superior",
+          "name": "Atlas Superior",
+          "level": 15,
+          "text": "Seu Atlas do Aventureiro melhora e ganha os benefícios a seguir.\n\n**Refúgio Seguro.** Quando um portador de mapa seria reduzido a 0 Pontos de Vida sem morrer instantaneamente, essa criatura pode destruir o seu mapa. Os Pontos de Vida dela passam a ser iguais a duas vezes o seu nível de Artífice, e ela é teleportada para um espaço desocupado a até 1,5 metro de você ou de outro portador de mapa à escolha dela.\n\n**Caminho Infalível.** Se você for um dos portadores de mapa do seu Atlas do Aventureiro, pode conjurar Encontrar o Caminho sem gastar um espaço de magia, sem tê-la preparada e sem precisar de componentes. Depois de usar este benefício, não pode usá-lo de novo até completar um Descanso Longo.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.cartografo.magias-sempre-preparadas-17",
+          "name": "Magias Sempre Preparadas",
+          "level": 17,
+          "text": "A partir do nível indicado na tabela de magias do Cartógrafo, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "videncia",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "circulo-de-teleporte",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "artificeiro.reanimador",
+      "name": "Reanimador",
+      "summary": "Reanima corpos, fortalece os vivos e transforma a necromancia em ciência aterrorizante.",
+      "text": "",
+      "features": [
+        {
+          "id": "artificeiro.reanimador.magias-sempre-preparadas-3",
+          "name": "Magias Sempre Preparadas",
+          "level": 3,
+          "text": "A partir do nível indicado na tabela de magias do Reanimador, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "acudir-os-moribundos",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "raio-de-bruxa",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.reanimador.habilidades-de-reanimacao",
+          "name": "Habilidades de Reanimação",
+          "level": 3,
+          "text": "**Choque Vital.** Quando você conjura Acudir os Moribundos, pode modificar a magia para enviar um choque elétrico pelo alvo, reanimando-o. O alvo recupera Pontos de Vida iguais ao seu nível de Artífice, e cada criatura que você escolher em uma Emanação de 3 metros originada do alvo faz uma salvaguarda de Destreza contra sua CD de magia, sofrendo 2d4 de dano Elétrico se falhar, ou metade desse dano se for bem-sucedida.\n\nVocê pode modificar a magia dessa forma um número de vezes igual ao seu modificador de Inteligência, e recupera todos os usos gastos ao completar um Descanso Longo. O dano Elétrico desta característica aumenta em 1d4 ao atingir os níveis 11 (3d4) e 17 (4d4) de Artífice.\n\n**Ferramentas do Reanimador.** Você ganha proficiência com Suprimentos de Alquimista. Se já tiver essa proficiência, ganha proficiência com outro tipo de Ferramentas de Artesão à sua escolha.",
+          "grants": [
+            {
+              "kind": "tool_prof",
+              "id": "suprimentos-de-alquimista"
+            },
+            {
+              "kind": "resource",
+              "def": {
+                "id": "artificeiro.reanimador.habilidades-de-reanimacao",
+                "name": "Choque Vital",
+                "max": "max(1,@abl.int.mod)",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.reanimador.companheiro-reanimado",
+          "name": "Companheiro Reanimado",
+          "level": 3,
+          "text": "Usando Ferramentas de Funileiro ou outro tipo de Ferramentas de Artesão com as quais você tenha proficiência, você pode usar uma Ação de Magia para criar um Companheiro Reanimado (ver a ficha de estatísticas) por meio do poder da necromancia e da ciência. O companheiro surge em um espaço desocupado a até 1,5 metro de você. Você decide a aparência dele; essas escolhas não afetam suas estatísticas.\n\nO companheiro é Amistoso para você e seus aliados e obedece a você. Ele dura até você completar um Descanso Longo ou até você usar uma Ação de Magia para dispensá-lo antes, quando ele se desfaz inofensivamente em uma pilha de vísceras. Ele cai imediatamente para 0 Pontos de Vida e morre (acionando sua característica Explosão Mórbida) se você morrer.\n\nDepois de criar um companheiro, não pode criar outro até completar um Descanso Longo ou gastar um espaço de magia para criá-lo. Você pode ter apenas um companheiro por vez e não pode criar um enquanto o seu companheiro estiver presente.\n\n**O Companheiro em Combate.** Em combate, o companheiro age durante o seu turno. Ele pode se mover e usar sua Reação por conta própria, mas a única Ação que executa é Esquivar, a menos que você use uma Ação Bônus para comandá-lo a realizar outra ação. Se você estiver Incapacitado, o companheiro age por conta própria e não se limita a Esquivar.\n\n**Estatísticas do Companheiro Reanimado.** Morto-vivo Médio, Neutro. CA 10 + seu modificador de Inteligência. PV: 5 + 5 vezes o seu nível de Artífice (o companheiro tem um número de dados de vida d8 igual ao seu nível de Artífice). Deslocamento 9 metros. FOR 11 (+0), DES 10 (+0), CON 16 (+3), INT 4 (−3), SAB 10 (+0), CAR 6 (−2). Resistências: Necrótico, Venenoso. Imunidades: Elétrico; Enfeitiçado, Exaustão, Envenenado. Sentidos: Visão Cega 18 metros, Percepção Passiva 10. Idiomas: entende os idiomas que você conhece. ND: nenhum (XP 0; BP igual ao seu Bônus de Proficiência).\n\n- **Explosão Mórbida.** Quando morre, o companheiro explode. Cada criatura em uma Emanação de 3 metros originada do companheiro faz uma salvaguarda de Destreza contra sua CD de magia, sofrendo 2d4 de dano Necrótico se falhar, ou metade se for bem-sucedida.\n- **Absorção Elétrica.** Sempre que o companheiro sofre dano Elétrico, recupera Pontos de Vida iguais ao dano Elétrico sofrido.\n- **Golpe Temível (ação).** Jogada de ataque corpo a corpo. Bônus igual ao seu modificador de ataque de magia, alcance 1,5 metro. Acerto: 1d4 + seu modificador de Inteligência de dano Necrótico, e o alvo não pode fazer Ataques de Oportunidade até o início do seu próximo turno.",
+          "grants": [
+            {
+              "kind": "resource",
+              "def": {
+                "id": "artificeiro.reanimador.companheiro-reanimado",
+                "name": "Companheiro Reanimado",
+                "max": "1",
+                "recovery": {
+                  "short": null,
+                  "long": "all"
+                }
+              }
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.reanimador.modificacoes-estranhas",
+          "name": "Modificações Estranhas",
+          "level": 5,
+          "text": "Sempre que você criar um Companheiro Reanimado, ele ganha uma das opções a seguir, à sua escolha no momento da criação.\n\n**Conduíte Arcano.** Você pode conjurar magias como se estivesse no espaço do companheiro, mas deve usar os seus próprios sentidos. Uma vez por turno, ao conjurar uma magia de Artífice da Escola de Evocação ou de Necromancia que cause dano enquanto o seu companheiro estiver a até 36 metros de você, pode somar seu modificador de Inteligência a uma jogada de dano da magia.\n\n**Ferocidade.** O dado de dano do Golpe Temível do companheiro aumenta para 1d6.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.reanimador.reanimacao-aprimorada",
+          "name": "Reanimação Aprimorada",
+          "level": 9,
+          "text": "O dano da Explosão Mórbida do seu Companheiro Reanimado aumenta para 4d4. O dano Necrótico causado pelo seu companheiro ignora Resistência.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.reanimador.modificacoes-macabras",
+          "name": "Modificações Macabras",
+          "level": 9,
+          "text": "Você experimenta e altera o seu companheiro ainda mais. Sempre que criar um Companheiro Reanimado, ele passa a ganhar duas opções de Modificações Estranhas, em vez de uma. Além disso, ao escolher opções de Modificações Estranhas, você também pode escolher as opções a seguir.\n\n**Inchado.** O companheiro torna-se Grande. Sempre que acerta uma criatura Grande ou menor com seu Golpe Temível, essa criatura é empurrada até 3 metros para longe do companheiro. Além disso, você pode somar seu modificador de Inteligência ao dano causado pela Explosão Mórbida do companheiro.\n\n**Esquelético.** O Deslocamento do companheiro aumenta para 13,5 metros, e ele ganha um Deslocamento de Escalada igual ao seu Deslocamento. Pode escalar superfícies difíceis, inclusive em tetos, sem precisar fazer testes de atributo. Além disso, sempre que uma criatura à sua escolha começar o turno a até 3 metros de uma Emanação originada do seu companheiro, a criatura deve ser bem-sucedida em uma salvaguarda de Sabedoria contra sua CD de magia ou ficará Amedrontada até o início do seu próximo turno.\n\n**Úmido.** O companheiro ganha um Deslocamento de Natação igual ao seu Deslocamento e pode atravessar um espaço tão estreito quanto 2,5 centímetros sem gastar movimento extra. Além disso, sempre que o companheiro for atingido por uma jogada de ataque de uma criatura a até 3 metros dele, o atacante sofre dano Ácido igual ao seu modificador de Inteligência.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.reanimador.magias-sempre-preparadas-9",
+          "name": "Magias Sempre Preparadas",
+          "level": 9,
+          "text": "A partir do nível indicado na tabela de magias do Reanimador, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "animar-mortos",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "relampago",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.reanimador.magias-sempre-preparadas-5",
+          "name": "Magias Sempre Preparadas",
+          "level": 5,
+          "text": "A partir do nível indicado na tabela de magias do Reanimador, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "cegueira-surdez",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "aprimorar-atributo",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.reanimador.magias-sempre-preparadas-13",
+          "name": "Magias Sempre Preparadas",
+          "level": 13,
+          "text": "A partir do nível indicado na tabela de magias do Reanimador, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "protecao-contra-a-morte",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.reanimador.reanimacao-refinada",
+          "name": "Reanimação Refinada",
+          "level": 15,
+          "text": "Você dominou a ciência da revivificação, o que lhe concede os benefícios a seguir.\n\n**Revivificação Facilitada.** Você pode conjurar Reviver os Mortos uma vez sem gastar um espaço de magia e sem Componentes Materiais, desde que use Ferramentas de Funileiro ou outro tipo de Ferramentas de Artesão com as quais tenha proficiência como Foco de Conjuração. Depois de usar esta característica, não pode usá-la de novo até completar um Descanso Longo.\n\n**Transferência de Vida.** Você pode drenar a magia animadora do seu Companheiro Reanimado para se fortalecer. Quando você ou seu companheiro sofre dano, pode usar sua Reação para ganhar Pontos de Vida iguais aos Pontos de Vida atuais do companheiro. Em seguida, o companheiro cai imediatamente para 0 Pontos de Vida e morre (acionando sua característica Explosão Mórbida).\n\n**Modificações Superiores.** Sempre que criar um Companheiro Reanimado, ele passa a ganhar três opções de Modificações Estranhas.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "artificeiro.reanimador.magias-sempre-preparadas-17",
+          "name": "Magias Sempre Preparadas",
+          "level": 17,
+          "text": "A partir do nível indicado na tabela de magias do Reanimador, você sempre tem as magias listadas preparadas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "cupula-antivida",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "reviver-os-mortos",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        }
+      ]
+    }
+  ],
+  "options": [],
+  "spellcasting": {
+    "ability": "int",
+    "kind": "half",
+    "cantrips_col": "truques",
+    "prepared_col": "preparadas",
+    "slots_cols": [
+      "slot-1",
+      "slot-2",
+      "slot-3",
+      "slot-4",
+      "slot-5"
+    ],
+    "pact_slots_col": null,
+    "pact_level_col": null,
+    "spell_list": [
+      "acudir-os-moribundos",
+      "alarme",
+      "alterar-se",
+      "arma-magica",
+      "aprimorar-atributo",
+      "arma-elemental",
+      "aumentar-reduzir",
+      "auxilio",
+      "boca-encantada",
+      "chama-continua",
+      "chicote-de-espinhos",
+      "clarividencia",
+      "corda-extradimensional",
+      "curar-ferimentos",
+      "dissipar-magia",
+      "detectar-magia",
+      "disfarcar-se",
+      "elementalismo",
+      "escalada-de-aranha",
+      "escudo-arcano",
+      "esquentar-metal",
+      "fabricar",
+      "fogo-das-fadas",
+      "golpe-certeiro",
+      "graxa",
+      "identificar",
+      "invisibilidade",
+      "levitacao",
+      "luz",
+      "luzes-dancantes",
+      "maos-magicas",
+      "mensagem",
+      "moldar-rochas",
+      "mao-de-bigby",
+      "muralha-de-pedra",
+      "olho-arcano",
+      "pele-rocha",
+      "passos-largos",
+      "passo-sem-rastro",
+      "piscar",
+      "protecao-contra-energia",
+      "protecao-contra-veneno",
+      "purificar-alimentos-e-bebidas",
+      "queda-suave",
+      "raio-de-fogo",
+      "raio-de-gelo",
+      "rajada-de-veneno",
+      "reparar",
+      "resistencia",
+      "respirar-na-agua",
+      "restauracao-menor",
+      "restauracao-maior",
+      "retirada-acelerada",
+      "revivificar",
+      "santuario",
+      "santuario-particular-de-mordenkainen",
+      "sopro-de-dragao",
+      "teia",
+      "toque-chocante",
+      "trovao",
+      "vigor-arcano",
+      "voo",
+      "visao-no-escuro",
+      "caminhar-sobre-as-aguas",
+      "celeridade",
+      "circulo-de-poder",
+      "criacao",
+      "animar-objetos",
+      "arca-secreta-de-leomund",
+      "cao-fiel-de-mordenkainen",
+      "esfera-resiliente-de-otiluke",
+      "glifo-de-protecao",
+      "invocar-constructo"
+    ]
+  }
+}

@@ -1392,6 +1392,209 @@
           "choices": []
         }
       ]
+    },
+    {
+      "id": "paladino.sagrado",
+      "name": "Juramento Sagrado",
+      "summary": "Paladinos que nutrem a vida e usam o poder da Luz para curar e apoiar seus aliados.",
+      "text": "O Juramento Sagrado une paladinos que nutrem a vida e usam o poder da Luz para curar e apoiar. Combinam grande devoção e virtude com habilidade marcial, aspirando aos mais altos padrões de moralidade, serviço aos outros e autossacrifício.\n\nEsses paladinos seguem os preceitos a seguir:\n- Viva sua vida a serviço dos outros de boa vontade.\n- Faça tudo o que puder para aliviar o sofrimento dos inocentes.\n- Deixe a Luz brilhar através de você para banir as trevas.",
+      "features": [
+        {
+          "id": "paladino.sagrado.magias-3",
+          "name": "Magias do Juramento Sagrado (Nível 3)",
+          "level": 3,
+          "text": "A magia do seu juramento garante que você sempre tenha certas magias preparadas. Quando você alcança um nível de Paladino indicado na tabela Magias do Juramento Sagrado, passa a ter sempre preparadas as magias listadas para aquele nível.\n\nNível 3: Curar Ferimentos e Palavra Curativa.",
+          "grants": [
+            {"kind": "spell", "spell_id": "curar-ferimentos", "always_prepared": true},
+            {"kind": "spell", "spell_id": "palavra-curativa", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.sagrado.magias-5",
+          "name": "Magias do Juramento Sagrado (Nível 5)",
+          "level": 5,
+          "text": "Nível 5 de Paladino: Restauração Menor e Oração de Cura.",
+          "grants": [
+            {"kind": "spell", "spell_id": "restauracao-menor", "always_prepared": true},
+            {"kind": "spell", "spell_id": "oracao-de-cura", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.sagrado.magias-9",
+          "name": "Magias do Juramento Sagrado (Nível 9)",
+          "level": 9,
+          "text": "Nível 9 de Paladino: Dissipar Magia e Palavra Curativa em Massa.",
+          "grants": [
+            {"kind": "spell", "spell_id": "dissipar-magia", "always_prepared": true},
+            {"kind": "spell", "spell_id": "palavra-curativa-em-massa", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.sagrado.magias-13",
+          "name": "Magias do Juramento Sagrado (Nível 13)",
+          "level": 13,
+          "text": "Nível 13 de Paladino: Aura de Vida e Proteção Contra a Morte.",
+          "grants": [
+            {"kind": "spell", "spell_id": "aura-de-vida", "always_prepared": true},
+            {"kind": "spell", "spell_id": "protecao-contra-a-morte", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.sagrado.magias-17",
+          "name": "Magias do Juramento Sagrado (Nível 17)",
+          "level": 17,
+          "text": "Nível 17 de Paladino: Restauração Maior e Curar Ferimentos em Massa.",
+          "grants": [
+            {"kind": "spell", "spell_id": "restauracao-maior", "always_prepared": true},
+            {"kind": "spell", "spell_id": "curar-ferimentos-em-massa", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.sagrado.feixe-de-luz",
+          "name": "Feixe de Luz",
+          "level": 3,
+          "text": "Como uma Ação Mágica, você pode gastar um uso de Canalizar Divindade para envolver um aliado a até 18 metros em energia sagrada. Por 1 minuto, sempre que você curar uma criatura diferente do aliado afetado com uma magia ou com Imposição de Mãos, o aliado escolhido também recupera metade dessa quantidade de Pontos de Vida.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.sagrado.aura-luminosa",
+          "name": "Aura Luminosa",
+          "level": 7,
+          "text": "Sempre que você conjura uma magia ou usa Imposição de Mãos para restaurar Pontos de Vida a uma criatura com metade ou menos de seus Pontos de Vida dentro da sua Aura de Proteção, essa criatura recupera 1d6 Pontos de Vida adicionais.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.sagrado.infusao-de-luz",
+          "name": "Infusão de Luz",
+          "level": 15,
+          "text": "Sempre que você conjura uma magia que causa dano Radiante, reabastece a reserva de poder curativo que alimenta sua característica Imposição de Mãos. A reserva recupera uma quantidade de Pontos de Vida igual ao total rolado para o dano Radiante da magia, até um máximo de cinco vezes seu nível de Paladino.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.sagrado.salvacao-sagrada",
+          "name": "Salvação Sagrada",
+          "level": 20,
+          "text": "Como uma Ação Bônus, você pode imbuir sua Aura de Proteção com poder sagrado, concedendo os benefícios a seguir por 10 minutos ou até você encerrá-los (sem necessidade de ação). Depois de usar esta característica, não pode usá-la novamente até terminar um Descanso Longo. Você também pode restaurar seu uso dela gastando um espaço de magia de 5º círculo (sem necessidade de ação).\n\n**Poder de Cura.** Sempre que um aliado começar seu turno com metade ou menos de seus Pontos de Vida e dentro da aura, essa criatura recupera Pontos de Vida iguais ao seu modificador de Carisma mais seu Bônus de Proficiência.\n\n**Luz Solar.** A aura é preenchida por Luz Brilhante, equivalente à luz solar.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "paladino.genios-nobres",
+      "name": "Juramento dos Gênios Nobres",
+      "summary": "Paladinos que reverenciam as forças dos Planos Elementais e extraem poder dos quatro tipos de gênios.",
+      "text": "Paladinos que juram este juramento reverenciam as forças dos Planos Elementais. Por meio dele, extraem poder dos quatro tipos de gênios: dao, mestres da terra; djinn, mestres do ar; efreet, mestres do fogo; e marids, mestres da água. Em Faerûn, muitos paladinos que fazem este juramento vêm de Calimshan, terra repleta de gênios.\n\nEsses paladinos seguem os preceitos a seguir:\n- Semeie a criação entre as cinzas da destruição.\n- Lidere com esplendor e graça.\n- Respeite os elementos e tema sua ira.",
+      "features": [
+        {
+          "id": "paladino.genios-nobres.golpe-elemental",
+          "name": "Golpe Elemental",
+          "level": 3,
+          "text": "Imediatamente após conjurar Golpe Divino, você pode gastar um uso de Canalizar Divindade e invocar um dos efeitos a seguir.\n\n**Esmagamento de Dao.** A terra se ergue ao redor do alvo do seu Golpe Divino. O alvo fica **Agarrado** (CD para escapar igual à sua CD de salvaguarda de magia). Enquanto estiver Agarrado, o alvo fica **Contido**.\n\n**Escape do Djinni.** Você se teleporta para um espaço desocupado que possa ver a até 9 metros de você e assume uma forma semi-incorpórea, que dura até o fim do seu próximo turno. Nessa forma, você tem Resistência a dano Contundente, Perfurante e Cortante, e Imunidade às condições **Agarrado**, **Caído** e **Contido**.\n\n**Fúria do Efreet.** O alvo do seu Golpe Divino sofre 2d4 de dano Ígneo extra, e o fogo salta dele para outra criatura que você possa ver a até 9 metros de você. A segunda criatura também sofre 2d4 de dano Ígneo.\n\n**Onda do Marid.** O alvo do seu Golpe Divino e cada criatura à sua escolha em uma Emanação de 3 metros originada de você fazem uma salvaguarda de Força contra a CD de sua magia. Em uma falha, a criatura é empurrada 4,5 metros em linha reta para longe de você e fica **Caída**. Em um sucesso, a criatura não é empurrada nem derrubada.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.genios-nobres.magias-3",
+          "name": "Magias dos Gênios (Nível 3)",
+          "level": 3,
+          "text": "Quando você alcança um nível de Paladino indicado na tabela Magias dos Gênios, passa a ter sempre preparadas as magias listadas para aquele nível.\n\nNível 3: Orbe Cromático, Elementalismo e Golpe Trovejante.",
+          "grants": [
+            {"kind": "spell", "spell_id": "orbe-cromatico", "always_prepared": true},
+            {"kind": "spell", "spell_id": "elementalismo", "always_prepared": true},
+            {"kind": "spell", "spell_id": "golpe-trovejante", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.genios-nobres.magias-5",
+          "name": "Magias dos Gênios (Nível 5)",
+          "level": 5,
+          "text": "Nível 5 de Paladino: Imagem Espelhada e Força Espectral.",
+          "grants": [
+            {"kind": "spell", "spell_id": "imagem-espelhada", "always_prepared": true},
+            {"kind": "spell", "spell_id": "forca-espectral", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.genios-nobres.magias-9",
+          "name": "Magias dos Gênios (Nível 9)",
+          "level": 9,
+          "text": "Nível 9 de Paladino: Voo e Forma Gasosa.",
+          "grants": [
+            {"kind": "spell", "spell_id": "voo", "always_prepared": true},
+            {"kind": "spell", "spell_id": "forma-gasosa", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.genios-nobres.magias-13",
+          "name": "Magias dos Gênios (Nível 13)",
+          "level": 13,
+          "text": "Nível 13 de Paladino: Invocar Elementais Menores e Invocar Elemental.",
+          "grants": [
+            {"kind": "spell", "spell_id": "invocar-elementais-menores", "always_prepared": true},
+            {"kind": "spell", "spell_id": "invocar-elemental", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.genios-nobres.magias-17",
+          "name": "Magias dos Gênios (Nível 17)",
+          "level": 17,
+          "text": "Nível 17 de Paladino: Destruição Banidora e Contato Extraplanar.",
+          "grants": [
+            {"kind": "spell", "spell_id": "destruicao-banidora", "always_prepared": true},
+            {"kind": "spell", "spell_id": "contato-extraplanar", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "paladino.genios-nobres.esplendor-do-genio",
+          "name": "Esplendor do Gênio",
+          "level": 3,
+          "text": "Quando você não está usando armadura, sua CA base é igual a 10 + seus modificadores de Destreza e Carisma. Você pode usar um Escudo e ainda receber esse benefício.\n\nVocê também ganha proficiência em uma das perícias a seguir à sua escolha: Acrobacia, Intimidação, Atuação ou Persuasão.",
+          "grants": [
+            {"kind": "passive", "effect": {"id": "paladino.genios-nobres.esplendor-do-genio", "name": "Esplendor do Gênio", "changes": [{"target": "ac.base", "op": "max", "value": "10+@abl.des.mod+@abl.car.mod", "when": "unarmored"}], "notes": null}}
+          ],
+          "choices": [
+            {"id": "paladino.genios-nobres.esplendor-do-genio.pericia", "label": "Perícia", "count": "1", "options": {"kind": "skills", "skills": ["acrobacia", "intimidacao", "atuacao", "persuasao"]}}
+          ]
+        },
+        {
+          "id": "paladino.genios-nobres.aura-de-escudo-elemental",
+          "name": "Aura de Escudo Elemental",
+          "level": 7,
+          "text": "Escolha um dos tipos de dano a seguir: Ácido, Gélido, Ígneo, Elétrico ou Trovejante. Você e seus aliados têm Resistência a esse tipo de dano enquanto estiverem na sua Aura de Proteção.\n\nNo início de cada um dos seus turnos, você pode mudar o tipo de dano afetado por esta característica para outra opção listada (sem necessidade de ação).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.genios-nobres.repreensao-elemental",
+          "name": "Repreensão Elemental",
+          "level": 15,
+          "text": "Quando você é atingido por uma jogada de ataque, pode usar uma Reação para reduzir à metade (arredondado para baixo) o dano do ataque contra você e forçar o atacante a fazer uma salvaguarda de Destreza contra a CD de sua magia. Em uma falha, o atacante sofre 2d10 mais seu modificador de Carisma de um dos tipos a seguir à sua escolha: Ácido, Gélido, Ígneo, Elétrico ou Trovejante. Em um sucesso, o atacante sofre apenas metade desse dano.\n\nVocê pode usar esta característica um número de vezes igual ao seu modificador de Carisma (mínimo de uma vez), e recupera todos os usos gastos ao terminar um Descanso Longo.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "paladino.genios-nobres.herdeiro-nobre",
+          "name": "Herdeiro Nobre",
+          "level": 20,
+          "text": "Como uma Ação Bônus, você recebe os benefícios a seguir por 10 minutos ou até encerrá-los (sem necessidade de ação). Depois de usar esta característica, não pode usá-la novamente até terminar um Descanso Longo. Você também pode restaurar seu uso dela gastando um espaço de magia de 5º círculo (sem necessidade de ação).\n\n**Voo.** Você tem Deslocamento de voo de 18 metros e pode pairar.\n\n**Desejo Menor.** Quando você ou um aliado na sua Aura de Proteção falha em um Teste de d20, pode usar uma Reação para fazer você ou aquele aliado ter sucesso.",
+          "grants": [],
+          "choices": []
+        }
+      ]
     }
   ],
   "options": [],

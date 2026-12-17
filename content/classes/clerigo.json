@@ -1245,6 +1245,446 @@
           "choices": []
         }
       ]
+    },
+    {
+      "id": "clerigo.arcano",
+      "name": "Domínio da Arcana",
+      "summary": "Amplifique seu poder mágico, dominando magias e dissipando efeitos arcanos.",
+      "text": "Clérigos do Domínio da Arcana estudam os mistérios da magia e canalizam o poder divino para moldar e controlar energias arcanas.",
+      "features": [
+        {
+          "id": "clerigo.arcano.magias-3",
+          "name": "Magias do Domínio da Arcana (3)",
+          "level": 3,
+          "text": "Você sempre tem estas magias preparadas: Detectar Magia, Mísseis Mágicos, Arma Mágica, Aura Mágica de Nystul.",
+          "grants": [
+            {"kind": "spell", "spell_id": "detectar-magia", "always_prepared": true},
+            {"kind": "spell", "spell_id": "misseis-magicos", "always_prepared": true},
+            {"kind": "spell", "spell_id": "arma-magica", "always_prepared": true},
+            {"kind": "spell", "spell_id": "aura-magica-de-nystul", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.arcano.modificar-magia",
+          "name": "Modificar Magia",
+          "level": 3,
+          "text": "Você pode usar Canalizar Divindade para modificar uma magia que conjurar, sem gastar Ação. Escolha uma das opções a seguir. Magia Fortificante: um alvo à sua escolha ganha Pontos de Vida temporários iguais a 2d8 + seu nível de Clérigo. Magia Tenaz: quando uma magia força uma salvaguarda e uma criatura que você vê é bem-sucedida, role 1d6 e subtraia o resultado da primeira salvaguarda desse alvo contra a magia.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.arcano.estudante-da-arcana",
+          "name": "Estudante da Arcana",
+          "level": 3,
+          "text": "Você ganha proficiência em Arcanismo ou em uma perícia à sua escolha da lista de perícias do Clérigo de nível 1. Você também aprende dois truques da lista de magias do Mago. Sempre que ganhar um nível de Clérigo, pode substituir um desses truques por outro truque da lista de magias do Mago.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.arcano.magias-5",
+          "name": "Magias do Domínio da Arcana (5)",
+          "level": 5,
+          "text": "Você sempre tem estas magias preparadas: Contramagia, Dissipar Magia.",
+          "grants": [
+            {"kind": "spell", "spell_id": "contramagia", "always_prepared": true},
+            {"kind": "spell", "spell_id": "dissipar-magia", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.arcano.magias-7",
+          "name": "Magias do Domínio da Arcana (7)",
+          "level": 7,
+          "text": "Você sempre tem estas magias preparadas: Olho Arcano, Arca Secreta de Leomund.",
+          "grants": [
+            {"kind": "spell", "spell_id": "olho-arcano", "always_prepared": true},
+            {"kind": "spell", "spell_id": "arca-secreta-de-leomund", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.arcano.magias-9",
+          "name": "Magias do Domínio da Arcana (9)",
+          "level": 9,
+          "text": "Você sempre tem estas magias preparadas: Mão Interposta de Bigby, Círculo de Teleporte.",
+          "grants": [
+            {"kind": "spell", "spell_id": "mao-de-bigby", "always_prepared": true},
+            {"kind": "spell", "spell_id": "circulo-de-teleporte", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.arcano.recuperacao-dissipadora",
+          "name": "Recuperação Dissipadora",
+          "level": 6,
+          "text": "Imediatamente após conjurar uma magia de espaço que restaure Pontos de Vida ou encerre uma condição, você pode conjurar Dissipar Magia como parte da mesma ação, Ação Bônus ou Reação, sem gastar espaço de magia. Você pode usar esta característica uma vez por Descanso Curto ou Longo. Para recuperá-la, pode gastar um uso de Canalizar Divindade (sem Ação).",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.arcano.magia-mestra",
+          "name": "Magia Mestra",
+          "level": 17,
+          "text": "Você aprende quatro magias de Mago, uma de cada círculo de 6º, 7º, 8º e 9º, e elas ficam sempre preparadas. Sempre que ganhar um nível de Clérigo, pode substituir uma dessas magias por outra magia de Mago do mesmo círculo.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "clerigo.disciplina",
+      "name": "Domínio da Disciplina",
+      "summary": "Cure aliados enquanto golpeia inimigos.",
+      "text": "Clérigos do Domínio da Disciplina unem a força de vontade e a fé ao combate: curam seus aliados enquanto punem os inimigos.",
+      "features": [
+        {
+          "id": "clerigo.disciplina.magias-3",
+          "name": "Magias do Domínio da Disciplina (3)",
+          "level": 3,
+          "text": "Você sempre tem estas magias preparadas: Vigor Arcano, Raio Guia, Arma Mágica, Escudo da Fé.",
+          "grants": [
+            {"kind": "spell", "spell_id": "vigor-arcano", "always_prepared": true},
+            {"kind": "spell", "spell_id": "raio-guia", "always_prepared": true},
+            {"kind": "spell", "spell_id": "arma-magica", "always_prepared": true},
+            {"kind": "spell", "spell_id": "escudo-da-fe", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.disciplina.golpe-sagrado",
+          "name": "Golpe Sagrado",
+          "level": 3,
+          "text": "Como Ação Bônus, você pode usar Canalizar Divindade para lançar um Golpe Sagrado. Faça uma jogada de ataque com magia à distância contra uma criatura que você vê a até 18 metros de você. Em um acerto, o alvo sofre 2d10 + seu modificador de Sabedoria de dano Radiante. Além disso, você pode escolher uma criatura que você vê a até 18 metros para recuperar 1d10 + seu modificador de Sabedoria Pontos de Vida.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.disciplina.expiacao",
+          "name": "Expiação",
+          "level": 3,
+          "text": "Sempre que uma magia de círculo 1 ou superior que você conjurar restaurar Pontos de Vida a criaturas, cada uma delas ganha a bênção da Expiação até o final do seu próximo turno. Quando você conjurar uma magia de dano que gaste um espaço de magia, cada criatura abençoada recupera Pontos de Vida iguais ao círculo do espaço gasto.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.disciplina.magias-5",
+          "name": "Magias do Domínio da Disciplina (5)",
+          "level": 5,
+          "text": "Você sempre tem estas magias preparadas: Oração de Reparação, Proteção Contra Energia.",
+          "grants": [
+            {"kind": "spell", "spell_id": "oracao-de-reparacao", "always_prepared": true},
+            {"kind": "spell", "spell_id": "protecao-contra-energia", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.disciplina.muro-luminoso",
+          "name": "Muro Luminoso",
+          "level": 6,
+          "text": "Como Ação Bônus, você pode usar Canalizar Divindade. Cada criatura abençoada pela Expiação ganha Pontos de Vida temporários iguais ao seu nível de Clérigo + seu modificador de Sabedoria. Enquanto tiver esses Pontos de Vida temporários, a criatura tem Resistência a todos os tipos de dano.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.disciplina.magias-7",
+          "name": "Magias do Domínio da Disciplina (7)",
+          "level": 7,
+          "text": "Você sempre tem estas magias preparadas: Guardião da Fé, Pele-Rocha.",
+          "grants": [
+            {"kind": "spell", "spell_id": "guardiao-da-fe", "always_prepared": true},
+            {"kind": "spell", "spell_id": "pele-rocha", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.disciplina.magias-9",
+          "name": "Magias do Domínio da Disciplina (9)",
+          "level": 9,
+          "text": "Você sempre tem estas magias preparadas: Círculo de Poder, Onda Destrutiva.",
+          "grants": [
+            {"kind": "spell", "spell_id": "circulo-de-poder", "always_prepared": true},
+            {"kind": "spell", "spell_id": "onda-destrutiva", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.disciplina.penitencia-suprema",
+          "name": "Penitência Suprema",
+          "level": 17,
+          "text": "Passo Ascendente: ao usar Golpe Sagrado, você pode se teletransportar para um espaço desocupado que você vê a até 9 metros de você antes de fazer a jogada de ataque. Volée Ascendente: ao usar Golpe Sagrado, você pode gastar um espaço de magia como parte da Ação Bônus para lançar golpes sagrados adicionais em número igual ao círculo do espaço gasto. Você pode mirar uma ou várias criaturas, e cada golpe exige uma jogada de ataque separada.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "clerigo.tumulo",
+      "name": "Domínio do Túmulo",
+      "summary": "Encarne as forças divinas da morte, destruindo mortos-vivos e guiando almas.",
+      "text": "Clérigos do Domínio do Túmulo guardam a fronteira entre a vida e a morte. Destroem mortos-vivos e guiam espíritos, retardando a morte sem jamais negá-la.",
+      "features": [
+        {
+          "id": "clerigo.tumulo.magias-3",
+          "name": "Magias do Domínio do Túmulo (3)",
+          "level": 3,
+          "text": "Você sempre tem estas magias preparadas: Detectar o Bem e o Mal, Vida Falsa, Repouso Tranquilo, Raio do Enfraquecimento, Acudir os Moribundos.",
+          "grants": [
+            {"kind": "spell", "spell_id": "detectar-o-bem-e-o-mal", "always_prepared": true},
+            {"kind": "spell", "spell_id": "vida-falsa", "always_prepared": true},
+            {"kind": "spell", "spell_id": "repouso-tranquilo", "always_prepared": true},
+            {"kind": "spell", "spell_id": "raio-do-enfraquecimento", "always_prepared": true},
+            {"kind": "spell", "spell_id": "acudir-os-moribundos", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.tumulo.circulo-da-mortalidade",
+          "name": "Círculo da Mortalidade",
+          "level": 3,
+          "text": "Puxão da Morte: uma vez por turno, quando você causa dano a uma criatura que está abaixo do seu máximo de Pontos de Vida por meio de uma magia ou jogada de ataque, ela sofre 1d4 de dano Necrótico adicional. Esse dano aumenta para 1d6 quando você alcança o 11º nível de Clérigo. Retorno à Vida: você pode conjurar Acudir os Moribundos como Ação Bônus. Dados de cura para criaturas com 0 Pontos de Vida, por magia ou Canalizar Divindade, usam o valor máximo de cada dado em vez de serem rolados.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.tumulo.caminho-do-tumulo",
+          "name": "Caminho do Túmulo",
+          "level": 3,
+          "text": "Como Ação Bônus, você pode usar Canalizar Divindade para amaldiçoar uma criatura que você vê a até 9 metros de você. A maldição dura até o início do seu próximo turno. Enquanto amaldiçoada, a criatura tem Desvantagem em jogadas de ataque e em salvaguardas. Quando você, ou um aliado que você vê, acerta a criatura amaldiçoada com uma jogada de ataque, você pode encerrar a maldição antes do tempo (sem Ação) para causar dano Necrótico ou Radiante adicional, à sua escolha, igual ao seu nível de Clérigo.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.tumulo.magias-5",
+          "name": "Magias do Domínio do Túmulo (5)",
+          "level": 5,
+          "text": "Você sempre tem estas magias preparadas: Revivificar, Toque Vampírico.",
+          "grants": [
+            {"kind": "spell", "spell_id": "revivificar", "always_prepared": true},
+            {"kind": "spell", "spell_id": "toque-vampirico", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.tumulo.magias-7",
+          "name": "Magias do Domínio do Túmulo (7)",
+          "level": 7,
+          "text": "Você sempre tem estas magias preparadas: Definhar, Proteção Contra a Morte.",
+          "grants": [
+            {"kind": "spell", "spell_id": "definhar", "always_prepared": true},
+            {"kind": "spell", "spell_id": "protecao-contra-a-morte", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.tumulo.magias-9",
+          "name": "Magias do Domínio do Túmulo (9)",
+          "level": 9,
+          "text": "Você sempre tem estas magias preparadas: Dissipar o Bem e o Mal, Reviver os Mortos.",
+          "grants": [
+            {"kind": "spell", "spell_id": "dissipar-o-bem-e-o-mal", "always_prepared": true},
+            {"kind": "spell", "spell_id": "reviver-os-mortos", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.tumulo.sentinela-a-porta-da-morte",
+          "name": "Sentinela à Porta da Morte",
+          "level": 6,
+          "text": "Quando você, ou uma criatura Sangrando que você vê a até 18 metros de você, é atingida por uma jogada de ataque, pode usar sua Reação para reduzir o dano à metade (arredondado para baixo). Se o ataque foi um acerto crítico, você cancela os efeitos do acerto crítico. Você pode usar esta característica um número de vezes igual ao seu modificador de Sabedoria (mínimo 1) e recupera todos os usos ao concluir um Descanso Longo.",
+          "grants": [
+            {"kind": "resource", "def": {"id": "clerigo.tumulo.sentinela-a-porta-da-morte", "name": "Sentinela à Porta da Morte", "max": "max(1,@abl.sab.mod)", "recovery": {"short": null, "long": "all"}}}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.tumulo.ceifador-divino",
+          "name": "Ceifador Divino",
+          "level": 17,
+          "text": "Necromancia Aprimorada: ao conjurar uma magia de Necromancia de círculo 5 ou inferior que tenha como alvo uma criatura, ou uma magia deste domínio, você pode gastar um uso de Canalizar Divindade para mirar uma segunda criatura a alcance. Você precisa atender aos componentes materiais de cada alvo. Guardião das Almas: quando uma criatura inimiga morre a até 18 metros de você, você ou uma criatura que você vê a até 18 metros recupera Pontos de Vida iguais a duas vezes o seu nível de Clérigo. Você não recupera Pontos de Vida se estiver Incapacitado. Você pode usar o Guardião das Almas uma vez por Descanso Curto ou Longo, a menos que gaste um espaço de magia de 6º círculo ou superior (sem Ação).",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "clerigo.conhecimento",
+      "name": "Domínio do Conhecimento",
+      "summary": "Desvende segredos e domine a mente.",
+      "text": "Clérigos do Domínio do Conhecimento buscam verdades ocultas e dominam a mente, reunindo saber divino e erudição para desvendar mistérios.",
+      "features": [
+        {
+          "id": "clerigo.conhecimento.bencaos-do-conhecimento",
+          "name": "Bênçãos do Conhecimento",
+          "level": 3,
+          "text": "Você ganha proficiência com uma ferramenta de artesão à sua escolha e com duas perícias entre Arcanismo, História, Natureza e Religião, também à sua escolha. Além disso, escolha duas dessas perícias para receber Especialização, dobrando o seu bônus de proficiência nelas.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.conhecimento.magias-3",
+          "name": "Magias do Domínio do Conhecimento (3)",
+          "level": 3,
+          "text": "Você sempre tem estas magias preparadas: Comando, Compreender Idiomas, Detectar Magia, Detectar Pensamentos, Identificar, Espinho Mental.",
+          "grants": [
+            {"kind": "spell", "spell_id": "comando", "always_prepared": true},
+            {"kind": "spell", "spell_id": "compreender-idiomas", "always_prepared": true},
+            {"kind": "spell", "spell_id": "detectar-magia", "always_prepared": true},
+            {"kind": "spell", "spell_id": "detectar-pensamentos", "always_prepared": true},
+            {"kind": "spell", "spell_id": "identificar", "always_prepared": true},
+            {"kind": "spell", "spell_id": "espinho-mental", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.conhecimento.magia-mental",
+          "name": "Magia Mental",
+          "level": 3,
+          "text": "Como Ação de Magia, você pode usar Canalizar Divindade para escolher uma magia de Adivinhação preparada da lista deste domínio e conjurá-la sem gastar espaço de magia nem componentes materiais.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.conhecimento.magias-5",
+          "name": "Magias do Domínio do Conhecimento (5)",
+          "level": 5,
+          "text": "Você sempre tem estas magias preparadas: Dissipar Magia, Não Detecção, Línguas.",
+          "grants": [
+            {"kind": "spell", "spell_id": "dissipar-magia", "always_prepared": true},
+            {"kind": "spell", "spell_id": "nao-deteccao", "always_prepared": true},
+            {"kind": "spell", "spell_id": "linguas", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.conhecimento.magias-7",
+          "name": "Magias do Domínio do Conhecimento (7)",
+          "level": 7,
+          "text": "Você sempre tem estas magias preparadas: Olho Arcano, Banimento, Confusão.",
+          "grants": [
+            {"kind": "spell", "spell_id": "olho-arcano", "always_prepared": true},
+            {"kind": "spell", "spell_id": "banimento", "always_prepared": true},
+            {"kind": "spell", "spell_id": "confusao", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.conhecimento.magias-9",
+          "name": "Magias do Domínio do Conhecimento (9)",
+          "level": 9,
+          "text": "Você sempre tem estas magias preparadas: Lendas e Histórias, Vidência, Estática Sináptica.",
+          "grants": [
+            {"kind": "spell", "spell_id": "lendas-e-historias", "always_prepared": true},
+            {"kind": "spell", "spell_id": "videncia", "always_prepared": true},
+            {"kind": "spell", "spell_id": "estatica-sinaptica", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.conhecimento.mente-desimpedida",
+          "name": "Mente Desimpedida",
+          "level": 6,
+          "text": "Você ganha telepatia com alcance de 18 metros. Pode contatar simultaneamente um número de criaturas igual ao seu modificador de Sabedoria (mínimo 1). Além disso, você ganha proficiência em salvaguardas de Inteligência. Se já tiver essa proficiência, ganha proficiência em salvaguarda de outra habilidade à sua escolha, em que ainda não seja proficiente.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.conhecimento.presciencia-divina",
+          "name": "Presciência Divina",
+          "level": 17,
+          "text": "Como Ação Bônus, você ganha Vantagem em testes de d20 pela duração de 1 hora. Você pode usar esta característica uma vez por Descanso Longo. Para recuperá-la, pode gastar um espaço de magia de 6º círculo ou superior (sem Ação).",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "clerigo.sombra",
+      "name": "Domínio das Sombras",
+      "summary": "Canalize o poder debilitante do Vazio.",
+      "text": "Clérigos do Domínio das Sombras canalizam a energia do Vazio, usando o poder debilitante das trevas para sugar a vida dos inimigos.",
+      "features": [
+        {
+          "id": "clerigo.sombra.magias-3",
+          "name": "Magias do Domínio das Sombras (3)",
+          "level": 3,
+          "text": "Você sempre tem estas magias preparadas: Coroa da Loucura, Sussurros Dissonantes, Espinho Mental, Palavra de Sombra e Dor.",
+          "grants": [
+            {"kind": "spell", "spell_id": "coroa-da-loucura", "always_prepared": true},
+            {"kind": "spell", "spell_id": "sussurros-dissonantes", "always_prepared": true},
+            {"kind": "spell", "spell_id": "espinho-mental", "always_prepared": true},
+            {"kind": "spell", "spell_id": "palavra-de-sombra-dor", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.sombra.formas-sombrias",
+          "name": "Formas Sombrias",
+          "level": 3,
+          "text": "Como Ação Bônus, você pode usar Canalizar Divindade para assumir uma Forma Sombria por 1 minuto. Enquanto estiver ativa: Furtividade Sombria: se estiver em Penumbra ou Escuridão, você pode usar a Ação Bônus para se Ocultar. Poder do Vazio: ao conjurar uma magia de espaço que cause dano Psíquico ou Necrótico, você pode adicionar 1d6 a uma jogada de dano dessa magia. A Forma Sombria termina antes do tempo se você a dispensar (sem Ação), se ficar Incapacitado ou se causar dano Radiante com uma magia.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.sombra.praga-devoradora",
+          "name": "Praga Devoradora",
+          "level": 3,
+          "text": "Quando uma criatura que você vê a até 9 metros de você falha em uma salvaguarda, você pode causar 1d10 de dano Necrótico a ela. Você recupera Pontos de Vida iguais ao dano causado. Você pode usar esta característica um número de vezes igual ao seu modificador de Sabedoria (mínimo 1) e recupera todos os usos ao concluir um Descanso Longo.",
+          "grants": [
+            {"kind": "resource", "def": {"id": "clerigo.sombra.praga-devoradora", "name": "Praga Devoradora", "max": "max(1,@abl.sab.mod)", "recovery": {"short": null, "long": "all"}}}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.sombra.magias-5",
+          "name": "Magias do Domínio das Sombras (5)",
+          "level": 5,
+          "text": "Você sempre tem estas magias preparadas: Invocar Morto-Vivo, Toque Vampírico.",
+          "grants": [
+            {"kind": "spell", "spell_id": "invocar-morto-vivo", "always_prepared": true},
+            {"kind": "spell", "spell_id": "toque-vampirico", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.sombra.magias-7",
+          "name": "Magias do Domínio das Sombras (7)",
+          "level": 7,
+          "text": "Você sempre tem estas magias preparadas: Tentáculos Negros de Evard, Horror Psíquico.",
+          "grants": [
+            {"kind": "spell", "spell_id": "tentaculos-negros-de-evard", "always_prepared": true},
+            {"kind": "spell", "spell_id": "horror-psiquico", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.sombra.magias-9",
+          "name": "Magias do Domínio das Sombras (9)",
+          "level": 9,
+          "text": "Você sempre tem estas magias preparadas: Dominar Pessoa, Erupção do Vazio.",
+          "grants": [
+            {"kind": "spell", "spell_id": "dominar-pessoa", "always_prepared": true},
+            {"kind": "spell", "spell_id": "erupcao-do-vazio", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "clerigo.sombra.dispersao",
+          "name": "Dispersão",
+          "level": 6,
+          "text": "Reação quando uma jogada de ataque acerta você: até o final do seu próximo turno, você tem Resistência a todos os tipos de dano, incluindo o dano do ataque que acionou esta característica. Você também ganha Deslocamento de Voo de 12 metros. Ativar esta característica não exige Ação, Ação Bônus nem Reação além da própria Reação que a aciona. Quando o efeito terminar, você pode gastar Dados de Vida até metade do seu total, recuperando Pontos de Vida como em um Descanso Curto. Você pode usar esta característica uma vez por Descanso Curto ou Longo.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "clerigo.sombra.vampirismo-sombrio",
+          "name": "Vampirismo Sombrio",
+          "level": 17,
+          "text": "Enquanto a Forma Sombria estiver ativa, sempre que você rolar 1d6 para adicionar dano extra a uma magia, uma criatura à sua escolha que você vê a até 9 metros de você recupera Pontos de Vida iguais ao valor rolado.",
+          "grants": [],
+          "choices": []
+        }
+      ]
     }
   ],
   "options": [

@@ -1196,6 +1196,161 @@
           "choices": []
         }
       ]
+    },
+    {
+      "id": "bruxo.morto-vivo",
+      "name": "Patrono Morto-vivo",
+      "summary": "Seu patrono é uma entidade que desafiou a morte, como um lich ou um vampiro, e lhe concede poder profano.",
+      "text": "",
+      "features": [
+        {
+          "id": "bruxo.morto-vivo.forma-do-terror",
+          "name": "Forma do Terror",
+          "level": 3,
+          "text": "Como Ação Bônus, você se transforma em um avatar do poder aterrorizante do seu patrono, ganhando os benefícios abaixo por 1 minuto, até ficar Incapacitado ou até encerrar a forma (sem ação). Você pode se transformar um número de vezes igual ao seu modificador de Carisma (mínimo de uma vez), e recupera todos os usos gastos ao terminar um Descanso Longo.\n\n**Semblança de Vida.** Você ganha Pontos de Vida Temporários iguais a 1d10 + seu nível de Bruxo.\n\n**Forma Destemida.** Você tem Imunidade à condição Amedrontado. Se estiver Amedrontado ao se transformar, a condição termina para você imediatamente.\n\n**Avatar Assustador.** Uma vez por turno, quando você acerta uma criatura com uma jogada de ataque, pode forçá-la a fazer uma salvaguarda de Sabedoria contra sua CD de salvaguarda de magia. Em uma falha, o alvo fica Amedrontado até o fim do seu próximo turno.",
+          "grants": [
+            {"kind":"resource","def":{"id":"bruxo.morto-vivo.forma-do-terror","name":"Forma do Terror","max":"max(1,@abl.car.mod)","recovery":{"short":null,"long":"all"}}},
+            {"kind":"toggle","effect":{"id":"bruxo.morto-vivo.forma-do-terror.efeito","name":"Forma do Terror","changes":[{"target":"immune.cond.amedrontado","op":"grant","value":"","when":null}],"notes":null},"cost":["bruxo.morto-vivo.forma-do-terror",1]}
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.morto-vivo.magias-3",
+          "name": "Magias de Morto-vivo",
+          "level": 3,
+          "text": "Seu patrono garante que você sempre tenha certas magias preparadas. Ao atingir o nível de Bruxo indicado, você passa a tê-las sempre preparadas.\n\nNível 3 de Bruxo: {{spell:perdicao|Perdição}}, {{spell:cegueira-surdez|Cegueira/Surdez}}, {{spell:forca-espectral|Força Espectral}} e {{spell:raio-do-enfraquecimento|Raio do Enfraquecimento}}.",
+          "grants": [
+            {"kind":"spell","spell_id":"perdicao","always_prepared":true},
+            {"kind":"spell","spell_id":"cegueira-surdez","always_prepared":true},
+            {"kind":"spell","spell_id":"forca-espectral","always_prepared":true},
+            {"kind":"spell","spell_id":"raio-do-enfraquecimento","always_prepared":true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.morto-vivo.magias-5",
+          "name": "Magias de Morto-vivo (5º)",
+          "level": 5,
+          "text": "Nível 5 de Bruxo: {{spell:falar-com-mortos|Falar com Mortos}} e {{spell:invocar-morto-vivo|Invocar Morto-Vivo}}, sempre preparadas.",
+          "grants": [
+            {"kind":"spell","spell_id":"falar-com-mortos","always_prepared":true},
+            {"kind":"spell","spell_id":"invocar-morto-vivo","always_prepared":true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.morto-vivo.toque-maculado",
+          "name": "Toque Maculado",
+          "level": 6,
+          "text": "O poder do seu patrono afeta profundamente seu corpo e sua magia, concedendo os benefícios abaixo.\n\n**Necrose Arcana.** O dano Necrótico dos seus ataques, magias de Bruxo e características de Bruxo ignora Resistência a dano Necrótico. Uma vez por turno, quando você conjura uma magia que causa dano, pode mudar o tipo de dano dessa magia para Necrótico.\n\n**Necrose Temível.** Quando você acerta uma criatura com uma jogada de ataque e causa dano Necrótico enquanto usa sua Forma do Terror, pode rolar um dado de dano adicional para determinar o dano Necrótico que o alvo sofre. Você só pode usar este benefício uma vez por turno.\n\n**Resistência Morta-viva.** Você não ganha níveis de Exaustão por desidratação, desnutrição ou sufocamento. Além disso, não precisa dormir, e magias não podem fazê-lo dormir.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "bruxo.morto-vivo.magias-7",
+          "name": "Magias de Morto-vivo (7º)",
+          "level": 7,
+          "text": "Nível 7 de Bruxo: {{spell:invisibilidade-maior|Invisibilidade Maior}} e {{spell:assassino-fantasmagorico|Assassino Fantasmagórico}}, sempre preparadas.",
+          "grants": [
+            {"kind":"spell","spell_id":"invisibilidade-maior","always_prepared":true},
+            {"kind":"spell","spell_id":"assassino-fantasmagorico","always_prepared":true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.morto-vivo.magias-9",
+          "name": "Magias de Morto-vivo (9º)",
+          "level": 9,
+          "text": "Nível 9 de Bruxo: {{spell:cupula-antivida|Cúpula Antivida}} e {{spell:nevoa-mortal|Névoa Mortal}}, sempre preparadas.",
+          "grants": [
+            {"kind":"spell","spell_id":"cupula-antivida","always_prepared":true},
+            {"kind":"spell","spell_id":"nevoa-mortal","always_prepared":true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.morto-vivo.casca-necrotica",
+          "name": "Casca Necrótica",
+          "level": 10,
+          "text": "Sua conexão com a morte-viva satura seu corpo. Você tem Resistência a dano Necrótico. Enquanto usa sua Forma do Terror, tem Imunidade a dano Necrótico.",
+          "grants": [
+            {"kind":"passive","effect":{"id":"bruxo.morto-vivo.casca-necrotica.efeito","name":"Casca Necrótica","changes":[{"target":"resist.necrotico","op":"grant","value":"","when":null}],"notes":"Enquanto usa sua Forma do Terror, você tem Imunidade a dano Necrótico."}}
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.morto-vivo.ressuscitacao-profana",
+          "name": "Ressuscitação Profana",
+          "level": 10,
+          "text": "Se você cair a 0 Pontos de Vida e não morrer imediatamente, pode fazer seu corpo irromper com energia mortal. Cada criatura à sua escolha em uma Emanação de 9 metros originada em você faz uma salvaguarda de Constituição contra sua CD de magia, sofrendo dano Necrótico igual a 2d10 + seu modificador de Carisma em uma falha, ou metade desse dano em um sucesso. Seus Pontos de Vida então passam a ser o dobro do seu nível de Bruxo, e você ganha 1 nível de Exaustão.\n\nDepois de usar esta característica, não pode usá-la novamente até terminar um Descanso Curto ou Longo.",
+          "grants": [
+            {"kind":"resource","def":{"id":"bruxo.morto-vivo.ressuscitacao-profana","name":"Ressuscitação Profana","max":"1","recovery":{"short":"all","long":"all"}}}
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.morto-vivo.pavor-superior",
+          "name": "Pavor Superior",
+          "level": 14,
+          "text": "Sua Forma do Terror melhora, concedendo os benefícios abaixo enquanto você a estiver usando.\n\n**Resistência ao Pavor.** Você tem Resistência a dano Contundente, Perfurante e Cortante.\n\n**Voo Fantasmagórico.** Você tem Deslocamento de Voo igual ao seu Deslocamento e pode pairar. Pode mover-se através de criaturas e objetos como se fossem Terreno Difícil, mas sofre 1d10 de dano de Força se terminar seu turno dentro de uma criatura ou objeto.\n\n**Conjuração Profana.** Sempre que você conjura uma magia de Bruxo das Escolas de Convocação ou Necromancia, conjura-a sem componentes Verbais, Somáticos ou Materiais, exceto componentes Materiais que tenham custo ou sejam consumidos.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "bruxo.vestigio",
+      "name": "Patrono Vestígio",
+      "summary": "Seu patrono é um deus moribundo, cujo poder remanescente você canaliza e cujo vestígio o acompanha.",
+      "text": "",
+      "features": [
+        {
+          "id": "bruxo.vestigio.companheiro",
+          "name": "Companheiro Vestígio",
+          "level": 3,
+          "text": "O vestígio se manifesta, extraindo força do seu pacto. Ele usa a ficha de Companheiro Vestígio e é Celestial, Ínfero ou Morto-vivo (escolha ao ganhar esta característica). Você decide como ele se parece, mas, qualquer que seja sua forma, o vestígio traz sinais de sua origem sobrenatural. Ele é Amistoso com você e seus aliados, e obedece aos seus comandos. Ele desaparece se você morrer.\n\n**Companheiro Vestígio (Pequeno Celestial, Ínfero ou Morto-vivo; Neutro).** CA 13 + seu modificador de Carisma; Iniciativa +2; PV 4 + quatro vezes o seu nível de Bruxo (o vestígio tem um número de Dados de Vida [d6] igual ao seu nível de Bruxo); Deslocamento 1,5 metro, Voo 9 metros (pairando). Atributos: For 1 (-5), Des 14 (+2), Con 10 (+0), Int 15 (+2), Sab 15 (+2), Car 16 (+3). Resistências: Ígneo (apenas Ínfero), Necrótico (apenas Morto-vivo), Radiante (apenas Celestial). Imunidades: Amedrontado, Enfeitiçado, Caído. Sentidos: Percepção Passiva 12. Idiomas: os que você conhece.\n\n**Vínculo do Pacto.** Adicione seu bônus de proficiência a qualquer teste de atributo ou salvaguarda que o vestígio fizer.\n\n**Investida do Vestígio.** Ataque com Jogada de Ataque (corpo a corpo ou à distância): bônus igual ao seu modificador de ataque de magia, alcance de 1,5 metro ou 18 metros. Acerto: 1d6 + 3 mais seu modificador de Carisma de dano Ígneo (Ínfero), Necrótico (Morto-vivo) ou Radiante (Celestial).\n\n**O Vestígio em Combate.** Em combate, o vestígio age durante o seu turno. Ele pode se mover e usar sua Reação por conta própria, mas a única ação que realiza é a ação Esquivar, a menos que você use uma Ação Bônus para comandá-lo a realizar uma ação do seu bloco de estatísticas ou outra ação. Você também pode sacrificar um dos seus ataques ao realizar a ação Atacar para comandar o vestígio a realizar a Investida do Vestígio. Se você estiver Incapacitado, o vestígio age por conta própria e não se limita à ação Esquivar.\n\n**Desaparecimento do Vestígio.** Quando o vestígio cai a 0 Pontos de Vida, ele desaparece. Você pode gastar 1 minuto em uma cerimônia mágica para manifestá-lo novamente; ele reaparece com seus Pontos de Vida máximos em um espaço desocupado a até 1,5 metro de você. Como Ação Mágica, você pode dispensar temporariamente o vestígio para um espaço de bolso. Como Ação Mágica enquanto ele estiver dispensado, pode fazê-lo reaparecer em um espaço desocupado a até 9 metros de você. Sempre que o vestígio cai a 0 Pontos de Vida ou desaparece no espaço de bolso, deixa no seu espaço tudo o que estava vestindo ou carregando.\n\n**Poder Divino (1 vez por Descanso Longo; Ação Bônus).** O vestígio manifesta um resquício do seu poder divino, de uma das formas abaixo, conforme sua forma:\n\n- **Invocação Amaldiçoada (apenas Morto-vivo).** O vestígio amaldiçoa uma criatura que você pode ver a até 9 metros dele por 1 minuto. Enquanto amaldiçoado, o alvo tem Desvantagem em jogadas de ataque contra você e contra o vestígio.\n- **Troca Infernal (apenas Ínfero).** Se você e o vestígio estiverem a até 18 metros um do outro, vocês dois se teleportam, trocando de lugar.\n- **Toque Curativo (apenas Celestial).** O vestígio toca outra criatura. O alvo recupera Pontos de Vida iguais a 2d8 + seu modificador de Carisma e encerra uma condição nele: Cego, Surdo ou Envenenado.\n\n**Invocação Anual.** Sempre que terminar um Descanso Longo, você pode invocar o vestígio em uma nova forma, que aparece em um espaço desocupado a até 1,5 metro de você. Você escolhe sua aparência e se ele é Celestial, Ínfero ou Morto-vivo. Se o vestígio já estiver manifestado por esta característica, sua forma muda para a nova.",
+          "grants": [
+            {"kind":"resource","def":{"id":"bruxo.vestigio.poder-divino","name":"Poder Divino","max":"1","recovery":{"short":null,"long":"all"}}}
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.vestigio.magias-3",
+          "name": "Magias do Vestígio",
+          "level": 3,
+          "text": "A magia do seu Companheiro Vestígio garante que você sempre tenha certas magias preparadas. Escolha um dos seguintes Domínios Divinos de Clérigo: Vida, Luz, Trapaça ou Guerra. As magias de Domínio do domínio escolhido passam a ser magias de Bruxo para você. Quando você atinge um nível de Bruxo igual a um nível de Clérigo listado na tabela de Magias de Domínio do domínio escolhido, passa a ter sempre preparadas as magias listadas naquele nível.\n\nPor exemplo, se você escolher o Domínio da Guerra, ao atingir o nível 3 de Bruxo sempre terá preparadas {{spell:raio-guia|Raio Guia}}, {{spell:arma-magica|Arma Mágica}}, {{spell:escudo-da-fe|Escudo da Fé}} e {{spell:arma-espiritual|Arma Espiritual}}.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "bruxo.vestigio.poder-do-vestigio",
+          "name": "Poder do Vestígio",
+          "level": 6,
+          "text": "Seu Companheiro Vestígio passa a recuperar seu uso de Poder Divino sempre que você termina um Descanso Curto ou Longo, ou quando usa sua característica Astúcia Mágica. Além disso, enquanto estiver a até 9 metros do seu Companheiro Vestígio, você tem Resistência aos mesmos tipos de dano que o vestígio.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "bruxo.vestigio.recuperacao",
+          "name": "Recuperação do Vestígio",
+          "level": 10,
+          "text": "Quando seu Companheiro Vestígio cairia a 0 Pontos de Vida, você pode usar sua Reação e gastar um espaço de magia de Pacto para, em vez disso, mudar os Pontos de Vida dele para o máximo. Em seguida, o vestígio se teleporta para um espaço desocupado que você possa ver a até 9 metros dele.\n\nDepois de usar esta característica, não pode usá-la novamente até terminar um Descanso Longo.",
+          "grants": [
+            {"kind":"resource","def":{"id":"bruxo.vestigio.recuperacao","name":"Recuperação do Vestígio","max":"1","recovery":{"short":null,"long":"all"}}}
+          ],
+          "choices": []
+        },
+        {
+          "id": "bruxo.vestigio.semblanca-de-vida",
+          "name": "Semblança de Vida",
+          "level": 14,
+          "text": "Seu Companheiro Vestígio continua a crescer em força e, com sua ajuda, pode adotar brevemente uma forma mais poderosa. Dependendo do tipo do vestígio, você pode realizar uma Ação Mágica enquanto ele estiver a até 27 metros de você para transformá-lo por 1 hora em uma das formas a seguir: **Espírito Celestial** (vestígio Celestial; veja a magia Invocar Celestial no Livro do Jogador), **Espírito Ínfero** (vestígio Ínfero; veja a magia Invocar Ínfero) ou **Espírito Morto-vivo** (vestígio Morto-vivo; veja a magia Invocar Morto-Vivo). As estatísticas do vestígio são substituídas pelas do espírito, e o círculo da magia é igual à metade do seu nível de Bruxo (arredondado para baixo; máximo 9). O vestígio mantém sua personalidade, a Ação Bônus de Poder Divino, seus Pontos de Vida e seus Dados de Vida.\n\nO vestígio ganha Pontos de Vida Temporários iguais aos Pontos de Vida da forma espiritual. Esses Pontos de Vida Temporários desaparecem se ainda restarem após 1 hora, e a transformação termina antes se não restarem Pontos de Vida Temporários.\n\nDepois de usar esta característica, não pode usá-la novamente até terminar um Descanso Longo.",
+          "grants": [
+            {"kind":"resource","def":{"id":"bruxo.vestigio.semblanca-de-vida","name":"Semblança de Vida","max":"1","recovery":{"short":null,"long":"all"}}}
+          ],
+          "choices": []
+        }
+      ]
     }
   ],
   "options": [

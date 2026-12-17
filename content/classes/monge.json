@@ -744,6 +744,122 @@
           "choices": []
         }
       ]
+    },
+    {
+      "id": "monge.combatente-das-infusoes-misticas",
+      "name": "Combatente das Infusões Místicas",
+      "summary": "Monges que bebem infusões místicas para confundir e sobrepujar os inimigos com movimentos erráticos e imprevisíveis.",
+      "text": "Os combatentes das infusões místicas se movem com os gestos bruscos e imprevisíveis típicos de quem está embriagado. Seus tropeços aparentemente erráticos escondem uma dança cuidadosamente executada de bloqueios, aparos, avanços, ataques e recuos. Frequentam bares e tavernas para reunir informações ou espionar possíveis ameaças, e bebem concoções mágicas que aprimoram suas artes marciais.\n\nMuitas vezes gostam de fazer papel de tolos para trazer alegria aos desamparados ou ensinar humildade aos arrogantes, mas esses monges são adversários enlouquecedores e habilidosos no combate.",
+      "features": [
+        {
+          "id": "monge.combatente-das-infusoes-misticas.proficiencias-bonus",
+          "name": "Proficiências Bônus",
+          "level": 3,
+          "text": "Você ganha proficiência na perícia Atuação ou, se já tiver essa proficiência, em uma perícia à sua escolha entre as disponíveis para Monges no 1º nível. Você também ganha proficiência com Suprimentos de Cervejeiro, se ainda não a tiver.",
+          "grants": [
+            {"kind": "tool_prof", "id": "suprimentos-de-cervejeiro"}
+          ],
+          "choices": [
+            {"id": "monge.combatente-das-infusoes-misticas.proficiencias-bonus.pericia", "label": "Perícia", "count": "1", "options": {"kind": "skills", "skills": ["atuacao", "acrobacia", "atletismo", "furtividade", "historia", "intuicao", "religiao"]}}
+          ]
+        },
+        {
+          "id": "monge.combatente-das-infusoes-misticas.tecnica-embriagada",
+          "name": "Técnica Embriagada",
+          "level": 3,
+          "text": "Você se torce e gira rapidamente ao se mover. Sempre que gastar um Ponto de Foco usando Defesa Paciente, seu Deslocamento aumenta em 3 metros até o fim do turno atual, e você pode fazer um Ataque Desarmado imediatamente após essa Ação Bônus.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-das-infusoes-misticas.balanco-embriagado",
+          "name": "Balanço Embriagado",
+          "level": 6,
+          "text": "Você pode se mover de maneiras súbitas e cambaleantes. Você recebe os benefícios a seguir.\n\n**Levantar num Salto.** Quando estiver com a condição **Caído**, pode se levantar gastando 1,5 metro de movimento.\n\n**Redirecionar Ataque.** Quando um inimigo erra você com uma jogada de ataque corpo a corpo, pode usar uma Reação e gastar 1 Ponto de Foco para fazer esse ataque atingir uma criatura à sua escolha, diferente do atacante, que você possa ver a até 1,5 metro de você.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-das-infusoes-misticas.infusao-mistica",
+          "name": "Infusão Mística",
+          "level": 6,
+          "text": "Sempre que terminar um Descanso Curto ou Longo enquanto segura Suprimentos de Cervejeiro, pode usar esses suprimentos para produzir magicamente uma bebida mágica, escolhida entre as opções a seguir: Dragão de Canela, Espírito Celestial ou Mergulho Refrescante. Um copo da bebida aparece em uma garrafa ou frasco que você esteja segurando ou carregando; caso contrário, a bebida derrama no chão e desaparece. Se alguma bebida restar quando você terminar um Descanso Curto ou Longo, ela desaparece.\n\n**Bebendo uma Bebida Mágica.** Somente você pode obter os benefícios da bebida. Você deve beber o copo inteiro antes de obter seu benefício. Pode levar 1 minuto para beber a bebida. Em seguida, você obtém os benefícios dela por 1 hora ou até beber outra bebida mágica, conforme descrito a seguir:\n\n**Dragão de Canela.** Você pode usar uma Ação Mágica para exalar chamas tóxicas em um Cone de 9 metros. Cada criatura no Cone faz uma salvaguarda de Destreza (CD 8 mais seu modificador de Sabedoria e seu Bônus de Proficiência). Em uma falha, a criatura sofre dano Ígneo igual a quatro resultados do seu dado de Artes Marciais e fica **Envenenada** até o fim do próximo turno dela. Em um sucesso, a criatura sofre apenas metade desse dano.\n\n**Espírito Celestial.** Você ganha Resistência a dois dos tipos de dano a seguir à sua escolha: Gélido, Necrótico, Psíquico ou Radiante.\n\n**Mergulho Refrescante.** Você tem uma reserva de dados do mesmo tipo do seu dado de Artes Marciais. O número máximo de dados é igual ao seu modificador de Sabedoria mais metade do seu nível de Monge (arredondado para baixo). Sempre que recuperar Pontos de Vida, pode gastar e rolar um dado dessa reserva para recuperar Pontos de Vida adicionais iguais ao resultado.\n\n**Aprimorando uma Bebida Mágica.** Ao criar uma bebida mágica, você pode gastar 1 Ponto de Foco para estender a duração dos benefícios para 8 horas.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-das-infusoes-misticas.cervejeiro-sabio",
+          "name": "Cervejeiro Sábio",
+          "level": 11,
+          "text": "Você aprende sabores mais complexos. As bebidas a seguir são acrescentadas às opções de Infusão Mística:\n\n**Relâmpago Azul.** Sempre que usar uma Reação que não seja um Ataque de Oportunidade ou conjurar uma magia, pode fazer um Ataque Desarmado como parte dessa Reação.\n\n**Sorte do Bêbado.** Você ganha Inspiração Heroica, se ainda não a tiver. Além disso, pode conceder a si mesmo Inspiração Heroica ao fazer um Teste de Atributo ou uma salvaguarda sem tê-la.\n\n**Monge Cambaleante.** Quando usar uma Ação Bônus diferente de Defesa Paciente, também pode usar Defesa Paciente imediatamente após essa Ação Bônus.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-das-infusoes-misticas.mestre-cervejeiro",
+          "name": "Mestre Cervejeiro",
+          "level": 17,
+          "text": "Ao criar uma bebida mágica com sua característica Infusão Mística, pode escolher duas opções diferentes e produzir uma única bebida. Beber essa bebida fornece os efeitos de ambas as opções durante a duração.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-das-infusoes-misticas.frenesi-intoxicado",
+          "name": "Frenesi Intoxicado",
+          "level": 17,
+          "text": "Imediatamente após usar Defesa Paciente, você pode se mover até seu Deslocamento. Durante esse movimento, sempre que entrar em um espaço a até 1,5 metro de uma criatura, pode fazer um Ataque Desarmado contra essa criatura. Além disso, quando você acertar uma criatura com um Ataque Desarmado concedido por esta característica, a criatura deve ser bem-sucedida em uma salvaguarda de Destreza ou ficará **Caída**. Uma criatura só pode ser alvo de um Ataque Desarmado concedido por esta característica uma vez por turno.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "monge.combatente-das-artes-misticas",
+      "name": "Combatente das Artes Místicas",
+      "summary": "Monges que somam magia à perícia marcial, canalizando o foco místico para aprimorar corpo e mente.",
+      "text": "Os combatentes das artes místicas empunham a magia para complementar sua habilidade marcial. Canalizam um foco místico que aprimora tanto suas capacidades mágicas quanto suas capacidades físicas.",
+      "features": [
+        {
+          "id": "monge.combatente-das-artes-misticas.conjuracao",
+          "name": "Conjuração",
+          "level": 3,
+          "text": "Você aprendeu a conjurar magias. Consulte o Livro do Jogador para as regras de conjuração. As informações abaixo detalham como você usa essas regras como Combatente das Artes Místicas.\n\n**Truques.** Você conhece dois truques à sua escolha da lista de magias de Feiticeiro. Proteção Contra Lâminas e Trovão são recomendados. Sempre que ganhar um nível de Monge, pode substituir um desses truques por outro truque à sua escolha da lista de Feiticeiro. Ao alcançar o 10º nível de Monge, você aprende mais um truque de Feiticeiro à sua escolha.\n\n**Espaços de Magia.** A tabela Conjuração do Combatente das Artes Místicas mostra quantos espaços de magia você tem para conjurar magias de 1º círculo ou superior. Você recupera todos os espaços gastos ao terminar um Descanso Longo.\n\n| Nível de Monge | Magias Preparadas | 1º | 2º | 3º | 4º | 5º |\n|---|---|---|---|---|---|---|\n| 3 | 3 | 2 | - | - | - | - |\n| 4 | 4 | 3 | - | - | - | - |\n| 5 | 4 | 3 | - | - | - | - |\n| 6 | 4 | 3 | - | - | - | - |\n| 7 | 5 | 4 | 2 | - | - | - |\n| 8 | 6 | 4 | 2 | - | - | - |\n| 9 | 6 | 4 | 2 | - | - | - |\n| 10 | 7 | 4 | 3 | - | - | - |\n| 11 | 8 | 4 | 3 | - | - | - |\n| 12 | 8 | 4 | 3 | - | - | - |\n| 13 | 9 | 4 | 3 | 2 | - | - |\n| 14 | 10 | 4 | 3 | 2 | - | - |\n| 15 | 10 | 4 | 3 | 2 | - | - |\n| 16 | 11 | 4 | 3 | 3 | - | - |\n| 17 | 11 | 4 | 3 | 3 | - | - |\n| 18 | 11 | 4 | 3 | 3 | - | - |\n| 19 | 12 | 4 | 3 | 3 | 1 | - |\n| 20 | 13 | 4 | 3 | 3 | 1 | - |\n\n**Magias Preparadas de 1º Círculo ou Superior.** Você prepara a lista de magias de 1º círculo ou superior que estão disponíveis para conjurar com esta característica. Para começar, escolha três magias de 1º círculo da lista de Feiticeiro. Salto, Míssil Mágico e Escudo são recomendadas.\n\nO número de magias na sua lista aumenta conforme você ganha níveis de Monge, conforme a coluna Magias Preparadas da tabela. Sempre que esse número aumentar, escolha magias adicionais da lista de Feiticeiro até que a quantidade corresponda ao número da tabela. As magias escolhidas devem ser de um círculo para o qual você tenha espaços de magia. Por exemplo, se você é um Monge de 7º nível, sua lista pode incluir cinco magias de Feiticeiro de 1º e 2º círculos, em qualquer combinação.\n\n**Trocando Magias Preparadas.** Sempre que ganhar um nível de Monge, pode substituir uma magia da sua lista por outra magia de Feiticeiro para a qual você tenha espaços de magia.\n\n**Atributo de Conjuração.** Sabedoria é seu atributo de conjuração para as magias de Feiticeiro.\n\n**Foco de Conjuração.** Você pode usar um Foco Arcano como Foco de Conjuração para suas magias de Feiticeiro.\n\n**Multiclasse.** Se você fizer multiclasse e tiver a característica Conjuração de mais de uma classe, some um terço dos seus níveis de Monge (arredondado para baixo) para determinar seus espaços de magia disponíveis.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-das-artes-misticas.estilo-de-luta-mistico",
+          "name": "Estilo de Luta Místico",
+          "level": 6,
+          "text": "Quando realizar a ação Atacar no seu turno, você pode substituir um Ataque Desarmado pela conjuração de um dos seus truques de Feiticeiro cujo tempo de conjuração seja uma ação.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-das-artes-misticas.foco-mistico",
+          "name": "Foco Místico",
+          "level": 6,
+          "text": "Você mantém seu poder mágico e seu foco marcial em perfeito equilíbrio, o que permite converter espaços de magia em Pontos de Foco, ou Pontos de Foco em espaços de magia.\n\n**Convertendo Espaços de Magia em Pontos de Foco.** Você pode gastar um espaço de magia para recuperar uma quantidade de Pontos de Foco gastos igual ao círculo desse espaço (sem necessidade de ação).\n\n**Recuperando Espaços de Magia.** Quando você termina um Descanso Curto ou usa Metabolismo Incomum, pode transformar Pontos de Foco não gastos para recuperar um espaço de magia gasto. A tabela Recuperando Espaços de Magia mostra o custo para recuperar um espaço de determinado círculo e o nível mínimo de Monge necessário. Você não pode recuperar um espaço de magia de círculo superior ao 4º.\n\n| Círculo do Espaço | Custo em Pontos de Foco | Nível Mínimo de Monge |\n|---|---|---|\n| 1º | 2 | 6 |\n| 2º | 3 | 7 |\n| 3º | 5 | 13 |\n| 4º | 6 | 19 |",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-das-artes-misticas.golpe-focado",
+          "name": "Golpe Focado",
+          "level": 11,
+          "text": "Quando você usa seu Golpe Atordoante, tanto faz se o alvo tem sucesso ou falha na salvaguarda: o alvo tem Desvantagem em salvaguardas contra as suas magias até o início do seu próximo turno.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "monge.combatente-das-artes-misticas.estilo-de-luta-mistico-aprimorado",
+          "name": "Estilo de Luta Místico Aprimorado",
+          "level": 17,
+          "text": "Quando você usa Rajada de Golpes, pode substituir dois dos Ataques Desarmados pela conjuração de um dos seus truques de Feiticeiro de 1º ou 2º círculo cujo tempo de conjuração seja uma ação. Você conjura essa magia como parte da mesma Ação Bônus que usa para ativar Rajada de Golpes.",
+          "grants": [],
+          "choices": []
+        }
+      ]
     }
   ],
   "options": [

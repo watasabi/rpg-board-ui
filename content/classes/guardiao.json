@@ -1173,6 +1173,234 @@
           "choices": []
         }
       ]
+    },
+    {
+      "id": "guardiao.vigia-oca",
+      "name": "Vigia Oca",
+      "summary": "Torna-se um espírito de vingança da floresta, transformado em um guardião assombrado.",
+      "text": "Vigias Ocas são guardiões assombrados pelas florestas sombrias, espíritos que se tornaram a fúria da natureza contra quem a ameaça.",
+      "features": [
+        {
+          "id": "guardiao.vigia-oca.ira-da-natureza",
+          "name": "Ira da Natureza",
+          "level": 3,
+          "text": "Como Ação Bônus, você gasta um uso de Inimigo Favorito e se transforma em um espírito vingativo por 1 minuto, ou até ficar Incapacitado, morrer ou dispensar a transformação. Durante a transformação você recebe os seguintes benefícios. Armadura Ancestral: sua CA aumenta em 1; ao chegar ao 11º nível de Guardião, aumenta em 2. Retaliação Furtiva: quando uma criatura a 1,5 metro de você causa dano a você ou a um aliado, você pode fazer um Ataque de Oportunidade contra ela. Aura Assustadora: no momento da transformação e no início de cada um dos seus turnos seguintes, as criaturas escolhidas por você em uma Emanação de 3 metros devem fazer uma salvaguarda de Sabedoria contra a CD da sua magia. Em falha, ficam Amedrontadas até o início do seu próximo turno.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.vigia-oca.magias-3",
+          "name": "Magias da Vigia Oca (3º Círculo)",
+          "level": 3,
+          "text": "Sempre preparada: Golpe Iracundo.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "golpe-iracundo",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guardiao.vigia-oca.magias-5",
+          "name": "Magias da Vigia Oca (5º Círculo)",
+          "level": 5,
+          "text": "Sempre preparada: Alterar-se.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "alterar-se",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guardiao.vigia-oca.poder-crescente",
+          "name": "Poder Crescente",
+          "level": 7,
+          "text": "Enquanto estiver transformada pela Ira da Natureza, você tem Vantagem em salvaguardas de Constituição, e o bônus de Sabedoria é somado a elas (mínimo +1). Além disso, uma vez por turno, quando acerta um ataque e seus Pontos de Vida estão reduzidos à metade ou menos, você recupera 1d10 + seu modificador de Sabedoria Pontos de Vida.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.vigia-oca.magias-9",
+          "name": "Magias da Vigia Oca (9º Círculo)",
+          "level": 9,
+          "text": "Sempre preparada: Montaria Fantasmagórica.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "montaria-fantasmagorica",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guardiao.vigia-oca.podridao-e-violencia",
+          "name": "Podridão e Violência",
+          "level": 11,
+          "text": "Aura Opressora: quando uma criatura falha na salvaguarda contra a Aura Assustadora, ela não pode recuperar Pontos de Vida nem usar Reações até o início do seu próximo turno. Raízes Estranguladoras: ao acertar um ataque com arma, você pode ativar a propriedade de Maestria Drenar ou Lentidão dessa arma, além da outra maestria que ela já possua.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.vigia-oca.magias-13",
+          "name": "Magias da Vigia Oca (13º Círculo)",
+          "level": 13,
+          "text": "Sempre preparada: Dominar Fera.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "dominar-fera",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guardiao.vigia-oca.poder-ancestral",
+          "name": "Poder Ancestral",
+          "level": 15,
+          "text": "Ataques Terríveis: ao acertar uma criatura Amedrontada, o alvo sofre dano extra igual ao seu modificador de Sabedoria. Ira Persistente: enquanto estiver transformada, se seus Pontos de Vida chegarem a 0, você pode, em vez disso, ficar com Pontos de Vida iguais ao dobro do seu nível de Guardião. Você pode usar esta característica uma vez por Descanso Longo ou gastando um espaço de magia de 4º Círculo ou superior. Atemporal: você é imune à condição Exaustão.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.vigia-oca.magias-17",
+          "name": "Magias da Vigia Oca (17º Círculo)",
+          "level": 17,
+          "text": "Sempre preparada: Golpe de Arco.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "golpe-de-arco",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "guardiao.andarilho-do-inverno",
+      "name": "Andarilho do Inverno",
+      "summary": "Caça com o frio do inverno, invocando gelo e geada contra seus inimigos.",
+      "text": "Andarilhos do Inverno são caçadores que aprenderam a dominar o gelo, percorrendo as terras geladas como sombras brancas.",
+      "features": [
+        {
+          "id": "guardiao.andarilho-do-inverno.explorador-gelido",
+          "name": "Explorador Gélido",
+          "level": 3,
+          "text": "Frio Cortante: seus ataques com arma, suas magias de Guardião e suas características ignoram a Resistência a dano de Gélido dos alvos. Resistência ao Frio: você tem Resistência a dano Gélido. Golpes Polares: ao acertar um ataque com arma, pode causar 1d4 de dano Gélido extra; esse dano extra pode ser causado uma vez por turno. Ao chegar ao 11º nível de Guardião, o dano extra passa a ser 1d6.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.andarilho-do-inverno.geada-do-cacador",
+          "name": "Geada do Caçador",
+          "level": 3,
+          "text": "Quando você conjura Marca do Predador, recebe Pontos de Vida Temporários iguais a 1d10 + seu nível de Guardião. Enquanto a criatura marcada estiver sob a sua Marca do Predador, ela não pode usar a Ação Desengajar.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.andarilho-do-inverno.magias-3",
+          "name": "Magias do Andarilho do Inverno (3º Círculo)",
+          "level": 3,
+          "text": "Sempre preparada: Faca de Gelo.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "faca-de-gelo",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guardiao.andarilho-do-inverno.magias-5",
+          "name": "Magias do Andarilho do Inverno (5º Círculo)",
+          "level": 5,
+          "text": "Sempre preparada: Paralisar Pessoa.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "paralisar-pessoa",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guardiao.andarilho-do-inverno.alma-fortificante",
+          "name": "Alma Fortificante",
+          "level": 7,
+          "text": "Como Ação de Magia, você escolhe um número de criaturas aliadas a até 9 metros igual ao seu modificador de Sabedoria (mínimo 1). Cada uma recupera 1d10 + seu nível de Guardião Pontos de Vida e tem Vantagem em salvaguardas para evitar ou encerrar a condição Amedrontado por 1 hora. Você pode usar esta característica uma vez por Descanso Longo.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.andarilho-do-inverno.magias-9",
+          "name": "Magias do Andarilho do Inverno (9º Círculo)",
+          "level": 9,
+          "text": "Sempre preparada: Remover Maldição.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "remover-maldicao",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guardiao.andarilho-do-inverno.retribuicao-gelida",
+          "name": "Retribuição Gélida",
+          "level": 11,
+          "text": "Quando você é atingido por um ataque, pode usar sua Reação para forçar o atacante a fazer uma salvaguarda de Sabedoria contra a CD da sua magia. Em falha, o alvo fica Atordoado e tem Deslocamento 0 até o fim do seu próximo turno. Você pode usar esta característica um número de vezes igual ao seu modificador de Sabedoria (mínimo 1), recuperando todos os usos em um Descanso Longo.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.andarilho-do-inverno.magias-13",
+          "name": "Magias do Andarilho do Inverno (13º Círculo)",
+          "level": 13,
+          "text": "Sempre preparada: Tempestade de Gelo.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "tempestade-glacial",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "guardiao.andarilho-do-inverno.assombracao-gelida",
+          "name": "Assombração Gélida",
+          "level": 15,
+          "text": "Ao conjurar Marca do Predador, você pode assumir uma forma fantasmagórica gelada pela duração da magia. Alma Gélida: você é imune a dano Gélido. Ao assumir a forma e no início de cada um dos seus turnos seguintes, as criaturas escolhidas por você em uma Emanação de 4,5 metros sofrem 2d4 de dano Gélido. Parcialmente Incorpóreo: você é imune às condições Agarrado, Caído e Contido; pode se mover através de criaturas e objetos como Terreno Difícil e, se terminar seu turno dentro de um objeto, sofre 1d10 de dano de Força. Se a forma terminar com você dentro de um espaço ocupado, você é deslocado para o espaço desocupado mais próximo. Você pode usar esta característica uma vez por Descanso Longo ou gastando um espaço de magia de 4º Círculo ou superior.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "guardiao.andarilho-do-inverno.magias-17",
+          "name": "Magias do Andarilho do Inverno (17º Círculo)",
+          "level": 17,
+          "text": "Sempre preparada: Cone de Frio.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "cone-de-frio",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        }
+      ]
     }
   ],
   "options": [

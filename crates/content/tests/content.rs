@@ -58,7 +58,11 @@ fn validate_sem_erros() {
 #[test]
 fn contagens() {
     let comp = load();
-    assert_eq!(comp.classes.len(), 12, "classes");
+    assert_eq!(
+        comp.classes.len(),
+        13,
+        "classes (12 do PHB + Artífice, de dnd2024.wikidot.com)"
+    );
     assert_eq!(
         comp.species.len(),
         21,
@@ -74,8 +78,10 @@ fn contagens() {
 
     let subclasses: usize = comp.classes.values().map(|c| c.subclasses.len()).sum();
     assert_eq!(
-        subclasses, 50,
-        "subclasses (4 por classe x 12 classes + Juramento da Lâmina de Ébano do Paladino e Caçador de Demônios do Guardião, de D&D: World of Warcraft)"
+        subclasses, 87,
+        "subclasses (4 por classe x 12 classes do PHB + Juramento da Lâmina de Ébano do Paladino e \
+         Caçador de Demônios do Guardião, de D&D: World of Warcraft + as 6 subclasses do Artífice e \
+         mais ~2-5 subclasses por classe existente, extraídas de dnd2024.wikidot.com)"
     );
 
     let weapons = comp
@@ -104,18 +110,18 @@ fn contagens() {
     // catálogo resumido em docs/regras/magias/catalogo.md), mais 41 magias
     // novas de D&D: World of Warcraft (Cavaleiro da Morte, Caçador de
     // Demônios, Evocador, Nightborne/Elfo do Vazio).
-    assert_eq!(comp.spells.len(), 432, "magias");
+    assert_eq!(comp.spells.len(), 444, "magias");
     let mut by_level: std::collections::BTreeMap<u8, usize> = Default::default();
     for spell in comp.spells.values() {
         *by_level.entry(spell.level).or_insert(0) += 1;
     }
     let expected: [(u8, usize); 10] = [
         (0, 35),
-        (1, 77),
-        (2, 70),
-        (3, 59),
-        (4, 47),
-        (5, 53),
+        (1, 81),
+        (2, 71),
+        (3, 61),
+        (4, 51),
+        (5, 54),
         (6, 35),
         (7, 22),
         (8, 18),

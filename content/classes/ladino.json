@@ -689,6 +689,167 @@
           "choices": []
         }
       ]
+    },
+    {
+      "id": "ladino.fantasma",
+      "name": "Fantasma",
+      "summary": "Você cruza o véu entre a vida e a morte, usando energia negativa e os segredos das almas que partiram.",
+      "text": "",
+      "features": [
+        {
+          "id": "ladino.fantasma.gritos-do-tumulo",
+          "name": "Gritos do Túmulo",
+          "level": 3,
+          "text": "Imediatamente após causar dano de Ataque Furtivo a uma criatura no seu turno, você pode escolher um segundo alvo que possa ver a até 9 metros da primeira criatura. Role metade dos dados de Ataque Furtivo do seu nível (arredondado para cima). O segundo alvo sofre dano Necrótico igual ao total da rolagem, como se os gritos dos mortos ecoassem ao redor dele.\n\nVocê pode usar esta característica um número de vezes igual ao seu modificador de Destreza (mínimo de uma vez), e recupera todos os usos gastos ao terminar um Descanso Longo.",
+          "grants": [
+            {"kind":"resource","def":{"id":"ladino.fantasma.gritos-do-tumulo","name":"Gritos do Túmulo","max":"max(1,@abl.des.mod)","recovery":{"short":null,"long":"all"}}}
+          ],
+          "choices": []
+        },
+        {
+          "id": "ladino.fantasma.sussurros-dos-mortos",
+          "name": "Sussurros dos Mortos",
+          "level": 3,
+          "text": "Sempre que você termina um Descanso Curto ou Longo, pode escolher uma perícia ou proficiência com ferramenta que ainda não possui e passar a tê-la, pois uma presença fantasmagórica compartilha seu conhecimento com você. Você perde essa proficiência quando usa este benefício outra vez para escolher uma proficiência diferente.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.fantasma.fichas-dos-falecidos",
+          "name": "Fichas dos Falecidos",
+          "level": 9,
+          "text": "Os espíritos dos mortos são atraídos por você, e ecos de suas vidas passadas se manifestam magicamente como curiosidades estranhas de poder ressonante.\n\nVocê ganha duas **fichas de alma**. Uma ficha de alma é um objeto Miúdo (o Mestre define sua forma ou faz você rolar na tabela de Bugigangas do Livro do Jogador para gerá-la). Se você se afastar mais de 9 metros de uma ficha, ela se teleporta imediatamente até você, surgindo em algum lugar do seu corpo.\n\n**Usando Fichas de Alma.** Você pode usar fichas de alma das seguintes formas:\n\n**Toque de Finados.** Quando você causa dano de Ataque Furtivo no seu turno, pode destruir uma ficha de alma e usar imediatamente Gritos do Túmulo sem gastar um uso dessa característica.\n\n**Essência Vital.** Enquanto tiver pelo menos uma ficha de alma, você tem Vantagem em Salvaguardas Contra Morte e em salvaguardas de Constituição.\n\n**Consulta Espiritual.** Você pode realizar uma Ação Mágica para destruir uma ficha de alma e conjurar imediatamente a magia Augúrio, sem componentes e usando Constituição como atributo de conjuração. Se você conhecer a criatura associada à ficha, pode fazer uma pergunta ao espírito dela em vez de conjurar a magia. Nesse caso, o espírito aparece e responde da forma mais concisa possível, em um idioma que conhecia em vida.\n\n**Obtendo Fichas de Alma Adicionais.** Quando uma criatura que você pode ver a até 9 metros de você morre, pode usar sua Reação para obter outra ficha de alma, reivindicando um fragmento do espírito que partiu. A nova ficha surge em algum lugar do seu corpo.\n\nVocê pode ter no máximo duas fichas de alma por vez. Se tentar obter uma ficha estando no máximo, uma das fichas existentes é destruída imediatamente e substituída pela nova. O máximo aumenta ao chegar aos níveis 13 de Ladino (três fichas) e 17 (quatro fichas).\n\nSempre que terminar um Descanso Longo com menos de duas fichas de alma, você obtém fichas até ter duas.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.fantasma.voz-da-morte",
+          "name": "Voz da Morte",
+          "level": 9,
+          "text": "Você pode conjurar Falar com Mortos uma vez sem gastar um espaço de magia, sem componentes e usando Destreza como atributo de conjuração. Você recupera a capacidade de conjurá-la dessa forma ao terminar um Descanso Curto ou Longo.\n\nAo conjurar a magia, pode escolher uma das suas fichas de alma (de Fichas dos Falecidos) como alvo em vez de um cadáver, permitindo que o espírito da criatura associada à ficha responda.",
+          "grants": [
+            {"kind":"resource","def":{"id":"ladino.fantasma.voz-da-morte","name":"Voz da Morte","max":"1","recovery":{"short":"all","long":"all"}}}
+          ],
+          "choices": []
+        },
+        {
+          "id": "ladino.fantasma.passeio-fantasmagorico",
+          "name": "Passeio Fantasmagórico",
+          "level": 13,
+          "text": "Como Ação Bônus, você assume uma forma espectral, ganhando os benefícios abaixo por 10 minutos ou até encerrá-los (sem ação). Depois de usar esta característica, não pode usá-la novamente até terminar um Descanso Longo, a menos que destrua uma das suas fichas de alma (sem ação) para restaurar seu uso.\n\n**Voo.** Você ganha Deslocamento de Voo de 3 metros e pode pairar.\n\n**Forma Nebulosa.** Jogadas de ataque contra você têm Desvantagem.\n\n**Movimento Incorpóreo.** Você pode mover-se através de criaturas e objetos como se fossem Terreno Difícil, mas sofre 1d10 de dano de Força se terminar seu turno dentro de uma criatura ou objeto.",
+          "grants": [
+            {"kind":"resource","def":{"id":"ladino.fantasma.passeio-fantasmagorico","name":"Passeio Fantasmagórico","max":"1","recovery":{"short":null,"long":"all"}}},
+            {"kind":"toggle","effect":{"id":"ladino.fantasma.passeio-fantasmagorico.efeito","name":"Passeio Fantasmagórico","changes":[{"target":"speed.fly","op":"max","value":"30","when":null},{"target":"attacked.dis","op":"grant","value":"","when":null}],"notes":"Movimento Incorpóreo: você pode mover-se através de criaturas e objetos como se fossem Terreno Difícil, mas sofre 1d10 de dano de Força se terminar seu turno dentro de uma criatura ou objeto."},"cost":["ladino.fantasma.passeio-fantasmagorico",1]}
+          ],
+          "choices": []
+        },
+        {
+          "id": "ladino.fantasma.amiga-da-morte",
+          "name": "Amiga da Morte",
+          "level": 17,
+          "text": "Sua associação com a morte tornou-se tão próxima que você ganha os benefícios abaixo.\n\n**Lamento da Morte.** Quando usa Gritos do Túmulo, pode causar o dano Necrótico da característica tanto ao primeiro quanto ao segundo alvo.\n\n**Atração da Morte.** Quando rola Iniciativa, ganha uma ficha de alma para as suas Fichas dos Falecidos caso não tenha nenhuma restante.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "ladino.herdeiro-dos-tres",
+      "name": "Herdeiro dos Três",
+      "summary": "Você recebe o poder sombrio dos Três Mortos de Baldur's Gate: Bane, Bhaal e Myrkul.",
+      "text": "",
+      "features": [
+        {
+          "id": "ladino.herdeiro-dos-tres.sede-de-sangue",
+          "name": "Sede de Sangue",
+          "level": 3,
+          "text": "Quando um inimigo que você pode ver a até 9 metros de você sofre dano e fica Sangrando depois desse dano, mas não é morto de imediato, você pode usar sua Reação e se teleportar para um espaço desocupado que possa ver a até 1,5 metro desse inimigo. Em seguida, pode fazer um ataque corpo a corpo.\n\nVocê pode usar esta característica um número de vezes igual ao seu modificador de Inteligência (mínimo de uma vez), e recupera todos os usos gastos ao terminar um Descanso Longo.",
+          "grants": [
+            {"kind":"resource","def":{"id":"ladino.herdeiro-dos-tres.sede-de-sangue","name":"Sede de Sangue","max":"max(1,@abl.int.mod)","recovery":{"short":null,"long":"all"}}}
+          ],
+          "choices": []
+        },
+        {
+          "id": "ladino.herdeiro-dos-tres.alianca-sombria",
+          "name": "Aliança Sombria",
+          "level": 3,
+          "text": "Escolha um dos Três Mortos: Bane, Bhaal ou Myrkul. Você ganha Resistência a um tipo de dano e a capacidade de conjurar um truque, conforme a tabela abaixo. Inteligência é seu atributo de conjuração para este truque. Quando você termina um Descanso Longo, pode mudar sua escolha.\n\n| Deus | Resistência a Dano | Truque |\n| --- | --- | --- |\n| Bane | Psíquico | {{spell:ilusao-menor|Ilusão Menor}} |\n| Bhaal | Venenoso | {{spell:protecao-contra-laminas|Proteção Contra Lâminas}} |\n| Myrkul | Necrótico | {{spell:toque-necrotico|Toque Necrótico}} |",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.herdeiro-dos-tres.golpe-aterrorizante",
+          "name": "Golpe Aterrorizante",
+          "level": 9,
+          "text": "Você ganha a seguinte opção de Golpe Astuto:\n\n**Aterrorizar (Custo: 1d6).** O alvo deve ser bem-sucedido em uma salvaguarda de Sabedoria ou ficará Amedrontado por 1 minuto. Enquanto estiver Amedrontado desta forma, você tem Vantagem em jogadas de ataque contra ele.\n\nO alvo Amedrontado repete a salvaguarda ao fim de cada um dos seus turnos, encerrando o efeito em si mesmo com um sucesso.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.herdeiro-dos-tres.aura-de-malevolencia",
+          "name": "Aura de Malevolência",
+          "level": 13,
+          "text": "Você irradia um poder malévolo associado a um dos Três Mortos. Quando usa Sede de Sangue e se teleporta, cada criatura à sua escolha a até 3 metros do espaço que deixou ou do espaço de destino (à sua escolha) sofre dano igual ao seu modificador de Inteligência. O tipo de dano é o mesmo da Resistência concedida pela sua escolha em Aliança Sombria. O dano causado por esta característica ignora Resistência.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.herdeiro-dos-tres.encarnacao-do-pavor",
+          "name": "Encarnação do Pavor",
+          "level": 17,
+          "text": "Você ganha os benefícios abaixo.\n\n**Garganta Cortada.** Você recupera um uso gasto de Sede de Sangue ao terminar um Descanso Curto.\n\n**Intenção Assassina.** Ao rolar o dano do seu Ataque Furtivo, pode tratar um resultado de 1 ou 2 no dado como 3.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "ladino.espadachim",
+      "name": "Espadachim",
+      "summary": "Você luta com velocidade, elegância e um floreio de panache, brilhando em duelos individuais.",
+      "text": "",
+      "features": [
+        {
+          "id": "ladino.espadachim.passos-ageis",
+          "name": "Passos Ágeis",
+          "level": 3,
+          "text": "Você aprendeu a acertar um golpe e então escapar sem represálias. Se fizer uma jogada de ataque corpo a corpo contra uma criatura durante o seu turno, essa criatura não pode fazer Ataques de Oportunidade contra você pelo resto daquele turno.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.espadachim.audacia-debochada",
+          "name": "Audácia Debochada",
+          "level": 3,
+          "text": "Quando rola Iniciativa, pode somar ao resultado um bônus igual ao seu modificador de Carisma.\n\nVocê também ganha uma forma adicional de usar seu Ataque Furtivo: não precisa de Vantagem na jogada de ataque para usar Ataque Furtivo contra uma criatura se estiver a até 1,5 metro dela, nenhuma outra criatura estiver a até 1,5 metro de você e você não tiver Desvantagem na jogada de ataque. Todas as outras regras do Ataque Furtivo continuam valendo para você.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.espadachim.panache",
+          "name": "Panache",
+          "level": 9,
+          "text": "Você praticou novas formas de usar seu Ataque Furtivo. Os efeitos a seguir passam a fazer parte das suas opções de Golpe Astuto.\n\n**Provocar (Custo: 1d6).** O alvo deve ser bem-sucedido em uma salvaguarda de Sabedoria ou terá Desvantagem em jogadas de ataque contra alvos que não sejam você e não poderá fazer Ataques de Oportunidade contra alvos que não sejam você até o fim do seu próximo turno.\n\n**Admiração (Custo: 3d6).** Cada criatura à sua escolha a até 9 metros de você deve ser bem-sucedida em uma salvaguarda de Sabedoria ou ficará Enfeitiçada até o fim do seu próximo turno.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.espadachim.ataques-dinamicos",
+          "name": "Ataques Dinâmicos",
+          "level": 13,
+          "text": "Você praticou novas formas de usar seu Ataque Furtivo. Os efeitos a seguir passam a fazer parte das suas opções de Golpe Astuto.\n\n**Revigorar (Custo: 2d6).** Escolha uma criatura que você possa ver a até 9 metros de você. Até o fim do próximo turno dessa criatura, sempre que ela fizer uma jogada de ataque ou salvaguarda, pode rolar 1d6 e somar o resultado à jogada.\n\n**Postura de Aparo (Custo: 2d6).** Role 1d6. Até o início do seu próximo turno, você ganha um bônus na CA igual ao número rolado.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "ladino.espadachim.mestre-duelista",
+          "name": "Mestre Duelista",
+          "level": 17,
+          "text": "Imediatamente após usar seu Ataque Furtivo, você pode fazer outro ataque contra o mesmo alvo, desde que esteja a até 1,5 metro dele e nenhuma outra criatura esteja a até 1,5 metro de você.",
+          "grants": [],
+          "choices": []
+        }
+      ]
     }
   ],
   "options": [],

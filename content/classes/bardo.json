@@ -837,6 +837,98 @@
           "choices": []
         }
       ]
+    },
+    {
+      "id": "bardo.lua",
+      "name": "Colégio da Lua",
+      "summary": "Bardos que canalizam o poder lunar e primal para inspirar aliados com eclipses, teleportes e curas.",
+      "text": "O Colégio da Lua remonta aos antigos círculos druídicos das Ilhas Moonshae, cujos primeiros bardos foram incumbidos de registrar as histórias das ilhas e de seu povo. Os bardos deste colégio extraem da magia feérica das ilhas e do poder primal dos poços lunares a força para fortalecer seus aliados, proteger o mundo natural e inspirar suas obras.",
+      "features": [
+        {
+          "id": "bardo.lua.inspiracao-lunar",
+          "name": "Inspiração Lunar",
+          "level": 3,
+          "text": "O poder primal e sempre mutável da lua flui através de você, concedendo os benefícios a seguir.\n\n**Eclipse Inspirador.** Quando você usa uma Ação Bônus para dar a uma criatura um dado de Inspiração de Bardo, pode ficar **Invisível** e se teleportar até 9 metros para um espaço desocupado que possa ver, como parte dessa Ação Bônus. A invisibilidade dura até o início do seu próximo turno e termina antes, imediatamente após você fazer uma jogada de ataque, causar dano ou conjurar uma magia.\n\n**Vitalidade Lunar.** Uma vez por turno, quando você restaura Pontos de Vida a uma criatura com uma magia, pode gastar um dado de Inspiração de Bardo e aumentar a quantidade de Pontos de Vida restaurados em um valor igual ao resultado da rolagem desse dado. O Deslocamento da criatura também aumenta em 3 metros até o fim do próximo turno dela.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "bardo.lua.saber-primal",
+          "name": "Saber Primal",
+          "level": 3,
+          "text": "Você aprende Druídico e um truque da lista de magias de Druida. Esse truque conta como uma magia de Bardo para você, mas não conta no número de truques que você conhece. Sempre que ganhar um nível de Bardo, pode substituir esse truque por outro truque à sua escolha da lista de magias de Druida.\n\nAlém disso, escolha uma das perícias a seguir: Lidar com Animais, Intuição, Medicina, Natureza, Percepção ou Sobrevivência. Você tem proficiência nessa perícia.",
+          "grants": [
+            {"kind": "language", "id": "druidico"}
+          ],
+          "choices": [
+            {"id": "bardo.lua.saber-primal.truque", "label": "Truque de Druida", "count": "1", "options": {"kind": "spells", "list_class": "druida", "max_level": 0, "cantrips": true}},
+            {"id": "bardo.lua.saber-primal.pericia", "label": "Perícia", "count": "1", "options": {"kind": "skills", "skills": ["lidar-com-animais", "intuicao", "medicina", "natureza", "percepcao", "sobrevivencia"]}}
+          ]
+        },
+        {
+          "id": "bardo.lua.bencao-do-luar",
+          "name": "Bênção do Luar",
+          "level": 6,
+          "text": "Você sempre tem a magia Raio Lunar preparada.\n\nQuando conjura Raio Lunar, pode modificar a magia para que você brilhe fracamente enquanto ela estiver ativa. Enquanto brilha, você emite Penumbra em um raio de 1,5 metro, e sempre que uma criatura falhar em uma salvaguarda contra os efeitos desse Raio Lunar, outra criatura à sua escolha que você possa ver a até 18 metros de você recupera 2d4 Pontos de Vida.\n\nDepois de usar esta característica para modificar uma conjuração de Raio Lunar, você não pode fazê-lo novamente até terminar um Descanso Longo.",
+          "grants": [
+            {"kind": "spell", "spell_id": "raio-lunar", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "bardo.lua.esplendor-do-entardecer",
+          "name": "Esplendor do Entardecer",
+          "level": 14,
+          "text": "Você fica impregnado com o poder da lua, aprimorando sua Inspiração Lunar das seguintes formas.\n\n**Sombra da Lua Nova.** Quando você usa Eclipse Inspirador, a criatura que recebeu o dado de Inspiração de Bardo também pode ficar **Invisível** e, imediatamente, usar uma Reação para se teleportar até 9 metros para um espaço desocupado que possa ver. A criatura permanece Invisível até o início do próximo turno dela.\n\n**Vibração da Lua Cheia.** Quando você usa Vitalidade Lunar, pode rolar 1d6 e usar o resultado no lugar de gastar um dado de Inspiração de Bardo.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "bardo.espiritos",
+      "name": "Colégio dos Espíritos",
+      "summary": "Bardos que invocam espíritos dos mortos para empoderar a si e aos aliados, com efeitos imprevisíveis.",
+      "text": "Os bardos do Colégio dos Espíritos convocam entidades lendárias para mudar o mundo. Mas tais entidades são caprichosas, e aquilo que um Bardo invoca nem sempre está inteiramente sob o controle dele.",
+      "features": [
+        {
+          "id": "bardo.espiritos.canalizador",
+          "name": "Canalizador",
+          "level": 3,
+          "text": "Você aprende a entrar em contato com espíritos além do túmulo, deixando que o poder e o conhecimento deles fluam através de você. Você recebe os benefícios a seguir.\n\n**Sussurros Orientadores.** Você conhece o truque Orientação. Ele tem alcance de 18 metros quando você o conjura.\n\n**Foco Espiritual.** Você usa ferramentas que auxiliam na canalização de espíritos. Você recebe um Kit de Jogos (cartas de baralho) e tem proficiência com ele. Você pode usar esse kit, ou um dos itens a seguir, como Foco de Conjuração para suas magias de Bardo: Foco Arcano (cristal ou orbe), Vela ou Pena de Tinta.",
+          "grants": [
+            {"kind": "spell", "spell_id": "orientacao", "always_prepared": true},
+            {"kind": "tool_prof", "id": "kit-de-jogos"}
+          ],
+          "choices": []
+        },
+        {
+          "id": "bardo.espiritos.espiritos-do-alem",
+          "name": "Espíritos do Além",
+          "level": 3,
+          "text": "Você pode invocar espíritos dos mortos para empoderar a si e a seus aliados. Quando usa uma Ação Bônus para dar a uma criatura um dado de Inspiração de Bardo, pode invocar os poderes de um espírito aleatório. Para determinar o espírito canalizado, role o dado de Inspiração de Bardo e consulte a tabela Espíritos do Além. O espírito permanece canalizado até você liberá-lo ou até terminar um Descanso Curto ou Longo.\n\n**Canalização Controlada.** Como uma Ação Bônus, você pode gastar um uso de Inspiração de Bardo e canalizar um espírito específico. Ao fazer isso, escolha o espírito na tabela Espíritos do Além em vez de rolar. O número do espírito escolhido deve ser menor ou igual ao maior valor do seu dado de Inspiração de Bardo; por exemplo, se o seu dado for um d8, você pode canalizar qualquer espírito até a Sombra, inclusive.\n\n**Liberando um Espírito.** Como uma Ação Mágica, você pode liberar um dos espíritos canalizados. Escolha uma criatura que você possa ver a até 9 metros de você como alvo do espírito. O espírito então faz efeito; se o efeito exigir uma salvaguarda, a CD é igual à CD de salvaguarda de magia do seu Bardo.\n\n| Dado de Inspiração | Espírito | Efeito |\n|---|---|---|\n| 1 | Amado | O alvo recupera Pontos de Vida iguais a um resultado do seu dado de Inspiração de Bardo mais seu modificador de Carisma. |\n| 2 | Atirador Certeiro | O alvo sofre dano Energético igual a um resultado do seu dado de Inspiração de Bardo mais seu modificador de Carisma. |\n| 3 | Vingador | Até o fim do seu próximo turno, qualquer criatura que acertar o alvo com um ataque corpo a corpo sofre dano Energético igual a um resultado do seu dado de Inspiração de Bardo. |\n| 4 | Renegado | O alvo pode usar imediatamente uma Reação para se teleportar até 9 metros para um espaço desocupado que possa ver. |\n| 5 | Adivinho | O alvo tem Vantagem em testes de d20 até o início do seu próximo turno. |\n| 6 | Viajante | O alvo recebe Pontos de Vida Temporários iguais a um resultado do seu dado de Inspiração de Bardo mais seu nível de Bardo. Enquanto tiver esses Pontos de Vida Temporários, o Deslocamento do alvo aumenta em 3 metros. |\n| 7 | Trapaceiro | O alvo faz uma salvaguarda de Sabedoria. Em uma falha, sofre dano Psíquico igual a dois resultados do seu dado de Inspiração de Bardo e fica **Enfeitiçado** até o início do seu próximo turno. Em um sucesso, sofre apenas metade do dano. |\n| 8 | Sombra | O alvo fica **Invisível** até o fim do seu próximo turno ou até que faça uma jogada de ataque, cause dano ou conjure uma magia. Quando a invisibilidade terminar, cada criatura em uma Emanação de 1,5 metro originada do alvo deve ser bem-sucedida em uma salvaguarda de Constituição ou sofre dano Necrótico igual a dois resultados do seu dado de Inspiração de Bardo. |\n| 9 | Incendiário | O alvo faz uma salvaguarda de Destreza, sofrendo dano Ígneo igual a quatro resultados do seu dado de Inspiração de Bardo em uma falha, ou metade disso em um sucesso. |\n| 10 | Covarde | O alvo e cada criatura à sua escolha em uma Emanação de 9 metros originada do alvo devem ser bem-sucedidos em uma salvaguarda de Sabedoria ou ficam **Amedrontados** até o início do seu próximo turno. Enquanto estiver Amedrontada, a criatura tem seu Deslocamento reduzido à metade (arredondado para baixo) e pode usar uma Ação ou uma Ação Bônus, mas não as duas. |\n| 11 | Brutamontes | Cada criatura à sua escolha em uma Emanação de 9 metros originada do alvo faz uma salvaguarda de Força. Em uma falha, sofre dano Trovejante igual a três resultados do seu dado de Inspiração de Bardo e fica **Caída**. Em um sucesso, sofre apenas metade do dano. |\n| 12 | Sacerdote | O alvo recupera Pontos de Vida iguais a dois resultados do seu dado de Inspiração de Bardo, e uma das condições a seguir à sua escolha termina no alvo: Cego, Enfeitiçado, Surdo, Paralisado, Envenenado ou Atordoado. |",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "bardo.espiritos.canalizacao-potencializada",
+          "name": "Canalização Potencializada",
+          "level": 6,
+          "text": "Sua capacidade de canalizar espíritos melhora. Você recebe os benefícios a seguir.\n\n**Poder do Além.** Uma vez por turno, quando você conjura uma magia de Bardo com um espaço de magia que causa dano ou restaura Pontos de Vida, role 1d6. Você recebe um bônus igual ao resultado em uma das rolagens de dano da magia ou ao total de Pontos de Vida que ela restaura.\n\n**Manifestação Espiritual.** Você sempre tem a magia Guardiões Espirituais preparada. Pode conjurá-la uma vez sem gastar um espaço de magia, e recupera essa capacidade ao terminar um Descanso Longo.\n\nSempre que conjurar a magia, pode modificá-la para que os espíritos também protejam contra ameaças mundanas. Ao fazer isso, você e os aliados dentro da Emanação da magia recebem Meia Cobertura. Depois de modificar a magia dessa forma, você não pode fazê-lo novamente até terminar um Descanso Curto ou Longo.",
+          "grants": [
+            {"kind": "spell", "spell_id": "guardioes-espirituais", "always_prepared": true}
+          ],
+          "choices": []
+        },
+        {
+          "id": "bardo.espiritos.conexao-mistica",
+          "name": "Conexão Mística",
+          "level": 14,
+          "text": "Você adquire domínio sobre os espíritos que invoca. Sempre que rolar na tabela Espíritos do Além, pode rolar o dado duas vezes e escolher qual dos dois efeitos conceder. Se rolar o mesmo número nos dois dados, pode escolher qualquer efeito da tabela.",
+          "grants": [],
+          "choices": []
+        }
+      ]
     }
   ],
   "options": [],

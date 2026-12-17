@@ -1285,6 +1285,275 @@
           "choices": []
         }
       ]
+    },
+    {
+      "id": "feiticeiro.sombras",
+      "name": "Feitiçaria das Sombras",
+      "summary": "Dobre a Perdição e a Escuridão à sua vontade.",
+      "text": "Dobre a Perdição e a Escuridão à sua vontade.",
+      "features": [
+        {
+          "id": "feiticeiro.sombras.poder-da-sombra",
+          "name": "Poder da Sombra",
+          "level": 3,
+          "text": "Você tem Visão no Escuro com alcance de 36 metros e Visão às Cegas com alcance de 3 metros. Enquanto estiver em uma área de Escuridão mágica, você consegue enxergar através dela. Resistência do Sepulcro: quando o dano reduz você a 0 Pontos de Vida sem matá-lo, faça uma salvaguarda de Carisma (CD 5 + o dano sofrido). Em sucesso, seus Pontos de Vida passam a ser iguais ao seu modificador de Carisma + seu nível de Feiticeiro. Você pode usar esta característica uma vez por Descanso Longo.",
+          "grants": [
+            {
+              "kind": "sense",
+              "id": "visao-no-escuro",
+              "dm": 360
+            },
+            {
+              "kind": "sense",
+              "id": "visao-as-cegas",
+              "dm": 30
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.sombras.magias-3",
+          "name": "Magias das Sombras (3º Círculo)",
+          "level": 3,
+          "text": "Sempre preparadas: Perdição, Escuridão, Infligir Ferimentos e Passo Sem Rastro.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "perdicao",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "escuridao",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "infligir-ferimentos",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "passo-sem-rastro",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.sombras.magias-5",
+          "name": "Magias das Sombras (5º Círculo)",
+          "level": 5,
+          "text": "Sempre preparadas: Fome de Hadar e Indetectável.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "fome-de-hadar",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "indetectavel",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.sombras.bestas-de-mau-agouro",
+          "name": "Bestas de Mau Agouro",
+          "level": 6,
+          "text": "Você pode gastar 3 Pontos de Feitiçaria para conjurar Invocar Fera como Ação Bônus, sem gastar espaço de magia, sem precisar tê-la preparada e sem componente Material. Enquanto a magia estiver ativa dessa forma, criaturas inimigas a até 1,5 metro da fera fazem salvaguardas contra suas magias com Desvantagem. Ao conjurar Invocar Fera desta forma, você pode encerrar a Concentração em outra magia para que a criatura dure 1 minuto sem exigir Concentração; ela termina antes se você conjurar Invocar Fera de novo.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.sombras.magias-7",
+          "name": "Magias das Sombras (7º Círculo)",
+          "level": 7,
+          "text": "Sempre preparadas: Invisibilidade Maior e Assassino Fantasmagórico.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "invisibilidade-maior",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "assassino-fantasmagorico",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.sombras.magias-9",
+          "name": "Magias das Sombras (9º Círculo)",
+          "level": 9,
+          "text": "Sempre preparadas: Contágio e Criação.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "contagio",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "criacao",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.sombras.caminho-das-sombras",
+          "name": "Caminho das Sombras",
+          "level": 14,
+          "text": "Enquanto estiver em Luz Fraca ou Escuridão, você pode usar uma Ação Bônus para se teleportar até 36 metros para um espaço desocupado que você possa ver e que também esteja em Luz Fraca ou Escuridão.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.sombras.forma-umbral",
+          "name": "Forma Umbral",
+          "level": 18,
+          "text": "Quando você usa Feitiçaria Inata, pode assumir uma forma umbral pela duração. Movimento Incorpóreo: você pode se mover através de criaturas e objetos como se fossem Terreno Difícil; se terminar seu turno dentro de uma criatura ou objeto, sofre 1d10 de dano Energético (Força). Resiliência das Sombras: você tem resistência a todo dano, exceto Energético (Força) e Radiante. Você pode usar esta característica uma vez por Descanso Longo ou gastando 6 Pontos de Feitiçaria.",
+          "grants": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "feiticeiro.spellfire",
+      "name": "Feitiçaria Spellfire",
+      "summary": "Canalize o Spellfire, o poder arcano de Mystra, em suas magias.",
+      "text": "Canalize o Spellfire, o poder arcano de Mystra, em suas magias.",
+      "features": [
+        {
+          "id": "feiticeiro.spellfire.explosao-de-spellfire",
+          "name": "Explosão de Spellfire",
+          "level": 3,
+          "text": "Quando você gasta 1 ou mais Pontos de Feitiçaria como parte de uma ação de Magia ou de uma Ação Bônus, pode ativar um dos efeitos abaixo, uma vez por turno. Chamas Reforçadoras: você ou uma criatura a até 9 metros recebe Pontos de Vida Temporários iguais a 1d4 + seu modificador de Carisma. Chamas Radiantes: uma criatura a até 9 metros sofre 1d4 de dano Ígneo ou Radiante, à sua escolha.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.spellfire.magias-3",
+          "name": "Magias de Spellfire (3º Círculo)",
+          "level": 3,
+          "text": "Sempre preparadas: Curar Ferimentos, Raio Guia, Restauração Menor e Raio Ardente.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "curar-ferimentos",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "raio-guia",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "restauracao-menor",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "raio-ardente",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.spellfire.magias-5",
+          "name": "Magias de Spellfire (5º Círculo)",
+          "level": 5,
+          "text": "Sempre preparadas: Aura de Vitalidade e Dissipar Magia.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "aura-de-vitalidade",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "dissipar-magia",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.spellfire.absorver-magias",
+          "name": "Absorver Magias",
+          "level": 6,
+          "text": "Você sempre tem Contramagia preparada. Quando uma criatura faz uma salvaguarda contra sua Contramagia e falha, você recupera 1d4 Pontos de Feitiçaria.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "contramagia",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.spellfire.magias-7",
+          "name": "Magias de Spellfire (7º Círculo)",
+          "level": 7,
+          "text": "Sempre preparadas: Escudo Ardente e Muralha de Fogo.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "escudo-ardente",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "muralha-de-fogo",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.spellfire.magias-9",
+          "name": "Magias de Spellfire (9º Círculo)",
+          "level": 9,
+          "text": "Sempre preparadas: Restauração Maior e Coluna de Chamas.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "restauracao-maior",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "coluna-de-chamas",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.spellfire.spellfire-aprimorado",
+          "name": "Spellfire Aprimorado",
+          "level": 14,
+          "text": "Ao usar Chamas Reforçadoras, o alvo recebe Pontos de Vida Temporários adicionais iguais ao seu nível de Feiticeiro. Chamas Radiantes passam a causar 1d8 de dano.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "feiticeiro.spellfire.coroa-de-spellfire",
+          "name": "Coroa de Spellfire",
+          "level": 18,
+          "text": "Quando você usa Feitiçaria Inata, passa a ter Voo com Deslocamento de 18 metros e pode pairar. Uma vez por turno, quando é atingido por um ataque, pode gastar Dados de Vida, em número até o seu modificador de Carisma (mínimo 1), para reduzir o dano sofrido. Espelho de Magias: quando faz uma salvaguarda de Destreza contra um efeito que causa dano pela metade e tem sucesso, você não sofre dano; em falha, sofre metade. Esta característica não funciona enquanto você estiver Incapacitado. Você pode usá-la uma vez por Descanso Longo ou gastando 5 Pontos de Feitiçaria.",
+          "grants": [],
+          "choices": []
+        }
+      ]
     }
   ],
   "options": [

@@ -1199,6 +1199,132 @@
           "choices": []
         }
       ]
+    },
+    {
+      "id": "druida.circulo-dos-vermes",
+      "name": "Círculo dos Vermes",
+      "summary": "Encontra poder na companhia de criaturas desprezadas pela sociedade educada: enxames, pragas e insetos.",
+      "text": "Druidas do Círculo dos Vermes encontram consolo e poder na companhia de criaturas evitadas pela sociedade educada. Acreditam que cada praga e cada enxame cumprem um papel no ciclo de vida e morte, e que os desprezados são os verdadeiros protetores da natureza.",
+      "features": [
+        {
+          "id": "druida.circulo-dos-vermes.companheiros-vermes",
+          "name": "Companheiros Vermes",
+          "level": 3,
+          "text": "Quando você usa Companheiro Selvagem para conjurar Encontrar Familiar, pode escolher um Enxame de Morcegos, um Enxame de Piranhas ou um Enxame de Ratos como forma do familiar. Ameaça Mordedora: se o enxame estiver no espaço de uma criatura ao fim do turno dessa criatura, ela sofre 1d10 de dano Perfurante. Sob os Pés: a Emanação de 1,5 metro ao redor do enxame é Terreno Difícil para os inimigos, a não ser que o enxame esteja Incapacitado ou com Deslocamento 0.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-dos-vermes.magias-3",
+          "name": "Magias do Círculo dos Vermes (3º Círculo)",
+          "level": 3,
+          "text": "Sempre preparadas: Amizade Animal, Mensageiro Animal, Retirada Acelerada e Passo Sem Rastro.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "amizade-animal",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "mensageiro-animal",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "retirada-acelerada",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "passo-sem-rastro",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-dos-vermes.magias-5",
+          "name": "Magias do Círculo dos Vermes (5º Círculo)",
+          "level": 5,
+          "text": "Sempre preparadas: Invocar Animais e Medo.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "invocar-animais",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "medo",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-dos-vermes.enxame-fortalecido",
+          "name": "Enxame Fortalecido",
+          "level": 6,
+          "text": "Os Pontos de Vida atuais e máximos do enxame invocado aumentam em 3 vezes o seu nível de Druida. A CA do enxame recebe bônus igual ao seu modificador de Sabedoria. Escalar: o enxame pode escalar superfícies verticais e tetos, com Deslocamento de Escalada igual ao seu Deslocamento normal. Mordidas Venenosas: a Ameaça Mordedora causa dano do seu tipo normal ou Necrótico, escolhido a cada acerto.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-dos-vermes.magias-7",
+          "name": "Magias do Círculo dos Vermes (7º Círculo)",
+          "level": 7,
+          "text": "Sempre preparadas: Invocar Pragas e Assassino Fantasmagórico.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "invocar-pragas",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "assassino-fantasmagorico",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-dos-vermes.magias-9",
+          "name": "Magias do Círculo dos Vermes (9º Círculo)",
+          "level": 9,
+          "text": "Sempre preparadas: Praga de Insetos e Presença Régia de Yolande.",
+          "grants": [
+            {
+              "kind": "spell",
+              "spell_id": "praga-de-insetos",
+              "always_prepared": true
+            },
+            {
+              "kind": "spell",
+              "spell_id": "presenca-regia-de-yolande",
+              "always_prepared": true
+            }
+          ],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-dos-vermes.protetores-vermes",
+          "name": "Protetores Vermes",
+          "level": 10,
+          "text": "Como Ação Bônus, você invoca espíritos intangíveis em uma Emanação de 1,5 metro ao seu redor, por 10 minutos. A característica termina antes se você a dispensar, se a invocar novamente ou se ficar Incapacitado. Manto de Membros Farfalhantes: como parte dessa Ação Bônus, você pode realizar a Ação Desengajar e a Ação Disparar; depois, com uma Ação Bônus, pode realizar as duas novamente. Mordidas Infecciosas: quando você acerta um ataque corpo a corpo ou à distância, ou quando um Enxame causa dano pela Ameaça Mordedora, o alvo deve fazer uma salvaguarda de Constituição contra a CD da sua magia. Em falha, sofre 1d8 de dano Necrótico e é empurrado 3 metros. Você pode usar as Mordidas Infecciosas uma vez por Descanso Longo, ou recuperá-las gastando um uso de Forma Selvagem.",
+          "grants": [],
+          "choices": []
+        },
+        {
+          "id": "druida.circulo-dos-vermes.dominio-dos-vermes",
+          "name": "Domínio dos Vermes",
+          "level": 14,
+          "text": "Assalto Mordedor: quando um Enxame causa dano pela Ameaça Mordedora, o alvo deve fazer uma salvaguarda de Força contra a CD da sua magia; em falha, fica Caído. Defesa do Enxame: enquanto os Protetores Vermes estiverem ativos, você tem Resistência a dano Contundente, Perfurante e Cortante.",
+          "grants": [],
+          "choices": []
+        }
+      ]
     }
   ],
   "options": [
