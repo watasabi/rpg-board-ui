@@ -29,3 +29,9 @@ export async function saveBuild(id: string, version: number, build: CharacterBui
 	await api(`/characters/${id}/build`, { method: 'PUT', body: { version, build } });
 	await characters.load(id);
 }
+
+/** Vincula (ou desvincula, com `null`) o personagem a uma mesa. */
+export async function setCampaign(id: string, campaignId: string | null): Promise<void> {
+	await api(`/characters/${id}/campaign`, { method: 'PUT', body: { campaign_id: campaignId } });
+	await characters.load(id);
+}

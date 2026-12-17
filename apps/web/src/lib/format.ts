@@ -49,6 +49,11 @@ export function formatPc(total: number | bigint): string {
   return formatCoins(coinsFromPc(num(total)));
 }
 
+/** Moedas separadas (pl/po/pe/pp/pc) → total em PC, o inverso de `coinsFromPc`. */
+export function pcFromCoins(c: CoinAmounts): number {
+  return COIN_ORDER.reduce((sum, coin) => sum + num(c[coin.key]) * coin.pc, 0);
+}
+
 /** Total em PC → só em peças de ouro ("155 PO", "1,5 PO"). Usado onde o valor é sempre
  * tratado em ouro (ex.: ouro inicial de classe/antecedente), em vez de quebrado em várias
  * moedas como no inventário. */

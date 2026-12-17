@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatCoins, formatDm, formatGoldPc, formatGrams, formatPc } from './format';
+import { formatCoins, formatDm, formatGoldPc, formatGrams, formatPc, pcFromCoins } from './format';
 
 describe('formatDm', () => {
   it('converte decímetros em metros com vírgula', () => {
@@ -43,5 +43,16 @@ describe('formatCoins', () => {
 
   it('mostra 0 PC quando não há moedas', () => {
     expect(formatCoins({ pl: 0, po: 0, pe: 0, pp: 0, pc: 0 })).toBe('0 PC');
+  });
+});
+
+describe('pcFromCoins', () => {
+  it('soma moedas separadas de volta para o total em PC', () => {
+    expect(pcFromCoins({ pl: 1, po: 2, pe: 0, pp: 0, pc: 5 })).toBe(1205);
+  });
+
+  it('funciona quando o total inteiro está num único campo (bolsa inicial não quebrada)', () => {
+    expect(pcFromCoins({ pl: 0, po: 0, pe: 0, pp: 0, pc: 1800 })).toBe(1800);
+    expect(formatGoldPc(pcFromCoins({ pl: 0, po: 0, pe: 0, pp: 0, pc: 1800 }))).toBe('18 PO');
   });
 });

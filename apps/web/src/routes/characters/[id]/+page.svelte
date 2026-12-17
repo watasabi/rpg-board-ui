@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { act, saveBuild } from '$lib/actions';
-	import { ApiError } from '$lib/api/client';
+	import { act, saveBuild, setCampaign } from '$lib/actions';
+	import { ApiError, api } from '$lib/api/client';
+	import type { CampaignListItem } from '$lib/api/wire';
 	import type {
 		AbilityScore,
 		ActionEconomyKind,
@@ -24,7 +25,7 @@
 	import SlotPips from '$lib/components/SlotPips.svelte';
 	import SpellRow from '$lib/components/SpellRow.svelte';
 	import { ABILITIES, ABILITY_LABEL, SKILL_ABILITY, SKILL_LABEL, SKILLS } from '$lib/labels';
-	import { formatCoins, formatDm, formatGrams, formatSigned } from '$lib/format';
+	import { formatDm, formatGoldPc, formatGrams, formatSigned, pcFromCoins } from '$lib/format';
 	import { characters } from '$lib/stores/characters.svelte';
 	import { compendium } from '$lib/stores/compendium.svelte';
 
@@ -54,12 +55,22 @@
 	let convertAmount = $state(1);
 	let convertFrom = $state<CurrencyUnit>('pc');
 	let convertTo = $state<CurrencyUnit>('po');
+	let myCampaigns = $state<CampaignListItem[]>([]);
+	let campaignBusy = $state(false);
 
 	onMount(() => {
 		void characters.load(id).then(() => {
 			notes = characters.get(id)?.full?.build.notes ?? '';
 		});
+		void api<CampaignListItem[]>('/campaigns').then((list) => (myCampaigns = list));
 	});
+
+	async function changeCampaign(ev: Event): Promise<void> {
+		const value = (ev.currentTarget as HTMLSelectElement).value;
+		campaignBusy = true;
+		await run(() => setCampaign(id, value || null));
+		campaignBusy = false;
+	}
 
 	async function run(fn: () => Promise<void>): Promise<void> {
 		error = null;
@@ -217,7 +228,9 @@
 
 	function currencyTotal(): string {
 		if (!sheet) return '';
-		return formatCoins(sheet.state.currency);
+		// O total é sempre mostrado em ouro (é a unidade padrão da mesa), mesmo que a bolsa
+		// tenha moedas de outros tipos guardadas — o detalhe fica só na seção Moedas.
+		return formatGoldPc(pcFromCoins(sheet.state.currency));
 	}
 
 	async function saveNotes(): Promise<void> {
@@ -543,6 +556,7 @@
 					<button class="ghost">Adicionar</button>
 				</form>
 				<h3>Moedas</h3>
+				<p class="small muted">Total: {currencyTotal()}</p>
 				<form
 					class="inline"
 					onsubmit={(ev) => {
@@ -647,13 +661,13 @@
 				</ul>
 			{:else if tab === 'notas'}
 				<h3>Notas gerais</h3>
-				<textarea class="notes-area" rows="10" bind:value={notes}></textarea>
+				<textarea class="notes-area" rows="20" bind:value={notes}></textarea>
 				<button class="primary" onclick={saveNotes}>Salvar notas</button>
 
 				<h3>Diário</h3>
 				<div class="journal-form">
 					<input placeholder="Título (ex.: Sessão 7)" bind:value={journalTitle} aria-label="Título da entrada" />
-					<textarea rows="4" placeholder="O que aconteceu…" bind:value={journalText} aria-label="Texto da entrada"
+					<textarea rows="8" placeholder="O que aconteceu…" bind:value={journalText} aria-label="Texto da entrada"
 					></textarea>
 					<button
 						class="primary"
@@ -683,6 +697,15 @@
 			{#if entry?.campaignId}
 				<a href={`/campaigns/${entry.campaignId}`} class="button ghost">Abrir mesa</a>
 			{/if}
+			<label class="field">
+				Mesa
+				<select value={entry?.campaignId ?? ''} disabled={campaignBusy} onchange={changeCampaign}>
+					<option value="">Nenhuma</option>
+					{#each myCampaigns as c (c.id)}
+						<option value={c.id}>{c.name}</option>
+					{/each}
+				</select>
+			</label>
 			<a class="button ghost" href={`/characters/${id}/edit`}>Editar</a>
 			<a class="button ghost" href={`/characters/${id}/level-up`}>Subir de nível</a>
 		</aside>

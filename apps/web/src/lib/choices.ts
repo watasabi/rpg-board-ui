@@ -24,7 +24,7 @@ function tipForIdsKind(kind: string, id: string): TipKey | undefined {
 	}
 }
 
-export type ChoiceContext = { skills?: Skill[] };
+export type ChoiceContext = { skills?: Skill[]; feats?: string[] };
 
 export function choiceCount(choice: ChoiceDef): number {
 	const n = Number.parseInt(choice.count, 10);

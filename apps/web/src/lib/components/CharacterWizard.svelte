@@ -97,7 +97,11 @@
 					.filter((c) => c.options.kind === 'skills' || c.options.kind === 'any_skill')
 					.flatMap((c) => featChoiceSelection(build, pick.source, pick.feat_id, c.id));
 			})
-		] as Skill[]
+		] as Skill[],
+		// Talentos já escolhidos em qualquer fonte (antecedente, espécie, ASI de classe), para não
+		// oferecer de novo um talento não-repetível (ex.: pegar "Iniciado em Magia" pelo
+		// antecedente e de novo pela escolha de Versátil do Humano).
+		feats: build.feats.map((pick) => pick.feat_id)
 	});
 
 	// Prévia: o servidor é a única fonte dos derivados. Respostas antigas são descartadas.

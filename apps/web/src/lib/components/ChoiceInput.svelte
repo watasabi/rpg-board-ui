@@ -20,11 +20,21 @@
 	const repeatable = $derived(choice.options.kind === 'abilities' && count > 1);
 	const SKILL_SOURCES = new Set(['skills', 'any_skill']);
 	const options = $derived.by(() => {
-		const resolved = filterOptions(resolveOptions(choice.options, comp, ctx), query);
-		if (!SKILL_SOURCES.has(choice.options.kind)) return resolved;
-		// Não ofereça de novo uma perícia já concedida por outra fonte (antecedente, escolha da
-		// classe etc.), a menos que seja a própria seleção atual deste controle.
-		return resolved.filter((o) => selected.includes(o.value) || !(ctx.skills ?? []).includes(o.value as Skill));
+		let resolved = filterOptions(resolveOptions(choice.options, comp, ctx), query);
+		if (SKILL_SOURCES.has(choice.options.kind)) {
+			// Não ofereça de novo uma perícia já concedida por outra fonte (antecedente, escolha da
+			// classe etc.), a menos que seja a própria seleção atual deste controle.
+			resolved = resolved.filter((o) => selected.includes(o.value) || !(ctx.skills ?? []).includes(o.value as Skill));
+		}
+		if (choice.options.kind === 'feats') {
+			// Idem para talentos: não ofereça de novo um talento já escolhido em outra fonte (o
+			// talento de origem do antecedente, outro Aumento no Valor de Atributo etc.), a menos
+			// que o próprio talento permita repetição ou seja a seleção atual deste controle.
+			resolved = resolved.filter(
+				(o) => selected.includes(o.value) || !(ctx.feats ?? []).includes(o.value) || comp.feats[o.value]?.repeatable
+			);
+		}
+		return resolved;
 	});
 	const full = $derived(count > 1 && selected.length >= count);
 	/** Agrupar por `hint` só ajuda quando a lista é de magias (círculo); outras escolhas ficam numa lista só. */

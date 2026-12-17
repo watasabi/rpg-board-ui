@@ -74,7 +74,7 @@
   /** Perícias já concedidas (classe + antecedente + outros talentos), para talentos com escolha
    * de perícia (ex.: Habilidoso) não oferecerem de novo uma que o personagem já tem. */
   const skillCtx = $derived.by(() => {
-    if (!comp || !base) return { skills: [] };
+    if (!comp || !base) return { skills: [], feats: [] };
     const classSkills = base.classes.flatMap((e) => {
       const c = comp.classes[e.class_id];
       return c ? choiceSelection(base!, c.skill_choice.id) : [];
@@ -89,7 +89,10 @@
             .flatMap((c) => featChoiceSelection(picks!, pick.source, pick.feat_id, c.id));
         })
       : [];
-    return { skills: [...classSkills, ...bgSkills, ...featSkills] as Skill[] };
+    // Talentos já escolhidos (antecedente, espécie, níveis anteriores e este nível em
+    // progresso), para não oferecer de novo um talento não-repetível.
+    const chosenFeats = picks ? picks.feats.map((pick) => pick.feat_id) : [];
+    return { skills: [...classSkills, ...bgSkills, ...featSkills] as Skill[], feats: chosenFeats };
   });
 
   /** Build que será salvo: a base com o nível aplicado mais as escolhas do usuário. */
