@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { page } from '$app/state';
   import type { CharacterAction, CharacterSheet, CharacterSummary, RollVisibility } from '$lib/api/generated';
-  import type { CharacterView, Combatant, CombatAction, Member } from '$lib/api/wire';
+  import type { CharacterView, ChatMessage, Combatant, CombatAction, Member } from '$lib/api/wire';
   import { api } from '$lib/api/client';
   import { act } from '$lib/actions';
   import { catalogValues } from '$lib/catalog';
@@ -11,6 +11,7 @@
   import RoomPanel from '$lib/components/RoomPanel.svelte';
   import { isLocalMode } from '$lib/api/server';
   import ConditionBadge from '$lib/components/ConditionBadge.svelte';
+  import HistoryLog from '$lib/components/HistoryLog.svelte';
   import HpBar from '$lib/components/HpBar.svelte';
   import { characters } from '$lib/stores/characters.svelte';
   import { campaigns } from '$lib/stores/campaign.svelte';
@@ -44,7 +45,7 @@
   async function refresh(): Promise<void> {
     await campaigns.loadDetail(id);
     await campaigns.loadCombat(id);
-    await campaigns.loadChat(id);
+    hasOlder = await campaigns.loadChat(id);
   }
 
   function viewId(v: CharacterView): string {
@@ -60,6 +61,23 @@
 
   function liveFull(cid: string): CharacterSheet | null {
     return characters.get(cid)?.full ?? null;
+  }
+
+  function characterName(cid: string): string | null {
+    return liveFull(cid)?.build.name ?? liveSummary(cid)?.name ?? null;
+  }
+
+  /** O servidor guarda conversa e registros de jogo na mesma lista; a tela mostra em painéis separados. */
+  const isHistory = (m: ChatMessage): boolean => m.payload.type === 'log' || m.payload.type === 'concentration';
+  const chatMessages = $derived(campaignState.chat.filter((m) => !isHistory(m)));
+  const historyMessages = $derived(campaignState.chat.filter(isHistory));
+
+  let hasOlder = $state(false);
+
+  function loadOlder(): Promise<void> {
+    return run(async () => {
+      hasOlder = await campaigns.loadOlderChat(id);
+    });
   }
 
   const partyIds = $derived((detail?.characters ?? []).map(viewId));
@@ -445,12 +463,20 @@
       <section class="panel chat">
         <h2>Chat</h2>
         <ChatLog
-          messages={campaignState.chat}
+          messages={chatMessages}
           isGm={!!isGm}
           onSend={sendChat}
-          onConcentrationFail={(cid) => endConcentration(cid)}
         />
       </section>
+
+      <section class="panel history">
+        <h2>Histórico</h2>
+        <HistoryLog messages={historyMessages} nameOf={characterName} onConcentrationFail={endConcentration} />
+      </section>
+
+      {#if hasOlder}
+        <button type="button" onclick={loadOlder}>Carregar mensagens e histórico anteriores</button>
+      {/if}
     </aside>
   </div>
 {/if}

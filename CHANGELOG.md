@@ -16,6 +16,7 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
   - `Dockerfile` multi-stage para implantação do servidor.
 
 - App desktop com servidor embutido: cria personagens e mesas sem conta nem configuração; **Abrir sala** aceita jogadores da LAN/VPN e **Conectar** entra na mesa de outra pessoa.
+- Painel **Histórico** na mesa, abaixo do chat, com dano, cura e condições de cada personagem e horário; chat e histórico rolam até a mensagem nova e permitem carregar as anteriores.
 
 ### Fixed
 - App desktop sem servidor configurado mostrava `Unexpected token '<'` nas abas.
@@ -26,6 +27,7 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 - Ações simultâneas na mesa podiam falhar com "erro interno" e se perder.
 - Dano, cura e condições não atualizavam ao vivo a ficha aberta nas telas dos outros participantes.
 - Texto da barra de PV aparecia cortado.
+- Campo de mensagem do chat vazava para fora do painel.
 
 ### Removed
 - Template Python/Databricks (UV workspace, Ruff, estrutura de notebooks/queries/models) — substituído pelo workspace Rust + SvelteKit acima.

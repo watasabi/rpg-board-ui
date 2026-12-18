@@ -3,6 +3,9 @@ import { api } from '$lib/api/client';
 import type { CampaignDetail, ChatMessage, Combat, CombatAction, WsMessage } from '$lib/api/wire';
 import { characters } from './characters.svelte';
 
+/** Máximo que o servidor aceita por página. */
+const CHAT_PAGE = 100;
+
 export type CampaignState = {
   detail: CampaignDetail | null;
   combat: Combat | null;
@@ -52,17 +55,20 @@ class Campaigns {
     this.slot(id).combat = view;
   }
 
-  async loadChat(id: string): Promise<void> {
-    const msgs = await api<ChatMessage[]>(`/campaigns/${id}/chat?limit=50`);
+  /** Carrega a página mais recente; devolve se pode haver mensagens anteriores. */
+  async loadChat(id: string): Promise<boolean> {
+    const msgs = await api<ChatMessage[]>(`/campaigns/${id}/chat?limit=${CHAT_PAGE}`);
     this.slot(id).chat = msgs.reverse();
+    return msgs.length === CHAT_PAGE;
   }
 
-  async loadOlderChat(id: string): Promise<void> {
+  async loadOlderChat(id: string): Promise<boolean> {
     const s = this.slot(id);
     const first = s.chat[0];
-    if (!first) return;
-    const older = await api<ChatMessage[]>(`/campaigns/${id}/chat?before=${first.id}&limit=50`);
+    if (!first) return false;
+    const older = await api<ChatMessage[]>(`/campaigns/${id}/chat?before=${first.id}&limit=${CHAT_PAGE}`);
     s.chat = [...older.reverse(), ...s.chat];
+    return older.length === CHAT_PAGE;
   }
 
   /** Aplica mensagens do WS de campanha/combate/chat. */

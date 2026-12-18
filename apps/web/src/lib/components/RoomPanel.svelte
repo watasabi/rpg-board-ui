@@ -5,16 +5,20 @@
 	let room = $state<Room | null>(null);
 	let error = $state<string | null>(null);
 	let busy = $state(false);
+	let latest = 0;
 
+	/** Só a chamada mais recente vale: a consulta inicial não pode desfazer um "Abrir sala" já clicado. */
 	async function run(fn: () => Promise<Room | null>): Promise<void> {
+		const call = ++latest;
 		busy = true;
 		error = null;
 		try {
-			room = await fn();
+			const result = await fn();
+			if (call === latest) room = result;
 		} catch (e) {
-			error = e instanceof Error ? e.message : String(e);
+			if (call === latest) error = e instanceof Error ? e.message : String(e);
 		} finally {
-			busy = false;
+			if (call === latest) busy = false;
 		}
 	}
 

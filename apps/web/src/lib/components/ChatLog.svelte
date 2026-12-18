@@ -1,17 +1,15 @@
 <script lang="ts">
-	import type { LogEntry, RollVisibility } from '$lib/api/generated';
+	import type { RollVisibility } from '$lib/api/generated';
 	import type { ChatMessage } from '$lib/api/wire';
-	import { describeKeyword } from '$lib/keywords';
-	import { DAMAGE_LABEL } from '$lib/labels';
+	import { stickToBottom } from '$lib/stickToBottom';
 	import RollCard from './RollCard.svelte';
 
 	type Props = {
 		messages: ChatMessage[];
 		isGm: boolean;
 		onSend: (text: string, visibility: RollVisibility) => Promise<void>;
-		onConcentrationFail?: (characterId: string) => void;
 	};
-	let { messages, isGm, onSend, onConcentrationFail }: Props = $props();
+	let { messages, isGm, onSend }: Props = $props();
 
 	let text = $state('');
 	let gmOnly = $state(false);
@@ -29,40 +27,10 @@
 			sending = false;
 		}
 	}
-
-	function logLine(e: LogEntry): string {
-		switch (e.type) {
-			case 'damage': {
-				const src = e.source ? ` (${e.source})` : '';
-				const status = e.dead ? 'morreu' : `${Number(e.hp_after)}/${Number(e.hp_max)} PV`;
-				return `Sofreu ${Number(e.applied)} de dano${e.dtype ? ` ${DAMAGE_LABEL[e.dtype].toLowerCase()}` : ''}${src} — ${status}`;
-			}
-			case 'heal': {
-				const src = e.source ? ` (${e.source})` : '';
-				return `Recuperou ${Number(e.amount)} PV${src} — ${Number(e.hp_after)}/${Number(e.hp_max)} PV`;
-			}
-			case 'condition_applied':
-				return `Condição aplicada: ${describeKeyword('cond', e.condition_id)?.title ?? e.condition_id}`;
-			case 'condition_removed':
-				return `Condição removida: ${describeKeyword('cond', e.condition_id)?.title ?? e.condition_id}`;
-			case 'concentration_check':
-				return `Teste de concentração (CD ${Number(e.dc)})`;
-			case 'concentration_ended':
-				return 'Concentração encerrada';
-			case 'died':
-				return 'Morreu';
-			case 'stabilized':
-				return 'Estabilizou';
-			case 'effect_expired':
-				return `Efeito expirou: ${e.label}`;
-			case 'note':
-				return e.message;
-		}
-	}
 </script>
 
 <div class="chat">
-	<div class="log">
+	<div class="log" {@attach stickToBottom}>
 		{#each messages as m (m.id)}
 			<div class="msg" class:gm={m.visibility === 'gm'}>
 				<div class="meta small muted">
@@ -73,18 +41,6 @@
 					<RollCard outcome={m.payload.outcome} />
 				{:else if m.payload.type === 'text'}
 					<p>{m.payload.text}</p>
-				{:else if m.payload.type === 'log'}
-					<ul class="entries">
-						{#each m.payload.entries as e, i (i)}<li>{logLine(e)}</li>{/each}
-					</ul>
-				{:else if m.payload.type === 'concentration'}
-					{@const payload = m.payload}
-					<div class="row">
-						<span>Teste de concentração (CD {payload.dc})</span>
-						{#if onConcentrationFail}
-							<button onclick={() => onConcentrationFail(payload.character_id)}>Perdeu concentração</button>
-						{/if}
-					</div>
 				{/if}
 			</div>
 		{/each}
@@ -104,16 +60,13 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
-		height: 100%;
-		min-height: 0;
 	}
 	.log {
-		flex: 1;
+		max-height: max(8rem, 20vh);
 		overflow-y: auto;
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
-		min-height: 0;
 	}
 	.msg {
 		display: flex;
@@ -128,10 +81,6 @@
 		display: flex;
 		gap: 0.4rem;
 		align-items: center;
-	}
-	.entries {
-		margin: 0;
-		padding-left: 1.1rem;
 	}
 	.compose {
 		display: flex;
