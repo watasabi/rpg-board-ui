@@ -8,6 +8,8 @@
   import { catalogValues } from '$lib/catalog';
   import { formatSigned } from '$lib/format';
   import ChatLog from '$lib/components/ChatLog.svelte';
+  import RoomPanel from '$lib/components/RoomPanel.svelte';
+  import { isLocalMode } from '$lib/api/server';
   import ConditionBadge from '$lib/components/ConditionBadge.svelte';
   import HpBar from '$lib/components/HpBar.svelte';
   import { characters } from '$lib/stores/characters.svelte';
@@ -193,6 +195,7 @@
       <h1>{detail.name}</h1>
       <p class="meta">{isGm ? 'Mestre' : 'Jogador'} · {detail.members.length} membro(s)</p>
     </div>
+    {#if isGm && isLocalMode()}<RoomPanel />{/if}
     {#if isGm && detail.invite_code}
       <div class="invite">
         <span>Código de convite: <strong>{detail.invite_code}</strong></span>

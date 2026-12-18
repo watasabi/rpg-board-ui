@@ -9,6 +9,11 @@ class Session {
     return this.token !== null;
   }
 
+  /** Relê o token depois que o servidor (local ou remoto) é escolhido. */
+  sync(): void {
+    this.token = getToken();
+  }
+
   private accept(res: AuthResponse): void {
     setToken(res.token);
     this.token = res.token;

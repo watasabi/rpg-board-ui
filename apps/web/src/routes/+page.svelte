@@ -15,6 +15,7 @@
 
 	$effect(() => {
 		void loadMesas();
+		void characters.loadList();
 	});
 
 	async function createMesa(ev: SubmitEvent): Promise<void> {

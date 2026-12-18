@@ -25,7 +25,7 @@ crates/content/
                                           preparadas do Domínio da Vida, Ataque Desarmado do Monge (Artes Marciais)
 
 crates/server/
-  tests/api.rs                           5 testes de integração via tower::ServiceExt::oneshot (Router + sqlite
+  tests/api.rs                           7 testes de integração via tower::ServiceExt::oneshot (Router + sqlite
                                           in-memory) + tokio-tungstenite para WS: auth, criação de personagem,
                                           permissões de mesa (dono/GM/jogador), WS por personagem, combate (NPCs
                                           ocultam PV do jogador, Next expira condição)
@@ -33,6 +33,7 @@ crates/server/
 apps/web/src/lib/
   richtext.test.ts                       parser de RuleText: parágrafos, negrito, listas, tabela, links {{kind:id}}
   format.test.ts                         formatDm, formatGrams, formatPc
+  api/server.test.ts                     normalizeServerUrl (endereço digitado em Conectar)
 ```
 
 ## Duas fontes de conteúdo nos testes Rust — não confundir

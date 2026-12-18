@@ -1,6 +1,8 @@
 import type { Issue } from './generated';
-import { TOKEN_KEY, serverUrl } from './server';
+import { getToken, isLocalMode, serverUrl, setToken } from './server';
 import type { ApiErrorBody } from './wire';
+
+export { getToken, setToken };
 
 export class ApiError extends Error {
   readonly status: number;
@@ -16,15 +18,6 @@ export class ApiError extends Error {
   }
 }
 
-export function getToken(): string | null {
-  return localStorage.getItem(TOKEN_KEY);
-}
-
-export function setToken(token: string | null): void {
-  if (token === null) localStorage.removeItem(TOKEN_KEY);
-  else localStorage.setItem(TOKEN_KEY, token);
-}
-
 export type RequestOptions = {
   method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
   body?: unknown;
@@ -32,12 +25,15 @@ export type RequestOptions = {
 };
 
 export async function api<T>(path: string, opts: RequestOptions = {}): Promise<T> {
+  const base = serverUrl();
+  if (base === '') throw new ApiError(0, 'no_server', 'Nenhum servidor disponível. Veja a tela "Conectar".');
+
   const headers: Record<string, string> = { ...opts.headers };
   const token = getToken();
   if (token) headers.authorization = `Bearer ${token}`;
   if (opts.body !== undefined) headers['content-type'] = 'application/json';
 
-  const res = await fetch(`${serverUrl()}/api${path}`, {
+  const res = await fetch(`${base}/api${path}`, {
     method: opts.method ?? 'GET',
     headers,
     body: opts.body === undefined ? undefined : JSON.stringify(opts.body, (_k, v: unknown) => (typeof v === 'bigint' ? Number(v) : v))
@@ -45,11 +41,14 @@ export async function api<T>(path: string, opts: RequestOptions = {}): Promise<T
 
   if (res.status === 204) return undefined as T;
   const text = await res.text();
+  if (text.trimStart().startsWith('<')) {
+    throw new ApiError(res.status, 'not_api', 'O endereço configurado não é um servidor RPG Board. Confira na tela "Conectar".');
+  }
   const data: unknown = text === '' ? undefined : JSON.parse(text);
 
   if (!res.ok) {
     const body = (data ?? {}) as ApiErrorBody;
-    if (res.status === 401 && token) {
+    if (res.status === 401 && token && !isLocalMode()) {
       setToken(null);
       if (location.pathname !== '/login') location.assign('/login');
     }

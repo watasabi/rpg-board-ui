@@ -1,11 +1,10 @@
 <script lang="ts">
 	import '../app.css';
-	import { onMount, type Snippet } from 'svelte';
-	import { goto } from '$app/navigation';
+	import { onMount, untrack, type Snippet } from 'svelte';
+	import { afterNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { connectWs } from '$lib/api/ws';
-	import { getToken } from '$lib/api/client';
-	import { isTauri, SERVER_KEY } from '$lib/api/server';
+	import { isLocalMode, isTauri, serverUrl } from '$lib/api/server';
 	import ConnectionDot from '$lib/components/ConnectionDot.svelte';
 	import ThemeSwitcher from '$lib/components/ThemeSwitcher.svelte';
 	import TooltipLayer from '$lib/components/TooltipLayer.svelte';
@@ -20,17 +19,29 @@
 
 	const PUBLIC = ['/connect', '/login', '/register'];
 
-	onMount(() => {
-		theme.init();
+	const local = isLocalMode();
+
+	// Guarda de rota: sem servidor só há `/connect`; sem sessão só as telas públicas.
+	afterNavigate(() => {
 		const path = page.url.pathname;
-		if (isTauri() && !localStorage.getItem(SERVER_KEY)) {
+		if (serverUrl() === '') {
 			if (path !== '/connect') void goto('/connect');
-			return;
+		} else if (local && (path === '/login' || path === '/register')) {
+			void goto('/');
+		} else if (!session.signedIn && !PUBLIC.includes(path)) {
+			void goto('/login');
 		}
-		if (!getToken()) {
-			if (!PUBLIC.includes(path)) void goto('/login');
-			return;
-		}
+	});
+
+	onMount(() => theme.init());
+
+	// Segue a sessão: o login acontece sem recarregar a página.
+	$effect(() => {
+		if (!session.signedIn) return;
+		return untrack(start);
+	});
+
+	function start(): () => void {
 		void (async () => {
 			await session.loadMe();
 			await Promise.all([compendium.load(), characters.loadList()]);
@@ -48,7 +59,7 @@
 				void campaigns.reloadAll();
 			}
 		});
-	});
+	}
 
 	async function logout(): Promise<void> {
 		await session.logout();
@@ -63,9 +74,12 @@
 		<a href="/compendium">Compêndio</a>
 	</nav>
 	<div class="spacer"></div>
+	{#if isTauri()}
+		<a class="button ghost" href="/connect">{local ? 'Conectar' : 'Conectado a outra mesa'}</a>
+	{/if}
 	<ThemeSwitcher />
 	<ConnectionDot />
-	{#if session.signedIn}
+	{#if session.signedIn && !local}
 		<span class="small muted">{session.user?.username}</span>
 		<button class="ghost" onclick={logout}>Sair</button>
 	{/if}

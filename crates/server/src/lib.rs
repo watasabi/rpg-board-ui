@@ -8,6 +8,7 @@ pub mod config;
 pub mod db;
 pub mod error;
 pub mod hub;
+pub mod local;
 pub mod perm;
 pub mod routes;
 pub mod sheet;
@@ -52,6 +53,11 @@ impl AppState {
             compendium_etag,
         }))
     }
+}
+
+/// Monta só a API e o WebSocket em `/api`; quem embute o servidor acrescenta a própria UI.
+pub fn api(state: SharedState) -> Router {
+    routes::api_router(state)
 }
 
 /// Monta o roteador completo (API, WebSocket e UI estática em `web_dir`).

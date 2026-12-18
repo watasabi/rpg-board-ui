@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { ApiError } from '$lib/api/client';
 	import { session } from '$lib/stores/session.svelte';
+	import { isTauri } from '$lib/api/server';
 
 	let username = $state('');
 	let password = $state('');
@@ -31,7 +32,7 @@
 		<button class="primary" disabled={busy}>Entrar</button>
 		{#if error}<p class="error small">{error}</p>{/if}
 	</form>
-	<p class="small">Sem conta? <a href="/register">Criar conta</a> · <a href="/connect">Trocar servidor</a></p>
+	<p class="small">Sem conta? <a href="/register">Criar conta</a>{#if isTauri()} · <a href="/connect">Trocar servidor</a>{/if}</p>
 </section>
 
 <style>

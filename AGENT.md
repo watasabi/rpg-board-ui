@@ -19,7 +19,7 @@ Regras do jogo seguem o Livro do Jogador D&D 5e 2024 (pt-BR). Consulte `docs/REA
 | Conteúdo | JSON versionado em `content/`, embutido via `include_dir` |
 | Tipos API | `ts-rs` 10 — gerados do Rust para `apps/web/src/lib/api/generated/` |
 | Cliente web | SvelteKit 2 + Svelte 5 + TypeScript, `adapter-static` (SPA) |
-| Cliente desktop | Tauri 2 (`apps/desktop`), mesma UI web |
+| Cliente desktop | Tauri 2 (`apps/desktop`), mesma UI web + `rpg_server` embutido |
 | Banco | SQLite (usuários, campanhas, personagens, chat, combate) |
 
 ## Project Structure
@@ -33,7 +33,7 @@ crates/content-tool/          content_tool (bin content-tool) — normalização
 crates/server/                rpg_server (bin rpg-board-server) — axum, sqlx, auth, REST, WS, estáticos
 content/                      JSON versionado (fonte de verdade das regras no app)
 apps/web/                     SvelteKit 2 + Svelte 5 + TS, adapter-static (SPA)
-apps/desktop/src-tauri/       Tauri 2: casca que carrega apps/web/build e fala com um servidor remoto
+apps/desktop/src-tauri/       Tauri 2: carrega apps/web/build e embute o rpg_server (local por padrão; sala na rede sob demanda)
 .specs/changes/               mudanças rastreadas (skill proj-specs-changes)
 ```
 

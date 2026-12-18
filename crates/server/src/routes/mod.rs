@@ -27,6 +27,16 @@ use crate::{SharedState, ws};
 
 /// Monta o roteador completo: API em `/api`, estáticos da UI com fallback para `index.html`.
 pub fn router(state: SharedState, web_dir: &Path) -> Router {
+    let spa = ServeDir::new(web_dir).fallback(ServeFile::new(web_dir.join("index.html")));
+    with_layers(api_routes(state).fallback_service(spa))
+}
+
+/// Monta só a API em `/api`, sem UI.
+pub fn api_router(state: SharedState) -> Router {
+    with_layers(api_routes(state))
+}
+
+fn api_routes(state: SharedState) -> Router {
     let api = Router::new()
         .route("/auth/register", post(auth::register))
         .route("/auth/login", post(auth::login))
@@ -63,8 +73,11 @@ pub fn router(state: SharedState, web_dir: &Path) -> Router {
         .route("/campaigns/{id}/combat/actions", post(combat::action))
         .route("/ws", get(ws::handler));
 
-    let spa = ServeDir::new(web_dir).fallback(ServeFile::new(web_dir.join("index.html")));
+    Router::new().nest("/api", api).with_state(state)
+}
 
+/// Compressão e CORS, comuns ao servidor dedicado e ao embutido no app desktop.
+fn with_layers(router: Router) -> Router {
     let cors = CorsLayer::new()
         .allow_origin(AllowOrigin::any())
         .allow_methods([
@@ -81,12 +94,7 @@ pub fn router(state: SharedState, web_dir: &Path) -> Router {
         ])
         .expose_headers([HeaderName::from_static("etag")]);
 
-    Router::new()
-        .nest("/api", api)
-        .fallback_service(spa)
-        .layer(CompressionLayer::new())
-        .layer(cors)
-        .with_state(state)
+    router.layer(CompressionLayer::new()).layer(cors)
 }
 
 /// Relação do usuário com a ficha, calculada a partir do banco.

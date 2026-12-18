@@ -15,5 +15,12 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
   - App desktop (Tauri 2): mesma UI web, conecta a um servidor remoto configurável.
   - `Dockerfile` multi-stage para implantação do servidor.
 
+- App desktop com servidor embutido: cria personagens e mesas sem conta nem configuração; **Abrir sala** aceita jogadores da LAN/VPN e **Conectar** entra na mesa de outra pessoa.
+
+### Fixed
+- App desktop sem servidor configurado mostrava `Unexpected token '<'` nas abas.
+- Endereço de servidor digitado sem `http://` era aceito e quebrava as chamadas.
+- Lista de personagens vazia após o login e desatualizada após criar um personagem.
+
 ### Removed
 - Template Python/Databricks (UV workspace, Ruff, estrutura de notebooks/queries/models) — substituído pelo workspace Rust + SvelteKit acima.

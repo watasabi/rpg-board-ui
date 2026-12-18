@@ -596,3 +596,51 @@ async fn jogador_rola_a_propria_iniciativa_mas_nao_a_de_outro() {
     .await;
     assert_eq!(s, StatusCode::FORBIDDEN);
 }
+
+#[tokio::test]
+async fn usuario_local_persiste_e_nao_aceita_login_por_senha() {
+    let pool = db::open_memory().await.expect("banco em memória");
+    let state = AppState::new(pool, compendium(), true).expect("estado");
+    let app = rpg_server::api(state.clone());
+
+    let first = rpg_server::local::local_session(&state)
+        .await
+        .expect("primeira sessão");
+    let (s, camp) = call(
+        &app,
+        Method::POST,
+        "/api/campaigns",
+        Some(&first.token),
+        Some(json!({"name": "Mesa local"})),
+    )
+    .await;
+    assert!(s.is_success(), "{s}: {camp}");
+
+    // Reabrir o app devolve o mesmo usuário, com os mesmos dados.
+    let second = rpg_server::local::local_session(&state)
+        .await
+        .expect("segunda sessão");
+    assert_eq!(first.user.id, second.user.id);
+    let (s, list) = call(
+        &app,
+        Method::GET,
+        "/api/campaigns",
+        Some(&second.token),
+        None,
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(list.as_array().map(Vec::len), Some(1));
+
+    for password in ["!", "", PW] {
+        let (s, _) = call(
+            &app,
+            Method::POST,
+            "/api/auth/login",
+            None,
+            Some(json!({"username": second.user.username, "password": password})),
+        )
+        .await;
+        assert_eq!(s, StatusCode::UNAUTHORIZED);
+    }
+}

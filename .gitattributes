@@ -1,0 +1,3 @@
+# O sqlx guarda o checksum do arquivo: CRLF e LF contariam como migrações diferentes
+# e um instalador novo recusaria o banco criado pelo anterior.
+migrations/*.sql text eol=lf

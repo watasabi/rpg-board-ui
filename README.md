@@ -114,7 +114,7 @@ O compêndio embutido cobre o **PHB 2024 completo** (13 classes, 87 subclasses, 
 ├── content/              # JSON versionado com o conteúdo do livro (fonte de verdade das regras no app)
 ├── apps/
 │   ├── web/              # SvelteKit 2 + Svelte 5 + TS, adapter-static (SPA)
-│   └── desktop/           # Tauri 2 — casca desktop que carrega a mesma UI web
+│   └── desktop/           # Tauri 2 — app desktop: mesma UI web + servidor embutido
 ├── dist/windows/          # instaladores Windows prontos (ver "App Desktop")
 ├── docs/                 # regras resumidas do PHB 2024 pt-BR e documentos de domínio
 ├── .specs/changes/        # changes rastreadas (skill proj-specs-changes)
@@ -206,7 +206,10 @@ npm run dev   # proxy de /api para http://localhost:7420
 
 ## 🖥️ App Desktop
 
-O app desktop (Tauri 2) empacota a mesma UI web como instalável, conectando a um servidor remoto configurado na tela **Conectar**.
+O app desktop (Tauri 2) traz a UI web e o servidor juntos: abriu, já dá para criar personagens e mesas, sem conta nem configuração. Os dados ficam em `%APPDATA%\dev.rwp.rpgboard\rpg-board.db`.
+
+- **Abrir sala** (tela da mesa ou **Conectar**): libera a porta `7420` para jogadores da sua LAN/VPN até você fechar o app. Antes disso, nada fica exposto na rede.
+- **Conectar**: entra na mesa de outra pessoa pelo endereço dela. Lá valem a conta e os personagens daquele servidor; **Voltar para este PC** retorna aos seus.
 
 <a name="baixar-windows"></a>
 
@@ -219,7 +222,7 @@ Instaladores prontos, gerados pelo CI (`.github/workflows/windows-desktop.yml`) 
 | [`dist/windows/RPG-Board_0.1.0_x64-setup.exe`](dist/windows/RPG-Board_0.1.0_x64-setup.exe) | instalador NSIS |
 | [`dist/windows/RPG-Board_0.1.0_x64_en-US.msi`](dist/windows/RPG-Board_0.1.0_x64_en-US.msi) | instalador MSI |
 
-Baixe pelo link acima (botão "Download raw file" na página do GitHub), instale e abra o app. Na primeira tela (**Conectar**), digite o endereço do servidor (ex.: `http://25.x.x.x:7420` se estiver na VPN Radmin) e entre com usuário/senha.
+Baixe pelo link acima (botão "Download raw file" na página do GitHub), instale e abra o app.
 
 ### Build local (Linux)
 
@@ -257,15 +260,13 @@ de LAN virtual) e os demais conectam por esse IP. Ninguém precisa abrir porta n
 
 1. Instala e abre o **Radmin VPN** (ou similar), cria uma rede e entra nela. Anota o **IP da
    VPN** da sua máquina (ex.: `25.10.20.30`) — aparece na própria janela do Radmin.
-2. Sobe o servidor deixando ele escutar em todas as interfaces (`0.0.0.0` já é o padrão):
-   ```bash
-   cargo run -p rpg_server
-   # ou, já compilado:
-   RPG_BIND=0.0.0.0:7420 ./rpg-board-server
-   ```
-3. Abre o app (web ou desktop), registra sua conta, cria a mesa e **copia o código de
-   convite** (tela da mesa, botão de código).
-4. Passa pros jogadores: o **IP da VPN** (passo 1) e o **código da mesa** (passo 3).
+2. Abre o app desktop, cria a mesa e clica em **Abrir sala** na tela dela. Se o Windows perguntar
+   sobre o firewall, permite.
+3. **Copia o código de convite** e o endereço da rede da VPN, que aparecem na mesma tela.
+4. Passa pros jogadores: o **endereço** (ex.: `http://25.10.20.30:7420`) e o **código da mesa**.
+
+> Para deixar a mesa disponível com o app fechado, use o servidor dedicado
+> ([Rodando o Servidor](#rodando-o-servidor)).
 
 #### 🎲 Quem entra (Jogador)
 
@@ -274,7 +275,7 @@ de LAN virtual) e os demais conectam por esse IP. Ninguém precisa abrir porta n
 2. Baixa e instala o app desktop (seção [⬇️ Baixar (Windows)](#-baixar-windows)
    acima) — ou, se preferir não instalar nada, abre o navegador direto no passo 4.
 3. Abre o app → tela **Conectar** → digita `http://<IP-da-VPN-do-Mestre>:7420`
-   (ex.: `http://25.10.20.30:7420`) → **Testar conexão**.
+   (ex.: `http://25.10.20.30:7420`) → **Conectar**.
    - Pelo navegador, é o mesmo endereço direto na barra de URL, sem instalar nada.
 4. Registra sua conta (ou loga, se já tiver uma nesse servidor) e cria seu personagem
    pelo wizard, ou usa um que já tenha.
@@ -284,8 +285,8 @@ de LAN virtual) e os demais conectam por esse IP. Ninguém precisa abrir porta n
    aparecem ao vivo na sua ficha, sem precisar recarregar a página.
 
 > ⚠️ Se a conexão falhar: confira se os dois estão na **mesma rede do Radmin** (não só
-> "ligados ao Radmin" — precisa ser a mesma sala/rede virtual), se o `RPG_BIND` do servidor
-> é mesmo `0.0.0.0` (não `127.0.0.1`, que só aceita conexão local) e se o firewall do Windows
+> "ligados ao Radmin" — precisa ser a mesma sala/rede virtual), se a sala está
+> aberta (no servidor dedicado, se o `RPG_BIND` é `0.0.0.0`) e se o firewall do Windows
 > de quem hospeda não está bloqueando a porta `7420` na primeira conexão (ele costuma
 > perguntar "permitir no firewall?" — aceita).
 
