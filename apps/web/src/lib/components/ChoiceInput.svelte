@@ -34,6 +34,11 @@
 				(o) => selected.includes(o.value) || !(ctx.feats ?? []).includes(o.value) || comp.feats[o.value]?.repeatable
 			);
 		}
+		if (choice.options.kind === 'spells') {
+			// Não ofereça de novo uma magia já conhecida de nível anterior (ex.: ao subir de
+			// nível, só as magias novas ficam disponíveis para escolha aqui).
+			resolved = resolved.filter((o) => selected.includes(o.value) || !(ctx.spells ?? []).includes(o.value));
+		}
 		return resolved;
 	});
 	const full = $derived(count > 1 && selected.length >= count);

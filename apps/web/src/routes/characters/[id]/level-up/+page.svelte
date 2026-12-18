@@ -2,11 +2,10 @@
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import type { CharacterBuild, HpChoice, Issue, Skill, SpellDef } from '$lib/api/generated';
+  import type { ChoiceDef, CharacterBuild, HpChoice, Issue, Skill } from '$lib/api/generated';
   import { previewCharacter, saveBuild } from '$lib/actions';
   import { catalogValues } from '$lib/catalog';
   import { formatSigned } from '$lib/format';
-  import { spellDamageLabel } from '$lib/labels';
   import {
     choiceSelection,
     columnNumber,
@@ -117,15 +116,6 @@
 
   const newFeatures = $derived(cls ? featuresAtLevel(cls, newLevel, effectiveSubclass) : []);
   const levelChoices = $derived(newFeatures.flatMap((f) => f.choices));
-  const spellCandidates = $derived.by((): SpellDef[] => {
-    if (!comp || !cls?.spellcasting || !base) return [];
-    const max = maxCircle(cls, newLevel);
-    const inBase = new Set(base.spells.map((p) => p.spell_id));
-    const list = cls.spellcasting.spell_list;
-    return catalogValues(comp.spells)
-      .filter((s) => !inBase.has(s.id) && (s.classes.includes(cls.id) || list.includes(s.id)) && s.level <= max)
-      .sort((a, b) => a.level - b.level || a.name.localeCompare(b.name, 'pt-BR'));
-  });
   const availableClasses = $derived(
     comp && base
       ? catalogValues(comp.classes).filter((c) => !base!.classes.some((e) => e.class_id === c.id))
@@ -197,17 +187,49 @@
     if (!picks || !cls) return 0;
     return picks.spells.filter((p) => p.class_id === cls!.id && isCantripLU(p.spell_id) === cantrip).length;
   }
-  function spellFull(s: SpellDef): boolean {
-    const cantrip = s.level === 0;
-    const cap = cantrip ? cantripCountLU : preparedCountLU;
-    return knownCount(cantrip) >= cap;
+  /** Quantas já eram conhecidas antes deste nível (vindas de `base`, nunca tocadas aqui). */
+  function baseCount(cantrip: boolean): number {
+    if (!base || !cls) return 0;
+    return base.spells.filter((p) => p.class_id === cls!.id && isCantripLU(p.spell_id) === cantrip).length;
   }
-
-  function toggleSpell(s: SpellDef, on: boolean): void {
-    if (on && spellFull(s)) return;
+  /** Quantas magias novas este nível libera — é o que o `ChoiceInput` oferece, não o total
+   * conhecido (as já conhecidas de níveis anteriores nem aparecem como opção). */
+  function room(cantrip: boolean): number {
+    const cap = cantrip ? cantripCountLU : preparedCountLU;
+    return Math.max(0, cap - baseCount(cantrip));
+  }
+  /** Ids já conhecidos desta classe antes deste nível, para o `ChoiceInput` não oferecer de
+   * novo uma magia que o personagem já tem (igual ao dedup de perícia/talento). */
+  const spellCtx = $derived.by(() => ({
+    spells: base && cls ? base.spells.filter((p) => p.class_id === cls!.id).map((p) => p.spell_id) : []
+  }));
+  const cantripChoiceLU = $derived<ChoiceDef>({
+    id: 'level-up-cantrips',
+    label: 'Truques',
+    count: String(room(true)),
+    options: { kind: 'spells', list_class: cls?.id ?? '', max_level: 0, cantrips: true }
+  });
+  const preparedChoiceLU = $derived<ChoiceDef>({
+    id: 'level-up-spells',
+    label: 'Magias',
+    count: String(room(false)),
+    options: { kind: 'spells', list_class: cls?.id ?? '', max_level: cls ? maxCircle(cls, newLevel) : 0, cantrips: false }
+  });
+  function selectedSpellsLU(cantrip: boolean): string[] {
+    if (!picks || !cls) return [];
+    const known = new Set(spellCtx.spells ?? []);
+    return picks.spells
+      .filter((p) => p.class_id === cls!.id && isCantripLU(p.spell_id) === cantrip && !known.has(p.spell_id))
+      .map((p) => p.spell_id);
+  }
+  function setSpellsLU(cantrip: boolean, ids: string[]): void {
     mutate((b) => {
-      b.spells = b.spells.filter((p) => p.spell_id !== s.id);
-      if (on && cls) b.spells.push({ spell_id: s.id, class_id: cls.id, prepared: s.level > 0 });
+      if (!cls) return;
+      const known = new Set(spellCtx.spells ?? []);
+      b.spells = b.spells.filter(
+        (p) => !(p.class_id === cls!.id && isCantripLU(p.spell_id) === cantrip && !known.has(p.spell_id))
+      );
+      b.spells.push(...ids.map((spell_id) => ({ spell_id, class_id: cls!.id, prepared: !cantrip })));
     });
   }
 
@@ -333,35 +355,30 @@
       </section>
     {/each}
 
-    {#if cls.spellcasting && spellCandidates.length > 0}
+    {#if cls.spellcasting && (room(true) > 0 || room(false) > 0)}
       <section class="block">
         <h2>Magias</h2>
         <p class="meta">
           Truques: {knownCount(true)}/{cantripCountLU} · Magias: {knownCount(false)}/{preparedCountLU}. Truques não são preparados.
         </p>
-        <ul class="spells">
-          {#each spellCandidates as s (s.id)}
-            {@const dmg = spellDamageLabel(s)}
-            {@const checked = picks.spells.some((p) => p.spell_id === s.id)}
-            <li>
-              <div class="row">
-                <label>
-                  <input
-                    type="checkbox"
-                    {checked}
-                    disabled={!checked && spellFull(s)}
-                    onchange={(e) => toggleSpell(s, e.currentTarget.checked)}
-                  />
-                  {s.name}
-                </label>
-                <span class="meta">
-                  {s.level === 0 ? 'Truque' : `${s.level}º Círculo`} · {s.school}{s.ritual ? ' · Ritual' : ''}{s.duration.concentration ? ' · Concentração' : ''}{dmg ? ` · ${dmg}` : ''}
-                </span>
-              </div>
-              <RuleText text={s.text} />
-            </li>
-          {/each}
-        </ul>
+        {#if room(true) > 0}
+          <ChoiceInput
+            choice={cantripChoiceLU}
+            comp={comp}
+            ctx={spellCtx}
+            selected={selectedSpellsLU(true)}
+            onChange={(ids: string[]) => setSpellsLU(true, ids)}
+          />
+        {/if}
+        {#if room(false) > 0}
+          <ChoiceInput
+            choice={preparedChoiceLU}
+            comp={comp}
+            ctx={spellCtx}
+            selected={selectedSpellsLU(false)}
+            onChange={(ids: string[]) => setSpellsLU(false, ids)}
+          />
+        {/if}
       </section>
     {/if}
   {/if}
@@ -423,33 +440,6 @@
     margin-left: 0.75rem;
     padding-left: 0.75rem;
     border-left: 2px solid var(--border);
-  }
-  .spells {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    max-height: 22rem;
-    overflow: auto;
-  }
-  .spells li {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    padding: 0.4rem 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .spells li:last-child {
-    border-bottom: none;
-  }
-  .spells .row {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-  .spells :global(.rule-text) {
-    font-size: 0.88rem;
-    color: var(--muted);
   }
   .issues .error {
     color: var(--hp);

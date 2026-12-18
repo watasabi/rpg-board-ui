@@ -24,7 +24,7 @@ function tipForIdsKind(kind: string, id: string): TipKey | undefined {
 	}
 }
 
-export type ChoiceContext = { skills?: Skill[]; feats?: string[] };
+export type ChoiceContext = { skills?: Skill[]; feats?: string[]; spells?: string[] };
 
 export function choiceCount(choice: ChoiceDef): number {
 	const n = Number.parseInt(choice.count, 10);
@@ -76,7 +76,11 @@ export function resolveOptions(source: OptionSource, comp: Compendium, ctx: Choi
 			for (const s of SKILLS) out.push({ value: s, label: SKILL_LABEL[s], hint: '', tip: { kind: 'skill', id: s } });
 			break;
 		case 'expertise_from_proficient':
-			for (const s of ctx.skills ?? SKILLS) out.push({ value: s, label: SKILL_LABEL[s], hint: '', tip: { kind: 'skill', id: s } });
+			// `ctx.skills` pode ter o mesmo id repetido quando a perícia veio de mais de uma fonte
+			// (ex.: escolhida na classe e também fixa no antecedente) — sem isso, o `{#each}`
+			// chaveado por id quebra com chave duplicada.
+			for (const s of new Set(ctx.skills ?? SKILLS))
+				out.push({ value: s, label: SKILL_LABEL[s], hint: '', tip: { kind: 'skill', id: s } });
 			break;
 		case 'ids':
 			for (const id of source.ids)
