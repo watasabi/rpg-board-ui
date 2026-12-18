@@ -18,6 +18,7 @@ use uuid::Uuid;
 
 use super::{character_view, chat_payloads, load_row, post_chat, viewer_for};
 use crate::auth::AuthUser;
+use crate::db;
 use crate::error::{ApiJson, AppError};
 use crate::hub::HubEvent;
 use crate::sheet::{self, Loaded};
@@ -162,6 +163,7 @@ pub async fn delete(
     }
     store::delete_character(&mut conn, &id).await?;
     state.hub.publish(HubEvent::CharacterDeleted { id });
+    publish_campaigns(&state, [row.campaign_id]);
     Ok(StatusCode::NO_CONTENT)
 }
 
@@ -265,12 +267,23 @@ pub async fn set_campaign(
     {
         return Err(AppError::Forbidden);
     }
+    let previous = row.campaign_id.clone();
     store::set_character_campaign(&mut conn, &row.id, body.campaign_id.as_deref()).await?;
     let row = load_row(&mut conn, &id).await?;
     let viewer = viewer_for(&mut conn, &user.id, &row).await?;
     let view = character_view(&row, &viewer, state.comp)?.ok_or(AppError::NotFound)?;
     state.hub.publish(HubEvent::CharacterChanged { id });
+    if previous != row.campaign_id {
+        publish_campaigns(&state, [previous, row.campaign_id]);
+    }
     Ok(Json(view))
+}
+
+/// Avisa as mesas cuja lista de fichas mudou; `CharacterChanged` só atualiza fichas já listadas.
+fn publish_campaigns<const N: usize>(state: &SharedState, campaigns: [Option<String>; N]) {
+    for campaign_id in campaigns.into_iter().flatten() {
+        state.hub.publish(HubEvent::CampaignChanged { campaign_id });
+    }
 }
 
 /// `POST /api/characters/{id}/actions` — aplica uma ação de regra e grava o registro no chat.
@@ -281,7 +294,7 @@ pub async fn action(
     ApiJson(body): ApiJson<ActionBody>,
 ) -> Result<Response, AppError> {
     let comp = state.comp;
-    let mut tx = state.pool.begin().await?;
+    let mut tx = db::begin_write(&state.pool).await?;
     let row = load_row(&mut tx, &id).await?;
     let viewer = viewer_for(&mut tx, &user.id, &row).await?;
     let source = match body.source_character_id.as_deref() {
@@ -350,7 +363,7 @@ pub async fn roll(
     ApiJson(body): ApiJson<RollBody>,
 ) -> Result<Json<RollOutcome>, AppError> {
     let comp = state.comp;
-    let mut tx = state.pool.begin().await?;
+    let mut tx = db::begin_write(&state.pool).await?;
     let row = load_row(&mut tx, &id).await?;
     let viewer = viewer_for(&mut tx, &user.id, &row).await?;
     if !viewer.can_view_full() {

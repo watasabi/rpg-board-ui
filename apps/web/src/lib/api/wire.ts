@@ -49,9 +49,9 @@ export type CombatantKind =
 
 export type CombatantStatus = 'Ileso' | 'Ferido' | 'Sangrando' | 'Caído';
 
-export type Combatant = {
+/** O servidor achata `CombatantKind` no combatente (`serde(flatten)`): `kind` e `id` ficam no mesmo nível. */
+export type Combatant = CombatantKind & {
   uid: string;
-  kind: CombatantKind;
   name: string;
   initiative: number | null;
   init_bonus: number;

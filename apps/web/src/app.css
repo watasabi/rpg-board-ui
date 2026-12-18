@@ -210,7 +210,7 @@ button.pip:hover { border-color: #fff; }
 }
 .hp-bar .fill { position: absolute; inset: 0 auto 0 0; background: var(--hp); }
 .hp-bar .temp { position: absolute; left: 0; top: 0; bottom: 0; background: var(--temp); opacity: 0.85; }
-.hp-bar .label { position: relative; font-weight: 600; font-size: 0.85rem; padding: 0 0.4rem; line-height: 1.1rem; text-shadow: 0 1px 2px #000; }
+.hp-bar .label { display: block; position: relative; font-weight: 600; font-size: 0.85rem; padding: 0 0.4rem; line-height: 1.1rem; text-shadow: 0 1px 2px #000; }
 
 .sheet-tabs { display: flex; gap: 0.3rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
 .sheet-tabs button.active { border-color: var(--gold); color: var(--gold); }

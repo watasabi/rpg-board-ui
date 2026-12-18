@@ -45,7 +45,6 @@
     await campaigns.loadDetail(id);
     await campaigns.loadCombat(id);
     await campaigns.loadChat(id);
-    for (const v of campaigns.get(id).detail?.characters ?? []) characters.setView(viewId(v), v);
   }
 
   function viewId(v: CharacterView): string {
@@ -148,8 +147,7 @@
   /** GM edita iniciativa de todos; jogador só a do próprio personagem. */
   function canSetInit(c: Combatant): boolean {
     if (isGm) return true;
-    const kind = c.kind;
-    return kind.kind === 'character' && myCharacters.some((v) => v.full.id === kind.id);
+    return c.kind === 'character' && myCharacters.some((v) => v.full.id === c.id);
   }
 
   function setInit(c: Combatant, value: number): void {
@@ -175,7 +173,7 @@
 
   const creatureOptions = $derived(comp ? catalogValues(comp.creatures).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')) : []);
   const addableCharacters = $derived(
-    partyIds.filter((cid) => !combat?.combatants.some((c) => c.kind.kind === 'character' && c.kind.id === cid))
+    partyIds.filter((cid) => !combat?.combatants.some((c) => c.kind === 'character' && c.id === cid))
   );
 </script>
 
@@ -361,7 +359,7 @@
                   <strong>{c.name}</strong>
                   <span class="meta">
                     {c.initiative === null ? 'sem iniciativa' : `iniciativa ${c.initiative}`}
-                    {#if c.kind.kind !== 'character' && statusOf(c)} · {statusOf(c)}{/if}
+                    {#if c.kind !== 'character' && statusOf(c)} · {statusOf(c)}{/if}
                   </span>
                   {#if canSetInit(c)}
                     <input
@@ -374,7 +372,7 @@
                     <button type="button" onclick={() => rollInit(c)}>Rolar iniciativa</button>
                   {/if}
                 </div>
-                {#if c.hp !== null && c.hp_max !== null && c.kind.kind !== 'character' && isGm}
+                {#if c.hp !== null && c.hp_max !== null && c.kind !== 'character' && isGm}
                   <div class="row">
                     <span class="meta">PV {c.hp}/{c.hp_max}{c.ac !== null ? ` · CA ${c.ac}` : ''}</span>
                     <input type="number" min="1" placeholder="Dano" aria-label="Dano" onkeydown={(e) => { if (e.key === 'Enter') npcAmount(c, e.currentTarget, 'npc_damage'); }} />
@@ -385,7 +383,7 @@
                 {#if c.conditions.length > 0}
                   <div class="badges">
                     {#each c.conditions as cond (cond)}
-                      <ConditionBadge id={cond} onRemove={isGm && c.kind.kind !== 'character' ? () => sendCombat({ type: 'npc_condition', uid: c.uid, condition_id: cond, add: false }) : undefined} />
+                      <ConditionBadge id={cond} onRemove={isGm && c.kind !== 'character' ? () => sendCombat({ type: 'npc_condition', uid: c.uid, condition_id: cond, add: false }) : undefined} />
                     {/each}
                   </div>
                 {/if}
@@ -437,7 +435,7 @@
               <li class:current={c.uid === currentUid}>
                 <span class="init">{c.initiative ?? '—'}</span>
                 <span class="name">{c.name}</span>
-                {#if c.kind.kind !== 'character' && statusOf(c)}<span class="meta">{statusOf(c)}</span>{/if}
+                {#if c.kind !== 'character' && statusOf(c)}<span class="meta">{statusOf(c)}</span>{/if}
               </li>
             {/each}
           </ol>

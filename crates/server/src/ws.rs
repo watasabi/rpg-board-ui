@@ -94,6 +94,7 @@ async fn render(
             };
             let mut value = serde_json::to_value(view)?;
             value["type"] = json!("character");
+            value["id"] = json!(id);
             value
         }
         HubEvent::CharacterDeleted { id } => json!({"type": "character_deleted", "id": id}),

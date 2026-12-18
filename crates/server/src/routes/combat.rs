@@ -14,6 +14,7 @@ use crate::auth::AuthUser;
 use crate::combat::{
     self, Combat, CombatAction, CombatData, CombatantKind, NpcStats, StoredCombatant,
 };
+use crate::db;
 use crate::error::{ApiJson, AppError};
 use crate::hub::HubEvent;
 use crate::sheet::{self, Loaded};
@@ -46,7 +47,7 @@ pub async fn action(
     ApiJson(action): ApiJson<CombatAction>,
 ) -> Result<StatusCode, AppError> {
     let comp = state.comp;
-    let mut tx = state.pool.begin().await?;
+    let mut tx = db::begin_write(&state.pool).await?;
     let role = member_role_or_404(&mut tx, &id, &user.id).await?;
     let is_gm = role == "gm";
     if !is_gm {

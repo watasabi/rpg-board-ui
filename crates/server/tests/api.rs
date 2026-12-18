@@ -355,6 +355,9 @@ async fn websocket_envia_personagem_ao_dono_apos_dano_do_mestre() {
     .await
     .expect("evento chega a tempo");
     assert_eq!(msg["type"], "character");
+    // Sem o id, o cliente não sabe qual ficha atualizar.
+    assert_eq!(msg["id"], id1.as_str());
+    assert_eq!(msg["full"]["id"], id1.as_str());
 }
 
 #[tokio::test]
@@ -643,4 +646,91 @@ async fn usuario_local_persiste_e_nao_aceita_login_por_senha() {
         .await;
         assert_eq!(s, StatusCode::UNAUTHORIZED);
     }
+}
+
+#[tokio::test]
+async fn mesa_e_avisada_quando_uma_ficha_entra_sai_ou_e_excluida() {
+    let app = setup().await;
+    let gm = register(&app, "mestre").await;
+    let p1 = register(&app, "jogador").await;
+    let camp = mesa(&app, &gm, &[&p1]).await;
+    let id1 = criar(&app, &p1, "Bran").await;
+
+    let listener = TcpListener::bind("127.0.0.1:0").await.expect("porta livre");
+    let addr = listener.local_addr().expect("endereço");
+    let server_app = app.clone();
+    tokio::spawn(async move { axum::serve(listener, server_app).await.expect("servidor") });
+    let (mut ws, _) = tokio_tungstenite::connect_async(format!("ws://{addr}/api/ws?token={gm}"))
+        .await
+        .expect("conecta");
+    tokio::time::sleep(Duration::from_millis(100)).await;
+
+    let link = format!("/api/characters/{id1}/campaign");
+    let steps = [
+        (
+            Method::PUT,
+            link.clone(),
+            Some(json!({"campaign_id": camp})),
+        ),
+        (
+            Method::PUT,
+            link.clone(),
+            Some(json!({"campaign_id": null})),
+        ),
+        (Method::PUT, link, Some(json!({"campaign_id": camp}))),
+        (Method::DELETE, format!("/api/characters/{id1}"), None),
+    ];
+    for (method, uri, body) in steps {
+        let step = format!("{method} {body:?}");
+        let (s, b) = call(&app, method, &uri, Some(&p1), body).await;
+        assert!(s.is_success(), "{step}: {b}");
+        tokio::time::timeout(Duration::from_secs(5), async {
+            loop {
+                let msg = ws.next().await.expect("conexão aberta").expect("mensagem");
+                let Message::Text(text) = msg else { continue };
+                let msg: Value = serde_json::from_str(&text).expect("json");
+                if msg["type"] == "campaign" && msg["campaign_id"] == camp.as_str() {
+                    break;
+                }
+            }
+        })
+        .await
+        .unwrap_or_else(|_| panic!("mesa não foi avisada: {step}"));
+    }
+}
+
+/// Regressão: duas pessoas agindo ao mesmo tempo. Precisa de banco em arquivo, com várias
+/// conexões; o banco em memória tem uma só e serializa tudo.
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn acoes_simultaneas_sao_todas_aplicadas() {
+    const HITS: i64 = 12;
+    let dir = tempfile::tempdir().expect("pasta temporária");
+    let pool = db::open_file(&dir.path().join("mesa.db"))
+        .await
+        .expect("banco em arquivo");
+    let state = AppState::new(pool.clone(), compendium(), true).expect("estado");
+    let app = app(state, Path::new("/nao-existe"));
+    let token = register(&app, "jogador").await;
+    let id = criar(&app, &token, "Bran").await;
+    let uri = format!("/api/characters/{id}");
+    let (_, before) = call(&app, Method::GET, &uri, Some(&token), None).await;
+
+    let hits: Vec<_> = (0..HITS)
+        .map(|_| {
+            let (app, token, uri) = (app.clone(), token.clone(), format!("{uri}/actions"));
+            tokio::spawn(async move {
+                let body = json!({"action": {"type": "damage", "amount": 1, "dtype": null, "critical": false}});
+                call(&app, Method::POST, &uri, Some(&token), Some(body)).await
+            })
+        })
+        .collect();
+    for hit in hits {
+        let (s, body) = hit.await.expect("tarefa");
+        assert!(s.is_success(), "{s}: {body}");
+    }
+
+    let (_, after) = call(&app, Method::GET, &uri, Some(&token), None).await;
+    let hp = |v: &Value| v["full"]["state"]["hp_current"].as_i64().expect("PV");
+    assert_eq!(hp(&after), hp(&before) - HITS);
+    pool.close().await;
 }

@@ -11,6 +11,7 @@ use super::characters::publish_chat;
 use super::{character_view, member_role_or_404, post_chat, require_gm, viewer_for};
 use crate::SharedState;
 use crate::auth::AuthUser;
+use crate::db;
 use crate::error::{ApiJson, AppError};
 use crate::hub::HubEvent;
 use crate::store;
@@ -97,7 +98,7 @@ pub async fn create(
         )));
     }
     let id = Uuid::new_v4().to_string();
-    let mut tx = state.pool.begin().await?;
+    let mut tx = db::begin_write(&state.pool).await?;
     let mut code = new_invite_code();
     while store::campaign_by_invite(&mut tx, &code).await?.is_some() {
         code = new_invite_code();
@@ -122,7 +123,7 @@ pub async fn join(
     ApiJson(body): ApiJson<JoinCampaign>,
 ) -> Result<Json<CampaignListItem>, AppError> {
     let code = body.invite_code.trim().to_ascii_uppercase();
-    let mut tx = state.pool.begin().await?;
+    let mut tx = db::begin_write(&state.pool).await?;
     let campaign = store::campaign_by_invite(&mut tx, &code)
         .await?
         .ok_or(AppError::NotFound)?;
@@ -188,7 +189,7 @@ pub async fn new_invite(
     user: AuthUser,
     Path(id): Path<String>,
 ) -> Result<Json<InviteCode>, AppError> {
-    let mut tx = state.pool.begin().await?;
+    let mut tx = db::begin_write(&state.pool).await?;
     let role = member_role_or_404(&mut tx, &id, &user.id).await?;
     require_gm(&role)?;
     let mut code = new_invite_code();
@@ -209,7 +210,7 @@ pub async fn remove_member(
     user: AuthUser,
     Path((id, target)): Path<(String, String)>,
 ) -> Result<StatusCode, AppError> {
-    let mut tx = state.pool.begin().await?;
+    let mut tx = db::begin_write(&state.pool).await?;
     let role = member_role_or_404(&mut tx, &id, &user.id).await?;
     require_gm(&role)?;
     let target_role = store::member_role(&mut tx, &id, &target)
@@ -273,7 +274,7 @@ pub async fn chat_post(
             "visibilidade deve ser public ou gm".into(),
         ));
     }
-    let mut tx = state.pool.begin().await?;
+    let mut tx = db::begin_write(&state.pool).await?;
     member_role_or_404(&mut tx, &id, &user.id).await?;
     let payload = ChatPayload::Text {
         text: text.to_owned(),

@@ -1,6 +1,7 @@
 import { SvelteMap } from 'svelte/reactivity';
 import { api } from '$lib/api/client';
 import type { CampaignDetail, ChatMessage, Combat, CombatAction, WsMessage } from '$lib/api/wire';
+import { characters } from './characters.svelte';
 
 export type CampaignState = {
   detail: CampaignDetail | null;
@@ -40,7 +41,10 @@ class Campaigns {
   }
 
   async loadDetail(id: string): Promise<void> {
-    this.slot(id).detail = await api<CampaignDetail>(`/campaigns/${id}`);
+    const detail = await api<CampaignDetail>(`/campaigns/${id}`);
+    // A mesa lê as fichas do store de personagens; uma recém-vinculada ainda não está lá.
+    for (const v of detail.characters) characters.setView('full' in v ? v.full.id : v.summary.id, v);
+    this.slot(id).detail = detail;
   }
 
   async loadCombat(id: string): Promise<void> {

@@ -3,7 +3,7 @@
 use std::{path::Path, str::FromStr};
 
 use sqlx::{
-    SqlitePool,
+    Sqlite, SqlitePool, Transaction,
     sqlite::{SqliteConnectOptions, SqliteJournalMode, SqlitePoolOptions},
 };
 
@@ -34,4 +34,12 @@ pub async fn open_memory() -> anyhow::Result<SqlitePool> {
         .await?;
     sqlx::migrate!("../../migrations").run(&pool).await?;
     Ok(pool)
+}
+
+/// Inicia uma transação que vai gravar, já reservando a escrita.
+///
+/// Com o `BEGIN` comum, duas transações que leem e depois gravam ao mesmo tempo fazem o SQLite
+/// recusar a segunda na hora ("database is locked"). Com `IMMEDIATE` ela espera a vez.
+pub async fn begin_write(pool: &SqlitePool) -> sqlx::Result<Transaction<'static, Sqlite>> {
+    pool.begin_with("BEGIN IMMEDIATE").await
 }

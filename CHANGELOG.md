@@ -21,6 +21,11 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 - App desktop sem servidor configurado mostrava `Unexpected token '<'` nas abas.
 - Endereço de servidor digitado sem `http://` era aceito e quebrava as chamadas.
 - Lista de personagens vazia após o login e desatualizada após criar um personagem.
+- Ficha vinculada, desvinculada ou excluída só aparecia para a mesa depois de recarregar a tela.
+- Jogador não tinha o botão de rolar a própria iniciativa, e o Mestre via controles de NPC nos personagens em combate.
+- Ações simultâneas na mesa podiam falhar com "erro interno" e se perder.
+- Dano, cura e condições não atualizavam ao vivo a ficha aberta nas telas dos outros participantes.
+- Texto da barra de PV aparecia cortado.
 
 ### Removed
 - Template Python/Databricks (UV workspace, Ruff, estrutura de notebooks/queries/models) — substituído pelo workspace Rust + SvelteKit acima.

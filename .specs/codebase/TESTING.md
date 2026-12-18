@@ -25,7 +25,7 @@ crates/content/
                                           preparadas do Domínio da Vida, Ataque Desarmado do Monge (Artes Marciais)
 
 crates/server/
-  tests/api.rs                           7 testes de integração via tower::ServiceExt::oneshot (Router + sqlite
+  tests/api.rs                           9 testes de integração via tower::ServiceExt::oneshot (Router + sqlite
                                           in-memory) + tokio-tungstenite para WS: auth, criação de personagem,
                                           permissões de mesa (dono/GM/jogador), WS por personagem, combate (NPCs
                                           ocultam PV do jogador, Next expira condição)
