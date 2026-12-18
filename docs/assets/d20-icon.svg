@@ -1,0 +1,20 @@
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dado d20">
+  <defs>
+    <linearGradient id="d20-face" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a2f22"/>
+      <stop offset="100%" stop-color="#1f1a17"/>
+    </linearGradient>
+  </defs>
+  <polygon points="253.9,210 150,270 46.1,210 46.1,90 150,30 253.9,90"
+    fill="url(#d20-face)" stroke="#c9a45c" stroke-width="5" stroke-linejoin="round"/>
+  <g stroke="#c9a45c" stroke-width="2.5" opacity="0.85">
+    <line x1="150" y1="150" x2="253.9" y2="210"/>
+    <line x1="150" y1="150" x2="150" y2="270"/>
+    <line x1="150" y1="150" x2="46.1" y2="210"/>
+    <line x1="150" y1="150" x2="46.1" y2="90"/>
+    <line x1="150" y1="150" x2="150" y2="30"/>
+    <line x1="150" y1="150" x2="253.9" y2="90"/>
+  </g>
+  <text x="150" y="210" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif"
+    font-size="64" font-weight="700" fill="#e8dcc8">20</text>
+</svg>

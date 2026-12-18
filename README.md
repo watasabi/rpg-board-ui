@@ -1,14 +1,13 @@
 <a name="readme-top"></a>
 
 <div align="center">
-  <h1 align="center">rpg-board-ui</h1>
+  <img src="docs/assets/banner.svg" alt="RPG Board" width="100%">
   <p align="center">
-    app de fichas de D&D 2024 (pt-BR) para Mestre e Jogadores
-    <br />
     <br />
     <img src="https://img.shields.io/badge/Rust-2024-orange?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
     <img src="https://img.shields.io/badge/SvelteKit-5-FF3E00?style=for-the-badge&logo=svelte&logoColor=white" alt="SvelteKit">
     <img src="https://img.shields.io/badge/Tauri-2-24C8DB?style=for-the-badge&logo=tauri&logoColor=white" alt="Tauri">
+    <img src="https://img.shields.io/badge/d20-nat 20-c9a45c?style=for-the-badge" alt="d20">
     <img src="https://img.shields.io/badge/Status-Development-yellow?style=for-the-badge" alt="Status">
   </p>
 </div>
@@ -17,7 +16,9 @@
   <summary>Tabela de Conteúdos</summary>
   <ol>
     <li><a href="#sobre-o-projeto">Sobre o Projeto</a></li>
+    <li><a href="#capturas-de-tela">Capturas de Tela</a></li>
     <li><a href="#organizacao-e-estrutura">Organização e Estrutura</a></li>
+    <li><a href="#como-tudo-conversa">Como Tudo Conversa</a></li>
     <li><a href="#rodando-o-servidor">Rodando o Servidor</a></li>
     <li><a href="#conectando-pelo-navegador">Conectando pelo Navegador</a></li>
     <li><a href="#app-desktop">App Desktop</a></li>
@@ -32,11 +33,49 @@
 
 `rpg-board-ui` é um app de fichas para mesas de **D&D 5e (regras 2024, tradução pt-BR)**, com três pilares:
 
-1. **Criação assistida de personagem** — wizard que guia classe, origem, atributos, equipamento, magias e detalhes, com validações derivadas das regras.
-2. **Gestão do kit** — inventário, peso, capacidade de carga, moedas, armas com propriedades e maestria.
-3. **Gestão dinâmica da ficha durante a sessão** — PV, condições, efeitos ativos, Concentração, espaços de magia, recursos de classe, rastreador de combate — visível ao vivo para Mestre e Jogador.
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### 📜 Criação Assistida
+Wizard que guia classe, origem, atributos, equipamento, magias e detalhes, com validações derivadas das regras — da escolha da raça ao nível 20.
+
+</td>
+<td width="33%" valign="top">
+
+### 🎒 Gestão do Kit
+Inventário, peso, capacidade de carga, moedas, armas com propriedades e maestria, itens mágicos e sintonia.
+
+</td>
+<td width="33%" valign="top">
+
+### ⚔️ Ficha Viva
+PV, condições, efeitos ativos, Concentração, espaços de magia, recursos de classe e rastreador de combate — ao vivo, para Mestre e Jogadores ao mesmo tempo.
+
+</td>
+</tr>
+</table>
 
 O servidor é a única autoridade de regras: calcula todos os derivados e faz todas as rolagens. O cliente (web ou desktop) só renderiza e envia comandos.
+
+O compêndio embutido cobre o **PHB 2024 completo** (13 classes, 87 subclasses, 37 espécies, 218 talentos e 534 magias) mais conteúdo extra de ambientação (Eberron, Ravenloft, Forgotten Realms e uma conversão temática de World of Warcraft — Tauren, Draenei, Worgen, Dracthyr e companhia).
+
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+
+## 📸 Capturas de Tela
+
+<table>
+<tr>
+<td width="50%">
+<p align="center"><b>Ficha do personagem</b></p>
+<img src="docs/assets/screenshot-sheet.png" alt="Ficha de personagem (Bárbaro Tauren)" width="100%">
+</td>
+<td width="50%">
+<p align="center"><b>Compêndio</b></p>
+<img src="docs/assets/screenshot-compendium.png" alt="Entrada do compêndio para a espécie Dracthyr" width="100%">
+</td>
+</tr>
+</table>
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
@@ -53,9 +92,37 @@ O servidor é a única autoridade de regras: calcula todos os derivados e faz to
 ├── apps/
 │   ├── web/              # SvelteKit 2 + Svelte 5 + TS, adapter-static (SPA)
 │   └── desktop/           # Tauri 2 — casca desktop que carrega a mesma UI web
+├── dist/windows/          # instaladores Windows prontos (ver "App Desktop")
 ├── docs/                 # regras resumidas do PHB 2024 pt-BR e documentos de domínio
 ├── .specs/changes/        # changes rastreadas (skill proj-specs-changes)
 └── data/raw/              # dados brutos não versionados (fonte do PDF, etc.)
+```
+
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+
+## 🎲 Como Tudo Conversa
+
+O servidor é a única fonte de verdade; toda rolagem e todo derivado de ficha nasce lá. Os clientes (web e desktop) são só visualizações conectadas por REST + WebSocket, então uma mesa inteira vê a mesma informação em tempo real.
+
+```mermaid
+flowchart LR
+    subgraph Mestre
+        M[App — web ou desktop]
+    end
+    subgraph Jogadores
+        J1[App — web ou desktop]
+        J2[App — web ou desktop]
+    end
+    S((rpg-board-server))
+    DB[(SQLite)]
+
+    M <-->|REST + WebSocket| S
+    J1 <-->|REST + WebSocket| S
+    J2 <-->|REST + WebSocket| S
+    S <--> DB
+    S -. rolagens, dano, condições, combate .-> M
+    S -. rolagens, dano, condições, combate .-> J1
+    S -. rolagens, dano, condições, combate .-> J2
 ```
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
@@ -87,6 +154,11 @@ docker build -t rpg-board .
 docker run -p 7420:7420 -v /caminho/dados:/data rpg-board
 ```
 
+> 💡 **Jogando em LAN/Radmin VPN:** quem hospeda o servidor sobe ele com `RPG_BIND=0.0.0.0:7420`
+> (padrão) e compartilha o IP da VPN (ex.: `http://25.x.x.x:7420`). Os demais jogadores
+> apontam o navegador ou o app desktop (tela **Conectar**) pra esse endereço, entram com
+> usuário/senha e, se o Mestre já criou a mesa, entram com o código de convite em **Entrar com código**.
+
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
 ## 🌐 Conectando pelo Navegador
@@ -105,9 +177,22 @@ npm run dev   # proxy de /api para http://localhost:7420
 
 ## 🖥️ App Desktop
 
-O app desktop (Tauri 2) empacota a mesma UI web como instalável, conectando a um servidor remoto configurado na tela `/connect`.
+O app desktop (Tauri 2) empacota a mesma UI web como instalável, conectando a um servidor remoto configurado na tela **Conectar**.
 
-Build local (Linux), requer as libs do WebKitGTK:
+### ⬇️ Baixar (Windows)
+
+Instaladores prontos, gerados pelo CI (`.github/workflows/windows-desktop.yml`) numa máquina Windows real — nada de cross-compile:
+
+| Arquivo | Formato |
+|---|---|
+| [`dist/windows/RPG-Board_0.1.0_x64-setup.exe`](dist/windows/RPG-Board_0.1.0_x64-setup.exe) | instalador NSIS |
+| [`dist/windows/RPG-Board_0.1.0_x64_en-US.msi`](dist/windows/RPG-Board_0.1.0_x64_en-US.msi) | instalador MSI |
+
+Baixe pelo link acima (botão "Download raw file" na página do GitHub), instale e abra o app. Na primeira tela (**Conectar**), digite o endereço do servidor (ex.: `http://25.x.x.x:7420` se estiver na VPN Radmin) e entre com usuário/senha.
+
+### Build local (Linux)
+
+Requer as libs do WebKitGTK:
 
 ```bash
 sudo apt install libwebkit2gtk-4.1-dev libjavascriptcoregtk-4.1-dev libsoup-3.0-dev \
@@ -117,10 +202,14 @@ npm --prefix apps/desktop ci
 npm --prefix apps/desktop run tauri build
 ```
 
-O instalador Windows é gerado numa máquina Windows (sem cross-compile), rodando o mesmo comando:
+### Gerando um novo instalador Windows
 
-```powershell
-npm --prefix apps/desktop run tauri build
+Sem máquina Windows à mão, dispare o workflow do GitHub Actions (builda nativo em `windows-latest`):
+
+```bash
+gh workflow run windows-desktop.yml
+gh run watch --exit-status $(gh run list --workflow=windows-desktop.yml --limit 1 --json databaseId -q '.[0].databaseId')
+gh run download --name rpg-board-windows -D dist/windows
 ```
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
@@ -164,5 +253,11 @@ git commit -m "docs: atualiza README com instruções de deploy"
 | Nome | Email |
 |------|-------|
 | **Rodrigo Watanabe Pisaia** | rodrigo.watanabe0107@gmail.com |
+
+<div align="center">
+<img src="docs/assets/d20-icon.svg" alt="d20" width="64">
+<br>
+<sub>que seus ataques sejam sempre com vantagem</sub>
+</div>
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
