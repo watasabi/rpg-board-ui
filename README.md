@@ -72,12 +72,28 @@ O compêndio embutido cobre o **PHB 2024 completo** (13 classes, 87 subclasses, 
 <table>
 <tr>
 <td width="50%">
+<p align="center"><b>Criação de personagem</b></p>
+<img src="docs/assets/screenshot-wizard.png" alt="Wizard de criação de personagem — seleção de classe" width="100%">
+</td>
+<td width="50%">
+<p align="center"><b>Subir de nível</b></p>
+<img src="docs/assets/screenshot-levelup.png" alt="Tela de subir de nível — escolha de subclasse e características novas" width="100%">
+</td>
+</tr>
+<tr>
+<td width="50%">
 <p align="center"><b>Ficha do personagem</b></p>
 <img src="docs/assets/screenshot-sheet.png" alt="Ficha de personagem (Bárbaro Tauren)" width="100%">
 </td>
 <td width="50%">
 <p align="center"><b>Compêndio</b></p>
 <img src="docs/assets/screenshot-compendium.png" alt="Entrada do compêndio para a espécie Dracthyr" width="100%">
+</td>
+</tr>
+<tr>
+<td colspan="2">
+<p align="center"><b>Tela do Mestre — party, combate e chat</b></p>
+<img src="docs/assets/screenshot-gm.png" alt="Tela do Mestre: party, rastreador de combate e chat" width="100%">
 </td>
 </tr>
 </table>
