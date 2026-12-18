@@ -22,12 +22,15 @@
     <li><a href="#rodando-o-servidor">Rodando o Servidor</a></li>
     <li><a href="#conectando-pelo-navegador">Conectando pelo Navegador</a></li>
     <li><a href="#app-desktop">App Desktop</a></li>
+    <li><a href="#como-jogar-em-lanvpn-passo-a-passo">Como Jogar em LAN/VPN (passo a passo)</a></li>
     <li><a href="#convencao-de-commits">Convenção de Commits</a></li>
     <li><a href="#autor">Autor</a></li>
   </ol>
 </details>
 
 ---
+
+<a name="sobre-o-projeto"></a>
 
 ## Sobre o Projeto
 
@@ -62,6 +65,8 @@ O compêndio embutido cobre o **PHB 2024 completo** (13 classes, 87 subclasses, 
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
+<a name="capturas-de-tela"></a>
+
 ## 📸 Capturas de Tela
 
 <table>
@@ -78,6 +83,8 @@ O compêndio embutido cobre o **PHB 2024 completo** (13 classes, 87 subclasses, 
 </table>
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+
+<a name="organizacao-e-estrutura"></a>
 
 ## 📂 Organização e Estrutura
 
@@ -99,6 +106,8 @@ O compêndio embutido cobre o **PHB 2024 completo** (13 classes, 87 subclasses, 
 ```
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+
+<a name="como-tudo-conversa"></a>
 
 ## 🎲 Como Tudo Conversa
 
@@ -127,6 +136,8 @@ flowchart LR
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
+<a name="rodando-o-servidor"></a>
+
 ## ⚙️ Rodando o Servidor
 
 Requer Rust (edition 2024) e `cargo`.
@@ -154,12 +165,12 @@ docker build -t rpg-board .
 docker run -p 7420:7420 -v /caminho/dados:/data rpg-board
 ```
 
-> 💡 **Jogando em LAN/Radmin VPN:** quem hospeda o servidor sobe ele com `RPG_BIND=0.0.0.0:7420`
-> (padrão) e compartilha o IP da VPN (ex.: `http://25.x.x.x:7420`). Os demais jogadores
-> apontam o navegador ou o app desktop (tela **Conectar**) pra esse endereço, entram com
-> usuário/senha e, se o Mestre já criou a mesa, entram com o código de convite em **Entrar com código**.
+> 💡 **Jogando em LAN/Radmin VPN?** Passo a passo completo (Mestre e Jogador) na seção
+> [Como Jogar em LAN/VPN](#como-jogar-em-lanvpn-passo-a-passo).
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+
+<a name="conectando-pelo-navegador"></a>
 
 ## 🌐 Conectando pelo Navegador
 
@@ -175,9 +186,13 @@ npm run dev   # proxy de /api para http://localhost:7420
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
+<a name="app-desktop"></a>
+
 ## 🖥️ App Desktop
 
 O app desktop (Tauri 2) empacota a mesma UI web como instalável, conectando a um servidor remoto configurado na tela **Conectar**.
+
+<a name="baixar-windows"></a>
 
 ### ⬇️ Baixar (Windows)
 
@@ -214,6 +229,54 @@ gh run download --name rpg-board-windows -D dist/windows
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
+<a name="como-jogar-em-lanvpn-passo-a-passo"></a>
+
+## 🗺️ Como Jogar em LAN/VPN (passo a passo)
+
+Cenário típico de mesa: uma pessoa hospeda o servidor na própria máquina, todo mundo entra
+numa VPN tipo **Radmin VPN** (ou Hamachi, Tailscale, ZeroTier — qualquer uma que dê um IP
+de LAN virtual) e os demais conectam por esse IP. Ninguém precisa abrir porta no roteador.
+
+#### 🧙 Quem hospeda (Mestre)
+
+1. Instala e abre o **Radmin VPN** (ou similar), cria uma rede e entra nela. Anota o **IP da
+   VPN** da sua máquina (ex.: `25.10.20.30`) — aparece na própria janela do Radmin.
+2. Sobe o servidor deixando ele escutar em todas as interfaces (`0.0.0.0` já é o padrão):
+   ```bash
+   cargo run -p rpg_server
+   # ou, já compilado:
+   RPG_BIND=0.0.0.0:7420 ./rpg-board-server
+   ```
+3. Abre o app (web ou desktop), registra sua conta, cria a mesa e **copia o código de
+   convite** (tela da mesa, botão de código).
+4. Passa pros jogadores: o **IP da VPN** (passo 1) e o **código da mesa** (passo 3).
+
+#### 🎲 Quem entra (Jogador)
+
+1. Instala o **Radmin VPN**, entra na mesma rede que o Mestre te passou (ele cria a rede e
+   te manda o convite/ID dela pelo próprio Radmin).
+2. Baixa e instala o app desktop (seção [⬇️ Baixar (Windows)](#-baixar-windows)
+   acima) — ou, se preferir não instalar nada, abre o navegador direto no passo 4.
+3. Abre o app → tela **Conectar** → digita `http://<IP-da-VPN-do-Mestre>:7420`
+   (ex.: `http://25.10.20.30:7420`) → **Testar conexão**.
+   - Pelo navegador, é o mesmo endereço direto na barra de URL, sem instalar nada.
+4. Registra sua conta (ou loga, se já tiver uma nesse servidor) e cria seu personagem
+   pelo wizard, ou usa um que já tenha.
+5. Na tela inicial, **Entrar com código** → cola o código que o Mestre passou → escolhe
+   qual personagem vincular à mesa.
+6. Pronto — a partir daqui, dano, condições, PV e o rastreador de combate do Mestre
+   aparecem ao vivo na sua ficha, sem precisar recarregar a página.
+
+> ⚠️ Se a conexão falhar: confira se os dois estão na **mesma rede do Radmin** (não só
+> "ligados ao Radmin" — precisa ser a mesma sala/rede virtual), se o `RPG_BIND` do servidor
+> é mesmo `0.0.0.0` (não `127.0.0.1`, que só aceita conexão local) e se o firewall do Windows
+> de quem hospeda não está bloqueando a porta `7420` na primeira conexão (ele costuma
+> perguntar "permitir no firewall?" — aceita).
+
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+
+<a name="convencao-de-commits"></a>
+
 ## 📝 Convenção de Commits
 
 Este projeto segue o padrão **Conventional Commits**. Todas as mensagens de commit devem seguir o formato:
@@ -247,6 +310,8 @@ git commit -m "docs: atualiza README com instruções de deploy"
 ```
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+
+<a name="autor"></a>
 
 ## 👤 Autor
 
