@@ -179,6 +179,19 @@ pub fn initial_state(build: &CharacterBuild, comp: &Compendium) -> CharacterStat
     state
 }
 
+/// Estado trazido de outro servidor. Efeitos, Concentração e turno continuam os de `here`: os de lá
+/// pertencem ao combate de lá e citam personagens que não existem aqui.
+pub fn carried_state(mut state: CharacterState, here: &CharacterState) -> CharacterState {
+    state.effects = here.effects.clone();
+    state.concentration = here.concentration.clone();
+    state.turn = here.turn.clone();
+    state.hp_current = state.hp_current.max(0);
+    state.hp_temp = state.hp_temp.max(0);
+    state.hp_max_reduction = state.hp_max_reduction.max(0);
+    state.exhaustion = state.exhaustion.min(6);
+    state
+}
+
 fn add_grant(state: &mut CharacterState, comp: &Compendium, grant: &ItemQty) {
     let Some(def) = comp.items.get(&grant.item_id) else {
         return;

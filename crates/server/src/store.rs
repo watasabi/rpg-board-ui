@@ -483,6 +483,24 @@ pub async fn unlink_characters(
     Ok(())
 }
 
+/// Exclui a mesa com membros, chat e combate. As fichas ficam com os donos, sem mesa.
+pub async fn delete_campaign(conn: &mut SqliteConnection, id: &str) -> sqlx::Result<()> {
+    sqlx::query("UPDATE characters SET campaign_id = NULL, updated_at = ? WHERE campaign_id = ?")
+        .bind(now())
+        .bind(id)
+        .execute(&mut *conn)
+        .await?;
+    for sql in [
+        "DELETE FROM chat_messages WHERE campaign_id = ?",
+        "DELETE FROM combats WHERE campaign_id = ?",
+        "DELETE FROM campaign_members WHERE campaign_id = ?",
+        "DELETE FROM campaigns WHERE id = ?",
+    ] {
+        sqlx::query(sql).bind(id).execute(&mut *conn).await?;
+    }
+    Ok(())
+}
+
 // ---------- combate ----------
 
 pub async fn combat_json(

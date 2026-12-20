@@ -292,6 +292,12 @@ pub struct CharacterState {
     pub journal: Vec<JournalEntry>,
 }
 
+/// Idioma que todo personagem sabe.
+pub const COMMON_LANGUAGE: &str = "comum";
+/// Chave em `CharacterBuild::choices` dos idiomas escolhidos na criação, além do Comum.
+pub const LANGUAGES_CHOICE: &str = "idiomas";
+pub const LANGUAGES_COUNT: usize = 2;
+
 impl CharacterState {
     pub fn new(hp_max: i64) -> Self {
         CharacterState {

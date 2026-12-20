@@ -25,7 +25,15 @@ id: string, version: number, campaign_id: string | null, build: CharacterBuild, 
  * id quando há mais de uma fonte (ex.: Visão no Escuro concedida duas vezes, por
  * espécie e por talento, fica com o maior dos dois alcances).
  */
-senses: { [key in string]?: bigint }, carry_capacity_g: bigint, total_weight_g: bigint, spellcasting: { [key in string]?: SpellcastingEntry }, pact: PactEntry | null, resources: { [key in string]?: ResourceEntry }, attacks: Array<AttackEntry>, attacks_per_action: number, 
+senses: { [key in string]?: bigint }, 
+/**
+ * Comum, os escolhidos na criação e os concedidos por classe, espécie ou talento.
+ */
+languages: Array<string>, 
+/**
+ * Ferramentas com proficiência.
+ */
+tools: Array<string>, carry_capacity_g: bigint, total_weight_g: bigint, spellcasting: { [key in string]?: SpellcastingEntry }, pact: PactEntry | null, resources: { [key in string]?: ResourceEntry }, attacks: Array<AttackEntry>, attacks_per_action: number, 
 /**
  * Magias sempre preparadas por característica de classe/subclasse
  * (`Grant::Spell{always_prepared: true}`), como pares `(class_id, spell_id)`.

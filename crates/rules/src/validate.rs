@@ -3,7 +3,9 @@
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use crate::character::{AbilityMethod, CharacterBuild};
+use crate::character::{
+    AbilityMethod, COMMON_LANGUAGE, CharacterBuild, LANGUAGES_CHOICE, LANGUAGES_COUNT,
+};
 use crate::content::{AbilityReq, Compendium};
 use crate::ids::Ability;
 
@@ -200,6 +202,35 @@ pub fn validate_build(build: &CharacterBuild, comp: &Compendium) -> Vec<Issue> {
                 }
             }
         }
+    }
+
+    // -- idiomas: fichas anteriores a esta escolha continuam válidas, só com aviso --
+    let picked = build.choices.get(LANGUAGES_CHOICE);
+    let path = format!("choices.{LANGUAGES_CHOICE}");
+    let mut seen = std::collections::BTreeSet::new();
+    for id in picked.into_iter().flatten() {
+        let standard = comp.languages.get(id).is_some_and(|l| !l.rare);
+        if !standard || id == COMMON_LANGUAGE || !seen.insert(id) {
+            issues.push(err(
+                &path,
+                format!("idioma inválido ou repetido na criação: {id}"),
+            ));
+        }
+    }
+    let count = picked.map_or(0, Vec::len);
+    if count > LANGUAGES_COUNT {
+        issues.push(err(
+            &path,
+            format!("escolha no máximo {LANGUAGES_COUNT} idiomas além do Comum"),
+        ));
+    } else if count < LANGUAGES_COUNT {
+        issues.push(warn(
+            &path,
+            format!(
+                "faltam {} idioma(s) para escolher na etapa Origem",
+                LANGUAGES_COUNT - count
+            ),
+        ));
     }
 
     issues

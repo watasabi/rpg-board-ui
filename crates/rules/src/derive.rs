@@ -6,7 +6,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use crate::character::{CharacterBuild, CharacterState, ItemRef};
+use crate::character::{
+    COMMON_LANGUAGE, CharacterBuild, CharacterState, ItemRef, LANGUAGES_CHOICE,
+};
 use crate::content::{
     ArmorCategory, Change, ChoiceDef, ColumnKind, Compendium, EffectDef, FeatDef, Grant, ItemDef,
     ItemKind, Op, OptionSource, ToolGrantOrChoice, When,
@@ -224,6 +226,12 @@ pub struct CharacterSheet {
     /// id quando há mais de uma fonte (ex.: Visão no Escuro concedida duas vezes, por
     /// espécie e por talento, fica com o maior dos dois alcances).
     pub senses: BTreeMap<String, i64>,
+    /// Comum, os escolhidos na criação e os concedidos por classe, espécie ou talento.
+    #[serde(default)]
+    pub languages: BTreeSet<Id>,
+    /// Ferramentas com proficiência.
+    #[serde(default)]
+    pub tools: BTreeSet<Id>,
     pub carry_capacity_g: i64,
     pub total_weight_g: i64,
     pub spellcasting: BTreeMap<Id, SpellcastingEntry>,
@@ -768,6 +776,16 @@ pub fn derive(build: &CharacterBuild, state: &CharacterState, comp: &Compendium)
     // -- 4-5. Efeitos ativos e agregação --
     let mut agg = Aggregator::default();
     let mut senses: BTreeMap<String, i64> = BTreeMap::new();
+    let mut tools: BTreeSet<Id> = BTreeSet::new();
+    let mut languages: BTreeSet<Id> = BTreeSet::from([COMMON_LANGUAGE.to_string()]);
+    languages.extend(
+        build
+            .choices
+            .get(LANGUAGES_CHOICE)
+            .into_iter()
+            .flatten()
+            .cloned(),
+    );
     for (grant, source) in collect_grants(build, comp)
         .into_iter()
         .chain(choice_grants(build, comp))
@@ -791,6 +809,10 @@ pub fn derive(build: &CharacterBuild, state: &CharacterState, comp: &Compendium)
             }
             Grant::ToolProf { id } => {
                 agg.grants.insert(format!("tool-prof.{id}"));
+                tools.insert(id.clone());
+            }
+            Grant::Language { id } => {
+                languages.insert(id.clone());
             }
             Grant::Toggle { .. } => { /* ativado via ação; não entra por padrão */ }
             Grant::Resource { def } => {
@@ -1351,6 +1373,8 @@ pub fn derive(build: &CharacterBuild, state: &CharacterState, comp: &Compendium)
         initiative,
         speed_dm,
         senses,
+        languages,
+        tools,
         carry_capacity_g,
         total_weight_g: total_weight_g_final,
         spellcasting,

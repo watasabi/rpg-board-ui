@@ -93,6 +93,7 @@ export type WsMessage =
   | { type: 'combat'; campaign_id: string; combat: Combat }
   | { type: 'chat'; campaign_id: string; message: ChatMessage }
   | { type: 'campaign'; campaign_id: string }
+  | { type: 'campaign_deleted'; campaign_id: string }
   | { type: 'resync' };
 
 export type ApiErrorBody = { error: string; message?: string; issues?: Issue[] };

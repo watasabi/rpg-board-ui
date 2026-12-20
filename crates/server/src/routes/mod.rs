@@ -59,7 +59,10 @@ fn api_routes(state: SharedState) -> Router {
         .route("/characters/{id}/rolls", post(characters::roll))
         .route("/campaigns", get(campaigns::list).post(campaigns::create))
         .route("/campaigns/join", post(campaigns::join))
-        .route("/campaigns/{id}", get(campaigns::detail))
+        .route(
+            "/campaigns/{id}",
+            get(campaigns::detail).delete(campaigns::delete),
+        )
         .route("/campaigns/{id}/invite-code", post(campaigns::new_invite))
         .route(
             "/campaigns/{id}/members/{user_id}",

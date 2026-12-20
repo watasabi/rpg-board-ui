@@ -2,9 +2,9 @@
 	import type { Ability, AbilityMethod, CharacterBuild, ChoiceDef, ClassDef, Compendium, Feature, Skill } from '$lib/api/generated';
 	import type { PreviewResponse } from '$lib/api/wire';
 	import { previewCharacter, rollFormula } from '$lib/actions';
-	import { columnNumber, choiceAtLevel, choiceSelection, classOf, featuresAtLevel, featChoiceSelection, masteryChoice, masteryCount, maxCircle, POINT_BUY_TOTAL, pointBuySpent, setBackgroundFeat, setChoice, setFeatChoice, syncHp } from '$lib/build';
-	import { choiceCount } from '$lib/choices';
-	import { ABILITIES, ABILITY_LABEL, SKILL_LABEL } from '$lib/labels';
+	import { columnNumber, choiceAtLevel, choiceSelection, classOf, featuresAtLevel, featChoiceSelection, languageChoice, masteryChoice, masteryCount, maxCircle, POINT_BUY_TOTAL, pointBuySpent, setBackgroundFeat, setChoice, setFeatChoice, syncHp } from '$lib/build';
+	import { choiceCount, languageNames, toolNames } from '$lib/choices';
+	import { ABILITIES, ABILITY_LABEL, ALIGNMENTS, SKILL_LABEL } from '$lib/labels';
 	import { formatDm, formatGoldPc, formatSigned } from '$lib/format';
 	import ChoiceInput from './ChoiceInput.svelte';
 	import RuleText from './RuleText.svelte';
@@ -20,18 +20,6 @@
 	type StepKey = 'classe' | 'origem' | 'atributos' | 'equipamento' | 'magias' | 'detalhes' | 'niveis';
 
 	const STANDARD = [15, 14, 13, 12, 10, 8];
-	const ALIGNMENTS: [string, string][] = [
-		['', 'Sem alinhamento'],
-		['leal-bom', 'Leal e Bom'],
-		['neutro-bom', 'Neutro e Bom'],
-		['caotico-bom', 'Caótico e Bom'],
-		['leal-neutro', 'Leal e Neutro'],
-		['neutro', 'Neutro'],
-		['caotico-neutro', 'Caótico e Neutro'],
-		['leal-mau', 'Leal e Mau'],
-		['neutro-mau', 'Neutro e Mau'],
-		['caotico-mau', 'Caótico e Mau']
-	];
 
 	function byName<T extends { name: string }>(a: T, b: T): number {
 		return a.name.localeCompare(b.name, 'pt-BR');
@@ -83,6 +71,7 @@
 	});
 	const current = $derived(steps[Math.min(step, steps.length - 1)]);
 
+	let preview = $state<PreviewResponse | null>(null);
 	const skillCtx = $derived({
 		skills: [
 			...(cls ? choiceSelection(build, cls.skill_choice.id) : []),
@@ -98,11 +87,11 @@
 		// Talentos já escolhidos em qualquer fonte (antecedente, espécie, ASI de classe), para não
 		// oferecer de novo um talento não-repetível (ex.: pegar "Iniciado em Magia" pelo
 		// antecedente e de novo pela escolha de Versátil do Humano).
-		feats: build.feats.map((pick) => pick.feat_id)
+		feats: build.feats.map((pick) => pick.feat_id),
+		languages: preview?.sheet.languages ?? ['comum']
 	});
 
 	// Prévia: o servidor é a única fonte dos derivados. Respostas antigas são descartadas.
-	let preview = $state<PreviewResponse | null>(null);
 	let previewError = $state<string | null>(null);
 	let previewing = $state(false);
 	let previewSeq = 0;
@@ -143,7 +132,7 @@
 	}
 
 	function allowedChoices(): ChoiceDef[] {
-		const out: ChoiceDef[] = [];
+		const out: ChoiceDef[] = [languageChoice(comp)];
 		const c = cls;
 		if (c) {
 			out.push(c.skill_choice, ...c.tool_choices);
@@ -457,6 +446,10 @@
 						{/each}
 					{/if}
 				{/if}
+
+				<h3>Idiomas</h3>
+				<p class="muted">Você já sabe Comum. Escolha mais dois.</p>
+				{@render choiceBlock(languageChoice(comp))}
 			{:else if current.key === 'atributos'}
 				<h2>Atributos</h2>
 				<div class="method">
@@ -680,6 +673,12 @@
 						<li>{SKILL_LABEL[s as Skill]} {formatSigned(entry?.bonus ?? 0)}{entry?.expertise ? ' ◆' : entry?.proficient ? ' ●' : ''}</li>
 					{/each}
 				</ul>
+				<h3>Idiomas</h3>
+				<p class="names">{languageNames(comp, sheet)}</p>
+				{#if sheet.tools.length > 0}
+					<h3>Ferramentas</h3>
+					<p class="names">{toolNames(comp, sheet)}</p>
+				{/if}
 				{#if sheet.warnings.length > 0}
 					<ul class="warn">
 						{#each sheet.warnings as w (w)}<li>{w}</li>{/each}
@@ -721,6 +720,7 @@
 	.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 	@media (min-width: 1100px) { .layout { grid-template-columns: minmax(0, 1fr) 320px; } }
 	.main, .preview { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+	.names { margin: 0; }
 	h2 { font-family: var(--font-heading); color: var(--gold); margin: 0; }
 	h3 { font-family: var(--font-heading); color: var(--text); margin: 0.5rem 0 0; font-size: 1rem; }
 	.class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.5rem; }

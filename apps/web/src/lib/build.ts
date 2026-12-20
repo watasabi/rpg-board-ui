@@ -24,6 +24,12 @@ export function emptyBuild(): CharacterBuild {
 	};
 }
 
+/** Idiomas escolhidos na criação, além do Comum: dois da tabela de idiomas comuns (regras de 2024). */
+export function languageChoice(comp: Pick<Compendium, 'languages'>): ChoiceDef {
+	const ids = Object.values(comp.languages).flatMap((l) => (l && !l.rare && l.id !== 'comum' ? [l.id] : []));
+	return { id: 'idiomas', label: 'Idiomas', count: '2', options: { kind: 'ids', ids_kind: 'language', ids } };
+}
+
 export function pointBuySpent(scores: number[]): number {
 	return scores.reduce((sum, s) => sum + (POINT_BUY_COST[s] ?? 0), 0);
 }

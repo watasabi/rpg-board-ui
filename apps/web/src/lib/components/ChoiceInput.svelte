@@ -39,6 +39,10 @@
 			// nível, só as magias novas ficam disponíveis para escolha aqui).
 			resolved = resolved.filter((o) => selected.includes(o.value) || !(ctx.spells ?? []).includes(o.value));
 		}
+		if (choice.options.kind === 'any_language' || (choice.options.kind === 'ids' && choice.options.ids_kind === 'language')) {
+			// Nem um idioma que o personagem já sabe por outra fonte.
+			resolved = resolved.filter((o) => selected.includes(o.value) || !(ctx.languages ?? []).includes(o.value));
+		}
 		return resolved;
 	});
 	const full = $derived(count > 1 && selected.length >= count);

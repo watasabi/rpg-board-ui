@@ -65,8 +65,8 @@
 		<section class="panel">
 			<h1>Entrar na mesa de outra pessoa</h1>
 			<p class="muted">
-				Endereço que o Mestre passou (ex.: <code>http://25.10.20.30:7420</code>). Lá você usa uma conta e os
-				personagens daquele servidor.
+				Endereço que o Mestre passou (ex.: <code>http://25.10.20.30:7420</code>). Lá você usa uma conta
+				daquele servidor e, na página da mesa, pode levar um personagem deste PC.
 			</p>
 			<form onsubmit={connect}>
 				<input bind:value={url} aria-label="Endereço do servidor" placeholder="25.10.20.30:7420" required />

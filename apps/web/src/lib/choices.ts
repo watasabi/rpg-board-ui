@@ -24,7 +24,7 @@ function tipForIdsKind(kind: string, id: string): TipKey | undefined {
 	}
 }
 
-export type ChoiceContext = { skills?: Skill[]; feats?: string[]; spells?: string[] };
+export type ChoiceContext = { skills?: Skill[]; feats?: string[]; spells?: string[]; languages?: string[] };
 
 export function choiceCount(choice: ChoiceDef): number {
 	const n = Number.parseInt(choice.count, 10);
@@ -132,3 +132,15 @@ export function filterOptions(options: ChoiceOption[], query: string): ChoiceOpt
 	if (!q) return options;
 	return options.filter((o) => normalizeSearch(o.label).includes(q));
 }
+
+function names(kind: string, ids: string[] | undefined, comp: Compendium): string {
+	return (ids ?? [])
+		.map((id) => idLabel(kind, id, comp))
+		.sort((a, b) => a.localeCompare(b, 'pt-BR'))
+		.join(', ');
+}
+
+/** Ausentes numa ficha vinda de servidor de versão anterior. */
+type Known = { languages?: string[]; tools?: string[] };
+export const languageNames = (comp: Compendium, sheet: Known): string => names('language', sheet.languages, comp);
+export const toolNames = (comp: Compendium, sheet: Known): string => names('tool', sheet.tools, comp);

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { ClassDef } from './api/generated';
-import { choiceAtLevel, masteryCount, maxCircle } from './build';
+import { choiceAtLevel, languageChoice, masteryCount, maxCircle } from './build';
 
 const load = (id: string): ClassDef =>
   JSON.parse(readFileSync(new URL(`../../../../content/classes/${id}.json`, import.meta.url), 'utf8')) as ClassDef;
@@ -47,4 +47,14 @@ describe('quantidades que crescem com o nível (regras de 2024)', () => {
     expect(masteryCount(load('paladino'), 1)).toBe(2);
     expect(masteryCount(load('mago'), 20)).toBe(0);
   });
+});
+
+it('idiomas da criação: só os comuns, sem o próprio Comum', () => {
+  const list = JSON.parse(readFileSync(new URL('../../../../content/languages.json', import.meta.url), 'utf8')) as { id: string }[];
+  const languages = Object.fromEntries(list.map((l) => [l.id, l]));
+  const { options } = languageChoice({ languages } as unknown as Parameters<typeof languageChoice>[0]);
+  const ids = options.kind === 'ids' ? options.ids : [];
+  expect([...ids].sort()).toEqual(
+    ['anao', 'draconico', 'elfico', 'gigante', 'gnomico', 'goblin', 'lingua-de-sinais-comum', 'orc', 'pequenino']
+  );
 });

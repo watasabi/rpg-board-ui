@@ -20,6 +20,9 @@ pub enum HubEvent {
     CampaignChanged {
         campaign_id: String,
     },
+    CampaignDeleted {
+        campaign_id: String,
+    },
 }
 
 /// Canal broadcast compartilhado pelo servidor.

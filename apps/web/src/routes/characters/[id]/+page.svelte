@@ -24,12 +24,13 @@
 	import RuleText from '$lib/components/RuleText.svelte';
 	import SlotPips from '$lib/components/SlotPips.svelte';
 	import SpellRow from '$lib/components/SpellRow.svelte';
-	import { ABILITIES, ABILITY_LABEL, SKILL_ABILITY, SKILL_LABEL, SKILLS, senseLabel } from '$lib/labels';
+	import { languageNames, toolNames } from '$lib/choices';
+	import { ABILITIES, ABILITY_LABEL, ALIGNMENTS, SKILL_ABILITY, SKILL_LABEL, SKILLS, senseLabel } from '$lib/labels';
 	import { formatDm, formatGoldPc, formatGrams, formatSigned, pcFromCoins } from '$lib/format';
 	import { characters } from '$lib/stores/characters.svelte';
 	import { compendium } from '$lib/stores/compendium.svelte';
 
-	type Tab = 'acoes' | 'magias' | 'inventario' | 'caracteristicas' | 'pericias' | 'efeitos' | 'notas';
+	type Tab = 'acoes' | 'magias' | 'inventario' | 'caracteristicas' | 'pericias' | 'efeitos' | 'sobre' | 'notas';
 	const TABS: { id: Tab; label: string }[] = [
 		{ id: 'acoes', label: 'Ações' },
 		{ id: 'magias', label: 'Magias' },
@@ -37,6 +38,7 @@
 		{ id: 'caracteristicas', label: 'Características' },
 		{ id: 'pericias', label: 'Perícias' },
 		{ id: 'efeitos', label: 'Efeitos' },
+		{ id: 'sobre', label: 'Sobre' },
 		{ id: 'notas', label: 'Notas' }
 	];
 
@@ -265,6 +267,30 @@
 	function removeJournalEntry(uid: string): void {
 		void apply({ type: 'remove_journal_entry', uid });
 	}
+
+	/** O que foi escolhido na criação e não aparece nas outras abas. */
+	const about = $derived.by((): [string, string][] => {
+		if (!sheet || !comp) return [];
+		const { build } = sheet;
+		const species = comp.species[build.species.id];
+		const lineage = species?.lineages.find((l) => l.id === build.species.lineage);
+		const rows: [string, string | undefined][] = [
+			['Espécie', [species?.name ?? build.species.id, lineage?.name].filter(Boolean).join(' · ')],
+			['Antecedente', comp.backgrounds[build.background.id]?.name ?? build.background.id],
+			[
+				'Subclasse',
+				build.classes
+					.map((c) => comp.classes[c.class_id]?.subclasses.find((x) => x.id === c.subclass_id)?.name)
+					.filter(Boolean)
+					.join(', ')
+			],
+			['Alinhamento', ALIGNMENTS.find(([v]) => v === (build.alignment ?? ''))?.[1]],
+			['Idiomas', languageNames(comp, sheet)],
+			['Ferramentas', toolNames(comp, sheet)],
+			['Maestria em arma', build.weapon_masteries.map((w) => comp.items[w]?.name ?? w).join(', ')]
+		];
+		return rows.filter((r): r is [string, string] => Boolean(r[1]));
+	});
 
 	function setTab(t: Tab): void {
 		tab = t;
@@ -666,6 +692,16 @@
 						</li>
 					{/each}
 				</ul>
+			{:else if tab === 'sobre'}
+				<dl class="about">
+					{#each about as [label, value] (label)}<dt class="muted">{label}</dt><dd>{value}</dd>{/each}
+				</dl>
+				<h3>Aparência</h3>
+				{#if s.build.appearance.trim()}
+					<p class="journal-text">{s.build.appearance}</p>
+				{:else}
+					<p class="muted">Sem descrição. Use <a href={`/characters/${id}/edit`}>Editar</a>, na etapa Detalhes.</p>
+				{/if}
 			{:else if tab === 'notas'}
 				<h3>Notas gerais</h3>
 				<textarea class="notes-area" rows="20" bind:value={notes}></textarea>
@@ -755,6 +791,14 @@
 	.tabs button.active {
 		border-color: var(--gold);
 		color: var(--gold);
+	}
+	.about {
+		display: grid;
+		grid-template-columns: max-content 1fr;
+		gap: 0.4rem 1rem;
+	}
+	.about dd {
+		margin: 0;
 	}
 	.notes-area {
 		width: 100%;

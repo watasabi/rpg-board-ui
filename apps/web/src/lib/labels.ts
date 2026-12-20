@@ -151,3 +151,16 @@ export const FEAT_CATEGORY_LABEL: Record<FeatCategory, string> = {
 	planar_pact: 'Pacto Planar',
 	dark_gift: 'Dádiva Sombria'
 };
+
+export const ALIGNMENTS: [string, string][] = [
+	['', 'Sem alinhamento'],
+	['leal-bom', 'Leal e Bom'],
+	['neutro-bom', 'Neutro e Bom'],
+	['caotico-bom', 'Caótico e Bom'],
+	['leal-neutro', 'Leal e Neutro'],
+	['neutro', 'Neutro'],
+	['caotico-neutro', 'Caótico e Neutro'],
+	['leal-mau', 'Leal e Mau'],
+	['neutro-mau', 'Neutro e Mau'],
+	['caotico-mau', 'Caótico e Mau']
+];

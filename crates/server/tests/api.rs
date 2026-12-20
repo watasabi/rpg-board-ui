@@ -734,3 +734,120 @@ async fn acoes_simultaneas_sao_todas_aplicadas() {
     assert_eq!(hp(&after), hp(&before) - HITS);
     pool.close().await;
 }
+
+#[tokio::test]
+async fn personagem_trazido_de_outro_servidor_mantem_o_estado() {
+    let origem = setup().await;
+    let dono = register(&origem, "dono").await;
+    let id = criar(&origem, &dono, "Viajante").await;
+    for action in [
+        json!({"type": "damage", "amount": 5, "dtype": null, "critical": false, "source": null}),
+        json!({"type": "set_currency", "currency": {"pc": 1, "pp": 2, "pe": 0, "po": 30, "pl": 0}}),
+    ] {
+        let (s, body) = call(
+            &origem,
+            Method::POST,
+            &format!("/api/characters/{id}/actions"),
+            Some(&dono),
+            Some(json!({"action": action})),
+        )
+        .await;
+        assert_eq!(s, StatusCode::OK, "{body}");
+    }
+    let uri = format!("/api/characters/{id}");
+    let (_, view) = call(&origem, Method::GET, &uri, Some(&dono), None).await;
+    let full = &view["full"];
+
+    let destino = setup().await;
+    let visitante = register(&destino, "visitante").await;
+    let (s, copia) = call(
+        &destino,
+        Method::POST,
+        "/api/characters",
+        Some(&visitante),
+        Some(json!({"build": full["build"], "state": full["state"]})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{copia}");
+    assert_ne!(copia["id"], full["id"]);
+    for campo in ["hp_current", "inventory", "currency", "journal"] {
+        assert_eq!(copia["state"][campo], full["state"][campo], "{campo}");
+    }
+
+    // PV acima do máximo não passa.
+    let mut adulterado = full["state"].clone();
+    adulterado["hp_current"] = json!(9999);
+    let (s, copia) = call(
+        &destino,
+        Method::POST,
+        "/api/characters",
+        Some(&visitante),
+        Some(json!({"build": full["build"], "state": adulterado})),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{copia}");
+    assert_eq!(copia["state"]["hp_current"], copia["hp_max"]);
+
+    // A cópia evolui e volta: o dono grava build e estado; o Mestre da mesa não pode trocar o estado.
+    let mut build = full["build"].clone();
+    build["name"] = json!("Viajante II");
+    let mut state = full["state"].clone();
+    state["hp_current"] = json!(3);
+    let volta = json!({"version": view["version"], "build": build, "state": state});
+    let gm = register(&origem, "mestre").await;
+    let camp = mesa(&origem, &gm, &[&dono]).await;
+    vincular(&origem, &dono, &id, &camp).await;
+    let put = format!("{uri}/build");
+    let (s, _) = call(&origem, Method::PUT, &put, Some(&gm), Some(volta.clone())).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+    let (s, salvo) = call(&origem, Method::PUT, &put, Some(&dono), Some(volta)).await;
+    assert_eq!(s, StatusCode::OK, "{salvo}");
+    assert_eq!(salvo["full"]["build"]["name"], "Viajante II");
+    assert_eq!(salvo["full"]["state"]["hp_current"], 3);
+    assert_eq!(
+        salvo["full"]["state"]["currency"],
+        full["state"]["currency"]
+    );
+}
+
+#[tokio::test]
+async fn mestre_exclui_a_mesa_e_jogador_so_sai_dela() {
+    let app = setup().await;
+    let gm = register(&app, "mestre").await;
+    let p1 = register(&app, "jogador").await;
+    let p2 = register(&app, "outro").await;
+    let camp = mesa(&app, &gm, &[&p1, &p2]).await;
+    let id1 = criar(&app, &p1, "Bran").await;
+    let id2 = criar(&app, &p2, "Kira").await;
+    vincular(&app, &p1, &id1, &camp).await;
+    vincular(&app, &p2, &id2, &camp).await;
+    let uri = format!("/api/campaigns/{camp}");
+    let chat = format!("{uri}/chat");
+    let body = json!({"text": "oi", "visibility": "public"});
+    let (s, _) = call(&app, Method::POST, &chat, Some(&p1), Some(body)).await;
+    assert_eq!(s, StatusCode::CREATED);
+
+    // Jogador não exclui a mesa nem tira outro jogador, mas sai sozinho.
+    let (s, _) = call(&app, Method::DELETE, &uri, Some(&p1), None).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+    let (_, me1) = call(&app, Method::GET, "/api/me", Some(&p1), None).await;
+    let (_, me2) = call(&app, Method::GET, "/api/me", Some(&p2), None).await;
+    let member = |me: &Value| format!("{uri}/members/{}", me["id"].as_str().expect("id"));
+    let (s, _) = call(&app, Method::DELETE, &member(&me2), Some(&p1), None).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+    let (s, _) = call(&app, Method::DELETE, &member(&me1), Some(&p1), None).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (s, _) = call(&app, Method::GET, &uri, Some(&p1), None).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+
+    let (s, _) = call(&app, Method::DELETE, &uri, Some(&gm), None).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (s, _) = call(&app, Method::GET, &uri, Some(&gm), None).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    for (token, id) in [(&p1, &id1), (&p2, &id2)] {
+        let sheet = format!("/api/characters/{id}");
+        let (s, view) = call(&app, Method::GET, &sheet, Some(token), None).await;
+        assert_eq!(s, StatusCode::OK);
+        assert_eq!(view["campaign_id"], Value::Null);
+    }
+}

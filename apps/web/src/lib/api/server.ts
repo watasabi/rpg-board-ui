@@ -33,6 +33,12 @@ export function localServerError(): string | null {
   return localError;
 }
 
+/** Servidor deste PC, mesmo com o app conectado à mesa de outra pessoa. */
+export async function localServer(): Promise<LocalServer> {
+  local ??= await startLocalServer();
+  return local;
+}
+
 /** Limpa o endereço digitado. Sem `http://`, o `fetch` trataria o valor como caminho dentro do app. */
 export function normalizeServerUrl(raw: string): string {
   const url = raw.trim().replace(/\/+$/, '');

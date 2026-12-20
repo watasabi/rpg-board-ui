@@ -1,4 +1,4 @@
-import { SvelteMap } from 'svelte/reactivity';
+import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 import { api } from '$lib/api/client';
 import type { CampaignDetail, ChatMessage, Combat, CombatAction, WsMessage } from '$lib/api/wire';
 import { characters } from './characters.svelte';
@@ -14,6 +14,8 @@ export type CampaignState = {
 
 class Campaigns {
   byId = new SvelteMap<string, CampaignState>();
+  /** Mesas excluídas enquanto o app estava aberto. */
+  deleted = new SvelteSet<string>();
   private static readonly EMPTY: CampaignState = { detail: null, combat: null, chat: [] };
 
   /**
@@ -80,6 +82,9 @@ class Campaigns {
       if (!s.chat.some((m) => m.id === msg.message.id)) s.chat = [...s.chat, msg.message];
     } else if (msg.type === 'campaign') {
       void this.loadDetail(msg.campaign_id);
+    } else if (msg.type === 'campaign_deleted') {
+      this.deleted.add(msg.campaign_id);
+      this.byId.delete(msg.campaign_id);
     }
   }
 

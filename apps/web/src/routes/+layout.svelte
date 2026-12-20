@@ -6,12 +6,14 @@
 	import { connectWs } from '$lib/api/ws';
 	import { isLocalMode, isTauri, serverUrl } from '$lib/api/server';
 	import ConnectionDot from '$lib/components/ConnectionDot.svelte';
+	import SyncBanner from '$lib/components/SyncBanner.svelte';
 	import ThemeSwitcher from '$lib/components/ThemeSwitcher.svelte';
 	import TooltipLayer from '$lib/components/TooltipLayer.svelte';
 	import { campaigns } from '$lib/stores/campaign.svelte';
 	import { characters } from '$lib/stores/characters.svelte';
 	import { compendium } from '$lib/stores/compendium.svelte';
 	import { connection } from '$lib/stores/connection.svelte';
+	import { links } from '$lib/stores/links.svelte';
 	import { session } from '$lib/stores/session.svelte';
 	import { theme } from '$lib/stores/theme.svelte';
 
@@ -45,17 +47,19 @@
 		void (async () => {
 			await session.loadMe();
 			await Promise.all([compendium.load(), characters.loadList()]);
+			await links.syncAll();
 		})();
 		return connectWs({
 			onMessage: (msg) => {
 				characters.apply(msg);
 				campaigns.apply(msg);
+				if (msg.type === 'character') void links.sync(msg.id);
 			},
 			onStatus: (status) => {
 				connection.status = status;
 			},
 			onReconnected: () => {
-				void characters.reloadAll();
+				void characters.reloadAll().then(() => links.syncAll());
 				void campaigns.reloadAll();
 			}
 		});
@@ -86,6 +90,7 @@
 </header>
 
 <main>
+	<SyncBanner />
 	{@render children()}
 </main>
 

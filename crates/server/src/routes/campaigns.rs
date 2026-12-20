@@ -183,6 +183,27 @@ pub async fn detail(
     }))
 }
 
+/// `DELETE /campaigns/{id}`: exclui a mesa (só GM). As fichas continuam com os donos.
+pub async fn delete(
+    State(state): State<SharedState>,
+    user: AuthUser,
+    Path(id): Path<String>,
+) -> Result<StatusCode, AppError> {
+    let mut tx = db::begin_write(&state.pool).await?;
+    let role = member_role_or_404(&mut tx, &id, &user.id).await?;
+    require_gm(&role)?;
+    let characters = store::characters_in_campaign(&mut tx, &id).await?;
+    store::delete_campaign(&mut tx, &id).await?;
+    tx.commit().await?;
+    state
+        .hub
+        .publish(HubEvent::CampaignDeleted { campaign_id: id });
+    for row in characters {
+        state.hub.publish(HubEvent::CharacterChanged { id: row.id });
+    }
+    Ok(StatusCode::NO_CONTENT)
+}
+
 /// `POST /campaigns/{id}/invite-code`: gera um novo código de convite (só GM).
 pub async fn new_invite(
     State(state): State<SharedState>,
@@ -204,7 +225,8 @@ pub async fn new_invite(
     Ok(Json(InviteCode { invite_code: code }))
 }
 
-/// `DELETE /campaigns/{id}/members/{user_id}`: remove um jogador e desvincula as fichas dele (só GM).
+/// `DELETE /campaigns/{id}/members/{user_id}`: tira um jogador da mesa e desvincula as fichas dele.
+/// O GM tira qualquer jogador; o jogador só sai por conta própria.
 pub async fn remove_member(
     State(state): State<SharedState>,
     user: AuthUser,
@@ -212,7 +234,9 @@ pub async fn remove_member(
 ) -> Result<StatusCode, AppError> {
     let mut tx = db::begin_write(&state.pool).await?;
     let role = member_role_or_404(&mut tx, &id, &user.id).await?;
-    require_gm(&role)?;
+    if target != user.id {
+        require_gm(&role)?;
+    }
     let target_role = store::member_role(&mut tx, &id, &target)
         .await?
         .ok_or(AppError::NotFound)?;

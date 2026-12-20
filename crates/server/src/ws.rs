@@ -128,6 +128,9 @@ async fn render(
             let message: ChatMessageView = ChatMessageView::from_row(row)?;
             json!({"type": "chat", "campaign_id": campaign_id, "message": message})
         }
+        HubEvent::CampaignDeleted { campaign_id } => {
+            json!({"type": "campaign_deleted", "campaign_id": campaign_id})
+        }
         HubEvent::CampaignChanged { campaign_id } => {
             if store::member_role(&mut conn, &campaign_id, &user.id)
                 .await?

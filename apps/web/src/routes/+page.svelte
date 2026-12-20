@@ -2,7 +2,11 @@
 	import { goto } from '$app/navigation';
 	import { api, ApiError } from '$lib/api/client';
 	import type { CampaignListItem } from '$lib/api/wire';
+	import { isLocalMode, isTauri } from '$lib/api/server';
+	import type { CharacterSummary } from '$lib/api/generated';
 	import { characters } from '$lib/stores/characters.svelte';
+	import { compendium } from '$lib/stores/compendium.svelte';
+	import { session } from '$lib/stores/session.svelte';
 
 	let mesas = $state<CampaignListItem[]>([]);
 	let newName = $state('');
@@ -31,6 +35,36 @@
 		} catch (err) {
 			error = err instanceof ApiError ? err.message : 'Não foi possível criar a mesa.';
 		}
+	}
+
+	async function remove(question: string, path: string): Promise<void> {
+		if (!confirm(question)) return;
+		error = null;
+		try {
+			await api<void>(path, { method: 'DELETE' });
+			await Promise.all([loadMesas(), characters.loadList()]);
+		} catch (err) {
+			error = err instanceof Error ? err.message : 'Não foi possível concluir.';
+		}
+	}
+
+	function deleteCharacter(c: CharacterSummary): Promise<void> {
+		const where = isTauri() && !isLocalMode() ? ' deste servidor? O personagem salvo no seu PC não é afetado.' : '?';
+		return remove(`Excluir ${c.name}${where} Não dá para desfazer.`, `/characters/${c.id}`);
+	}
+
+	function deleteMesa(m: CampaignListItem): Promise<void> {
+		return remove(
+			`Excluir a mesa ${m.name}? Chat, histórico e combate serão apagados para todos, e não dá para desfazer. Os personagens continuam com seus donos.`,
+			`/campaigns/${m.id}`
+		);
+	}
+
+	function leaveMesa(m: CampaignListItem): Promise<void> {
+		return remove(
+			`Sair da mesa ${m.name}? Seus personagens saem dela, mas não são apagados.`,
+			`/campaigns/${m.id}/members/${session.user?.id}`
+		);
 	}
 
 	async function joinMesa(ev: SubmitEvent): Promise<void> {
@@ -73,7 +107,12 @@
 				<li>
 					<a href={`/characters/${c.id}`}>{c.name}</a>
 					<span class="small muted">
-						{c.classes.map(([id, lvl]) => `${id} ${lvl}`).join(' / ')}
+						{c.classes.map(([id, lvl]) => `${compendium.data?.classes[id]?.name ?? id} ${lvl}`).join(' / ')}
+					</span>
+					<span class="manage">
+						<a class="button ghost" href={`/characters/${c.id}/edit`}>Editar</a>
+						<a class="button ghost" href={`/characters/${c.id}/level-up`}>Subir de nível</a>
+						<button type="button" class="danger" aria-label={`Excluir ${c.name}`} onclick={() => deleteCharacter(c)}>Excluir</button>
 					</span>
 				</li>
 			{/each}
@@ -90,6 +129,13 @@
 				<li>
 					<a href={`/campaigns/${m.id}`}>{m.name}</a>
 					<span class="badge">{m.role === 'gm' ? 'Mestre' : 'Jogador'}</span>
+					<span class="manage">
+						{#if m.role === 'gm'}
+							<button type="button" class="danger" aria-label={`Excluir mesa ${m.name}`} onclick={() => deleteMesa(m)}>Excluir</button>
+						{:else}
+							<button type="button" class="ghost" aria-label={`Sair da mesa ${m.name}`} disabled={!session.user} onclick={() => leaveMesa(m)}>Sair da mesa</button>
+						{/if}
+					</span>
 				</li>
 			{/each}
 		</ul>
@@ -122,8 +168,14 @@
 		padding: 0.4rem 0;
 		border-bottom: 1px solid var(--border);
 		display: flex;
-		justify-content: space-between;
+		flex-wrap: wrap;
+		align-items: center;
 		gap: 0.5rem;
+	}
+	.manage {
+		display: flex;
+		gap: 0.4rem;
+		margin-left: auto;
 	}
 	@media (max-width: 768px) {
 		.columns {

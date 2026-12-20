@@ -8,7 +8,7 @@ use rpg_rules::actions::{
     self, CharacterAction, DeathSavePurpose, LogEntry, RollKind, RollOutcome, RollRequest,
     RollVisibility,
 };
-use rpg_rules::character::{ActiveEffect, CharacterBuild};
+use rpg_rules::character::{ActiveEffect, CharacterBuild, CharacterState};
 use rpg_rules::derive::{CharacterSheet, CharacterSummary};
 use rpg_rules::expr::RollTerm;
 use rpg_rules::validate::Issue;
@@ -32,9 +32,18 @@ pub struct BuildBody {
 }
 
 #[derive(Deserialize)]
+pub struct CreateBody {
+    build: CharacterBuild,
+    /// Estado de uma ficha trazida de outro servidor; ausente em personagem novo.
+    state: Option<CharacterState>,
+}
+
+#[derive(Deserialize)]
 pub struct UpdateBody {
     version: i64,
     build: CharacterBuild,
+    /// Estado vindo da cópia da ficha em outro servidor; ausente numa edição comum.
+    state: Option<CharacterState>,
 }
 
 #[derive(Deserialize)]
@@ -106,19 +115,23 @@ pub async fn preview(
     Ok(Json(PreviewResponse { sheet, issues }))
 }
 
-/// `POST /api/characters` — valida, monta o estado inicial e persiste.
+/// `POST /api/characters` — valida, monta o estado inicial (ou adota o trazido) e persiste.
 pub async fn create(
     State(state): State<SharedState>,
     user: AuthUser,
-    ApiJson(body): ApiJson<BuildBody>,
+    ApiJson(body): ApiJson<CreateBody>,
 ) -> Result<(StatusCode, Json<CharacterSheet>), AppError> {
     let comp = state.comp;
     let mut build = body.build;
     reject_invalid(&build, comp)?;
     sheet::resolve_pending(&mut build, comp);
-    let mut char_state = sheet::initial_state(&build, comp);
+    let carried = body
+        .state
+        .map(|s| sheet::carried_state(s, &CharacterState::new(0)));
+    let hp = carried.as_ref().map_or(i64::MAX, |s| s.hp_current);
+    let mut char_state = carried.unwrap_or_else(|| sheet::initial_state(&build, comp));
     let probe = sheet::derive_sheet(&build, &char_state, comp, "", 1, None);
-    char_state.hp_current = probe.hp_max;
+    char_state.hp_current = hp.min(probe.hp_max);
     let id = Uuid::new_v4().to_string();
     let row = CharRow {
         id: id.clone(),
@@ -181,6 +194,9 @@ pub async fn update_build(
     if !viewer.can_edit_build() {
         return Err(not_editable(viewer.can_view()));
     }
+    if body.state.is_some() && !viewer.is_owner {
+        return Err(AppError::Forbidden);
+    }
     if row.version != body.version {
         return Err(AppError::Conflict("version_mismatch".into()));
     }
@@ -191,6 +207,9 @@ pub async fn update_build(
     let new_version = row.version + 1;
     let campaign = row.campaign_id.as_deref();
     let mut char_state = sheet::parse_state(&row)?;
+    if let Some(carried) = body.state {
+        char_state = sheet::carried_state(carried, &char_state);
+    }
     let probe = sheet::derive_sheet(
         &build,
         &char_state,

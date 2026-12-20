@@ -8,8 +8,9 @@
   import { catalogValues } from '$lib/catalog';
   import { formatSigned } from '$lib/format';
   import ChatLog from '$lib/components/ChatLog.svelte';
+  import BringCharacter from '$lib/components/BringCharacter.svelte';
   import RoomPanel from '$lib/components/RoomPanel.svelte';
-  import { isLocalMode } from '$lib/api/server';
+  import { isLocalMode, isTauri } from '$lib/api/server';
   import ConditionBadge from '$lib/components/ConditionBadge.svelte';
   import HistoryLog from '$lib/components/HistoryLog.svelte';
   import HpBar from '$lib/components/HpBar.svelte';
@@ -203,7 +204,9 @@
   <p class="error" role="alert">{error}</p>
 {/if}
 
-{#if !detail}
+{#if campaigns.deleted.has(id)}
+  <p>Esta mesa foi excluída pelo Mestre. Sua ficha continua salva. <a href="/">Voltar ao início</a></p>
+{:else if !detail}
   <p>Carregando mesa…</p>
 {:else}
   <header class="top">
@@ -328,6 +331,9 @@
               />
             </article>
           {/each}
+          {#if isTauri() && !isLocalMode()}
+            <BringCharacter campaignId={id} onBrought={() => campaigns.loadDetail(id)} />
+          {/if}
         </section>
 
         <section class="panel">

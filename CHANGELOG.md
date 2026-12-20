@@ -17,6 +17,10 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 
 - App desktop com servidor embutido: cria personagens e mesas sem conta nem configuração; **Abrir sala** aceita jogadores da LAN/VPN e **Conectar** entra na mesa de outra pessoa.
 - Painel **Histórico** na mesa, abaixo do chat, com dano, cura e condições de cada personagem e horário; chat e histórico rolam até a mensagem nova e permitem carregar as anteriores.
+- Botão **Levar personagem para esta mesa**: no app conectado à sala de outra pessoa, leva um personagem deste PC com inventário, dinheiro, diário, PV e recursos gastos. As duas fichas ficam ligadas: vale a que mudou por último, e o app pergunta se as duas mudaram.
+- Tela inicial com gestão: editar, subir de nível e excluir personagens; o Mestre exclui a mesa e o jogador pode sair dela.
+- Idiomas: escolha de dois além do Comum na criação (regras de 2024), e a ficha reúne também os de classe e talento, que eram descartados.
+- Aba **Sobre** na ficha: aparência, alinhamento, espécie, antecedente, idiomas, ferramentas e maestrias escolhidos na criação.
 
 ### Fixed
 - App desktop sem servidor configurado mostrava `Unexpected token '<'` nas abas.

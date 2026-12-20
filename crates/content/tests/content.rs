@@ -403,3 +403,35 @@ fn magias_da_lista_de_cada_classe_citam_a_classe() {
         .collect();
     assert!(missing.is_empty(), "{missing:#?}");
 }
+
+#[test]
+fn idiomas_reunem_comum_escolhidos_e_os_da_classe() {
+    use rpg_rules::validate::{Severity, validate_build};
+    let comp = load();
+    let mut b = build("humano", &[("druida", 1, None)]);
+    let idiomas = |b: &CharacterBuild| -> Vec<Severity> {
+        validate_build(b, &comp)
+            .into_iter()
+            .filter(|i| i.path == "choices.idiomas")
+            .map(|i| i.severity)
+            .collect()
+    };
+    // Fichas criadas antes desta escolha: aviso, nunca erro.
+    assert_eq!(idiomas(&b), [Severity::Warning]);
+
+    let pick = |ids: &[&str]| ids.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+    b.choices.insert("idiomas".into(), pick(&["elfico", "orc"]));
+    assert!(idiomas(&b).is_empty());
+    let sheet = derive(&b, &CharacterState::new(1), &comp);
+    let known: Vec<&str> = sheet.languages.iter().map(String::as_str).collect();
+    assert_eq!(known, ["comum", "druidico", "elfico", "orc"]);
+
+    for invalid in [
+        &["elfico", "elfico"],
+        &["comum", "orc"],
+        &["abissal", "orc"],
+    ] {
+        b.choices.insert("idiomas".into(), pick(invalid));
+        assert!(idiomas(&b).contains(&Severity::Error), "{invalid:?}");
+    }
+}
