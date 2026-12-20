@@ -2,7 +2,29 @@
 	import type { Ability, AbilityMethod, CharacterBuild, ChoiceDef, ClassDef, Compendium, Feature, Skill } from '$lib/api/generated';
 	import type { PreviewResponse } from '$lib/api/wire';
 	import { previewCharacter, rollFormula } from '$lib/actions';
-	import { columnNumber, choiceAtLevel, choiceSelection, classOf, featuresAtLevel, featChoiceSelection, languageChoice, masteryChoice, masteryCount, maxCircle, POINT_BUY_TOTAL, pointBuySpent, setBackgroundFeat, setChoice, setFeatChoice, syncHp } from '$lib/build';
+	import {
+		buildChoices,
+		choiceAtLevel,
+		choiceSelection,
+		classOf,
+		classSpells,
+		featuresAtLevel,
+		featChoiceSelection,
+		languageChoice,
+		masteryChoice,
+		masteryCount,
+		maxCircle,
+		missingPicks,
+		POINT_BUY_TOTAL,
+		pointBuySpent,
+		setBackgroundFeat,
+		setChoice,
+		setFeatChoice,
+		speciesFeatures,
+		spellChoice,
+		syncHp,
+		type StepKey
+	} from '$lib/build';
 	import { choiceCount, languageNames, toolNames } from '$lib/choices';
 	import { ABILITIES, ABILITY_LABEL, ALIGNMENTS, SKILL_LABEL } from '$lib/labels';
 	import { formatDm, formatGoldPc, formatSigned } from '$lib/format';
@@ -13,11 +35,11 @@
 		comp: Compendium;
 		initial: CharacterBuild;
 		submitLabel: string;
+		/** Ficha já existente: o equipamento inicial não muda mais nada nela. */
+		editing?: boolean;
 		onSubmit: (build: CharacterBuild) => Promise<void>;
 	};
-	let { comp, initial, submitLabel, onSubmit }: Props = $props();
-
-	type StepKey = 'classe' | 'origem' | 'atributos' | 'equipamento' | 'magias' | 'detalhes' | 'niveis';
+	let { comp, initial, submitLabel, editing = false, onSubmit }: Props = $props();
 
 	const STANDARD = [15, 14, 13, 12, 10, 8];
 
@@ -35,7 +57,7 @@
 	const speciesList = sorted(comp.species);
 	const backgroundList = sorted(comp.backgrounds);
 
-	let build = $state<CharacterBuild>(structuredClone(initial));
+	let build = $state<CharacterBuild>($state.snapshot(initial));
 	let step = $state(0);
 	let submitting = $state(false);
 	let submitError = $state<string | null>(null);
@@ -55,23 +77,31 @@
 	const sp = $derived(comp.species[build.species.id]);
 	const level = $derived(build.classes[0]?.level ?? 1);
 	const ready = $derived(Boolean(build.classes[0]?.class_id && build.species.id && build.background.id));
-	const spell = $derived(cls?.spellcasting ?? null);
-	const listClass = $derived(cls?.id ?? '');
+	/** Classes que conjuram, com o nível de cada uma. */
+	const casters = $derived(
+		build.classes.flatMap((e) => {
+			const c = comp.classes[e.class_id];
+			return c?.spellcasting ? [{ cls: c, level: e.level }] : [];
+		})
+	);
 
 	const steps = $derived.by(() => {
 		const list: { key: StepKey; label: string }[] = [
 			{ key: 'classe', label: 'Classe' },
 			{ key: 'origem', label: 'Origem' },
-			{ key: 'atributos', label: 'Atributos' },
-			{ key: 'equipamento', label: 'Equipamento' }
+			{ key: 'atributos', label: 'Atributos' }
 		];
-		if (spell) list.push({ key: 'magias', label: 'Magias' });
+		if (!editing) list.push({ key: 'equipamento', label: 'Equipamento' });
+		if (casters.length > 0) list.push({ key: 'magias', label: 'Magias' });
 		list.push({ key: 'detalhes', label: 'Detalhes' }, { key: 'niveis', label: 'Níveis' });
 		return list;
 	});
 	const current = $derived(steps[Math.min(step, steps.length - 1)]);
 
 	let preview = $state<PreviewResponse | null>(null);
+	const missing = $derived(ready ? missingPicks(comp, build) : []);
+	const missingIn = (key: StepKey): number => missing.filter((m) => m.step === key).reduce((n, m) => n + m.missing, 0);
+
 	const skillCtx = $derived({
 		skills: [
 			...(cls ? choiceSelection(build, cls.skill_choice.id) : []),
@@ -124,55 +154,33 @@
 	const hasError = $derived(issues.some((i) => i.severity === 'error'));
 	const canSubmit = $derived(ready && preview !== null && !hasError && !previewing && !submitting && build.name.trim().length > 0);
 
-	function speciesFeatures(): Feature[] {
-		const s = comp.species[build.species.id];
-		if (!s) return [];
-		const lin = s.lineages.find((l) => l.id === build.species.lineage);
-		return [...s.features, ...(lin?.features ?? [])].filter((f) => f.level <= level);
-	}
-
-	function allowedChoices(): ChoiceDef[] {
-		const out: ChoiceDef[] = [languageChoice(comp)];
-		const c = cls;
-		if (c) {
-			out.push(c.skill_choice, ...c.tool_choices);
-			for (let lv = 1; lv <= level; lv++) {
-				for (const f of featuresAtLevel(c, lv, build.classes[0].subclass_id)) out.push(...f.choices);
-			}
-		}
-		out.push(...speciesFeatures().flatMap((f) => f.choices));
-		const tool = bg?.tool;
-		if (tool && 'options' in tool) out.push(tool);
-		return out;
-	}
-
 	/** Remove escolhas, talentos e magias que deixaram de valer após uma mudança de classe, nível ou origem. */
 	function pruneChoices(): void {
-		const allowed = allowedChoices();
+		const allowed = buildChoices(comp, build).map((p) => p.choice);
 		const valid = new Set(allowed.map((c) => c.id));
 		for (const k of Object.keys(build.choices)) {
 			if (!valid.has(k)) delete build.choices[k];
 		}
 		// Ao baixar o nível, sobram opções que ele não libera mais (ex.: Invocações Místicas).
-		if (cls) {
-			for (const choice of allowed) {
-				const picked = build.choices[choice.id];
-				const now = choiceAtLevel(choice, cls, level);
-				if (!picked || now.options.kind !== 'ids' || now.options.ids_kind !== 'option') continue;
-				const ids = now.options.ids;
-				build.choices[choice.id] = picked.filter((id) => ids.includes(id)).slice(0, choiceCount(now));
-			}
-			build.weapon_masteries = build.weapon_masteries.slice(0, masteryCount(cls, level));
+		for (const choice of allowed) {
+			const picked = build.choices[choice.id];
+			if (!picked || choice.options.kind !== 'ids' || choice.options.ids_kind !== 'option') continue;
+			const ids = choice.options.ids;
+			build.choices[choice.id] = picked.filter((id) => ids.includes(id)).slice(0, choiceCount(choice));
 		}
+		// Em multiclasse as maestrias se somam.
+		const masteries = build.classes.reduce((n, e) => n + (comp.classes[e.class_id] ? masteryCount(comp.classes[e.class_id]!, e.level) : 0), 0);
+		build.weapon_masteries = build.weapon_masteries.slice(0, masteries);
 		build.feats = build.feats.filter((f) => f.source === 'background' || valid.has(f.source));
 		syncHp(build);
 	}
 
 	function pickClass(id: string): void {
+		const previous = build.classes[0].class_id;
 		build.classes[0].class_id = id;
 		build.classes[0].subclass_id = null;
 		build.weapon_masteries = [];
-		build.spells = [];
+		build.spells = build.spells.filter((p) => p.class_id !== previous);
 		pruneChoices();
 	}
 
@@ -260,38 +268,19 @@
 		return qtys.map((q) => `${q.qty}× ${comp.items[q.item_id]?.name ?? q.item_id}`).join(', ');
 	}
 
-	const cantripCount = $derived(cls && spell ? columnNumber(cls, spell.cantrips_col, level) : 0);
-	const preparedCount = $derived(cls && spell ? columnNumber(cls, spell.prepared_col, level) : 0);
-	const cantripChoice = $derived<ChoiceDef>({
-		id: 'spells-cantrip',
-		label: 'Truques',
-		count: String(cantripCount),
-		options: { kind: 'spells', list_class: listClass, max_level: 0, cantrips: true }
-	});
-	const preparedChoice = $derived<ChoiceDef>({
-		id: 'spells-prepared',
-		label: 'Magias',
-		count: String(preparedCount),
-		options: { kind: 'spells', list_class: listClass, max_level: cls ? maxCircle(cls, level) : 0, cantrips: false }
-	});
-
-	function isCantrip(id: string): boolean {
-		return comp.spells[id]?.level === 0;
-	}
-	function setSpells(cantrip: boolean, ids: string[]): void {
-		const keep = build.spells.filter((p) => isCantrip(p.spell_id) !== cantrip);
-		build.spells = keep.concat(ids.map((spell_id) => ({ spell_id, class_id: cls?.id ?? '', prepared: !cantrip })));
-	}
-	function selectedSpells(cantrip: boolean): string[] {
-		return build.spells.filter((p) => isCantrip(p.spell_id) === cantrip).map((p) => p.spell_id);
+	function setSpells(classId: string, cantrip: boolean, ids: string[]): void {
+		const old = new Set(classSpells(comp, build, classId, cantrip));
+		build.spells = build.spells
+			.filter((p) => p.class_id !== classId || !old.has(p.spell_id))
+			.concat(ids.map((spell_id) => ({ spell_id, class_id: classId, prepared: !cantrip })));
 	}
 
 	const featSources = $derived([...new Set(build.feats.map((f) => f.source))].filter((s) => s !== 'background'));
 </script>
 
-{#snippet choiceBlock(c: ChoiceDef)}
+{#snippet choiceBlock(c: ChoiceDef, owner: ClassDef | undefined = cls, ownerLevel: number = level)}
 	<ChoiceInput
-		choice={cls ? choiceAtLevel(c, cls, level) : c}
+		choice={owner ? choiceAtLevel(c, owner, ownerLevel) : c}
 		comp={comp}
 		ctx={skillCtx}
 		selected={choiceSelection(build, c.id)}
@@ -299,12 +288,12 @@
 	/>
 {/snippet}
 
-{#snippet featureBlock(f: Feature)}
+{#snippet featureBlock(f: Feature, owner: ClassDef | undefined = cls, ownerLevel: number = level)}
 	<div class="feature-block">
 		<strong>{f.name}</strong>
 		<RuleText text={f.text} />
 		{#each f.choices as c (c.id)}
-			{@render choiceBlock(c)}
+			{@render choiceBlock(c, owner, ownerLevel)}
 		{/each}
 	</div>
 {/snippet}
@@ -333,7 +322,7 @@
 	<nav class="steps" aria-label="Etapas">
 		{#each steps as s, i (s.key)}
 			<button type="button" class:active={i === step} class:done={i < step} onclick={() => (step = i)}>
-				{i + 1}. {s.label}
+				{i + 1}. {s.label}{#if editing && missingIn(s.key) > 0}<span class="missing" title="Escolhas que faltam"> • faltam {missingIn(s.key)}</span>{/if}
 			</button>
 		{/each}
 	</nav>
@@ -439,9 +428,9 @@
 							</select>
 						</label>
 					{/if}
-					{#if speciesFeatures().length > 0}
+					{#if speciesFeatures(comp, build).length > 0}
 						<h3>Traços</h3>
-						{#each speciesFeatures() as f (f.id)}
+						{#each speciesFeatures(comp, build) as f (f.id)}
 							{@render featureBlock(f)}
 						{/each}
 					{/if}
@@ -561,15 +550,24 @@
 						B: {formatGoldPc(Number(bg.b_gold_pc))}
 					</label>
 				{/if}
-			{:else if current.key === 'magias' && spell}
+			{:else if current.key === 'magias'}
 				<h2>Magias</h2>
-				<p class="muted">Truques: {cantripCount} · Magias preparadas: {preparedCount} · Círculo máximo: {cls ? maxCircle(cls, level) : 0}</p>
-				{#if cantripCount > 0}
-					<ChoiceInput choice={cantripChoice} comp={comp} selected={selectedSpells(true)} onChange={(ids) => setSpells(true, ids)} />
-				{/if}
-				{#if preparedCount > 0}
-					<ChoiceInput choice={preparedChoice} comp={comp} selected={selectedSpells(false)} onChange={(ids) => setSpells(false, ids)} />
-				{/if}
+				{#each casters as caster (caster.cls.id)}
+					{@const cantrips = spellChoice(caster.cls, caster.level, true)}
+					{@const prepared = spellChoice(caster.cls, caster.level, false)}
+					{#if casters.length > 1}<h3>{caster.cls.name}</h3>{/if}
+					<p class="muted">Truques: {cantrips.count} · Magias preparadas: {prepared.count} · Círculo máximo: {maxCircle(caster.cls, caster.level)}</p>
+					{#each [cantrips, prepared] as choice, i (choice.id)}
+						{#if choiceCount(choice) > 0}
+							<ChoiceInput
+								{choice}
+								comp={comp}
+								selected={classSpells(comp, build, caster.cls.id, i === 0)}
+								onChange={(ids) => setSpells(caster.cls.id, i === 0, ids)}
+							/>
+						{/if}
+					{/each}
+				{/each}
 			{:else if current.key === 'detalhes'}
 				<h2>Detalhes</h2>
 				<label class="field">
@@ -610,24 +608,39 @@
 						<p class="muted">Nível 1: nada a escolher aqui.</p>
 					{/if}
 					{#each Array.from({ length: Math.max(0, level - 1) }, (_, k) => k + 2) as lv (lv)}
+						{@const hp = build.classes[0].hp[lv - 2]}
 						<div class="level-block">
 							<h3>Nível {lv}</h3>
 							<label class="field">
 								Pontos de vida
 								<select
-									value={build.classes[0].hp[lv - 2]?.kind ?? 'fixed'}
+									value={hp?.kind ?? 'fixed'}
 									onchange={(e) => {
 										build.classes[0].hp[lv - 2] = { kind: e.currentTarget.value === 'roll_pending' ? 'roll_pending' : 'fixed' };
 									}}
 								>
 									<option value="fixed">Fixo ({cls.hp_fixed})</option>
 									<option value="roll_pending">Rolar</option>
+									{#if hp?.kind === 'rolled'}<option value="rolled">Rolado ({hp.value})</option>{/if}
 								</select>
 							</label>
 							{#each featuresAtLevel(cls, lv, build.classes[0].subclass_id) as f (f.id)}
 								{@render featureBlock(f)}
 							{/each}
 						</div>
+					{/each}
+					{#each build.classes.slice(1) as entry (entry.class_id)}
+						{@const other = comp.classes[entry.class_id]}
+						{#if other}
+							<div class="level-block">
+								<h3>{other.name} {entry.level}</h3>
+								{#each Array.from({ length: entry.level }, (_, k) => k + 1) as lv (lv)}
+									{#each featuresAtLevel(other, lv, entry.subclass_id).filter((f) => f.choices.length > 0) as f (f.id)}
+										{@render featureBlock(f, other, entry.level)}
+									{/each}
+								{/each}
+							</div>
+						{/if}
 					{/each}
 					{#each featSources as src (src)}
 						{@render featChoices(src)}
@@ -721,6 +734,7 @@
 	@media (min-width: 1100px) { .layout { grid-template-columns: minmax(0, 1fr) 320px; } }
 	.main, .preview { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
 	.names { margin: 0; }
+	.missing { color: var(--gold); }
 	h2 { font-family: var(--font-heading); color: var(--gold); margin: 0; }
 	h3 { font-family: var(--font-heading); color: var(--text); margin: 0.5rem 0 0; font-size: 1rem; }
 	.class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.5rem; }

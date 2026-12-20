@@ -24,6 +24,7 @@
 	import RuleText from '$lib/components/RuleText.svelte';
 	import SlotPips from '$lib/components/SlotPips.svelte';
 	import SpellRow from '$lib/components/SpellRow.svelte';
+	import { missingPicks } from '$lib/build';
 	import { languageNames, toolNames } from '$lib/choices';
 	import { ABILITIES, ABILITY_LABEL, ALIGNMENTS, SKILL_ABILITY, SKILL_LABEL, SKILLS, senseLabel } from '$lib/labels';
 	import { formatDm, formatGoldPc, formatGrams, formatSigned, pcFromCoins } from '$lib/format';
@@ -268,6 +269,8 @@
 		void apply({ type: 'remove_journal_entry', uid });
 	}
 
+	const missing = $derived(sheet && comp ? missingPicks(comp, sheet.build) : []);
+
 	/** O que foi escolhido na criação e não aparece nas outras abas. */
 	const about = $derived.by((): [string, string][] => {
 		if (!sheet || !comp) return [];
@@ -405,6 +408,15 @@
 			</nav>
 
 			{#if error}<p class="error small">{error}</p>{/if}
+			{#if missing.length}
+				<div class="banner warn missing">
+					<p class="small">
+						<strong>Faltam escolhas nesta ficha:</strong>
+						{missing.map((m) => `${m.label} (${m.missing})`).join(', ')}.
+					</p>
+					<a class="button" href={`/characters/${id}/edit`}>Completar agora</a>
+				</div>
+			{/if}
 			{#if s.warnings.length}
 				<div class="banner warn">
 					{#each s.warnings as w, i (i)}<p class="small">{w}</p>{/each}

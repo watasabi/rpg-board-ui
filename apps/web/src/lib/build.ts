@@ -1,4 +1,5 @@
 import type { CharacterBuild, ChoiceDef, ClassDef, Compendium, Feature } from './api/generated';
+import { choiceCount } from './choices';
 import { ABILITY_LABEL } from './labels';
 
 export const POINT_BUY_TOTAL = 27;
@@ -151,6 +152,96 @@ export function masteryChoice(comp: Compendium, count: number): ChoiceDef {
 export function classOf(comp: Compendium, build: CharacterBuild, index: number): ClassDef | undefined {
 	const id = build.classes[index]?.class_id;
 	return id ? comp.classes[id] : undefined;
+}
+
+export type StepKey = 'classe' | 'origem' | 'atributos' | 'equipamento' | 'magias' | 'detalhes' | 'niveis';
+
+/** Uma escolha que o build dá direito a fazer e a etapa do wizard em que ela aparece. */
+export type PlacedChoice = { choice: ChoiceDef; step: StepKey; required: boolean };
+
+/** Traços da espécie e da linhagem liberados pelo nível total. */
+export function speciesFeatures(comp: Compendium, build: CharacterBuild): Feature[] {
+	const s = comp.species[build.species.id];
+	if (!s) return [];
+	const lineage = s.lineages.find((l) => l.id === build.species.lineage);
+	return [...s.features, ...(lineage?.features ?? [])].filter((f) => f.level <= totalLevel(build));
+}
+
+/** Todas as escolhas do build, de todas as classes, com a quantidade do nível atual. */
+export function buildChoices(comp: Compendium, build: CharacterBuild): PlacedChoice[] {
+	const out: PlacedChoice[] = [];
+	const add = (step: StepKey, required: boolean, choices: ChoiceDef[]): void => {
+		out.push(...choices.map((choice) => ({ choice, step, required })));
+	};
+	build.classes.forEach((entry, i) => {
+		const cls = comp.classes[entry.class_id];
+		if (!cls) return;
+		const at = (choices: ChoiceDef[]): ChoiceDef[] => choices.map((c) => choiceAtLevel(c, cls, entry.level));
+		// Perícias e ferramentas iniciais são da primeira classe; multiclasse não as oferece.
+		add('classe', i === 0, at([cls.skill_choice, ...cls.tool_choices]));
+		for (let lv = 1; lv <= entry.level; lv++) {
+			const features = featuresAtLevel(cls, lv, entry.subclass_id);
+			add(i === 0 && lv === 1 ? 'classe' : 'niveis', true, at(features.flatMap((f) => f.choices)));
+		}
+	});
+	add('origem', true, speciesFeatures(comp, build).flatMap((f) => f.choices));
+	const tool = comp.backgrounds[build.background.id]?.tool;
+	if (tool && 'options' in tool) add('origem', true, [tool]);
+	add('origem', true, [languageChoice(comp)]);
+	return out;
+}
+
+/** Magias escolhidas de uma classe: truques ou as demais. */
+export function classSpells(comp: Compendium, build: CharacterBuild, classId: string, cantrips: boolean): string[] {
+	return build.spells
+		.filter((p) => p.class_id === classId && (comp.spells[p.spell_id]?.level === 0) === cantrips)
+		.map((p) => p.spell_id);
+}
+
+/** Escolha de truques ou magias de uma classe no nível em que ela está. */
+export function spellChoice(cls: ClassDef, level: number, cantrips: boolean): ChoiceDef {
+	const sc = cls.spellcasting;
+	const count = sc ? columnNumber(cls, cantrips ? sc.cantrips_col : sc.prepared_col, level) : 0;
+	return {
+		id: `spells-${cantrips ? 'cantrip' : 'prepared'}-${cls.id}`,
+		label: cantrips ? 'Truques' : 'Magias',
+		count: String(count),
+		options: { kind: 'spells', list_class: cls.id, max_level: cantrips ? 0 : maxCircle(cls, level), cantrips }
+	};
+}
+
+export type MissingPick = { step: StepKey; label: string; missing: number };
+
+/** O que o personagem ainda tem direito de escolher. */
+export function missingPicks(comp: Compendium, build: CharacterBuild): MissingPick[] {
+	const out: MissingPick[] = [];
+	const check = (step: StepKey, choice: ChoiceDef, picked: number): void => {
+		const missing = choiceCount(choice) - picked;
+		if (missing > 0) out.push({ step, label: choice.label, missing });
+	};
+	for (const { choice, step, required } of buildChoices(comp, build)) {
+		if (required) check(step, choice, choiceSelection(build, choice.id).length);
+	}
+	for (const { class_id, level } of build.classes) {
+		const cls = comp.classes[class_id];
+		if (!cls?.spellcasting) continue;
+		for (const cantrips of [true, false]) {
+			check('magias', spellChoice(cls, level, cantrips), classSpells(comp, build, class_id, cantrips).length);
+		}
+	}
+	const first = classOf(comp, build, 0);
+	if (first) {
+		const masteries = masteryChoice(comp, masteryCount(first, build.classes[0].level));
+		check('classe', { ...masteries, label: 'Maestria em arma' }, build.weapon_masteries.length);
+	}
+	for (const pick of build.feats) {
+		const feat = comp.feats[pick.feat_id];
+		for (const choice of feat?.choices ?? []) {
+			const step = pick.source === 'background' ? 'origem' : 'niveis';
+			check(step, { ...choice, label: `${feat!.name}: ${choice.label}` }, pick.choices[choice.id]?.length ?? 0);
+		}
+	}
+	return out;
 }
 
 export function abilityReqLabel(req: ClassDef['primary']): string {

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { ClassDef } from './api/generated';
-import { choiceAtLevel, languageChoice, masteryCount, maxCircle } from './build';
+import { choiceAtLevel, emptyBuild, languageChoice, masteryCount, maxCircle, missingPicks } from './build';
 
 const load = (id: string): ClassDef =>
   JSON.parse(readFileSync(new URL(`../../../../content/classes/${id}.json`, import.meta.url), 'utf8')) as ClassDef;
@@ -57,4 +57,33 @@ it('idiomas da criação: só os comuns, sem o próprio Comum', () => {
   expect([...ids].sort()).toEqual(
     ['anao', 'draconico', 'elfico', 'gigante', 'gnomico', 'goblin', 'lingua-de-sinais-comum', 'orc', 'pequenino']
   );
+});
+
+describe('missingPicks', () => {
+  const read = (file: string): { id: string }[] =>
+    JSON.parse(readFileSync(new URL(`../../../../content/${file}.json`, import.meta.url), 'utf8')) as { id: string }[];
+  const map = (list: { id: string }[]): object => Object.fromEntries(list.map((x) => [x.id, x]));
+  const comp = {
+    classes: { bruxo: load('bruxo'), mago: load('mago') },
+    ...Object.fromEntries(['languages', 'spells', 'items', 'species', 'backgrounds', 'feats'].map((f) => [f, map(read(f))]))
+  } as unknown as Parameters<typeof missingPicks>[0];
+
+  it('aponta o que faltou num Bruxo criado sem magias, idiomas e invocações', () => {
+    const build = emptyBuild();
+    build.classes = [{ class_id: 'bruxo', level: 2, subclass_id: null, hp: [{ kind: 'fixed' }] }];
+    const missing = Object.fromEntries(missingPicks(comp, build).map((m) => [m.label, m.missing]));
+    expect(missing).toMatchObject({ Truques: 2, Magias: 3, Idiomas: 2, 'Invocações Místicas': 3 });
+  });
+
+  it('conta as magias de cada classe em separado', () => {
+    const build = emptyBuild();
+    build.classes = [
+      { class_id: 'bruxo', level: 1, subclass_id: null, hp: [] },
+      { class_id: 'mago', level: 1, subclass_id: null, hp: [{ kind: 'fixed' }] }
+    ];
+    const cantrip = read('spells').find((s) => (s as { level?: number }).level === 0)!.id;
+    build.spells = [{ spell_id: cantrip, class_id: 'mago', prepared: false }];
+    const cantrips = missingPicks(comp, build).filter((m) => m.label === 'Truques');
+    expect(cantrips.map((m) => m.missing)).toEqual([2, 2]);
+  });
 });

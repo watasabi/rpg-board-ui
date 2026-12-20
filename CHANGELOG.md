@@ -23,6 +23,7 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 - Aba **Sobre** na ficha: aparência, alinhamento, espécie, antecedente, idiomas, ferramentas e maestrias escolhidos na criação.
 
 ### Fixed
+- Editar personagem travava em "Carregando ficha…". A edição agora cobre todas as classes de um multiclasse, e a ficha avisa quais escolhas faltam (magias, idiomas, invocações…) com atalho para completar.
 - App desktop sem servidor configurado mostrava `Unexpected token '<'` nas abas.
 - Endereço de servidor digitado sem `http://` era aceito e quebrava as chamadas.
 - Lista de personagens vazia após o login e desatualizada após criar um personagem.

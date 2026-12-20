@@ -44,7 +44,7 @@
 {#if loadError}
   <p class="error" role="alert">{loadError}</p>
 {:else if compendium.data && initial}
-  <CharacterWizard comp={compendium.data} initial={initial} submitLabel="Salvar alterações" onSubmit={submit} />
+  <CharacterWizard comp={compendium.data} initial={initial} submitLabel="Salvar alterações" editing onSubmit={submit} />
 {:else}
   <p>Carregando ficha…</p>
 {/if}
