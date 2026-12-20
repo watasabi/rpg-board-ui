@@ -33,6 +33,7 @@ crates/server/
 apps/web/src/lib/
   richtext.test.ts                       parser de RuleText: parágrafos, negrito, listas, tabela, links {{kind:id}}
   format.test.ts                         formatDm, formatGrams, formatPc
+  build.test.ts                          maxCircle, invocações e maestrias contra as classes reais de content/
   api/server.test.ts                     normalizeServerUrl (endereço digitado em Conectar)
 ```
 

@@ -2,7 +2,7 @@
 	import type { Ability, AbilityMethod, CharacterBuild, ChoiceDef, ClassDef, Compendium, Feature, Skill } from '$lib/api/generated';
 	import type { PreviewResponse } from '$lib/api/wire';
 	import { previewCharacter, rollFormula } from '$lib/actions';
-	import { columnNumber, choiceSelection, classOf, featuresAtLevel, featChoiceSelection, masteryCount, maxCircle, POINT_BUY_TOTAL, pointBuySpent, setBackgroundFeat, setChoice, setFeatChoice, syncHp } from '$lib/build';
+	import { columnNumber, choiceAtLevel, choiceSelection, classOf, featuresAtLevel, featChoiceSelection, masteryChoice, masteryCount, maxCircle, POINT_BUY_TOTAL, pointBuySpent, setBackgroundFeat, setChoice, setFeatChoice, syncHp } from '$lib/build';
 	import { choiceCount } from '$lib/choices';
 	import { ABILITIES, ABILITY_LABEL, SKILL_LABEL } from '$lib/labels';
 	import { formatDm, formatGoldPc, formatSigned } from '$lib/format';
@@ -46,9 +46,6 @@
 	const classList = sorted(comp.classes);
 	const speciesList = sorted(comp.species);
 	const backgroundList = sorted(comp.backgrounds);
-	const weaponIds = Object.values(comp.items)
-		.filter((i) => i !== undefined && i.kind === 'weapon')
-		.map((i) => i!.id);
 
 	let build = $state<CharacterBuild>(structuredClone(initial));
 	let step = $state(0);
@@ -162,9 +159,21 @@
 
 	/** Remove escolhas, talentos e magias que deixaram de valer após uma mudança de classe, nível ou origem. */
 	function pruneChoices(): void {
-		const valid = new Set(allowedChoices().map((c) => c.id));
+		const allowed = allowedChoices();
+		const valid = new Set(allowed.map((c) => c.id));
 		for (const k of Object.keys(build.choices)) {
 			if (!valid.has(k)) delete build.choices[k];
+		}
+		// Ao baixar o nível, sobram opções que ele não libera mais (ex.: Invocações Místicas).
+		if (cls) {
+			for (const choice of allowed) {
+				const picked = build.choices[choice.id];
+				const now = choiceAtLevel(choice, cls, level);
+				if (!picked || now.options.kind !== 'ids' || now.options.ids_kind !== 'option') continue;
+				const ids = now.options.ids;
+				build.choices[choice.id] = picked.filter((id) => ids.includes(id)).slice(0, choiceCount(now));
+			}
+			build.weapon_masteries = build.weapon_masteries.slice(0, masteryCount(cls, level));
 		}
 		build.feats = build.feats.filter((f) => f.source === 'background' || valid.has(f.source));
 		syncHp(build);
@@ -293,7 +302,7 @@
 
 {#snippet choiceBlock(c: ChoiceDef)}
 	<ChoiceInput
-		choice={c}
+		choice={cls ? choiceAtLevel(c, cls, level) : c}
 		comp={comp}
 		ctx={skillCtx}
 		selected={choiceSelection(build, c.id)}
@@ -365,7 +374,7 @@
 					{#if masteryCount(cls, level) > 0}
 						<h3>Maestria em arma</h3>
 						<ChoiceInput
-							choice={{ id: 'weapon-masteries', label: 'Maestrias', count: String(masteryCount(cls, level)), options: { kind: 'ids', ids_kind: 'weapon', ids: weaponIds } }}
+							choice={masteryChoice(comp, masteryCount(cls, level))}
 							comp={comp}
 							selected={build.weapon_masteries}
 							onChange={(ids) => (build.weapon_masteries = ids)}

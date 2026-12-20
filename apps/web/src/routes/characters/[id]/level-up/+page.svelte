@@ -4,13 +4,17 @@
   import { page } from '$app/state';
   import type { ChoiceDef, CharacterBuild, HpChoice, Issue, Skill } from '$lib/api/generated';
   import { previewCharacter, saveBuild } from '$lib/actions';
+  import { choiceCount } from '$lib/choices';
   import { catalogValues } from '$lib/catalog';
   import { formatSigned } from '$lib/format';
   import {
+    choiceAtLevel,
     choiceSelection,
     columnNumber,
     featChoiceSelection,
     featuresAtLevel,
+    masteryChoice,
+    masteryCount,
     maxCircle,
     setChoice,
     setFeatChoice,
@@ -111,11 +115,34 @@
     b.choices = $state.snapshot(picks.choices);
     b.feats = $state.snapshot(picks.feats);
     b.spells = $state.snapshot(picks.spells);
+    b.weapon_masteries = $state.snapshot(picks.weapon_masteries);
     return b;
   });
 
   const newFeatures = $derived(cls ? featuresAtLevel(cls, newLevel, effectiveSubclass) : []);
-  const levelChoices = $derived(newFeatures.flatMap((f) => f.choices));
+  /**
+   * Escolhas deste nível: as das características novas e as de níveis anteriores cuja quantidade
+   * cresceu (ex.: Invocações Místicas). Compara com `base`, não com `picks`, para o bloco não
+   * sumir assim que o usuário completa a escolha.
+   */
+  const levelChoices = $derived.by((): ChoiceDef[] => {
+    if (!cls || !base) return [];
+    const c = cls;
+    const known = base;
+    const grown = c.features
+      .filter((f) => f.level < newLevel)
+      .flatMap((f) => f.choices)
+      .filter((ch) => ch.count.startsWith('@scale.'))
+      .filter((ch) => choiceSelection(known, ch.id).length < choiceCount(choiceAtLevel(ch, c, newLevel)));
+    return [...grown, ...newFeatures.flatMap((f) => f.choices)].map((ch) => choiceAtLevel(ch, c, newLevel));
+  });
+  /** Total de maestrias após este nível: as atuais mais as que o nível acrescenta. */
+  const masteryTotal = $derived.by(() => {
+    if (!cls || !base) return 0;
+    const now = masteryCount(cls, newLevel);
+    const before = newLevel > 1 ? masteryCount(cls, newLevel - 1) : 0;
+    return Math.max(now, base.weapon_masteries.length + now - before);
+  });
   const availableClasses = $derived(
     comp && base
       ? catalogValues(comp.classes).filter((c) => !base!.classes.some((e) => e.class_id === c.id))
@@ -354,6 +381,18 @@
         {/each}
       </section>
     {/each}
+
+    {#if masteryTotal > base.weapon_masteries.length}
+      <section class="block">
+        <h2>Maestria em arma</h2>
+        <ChoiceInput
+          choice={masteryChoice(comp, masteryTotal)}
+          comp={comp}
+          selected={picks.weapon_masteries}
+          onChange={(ids: string[]) => mutate((b) => (b.weapon_masteries = ids))}
+        />
+      </section>
+    {/if}
 
     {#if cls.spellcasting && (room(true) > 0 || room(false) > 0)}
       <section class="block">

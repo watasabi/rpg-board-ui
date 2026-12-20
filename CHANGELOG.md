@@ -27,6 +27,10 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 - Ações simultâneas na mesa podiam falhar com "erro interno" e se perder.
 - Dano, cura e condições não atualizavam ao vivo a ficha aberta nas telas dos outros participantes.
 - Texto da barra de PV aparecia cortado.
+- Bruxo não conseguia escolher magias na criação nem ao subir de nível (círculo máximo aparecia como 0).
+- Artífice só oferecia 9 das 82 magias da sua lista, e nenhum truque.
+- Invocações Místicas do Bruxo seguem a quantidade e o nível mínimo das regras de 2024 (antes, sempre uma), e as novas aparecem ao subir de nível.
+- Bárbaro e Guerreiro não podiam escolher maestrias em arma.
 - Campo de mensagem do chat vazava para fora do painel.
 
 ### Removed

@@ -53,11 +53,31 @@ export function columnNumber(cls: ClassDef, key: string | null, level: number): 
 	return Number.isNaN(n) ? 0 : n;
 }
 
+/** Quantidade fixa ("2") ou que segue uma coluna da progressão ("@scale.bruxo.invocacoes"); null se for outra fórmula. */
+function countAt(formula: string, cls: ClassDef, level: number): number | null {
+	const col = /^@scale\.([^.]+)\.(.+)$/.exec(formula);
+	if (col) return col[1] === cls.id ? columnNumber(cls, col[2], level) : null;
+	return /^\d+$/.test(formula) ? Number(formula) : null;
+}
+
+/**
+ * A escolha como ela é no nível `level` da classe: quantidade já calculada e, para opções da
+ * classe (ex.: Invocações Místicas), só as que o nível permite.
+ */
+export function choiceAtLevel(choice: ChoiceDef, cls: ClassDef, level: number): ChoiceDef {
+	const count = String(countAt(choice.count, cls, level) ?? choice.count);
+	const source = choice.options;
+	if (source.kind !== 'ids' || source.ids_kind !== 'option') return { ...choice, count };
+	const ids = source.ids.filter((id) => (cls.options.find((o) => o.id === id)?.min_level ?? 0) <= level);
+	return { ...choice, count, options: { ...source, ids } };
+}
+
 /** Maior círculo de magia disponível para a classe no nível indicado. */
 export function maxCircle(cls: ClassDef, level: number): number {
 	const sc = cls.spellcasting;
 	if (!sc) return 0;
-	let max = 0;
+	// Magia de Pacto (Bruxo): não há colunas de espaços por círculo, e sim uma com o círculo atual.
+	let max = columnNumber(cls, sc.pact_level_col, level);
 	sc.slots_cols.forEach((key, i) => {
 		if (columnNumber(cls, key, level) > 0) max = i + 1;
 	});
@@ -109,12 +129,17 @@ export function masteryCount(cls: ClassDef, classLevel: number): number {
 		if (f.level > classLevel) continue;
 		for (const g of f.grants) {
 			if (g.kind === 'weapon_mastery_count') {
-				const n = parseInt(g.formula, 10);
-				if (!Number.isNaN(n)) return n;
+				const n = countAt(g.formula, cls, classLevel);
+				if (n !== null) return n;
 			}
 		}
 	}
 	return 0;
+}
+
+export function masteryChoice(comp: Compendium, count: number): ChoiceDef {
+	const ids = Object.values(comp.items).flatMap((i) => (i?.kind === 'weapon' ? [i.id] : []));
+	return { id: 'weapon-masteries', label: 'Maestrias', count: String(count), options: { kind: 'ids', ids_kind: 'weapon', ids } };
 }
 
 export function classOf(comp: Compendium, build: CharacterBuild, index: number): ClassDef | undefined {

@@ -82,6 +82,7 @@
     "level": 0,
     "school": "Necromancia",
     "classes": [
+      "artificeiro",
       "clerigo",
       "druida"
     ],
@@ -121,6 +122,7 @@
     "level": 1,
     "school": "Abjuração",
     "classes": [
+      "artificeiro",
       "guardiao",
       "mago"
     ],
@@ -244,6 +246,7 @@
     "level": 2,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "feiticeiro",
       "mago"
     ],
@@ -461,6 +464,7 @@
     "level": 5,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "bardo",
       "feiticeiro",
       "mago"
@@ -545,6 +549,7 @@
     "level": 2,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "bardo",
       "clerigo",
       "druida",
@@ -635,6 +640,7 @@
     "level": 4,
     "school": "Invocação",
     "classes": [
+      "artificeiro",
       "mago"
     ],
     "casting_time": {
@@ -677,6 +683,7 @@
     "level": 3,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "druida",
       "guardiao",
       "paladino"
@@ -760,6 +767,7 @@
     "level": 2,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "feiticeiro",
       "guardiao",
       "mago",
@@ -1125,6 +1133,7 @@
     "level": 2,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "bardo",
       "druida",
       "feiticeiro",
@@ -1375,6 +1384,7 @@
     "level": 2,
     "school": "Abjuração",
     "classes": [
+      "artificeiro",
       "bardo",
       "clerigo",
       "druida",
@@ -1672,6 +1682,7 @@
     "level": 2,
     "school": "Ilusão",
     "classes": [
+      "artificeiro",
       "bardo",
       "mago"
     ],
@@ -2063,6 +2074,7 @@
     "level": 3,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "clerigo",
       "druida",
       "feiticeiro",
@@ -2151,6 +2163,7 @@
     "level": 4,
     "school": "Invocação",
     "classes": [
+      "artificeiro",
       "mago"
     ],
     "casting_time": {
@@ -2365,6 +2378,7 @@
     "level": 3,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "feiticeiro",
       "mago"
     ],
@@ -2432,6 +2446,7 @@
     "level": 2,
     "school": "Evocação",
     "classes": [
+      "artificeiro",
       "clerigo",
       "druida",
       "mago"
@@ -2565,6 +2580,7 @@
     "level": 0,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "druida"
     ],
     "casting_time": {
@@ -2705,6 +2721,7 @@
     "level": 5,
     "school": "Abjuração",
     "classes": [
+      "artificeiro",
       "clerigo",
       "mago",
       "paladino"
@@ -2835,6 +2852,7 @@
     "level": 3,
     "school": "Adivinhação",
     "classes": [
+      "artificeiro",
       "bardo",
       "clerigo",
       "feiticeiro",
@@ -3919,6 +3937,7 @@
     "level": 2,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "mago"
     ],
     "casting_time": {
@@ -4228,6 +4247,7 @@
     "level": 5,
     "school": "Ilusão",
     "classes": [
+      "artificeiro",
       "feiticeiro",
       "mago"
     ],
@@ -4597,6 +4617,7 @@
     "level": 1,
     "school": "Abjuração",
     "classes": [
+      "artificeiro",
       "bardo",
       "clerigo",
       "druida",
@@ -5512,6 +5533,7 @@
     "level": 1,
     "school": "Adivinhação",
     "classes": [
+      "artificeiro",
       "bardo",
       "bruxo",
       "clerigo",
@@ -5808,6 +5830,7 @@
     "level": 1,
     "school": "Ilusão",
     "classes": [
+      "artificeiro",
       "bardo",
       "feiticeiro",
       "mago"
@@ -5848,6 +5871,7 @@
     "level": 3,
     "school": "Abjuração",
     "classes": [
+      "artificeiro",
       "bardo",
       "bruxo",
       "clerigo",
@@ -6095,6 +6119,7 @@
     "level": 0,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "druida",
       "feiticeiro",
       "mago"
@@ -6472,6 +6497,7 @@
     "level": 2,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "bruxo",
       "feiticeiro",
       "mago"
@@ -6607,6 +6633,7 @@
     "level": 1,
     "school": "Abjuração",
     "classes": [
+      "artificeiro",
       "feiticeiro",
       "mago"
     ],
@@ -6903,6 +6930,7 @@
     "level": 4,
     "school": "Abjuração",
     "classes": [
+      "artificeiro",
       "mago"
     ],
     "casting_time": {
@@ -7119,6 +7147,7 @@
     "level": 2,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "bardo",
       "druida"
     ],
@@ -7387,6 +7416,7 @@
     "level": 4,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "mago"
     ],
     "casting_time": {
@@ -7817,6 +7847,7 @@
     "level": 1,
     "school": "Evocação",
     "classes": [
+      "artificeiro",
       "bardo",
       "druida"
     ],
@@ -8245,6 +8276,7 @@
     "level": 3,
     "school": "Abjuração",
     "classes": [
+      "artificeiro",
       "bardo",
       "clerigo",
       "mago"
@@ -8380,6 +8412,7 @@
     "level": 0,
     "school": "Adivinhação",
     "classes": [
+      "artificeiro",
       "bardo",
       "bruxo",
       "feiticeiro",
@@ -8778,6 +8811,7 @@
     "level": 1,
     "school": "Invocação",
     "classes": [
+      "artificeiro",
       "feiticeiro",
       "mago"
     ],
@@ -9005,6 +9039,7 @@
     "level": 1,
     "school": "Adivinhação",
     "classes": [
+      "artificeiro",
       "bardo",
       "mago"
     ],
@@ -9526,6 +9561,7 @@
     "level": 2,
     "school": "Ilusão",
     "classes": [
+      "artificeiro",
       "bardo",
       "bruxo",
       "feiticeiro",
@@ -9862,6 +9898,7 @@
     "level": 4,
     "school": "Invocação",
     "classes": [
+      "artificeiro",
       "mago"
     ],
     "casting_time": {
@@ -10578,6 +10615,7 @@
     "level": 2,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "feiticeiro",
       "mago"
     ],
@@ -10971,6 +11009,7 @@
     "level": 0,
     "school": "Evocação",
     "classes": [
+      "artificeiro",
       "bardo",
       "clerigo",
       "feiticeiro",
@@ -11058,6 +11097,7 @@
     "level": 0,
     "school": "Ilusão",
     "classes": [
+      "artificeiro",
       "bardo",
       "feiticeiro",
       "mago"
@@ -11234,6 +11274,7 @@
     "level": 5,
     "school": "Evocação",
     "classes": [
+      "artificeiro",
       "feiticeiro",
       "mago"
     ],
@@ -11326,6 +11367,7 @@
     "level": 0,
     "school": "Invocação",
     "classes": [
+      "artificeiro",
       "bardo",
       "bruxo",
       "feiticeiro",
@@ -11595,6 +11637,7 @@
     "level": 0,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "bardo",
       "druida",
       "feiticeiro",
@@ -11940,6 +11983,7 @@
     "level": 4,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "clerigo",
       "druida",
       "mago"
@@ -12377,6 +12421,7 @@
     "level": 5,
     "school": "Evocação",
     "classes": [
+      "artificeiro",
       "druida",
       "feiticeiro",
       "mago"
@@ -12868,6 +12913,7 @@
     "level": 4,
     "school": "Adivinhação",
     "classes": [
+      "artificeiro",
       "mago"
     ],
     "casting_time": {
@@ -13851,6 +13897,7 @@
     "level": 2,
     "school": "Abjuração",
     "classes": [
+      "artificeiro",
       "druida",
       "guardiao"
     ],
@@ -13894,6 +13941,7 @@
     "level": 1,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "bardo",
       "druida",
       "guardiao",
@@ -14006,6 +14054,7 @@
     "level": 4,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "druida",
       "feiticeiro",
       "guardiao",
@@ -14180,6 +14229,7 @@
     "level": 3,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "feiticeiro",
       "mago"
     ],
@@ -14832,6 +14882,7 @@
     "level": 3,
     "school": "Abjuração",
     "classes": [
+      "artificeiro",
       "clerigo",
       "druida",
       "feiticeiro",
@@ -14961,6 +15012,7 @@
     "level": 2,
     "school": "Abjuração",
     "classes": [
+      "artificeiro",
       "clerigo",
       "druida",
       "guardiao",
@@ -15106,6 +15158,7 @@
     "level": 1,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "clerigo",
       "druida",
       "paladino"
@@ -15146,6 +15199,7 @@
     "level": 1,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "bardo",
       "feiticeiro",
       "mago"
@@ -15283,6 +15337,7 @@
     "level": 0,
     "school": "Evocação",
     "classes": [
+      "artificeiro",
       "feiticeiro",
       "mago"
     ],
@@ -15327,6 +15382,7 @@
     "level": 0,
     "school": "Evocação",
     "classes": [
+      "artificeiro",
       "feiticeiro",
       "mago"
     ],
@@ -15680,6 +15736,7 @@
     "level": 0,
     "school": "Necromancia",
     "classes": [
+      "artificeiro",
       "bruxo",
       "druida",
       "feiticeiro",
@@ -16118,6 +16175,7 @@
     "level": 0,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "bardo",
       "clerigo",
       "druida",
@@ -16289,6 +16347,7 @@
     "level": 0,
     "school": "Abjuração",
     "classes": [
+      "artificeiro",
       "clerigo",
       "druida"
     ],
@@ -16340,6 +16399,7 @@
     "level": 3,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "druida",
       "feiticeiro",
       "guardiao",
@@ -16471,6 +16531,7 @@
     "level": 5,
     "school": "Abjuração",
     "classes": [
+      "artificeiro",
       "bardo",
       "clerigo",
       "druida",
@@ -16517,6 +16578,7 @@
     "level": 2,
     "school": "Abjuração",
     "classes": [
+      "artificeiro",
       "bardo",
       "clerigo",
       "druida",
@@ -16559,6 +16621,7 @@
     "level": 1,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "bruxo",
       "feiticeiro",
       "mago"
@@ -16643,6 +16706,7 @@
     "level": 3,
     "school": "Necromancia",
     "classes": [
+      "artificeiro",
       "clerigo",
       "druida",
       "guardiao",
@@ -16828,6 +16892,7 @@
     "level": 1,
     "school": "Abjuração",
     "classes": [
+      "artificeiro",
       "clerigo"
     ],
     "casting_time": {
@@ -16870,6 +16935,7 @@
     "level": 4,
     "school": "Abjuração",
     "classes": [
+      "artificeiro",
       "mago"
     ],
     "casting_time": {
@@ -17557,6 +17623,7 @@
     "level": 2,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "feiticeiro",
       "mago"
     ],
@@ -17949,6 +18016,7 @@
     "level": 2,
     "school": "Invocação",
     "classes": [
+      "artificeiro",
       "feiticeiro",
       "mago"
     ],
@@ -18538,6 +18606,7 @@
     "level": 0,
     "school": "Evocação",
     "classes": [
+      "artificeiro",
       "feiticeiro",
       "mago"
     ],
@@ -18798,6 +18867,7 @@
     "level": 0,
     "school": "Evocação",
     "classes": [
+      "artificeiro",
       "bardo",
       "bruxo",
       "druida",
@@ -19103,6 +19173,7 @@
     "level": 2,
     "school": "Abjuração",
     "classes": [
+      "artificeiro",
       "feiticeiro",
       "mago"
     ],
@@ -19275,6 +19346,7 @@
     "level": 2,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "druida",
       "feiticeiro",
       "guardiao",
@@ -19375,6 +19447,7 @@
     "level": 3,
     "school": "Transmutação",
     "classes": [
+      "artificeiro",
       "bruxo",
       "feiticeiro",
       "mago"

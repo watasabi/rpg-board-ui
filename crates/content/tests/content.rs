@@ -387,3 +387,19 @@ fn proficiencia_inicial_de_arma_da_classe_conta_no_ataque() {
         "bônus de ataque da Espada Longa (proficiente) deveria bater com o do desarmado"
     );
 }
+
+/// Regressão: a tela filtra as magias por `SpellDef.classes`; uma magia que só aparece na
+/// `spell_list` da classe fica impossível de escolher (73 das 82 do Artífice estavam assim).
+#[test]
+fn magias_da_lista_de_cada_classe_citam_a_classe() {
+    let comp = load();
+    let missing: Vec<String> = comp
+        .classes
+        .values()
+        .filter_map(|c| c.spellcasting.as_ref().map(|sc| (c, sc)))
+        .flat_map(|(c, sc)| sc.spell_list.iter().map(move |spell| (c, spell)))
+        .filter(|(c, spell)| !comp.spells[*spell].classes.contains(&c.id))
+        .map(|(c, spell)| format!("{}: {spell}", c.id))
+        .collect();
+    assert!(missing.is_empty(), "{missing:#?}");
+}
